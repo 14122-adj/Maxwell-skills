@@ -738,6 +738,119 @@ list_projects / get_maxwell_status   # 需要时再查
 
 ---
 
+## Motor-CAD ⇄ Maxwell 双轨桥接（v5.0 新增，2026-11-29）
+
+**用途**：把电机设计从「手工调参 + 单点真机验证」升级为
+**Motor-CAD 快速筛选 → Maxwell 高保真终验** 的两级流水线，
+同时**严格不触碰**已冻结的 Maxwell 闭环资产。
+
+### 分层结构
+
+```
+skills/motorcad_bridge/            ← 纯增量独立包，删除不影响主链路
+├── models.py                      数据契约 + 四项判据独立实现
+├── guard.py / guard_baseline.json 冻结资产 SHA-256 门禁（68 个文件）
+├── maxwell_validator.py           老 Maxwell 资产的黑盒包装（子进程）
+├── maxwell_runner.py              AEDT 真机求解算子（-RunScriptAndExit）
+├── workflow_manager.py            四阶段状态机 + state.json + 日志
+├── dual_track.py                  双轨验收（commit 前必跑）
+└── backends/                      mock / pymotorcad / gui-script 三适配器
+```
+
+### 常用命令
+
+```bash
+# MVP：Motor-CAD 筛选 → 导出 → Maxwell 终验（Mock 后端，秒级）
+python -m skills.motorcad_bridge.workflow_manager --backend mock
+
+# 指定扫描矩阵（默认 0.65,0.90 × 8,10 共 4 组）
+python -m skills.motorcad_bridge.workflow_manager --matrix "0.65:8,0.90:10"
+
+# 双轨验收（commit 前必须 PASS）
+python -m skills.motorcad_bridge.dual_track --backend mock
+
+# 冻结资产门禁
+python -m skills.motorcad_bridge.guard
+
+# Maxwell 真机探针（最小可求解模型，约 20 秒）
+python -m skills.motorcad_bridge.maxwell_runner --probe
+
+# Maxwell 真机建模（黑盒调用 spm_build.py）
+python -m skills.motorcad_bridge.maxwell_runner --build --core-od 90.35
+```
+
+### 三条工程红线（机器化强制）
+
+| 红线 | 执行方式 |
+|---|---|
+| 不破坏冻结的 Maxwell 资产 | `guard.py` 冻结 68 个文件 SHA-256；`test_motorcad_bridge_guard.py` 守护 |
+| 老代码一行不改 | 适配器模式：`maxwell_validator` 只以子进程调用 `spm_skew_slices.py --post`，不 import 不复制算法 |
+| 双轨同绿才许提交 | `dual_track.py` 的 Track A（新架构）+ Track B（老基线 25.0004 N·m 四项 PASS） |
+
+### AEDT 2021.1 实战踩坑（AI 必读，全部实测）
+
+> **方法论教训（最重要）**：遇到 AEDT COM / 脚本问题，**先去仓库里已经真机
+> 跑通的脚本抄写法**（`projects/IPM_8p48s/ipm_build.py`、`ipm_m3_load.py`），
+> 不要凭记忆猜 API。本会话所有突破都来自这一步。
+
+| 坑 | 现象 | 正确写法（出处） |
+|---|---|---|
+| **NewProject 传路径** | `SetActiveProject` 报 `Loading project failed`，弹模态框阻塞 COM | `oProject = oDesktop.NewProject()` **无参**，直接返回对象（`ipm_build.py:204`） |
+| 设计类型与 setup 不匹配 | `InsertSetup` 报 call failed | Transient 设计必须配 `InsertSetup("Transient", ...)`（`ipm_build.py:460`） |
+| **边界用 Faces:=** | `A geometry selection is required for assignment` | 2D 用 **`Edges:=`** + `int()` 转换 + `CoordinateSystem:=""`（`ipm_build.py:256-258`） |
+| 缺边界直接 Analyze | `At least one of the following boundaries needs to be specified: Vector potential, Balloon or (odd)Symmetry` | 先 `AssignVectorPotential(Edges:=...)` 再 Analyze |
+| 几何不带单位 | `Model dimensions (70000, 80000) are beyond the expected range` | 坐标写成 `"10mm"` 字符串 |
+| **IronPython 日志写中文** | `EncoderFallbackException: 'ascii' codec can't decode byte`，脚本整体崩 | `open()` 默认 ascii；必须 `encode("ascii","backslashreplace")` |
+| **AEDT 的 rc 恒为 0** | 脚本内部异常时 rc 仍为 0 | 不能靠 rc；必须查日志 `ANALYZE_OK` 标志位 |
+| **Analyze 失败仍产出 .aedt** | 产物存在但解是废的 | 判定时**硬失败优先**：日志含 `ANALYZE_FAIL`/`FATAL` 一律判失败（`maxwell_runner._decide`） |
+
+### 跑通的判定标准
+
+```
+ANALYZE_OK <秒数>s
+[info] Normal completion of simulation on server: Local Machine.
+```
+
+`Normal completion of simulation` 是 AEDT 的真实成功标志。
+
+### Motor-CAD 侧现状（2026-11-29 实测，诚实记录）
+
+| 通道 | 状态 | 说明 |
+|---|---|---|
+| GUI 本体 | ✅ 可用 | 走 ANSYS licensing client，`lmstat` 可见席位 in-use |
+| **无头批处理** | ✅ **已打通** | `Motor-CAD_2025_2_1.exe /RUN_SCRIPT /SCRIPT_FILE=<py> /NO_GUI /CLOSE`，实测 12.5s 完成，脚本内 `internal_scripting=True` |
+| PyMotorCAD RPC | ❌ 阻塞 | `FlexNet -8,544`：license 文件 `motorcad` feature 的 `SIGN2` 校验不符 |
+| COM/ActiveX | ❌ | `MotorCAD.AppAutomation` 只注册在 `Wow6432Node`（32 位），exe 是 64 位；且为 **Deprecated**（官方文档明示） |
+
+> **重要**：只传 `/SCRIPT_FILE=` 时脚本**只被载入编辑器不执行**，必须加
+> `/RUN_SCRIPT`。`/NO_GUI` 让其无界面运行，`/CLOSE` 防止进程挂起。
+>
+> `lmutil lmdiag -n motorcad` 报 "This license can be checked out" 只是
+> **语法校验**，不发起真实 checkout，**不能**作为可用性证据。
+
+### 已知局限
+
+1. **真实 Motor-CAD 计算未跑通**（许可证阻塞）。后端代码已完整，许可证修复后
+   `--backend pymotorcad` 可直接用。
+2. **仅 2 个 case 有 Maxwell 证据**（`t045_cps10`、`t065_cps8`），其余标
+   `PENDING_FEA`。注意 `PENDING_FEA ≠ FAILED`——待执行不能标成失败。
+3. **温升为相对估计**（一阶热阻，铜损 ∝ I²），非散热仿真。
+4. **槽满率未校核**，`slot_fill_unverified` 仅作提示。
+5. Mock 后端的 `J = I·N/(k·A_slot)` 对 cps **不变**（固定转矩下 `I·N≈const`），
+   故温升判据只在 `t_pm` 维度有区分力。这是真实物理结论，勿当 bug 改掉。
+
+### 测试
+
+```bash
+# 全量（含新增 86+ 项，约 72 秒）
+python -m pytest -q
+
+# 真机测试（会启动 AEDT，约 20 秒）
+$env:DSH_MOTORCAD_LIVE="1"; python -m pytest tests/test_motorcad_bridge_maxwell_runner.py -k live -q
+```
+
+---
+
 ## 拓扑参数速查
 
 ### SPM
