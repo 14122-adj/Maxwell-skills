@@ -48,17 +48,39 @@ GOLDEN = {
 GOLDEN_TOL_ABS = 0.1          # T_avg 允许 ±0.1 N·m
 GOLDEN_TOL_REL_PCT = 0.1      # 其余三项允许 ±0.1%
 
-# 已归档的 Maxwell 斜槽证据（case_id → 结果 JSON 的 case 字段）。
+# 已归档的 Maxwell 斜槽证据（case_id → 证据描述）。
 # 只有这里登记过的 case 才能做「离线复算判定」；其余必须真机跑 401 点。
-# 新增条目必须来自真实求解结果，不得手填。
-KNOWN_EVIDENCE: dict[str, str] = {
-    "t045_cps10": "spm_t045_skew075",   # 冻结基线，I34 CLOSED
-    "t065_cps8": "spm_t065c8_skew075",  # I35 新基线
+# **新增条目必须来自真实求解结果，不得手填。**
+# 每条必须带全参数：--post 会用这些参数重算并生成 CSV 目录名，
+# 参数错一个就会找不到 CSV（实测踩坑）。
+KNOWN_EVIDENCE: dict[str, dict] = {
+    "t045_cps10": {
+        "case": "spm_t045_skew075",   # 冻结基线，I34 CLOSED
+        "core_od": 90.75, "cps": 10, "imax": 13.856,
+    },
+    "t065_cps8": {
+        "case": "spm_t065c8_skew075",  # I35 新基线
+        "core_od": 90.35, "cps": 8, "imax": 13.978,
+    },
+    # ── 2026-11-29 新增：真机 401 点 × 3 切片，四组补齐矩阵 ──
+    # 数据来源全部是真机 FEA（ANALYZE_OK + Normal completion），非解析推导。
+    "t065_cps10": {
+        "case": "spm_t065cps10_skew075",
+        "core_od": 90.35, "cps": 10, "imax": 11.182,
+    },
+    "t090_cps8": {
+        "case": "spm_t090cps8_skew075",
+        "core_od": 89.85, "cps": 8, "imax": 11.993,
+    },
+    "t090_cps10": {
+        "case": "spm_t090cps10_skew075",
+        "core_od": 89.85, "cps": 10, "imax": 9.594,
+    },
 }
 
 
-def evidence_case_for(case_id: str) -> str | None:
-    """把 ScanCase.case_id 映射到已归档证据的 case 名。无证据返回 None。"""
+def evidence_case_for(case_id: str) -> dict | None:
+    """把 ScanCase.case_id 映射到已归档证据的描述。无证据返回 None。"""
     return KNOWN_EVIDENCE.get(case_id)
 
 
@@ -235,8 +257,8 @@ class MaxwellValidator:
         这不是失败，而是「还没跑真机」。区分这两者很重要：把待执行标成
         失败会掩盖真实进度，把失败标成待执行会掩盖缺陷。
         """
-        evidence = evidence_case_for(case_id)
-        if evidence is None:
+        ev = evidence_case_for(case_id)
+        if ev is None:
             return ValidationResult(
                 case_id=case_id,
                 verdict="PENDING_FEA",
@@ -247,13 +269,21 @@ class MaxwellValidator:
                 ),
             )
 
+        evidence_name = ev["case"]
         res = self.validate_existing_case(
-            PostrunParams(case=evidence), mode="offline-post", allow_writes=False
+            PostrunParams(
+                case=evidence_name,
+                core_od=ev["core_od"],
+                cps=ev["cps"],
+                imax=ev["imax"],
+            ),
+            mode="offline-post",
+            allow_writes=False,
         )
         # case_id 保留调用方的逻辑 id，但记录证据名
         res.case_id = case_id
         res.evidence_paths = [
-            str(RESULTS_DIR / f"spm_m3_skew_{evidence}.json")
+            str(RESULTS_DIR / f"spm_m3_skew_{evidence_name}.json")
         ]
         return res
 

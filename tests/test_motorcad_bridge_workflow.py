@@ -162,14 +162,43 @@ def test_phase3_passes_cps8_t065_with_evidence(manager):
     assert cs.validation["t_avg_nm"] == pytest.approx(25.1711, abs=1e-3)
 
 
-def test_phase3_marks_missing_evidence_as_pending(manager):
-    """无证据的 case 必须标 PENDING_FEA 并保持 SCREENED —— 不是 FAILED。"""
+def test_phase3_passes_all_four_matrix_cases(manager):
+    """四组矩阵全部有真机证据 → 全部 PASSED（2026-11-29 补齐后）。
+
+    历史：在此之前只有 t065_cps8 有证据，其余是 PENDING_FEA。
+    本会话真机跑完 t065_cps10 / t090_cps8 / t090_cps10 三组后，
+    KNOWN_EVIDENCE 覆盖全部四组，故此处应全 PASSED。
+    """
+    cases = [
+        ScanCase(t_pm_mm=0.65, cps=8),
+        ScanCase(t_pm_mm=0.65, cps=10),
+        ScanCase(t_pm_mm=0.90, cps=8),
+        ScanCase(t_pm_mm=0.90, cps=10),
+    ]
     manager.gate_trackB()
-    manager.phase1_screen([ScanCase(t_pm_mm=0.90, cps=10)])
+    manager.phase1_screen(cases)
     manager.phase2_export()
     manager.phase3_validate()
 
-    cs = manager.cases["t090_cps10"]
+    for cid in ("t065_cps8", "t065_cps10", "t090_cps8", "t090_cps10"):
+        cs = manager.cases[cid]
+        assert cs.state == wm.ST_PASSED, f"{cid} 期望 PASSED，得到 {cs.state}: {cs.error}"
+        assert cs.validation["verdict"] == "PASS"
+        # 四项判据必须全 PASS
+        assert all(c["status"] == "PASS" for c in cs.validation["checks"])
+
+
+def test_phase3_marks_unknown_case_as_pending(manager):
+    """无证据的 case 必须标 PENDING_FEA 并保持 SCREENED —— 不是 FAILED。
+
+    用矩阵外的厚度（0.50mm）构造无证据 case，守住「待执行 ≠ 失败」。
+    """
+    manager.gate_trackB()
+    manager.phase1_screen([ScanCase(t_pm_mm=0.50, cps=10)])
+    manager.phase2_export()
+    manager.phase3_validate()
+
+    cs = manager.cases["t050_cps10"]
     assert cs.validation["verdict"] == "PENDING_FEA"
     assert cs.state == wm.ST_SCREENED, f"待执行不应变失败，实得 {cs.state}"
 
