@@ -230,12 +230,18 @@ def test_od120_scaled_geometry_selfconsistent():
 
 
 def test_od150_build_script_unchanged_by_od120_scaling():
-    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
+
+    哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
+    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
+    （槽型由 test_ipm_8p48s 钉）。
+    """
     import hashlib
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "596932762444214e"
+    assert h == "848200aef39daabd"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)
@@ -265,12 +271,18 @@ def test_od120_scaled_geometry_selfconsistent():
 
 
 def test_od150_build_script_unchanged_by_od120_scaling():
-    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
+
+    哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
+    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
+    （槽型由 test_ipm_8p48s 钉）。
+    """
     import hashlib
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "596932762444214e"
+    assert h == "848200aef39daabd"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)
