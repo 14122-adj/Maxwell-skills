@@ -206,3 +206,73 @@ def test_spm_m2_field_probe_guard(tmp_path):
     assert "except Exception:" in lines[i + 1]
     assert lines[i + 2].strip() == "pass"
     assert "'Setup1 : Transient'" in text
+
+
+def test_od120_scaled_geometry_selfconsistent():
+    """§9.2 OD120×L200 缩放：D×0.8 / g×0.8 / L×1.25 / t×0.8 / cps=8。
+
+    t/g 与 OD150 严格相同（0.52/0.54 = 0.65/0.675），Kt∝N·D·L 抵消 ⇒
+    电流口径应仍为 13.978 A（本测试只钉几何，不碰 FEA 性能）。
+    """
+    cfg = spm_build.od120_config(t_pm=0.52, cps=8)
+    snap = spm_build.spm_snapshot(cfg)
+    assert cfg.stator_od == pytest.approx(120.0, abs=1e-9)
+    assert cfg.stator_id == pytest.approx(74.4, abs=1e-9)
+    assert cfg.airgap == pytest.approx(0.54, abs=1e-9)
+    assert cfg.stack_length == pytest.approx(200.0, abs=1e-9)
+    assert cfg.rotor_id == pytest.approx(12.0 * 2, abs=1e-9)
+    assert snap["pm_t"] == pytest.approx(0.52, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["ring_inner_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["airgap"] == pytest.approx(0.54, abs=1e-9)
+    assert snap["n_sheets"] == 109
+    assert (0.52 / 0.54) == pytest.approx(0.65 / 0.675, rel=1e-12)
+
+
+def test_od150_build_script_unchanged_by_od120_scaling():
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    import hashlib
+    cfg = spm_build.SPMConfig()
+    text = spm_build.build_script(cfg)
+    h = hashlib.sha256(text.encode()).hexdigest()[:16]
+    assert h == "596932762444214e"
+    # 绕组扫描域 scale=1 与不传参逐位一致
+    import ipm_geom
+    a = ipm_geom.coil_layers(cfg, scale=1.0)
+    b = ipm_geom.coil_layers(cfg)
+    assert a == b
+
+
+def test_od120_scaled_geometry_selfconsistent():
+    """§9.2 OD120×L200 缩放：D×0.8 / g×0.8 / L×1.25 / t×0.8 / cps=8。
+
+    t/g 与 OD150 严格相同（0.52/0.54 = 0.65/0.675），Kt∝N·D·L 抵消 ⇒
+    电流口径应仍为 13.978 A（本测试只钉几何，不碰 FEA 性能）。
+    """
+    cfg = spm_build.od120_config(t_pm=0.52, cps=8)
+    snap = spm_build.spm_snapshot(cfg)
+    assert cfg.stator_od == pytest.approx(120.0, abs=1e-9)
+    assert cfg.stator_id == pytest.approx(74.4, abs=1e-9)
+    assert cfg.airgap == pytest.approx(0.54, abs=1e-9)
+    assert cfg.stack_length == pytest.approx(200.0, abs=1e-9)
+    assert cfg.rotor_id == pytest.approx(12.0 * 2, abs=1e-9)
+    assert snap["pm_t"] == pytest.approx(0.52, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["ring_inner_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["airgap"] == pytest.approx(0.54, abs=1e-9)
+    assert snap["n_sheets"] == 109
+    assert (0.52 / 0.54) == pytest.approx(0.65 / 0.675, rel=1e-12)
+
+
+def test_od150_build_script_unchanged_by_od120_scaling():
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    import hashlib
+    cfg = spm_build.SPMConfig()
+    text = spm_build.build_script(cfg)
+    h = hashlib.sha256(text.encode()).hexdigest()[:16]
+    assert h == "596932762444214e"
+    # 绕组扫描域 scale=1 与不传参逐位一致
+    import ipm_geom
+    a = ipm_geom.coil_layers(cfg, scale=1.0)
+    b = ipm_geom.coil_layers(cfg)
+    assert a == b

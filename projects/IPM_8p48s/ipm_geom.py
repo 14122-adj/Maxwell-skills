@@ -421,7 +421,8 @@ def clip_y(pts, yc: float, keep_less: bool):
 
 
 def coil_layers(cfg: IPMConfig, shrink: float = 0.86, gap: float = 0.4,
-                x_pad: float = 0.23, y_pad: float = 0.14) -> dict:
+                x_pad: float = 0.23, y_pad: float = 0.14,
+                scale: float = 1.0) -> dict:
     """双层绕组的两条边截面 —— **矩形**，关于切向 y=0 对称并排。
 
     用户 2026-11-22 两次修订：①「不是一远一近，是同槽内对称排布」；
@@ -456,42 +457,47 @@ def coil_layers(cfg: IPMConfig, shrink: float = 0.86, gap: float = 0.4,
     # 0.006 mm）。须把矩形起点放到直身段 x>=48.4，终点 x<=58.2（半圆底内）。
     # 全局扫描（x_lo∈[48.4,51.5], x_hi∈[55,58.2], y_outer∈[1.0,1.55]）的最优：
     #   x[48.40,58.20] y_outer=1.20 → 面积 9.800 mm²、边距 0.202 mm。
-    min_wall = 0.20
-    x_lo = min(p[0] for p in coil) + x_pad
-    x_hi = max(p[0] for p in coil) - x_pad
-    y_outer = cfg.slot_Bs2 / 2.0 - y_pad
+    # scale=1.0（OD150/IPM 基线）时下面各域逐位复现历史硬编码；
+    # scale<1（OD120=0.8）时扫描域与槽型/线径同比缩放，避免域错位放不下绕组。
+    min_wall = 0.20 * scale
+    x_pad_s, y_pad_s = x_pad * scale, y_pad * scale
+    gap_s = gap * scale
+    step = 0.05 * scale
+    x_lo = min(p[0] for p in coil) + x_pad_s
+    x_hi = max(p[0] for p in coil) - x_pad_s
+    y_outer = cfg.slot_Bs2 / 2.0 - y_pad_s
     best = None
-    # 以 0.05 mm 步长扫描，取满足边距的最大面积（确定性、可复现）
-    x_lo_i = int(math.ceil(x_lo / 0.05) * 0.05 / 0.05)
-    while x_lo_i * 0.05 <= min(x_lo + 3.0, 51.5):
-        xl = x_lo_i * 0.05
-        xh = min(x_hi, 58.2)
-        while xh >= max(xl + 2.0, 55.0):
-            yo = 1.55
-            while yo >= gap / 2.0 + 0.5:
-                rect = [(xl, gap / 2.0), (xh, gap / 2.0), (xh, yo), (xl, yo)]
+    # 以 step mm 步长扫描，取满足边距的最大面积（确定性、可复现）
+    x_lo_i = int(math.ceil(x_lo / step) * step / step)
+    while x_lo_i * step <= min(x_lo + 3.0 * scale, 51.5 * scale):
+        xl = x_lo_i * step
+        xh = min(x_hi, 58.2 * scale)
+        while xh >= max(xl + 2.0 * scale, 55.0 * scale):
+            yo = 1.55 * scale
+            while yo >= gap_s / 2.0 + 0.5 * scale:
+                rect = [(xl, gap_s / 2.0), (xh, gap_s / 2.0), (xh, yo), (xl, yo)]
                 if all(in_poly(x, y, outline) for x, y in rect):
                     wall = poly_dist(rect, outline)
                     if wall >= min_wall:
-                        area = (xh - xl) * (yo - gap / 2.0)
+                        area = (xh - xl) * (yo - gap_s / 2.0)
                         if best is None or area > best[0] + 1e-9:
                             best = (area, xl, xh, yo, wall)
                         break   # 同一 (xl,xh) 下 y 越大面积越大，找到即停
-                yo -= 0.05
-            xh -= 0.05
+                yo -= step
+            xh -= step
         x_lo_i += 1
     if best is None:
         raise RuntimeError("槽内放不下满足 %.2f mm 边距的矩形绕组" % min_wall)
     _, x_lo, x_hi, y_outer, wall_final = best
 
     # 右上角 (x_hi, y_outer) 在正 y 侧；负 y 侧镜像 => upper 键名保留
-    lower = [(x_lo, gap / 2.0), (x_hi, gap / 2.0),
+    lower = [(x_lo, gap_s / 2.0), (x_hi, gap_s / 2.0),
              (x_hi, y_outer), (x_lo, y_outer)]
     upper = [(x, -y) for (x, y) in lower][::-1]  # 保持与 lower 同样的逆时针方向
 
     return dict(r_split=0.0, split_axis="tangential_y", shape="rectangle",
                 x_range=(round(x_lo, 4), round(x_hi, 4)),
-                y_outer=round(y_outer, 4), gap=gap, wall_mm=round(wall_final, 4),
+                y_outer=round(y_outer, 4), gap=gap_s, wall_mm=round(wall_final, 4),
                 upper=upper, lower=lower,
                 area_upper=round(polygon_area(upper), 3),
                 area_lower=round(polygon_area(lower), 3),

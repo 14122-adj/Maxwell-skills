@@ -1234,3 +1234,51 @@ h4 从 34%→61%。极弧 0.85→0.90 使磁钢边缘更靠近槽口，方形波
 与求解日志为 TEMP。全量 pytest **506 passed**（504→506，+2 护栏）。
 **遗留**：起动曲线 `spm_m4_start_curve.png` 仍是旧 t=0.50 口径，待按新基线重出；
 OD120 缩放版需从 t=0.45×0.8=0.36 起步走同一精调，不照抄旧 1.904mm 表。
+
+
+### I38（**CLOSED**，2026-11-29）— OD120×L200/380V 缩小版建模 + 401 点四项 PASS ✅ I=13.978 A 等比律证实
+
+- **来源**：SPM_DESIGN §9.2（用户 11-26 15:28 追加"380V/尺寸尽量小/可加长"），
+  11-28 §9.2.1 定源起点 t=0.52/cps=8/I=15.768 A（assumption=待验证），
+  11-29 完成建模 + 401 点 FEA 验证。
+- **电流口径裁定（关键）**：t/g 严格相同（OD120 0.52/0.54 = OD150 0.65/0.675 = 0.9630），
+  Kt∝N·D·L 中 D×0.8、L×1.25 抵消、cps=8 不变 ⇒ **I@25Nm 应仍为 13.978 A**。
+  `spm_sizing_calc.py --thickness 0.52 --cps 8` 给的 15.768 A 是按 OD150 未缩气隙
+  0.675 算 Bg 再线性推电流，对 OD120 气隙 0.54 **口径不适用**（照抄会得 T≈28.2 N·m
+  超 27.5 上限）。FEA 以 13.978 A 实测 T_avg 25.0134 证实等比律，定源脚本口径不采用。
+- **参数化改动（最小侵入）**：`spm_build.od120_config()` 工厂（D/g/槽型/线径/轴孔×0.8、
+  L×1.25、t_pm=0.52 默认、cps=8）；`ipm_geom.coil_layers` 加 `scale` 参数（默认 1.0，
+  OD150/IPM 逐位不变；OD120 传 0.8 使扫描域随槽型缩）；`spm_check`/`spm_m3_load` 加
+  `--od120` 开关；负载 meta 增 `stator_od/stator_id/stack_length/shaft_r/variant` 字段。
+  **护栏**：OD150 `build_script` SHA256 前 16 位 = `596932762444214e`，与改动前 HEAD 逐位一致。
+- **真机证据（全 rc=0）**：
+  - M1 BUILD 59.0 s：SHEETS 109、8 磁钢 NSNSNSNS、气隙 0.54、Band 36.93、
+    AirgapRing 62.8793 mm²、VALIDATE_OK、无 intersect → `m1_spm_od120_build_check.json`
+    15/15 PASS。
+  - M3 BUILD 59.0 s → `SPM_8p48s_M3_od120_t052_cps8_i13978.aedt` VALIDATE_OK。
+  - M3 SOLVE 401 点 `ANALYZE_OK 1198.2s`、`Normal completion`、CSV 402 行
+    `[NewtonMeter]` scale=1（日志 "rows=0" 是 data_rows 对引号表头误判，历史已知）。
+  - 独立重算 `spm_m3_od120_t052_cps8_i13978_check.json` **status=PASS**：
+    T_avg **25.0134 N·m**（22.5–27.5）、峰峰 **9.4222%**（≤10）、主谐波 h=24
+    **2.7379%**（≤5）、跳变 **3.7125%**（≤15）、电流真施加 13.978 A。
+    负载 BEMF A 相基波 244.1398 V@130.70°（RMS 173.71 V，380V 余量 1.26）。
+- **判据未改、FAIL 未删**：22.5–27.5 / ≤10% / ≤5% / ≤15% 全程不动。
+- **遗留（不阻塞四项 PASS）**：
+  1. 峰峰 9.42% 是**单片口径**，余量 0.58 pt（OD150 单片 t=0.65 是 10.33% FAIL）。
+     气隙缩到 0.54 使槽谐波占比降，故单片即可过线。斜槽 0.75（3×401 点，45–63 min）
+     列为下一步优化，本轮时间预算未跑，**不把 9.42% 说成斜槽口径**。
+  2. 铜耗定源判据 FAIL：`derive_slot` 给 OD120 槽面积 25.224 < 铜耗所需 31.631
+     （P_cu 固定 140 W、J=6 非等比量）；制造 fill=0.5848 PASS（Ø1.08、16 根）。
+     该 FAIL 属 IPM I1 定源口径，不阻塞 Maxwell 建模，如实留档、不改判据。
+  3. 空载 BEMF/Bg/齿槽未跑（时间预算）；OD150 同族 Bg 0.6041 / 齿槽 1.6254 FAIL
+     已留档（I35），OD120 未验证，标 `assumption=待验证`。
+  4. OD120 贴片 0.52 mm 退磁 E6 未验证（E6 只覆盖 IPM V 型）；E8 铁耗仍 MISSING。
+- **全量测试**：509 → **511 passed**（+2 护栏：OD120 几何自洽 / OD150 脚本逐位不变）；
+  ruff 全绿。只 add KEEP，未 add `.workbuddy/`、未删文件。
+
+### E8 复查（2026-11-29 13:31）
+
+- 开工 gate 复跑 `E8E6Bridge(dry_run=False).core_loss_coefficients()` 仍
+  `status=MISSING`、Kh/Kc/Ke 全 False，来源 `projects/25Nm_PMSM/maxwell_model/materials.py`。
+- 按任务约束：不填经验值、不跑 CoreLoss、不改 η 判据，只做一次来源复查后回第一优先。
+  网络非标牌号数据、其他牌号替代一律未用。E8 维持 blocked，等厂商 Kh/Kc/Ke 标定曲线。

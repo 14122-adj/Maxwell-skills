@@ -34,7 +34,7 @@ import math
 import os
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
@@ -80,6 +80,47 @@ class SPMConfig(ipm_geom.IPMConfig):
     def spm_iron_r(self) -> float:
         """铁芯外半径 = 磁钢内半径 − 装配胶缝。"""
         return self.spm_core_od / 2.0 - self.pm_glue_gap
+
+
+def od120_config(t_pm: float = 0.52, cps: int = 8,
+                 pole_arc: float = 0.90) -> SPMConfig:
+    """OD120×L200 380V 缩小版（SPM_DESIGN §9.2，2026-11-29 KEEP）。
+
+    等比缩放：定子 D×0.8（150→120 / 93→74.4）、气隙×0.8（0.675→0.54）、
+    叠厚×1.25（160→200）；槽型全部线性×0.8（保持槽宽/齿宽/轭厚比例），
+    线径×0.8（1.50→1.20 定标、1.35→1.08 制造）、轴孔×0.8（15→12）。
+    t_pm 默认 0.52 = 0.65×0.8（§7.6 新基线的等比起点，不是旧 1.904）。
+    cps=8 不变 ⇒ Kt∝N·D·L 中 N 不变、D×0.8、L×1.25 ⇒ Kt 恒定，
+    故 I@25Nm 仍为 13.978 A（定源脚本 15.768 A 按 OD150 未缩气隙算，口径不适用）。
+
+    **反自演**：本函数只定几何，不产出任何性能结论；I/BEMF/T 须 401 点 FEA 验证。
+    """
+    base = SPMConfig()
+    s = 0.8
+    # 磁钢外表面固定在 rotor_od/2 = (stator_id−2·airgap)/2；
+    # 铁芯 OD = rotor_od − 2·t_pm，加厚往内吃铁芯（与 core_od_for 同口径）
+    rotor_od = base.stator_id * s - 2.0 * base.airgap * s
+    return replace(
+        base,
+        stator_od=base.stator_od * s,
+        stator_id=base.stator_id * s,
+        airgap=base.airgap * s,
+        stack_length=base.stack_length * 1.25,
+        rotor_id=base.rotor_id * s,
+        slot_Bs0=round(base.slot_Bs0 * s, 4),
+        slot_Hs0=round(base.slot_Hs0 * s, 4),
+        slot_Bs1=round(base.slot_Bs1 * s, 4),
+        slot_Hs1=round(base.slot_Hs1 * s, 4),
+        slot_Bs2=round(base.slot_Bs2 * s, 4),
+        slot_Rs=round(base.slot_Rs * s, 4),
+        slot_Hs2=round(base.slot_Hs2 * s, 4),
+        yoke_min=base.yoke_min * s,
+        wire_diameter_mm=base.wire_diameter_mm * s,
+        wind_wire_mm=base.wind_wire_mm * s,
+        conductors_per_slot=cps,
+        spm_core_od=rotor_od - 2.0 * t_pm,
+        pm_pole_arc=pole_arc,
+    )
 
 
 def _fmt(v: float) -> str:
@@ -139,7 +180,7 @@ def spm_snapshot(cfg: SPMConfig) -> dict:
     r_core = cfg.spm_core_od / 2.0
     r_out = cfg.rotor_od / 2.0
     # 铁芯外半径缩装配胶缝（I32）；贴片内表面仍在 r_core，二者不共面
-    rotor_area = math.pi * (cfg.spm_iron_r ** 2 - SHAFT_R ** 2)
+    rotor_area = math.pi * (cfg.spm_iron_r ** 2 - (cfg.rotor_id / 2.0) ** 2)
     ring_area = math.pi * ((cfg.stator_id / 2) ** 2 -
                            (cfg.rotor_od / 2 + cfg.airgap / 2) ** 2)
     return dict(
@@ -165,7 +206,9 @@ def build_script(cfg: SPMConfig, aedt_out: str = AEDT_OUT, currents=None,
     snap = spm_snapshot(cfg)
 
     i1 = ipm_geom.derive_slot(cfg)
-    layers = ipm_geom.coil_layers(cfg)
+    # 绕组扫描域随定子尺寸缩放（OD150=1.0 逐位不变；OD120=0.8）
+    coil_scale = cfg.stator_od / 150.0
+    layers = ipm_geom.coil_layers(cfg, scale=coil_scale)
     wind = ipm_winding.analyze(cfg)
     sc = ipm_geom.slot_only(cfg)
     slot_pts = ipm_geom.slot_profile.pear_key_points(sc)
@@ -182,6 +225,7 @@ def build_script(cfg: SPMConfig, aedt_out: str = AEDT_OUT, currents=None,
     exp_stator = ring - cfg.slots * i1["areas"]["slot_effective"]
     r_core = cfg.spm_core_od / 2.0          # 磁钢内表面半径
     r_iron = cfg.spm_iron_r                # 铁芯外半径（缩胶缝，避免共面 intersect）
+    shaft_r = cfg.rotor_id / 2.0            # 轴孔半径随尺寸缩放（OD150=15, OD120=12）
 
     L = []
     A = L.append
@@ -339,7 +383,7 @@ def build_script(cfg: SPMConfig, aedt_out: str = AEDT_OUT, currents=None,
     A("""     "MaterialValue:=", '"M270_35A"', "SolveInside:=", True])""")
     A("oEditor.CreateCircle(")
     A('    ["NAME:CircleParameters", "XCenter:=", "0mm", "YCenter:=", "0mm",')
-    A('     "ZCenter:=", "0mm", "Radius:=", "%gmm", "WhichAxis:=", "Z"],' % SHAFT_R)
+    A('     "ZCenter:=", "0mm", "Radius:=", "%gmm", "WhichAxis:=", "Z"],' % shaft_r)
     A('    ["NAME:Attributes", "Name:=", "Shaft", "Flags:=", "", "Color:=", "(0 255 255)",')
     A('     "Transparency:=", 0, "PartCoordinateSystem:=", "Global",')
     A("""     "MaterialValue:=", '"vacuum"', "SolveInside:=", True])""")
@@ -514,11 +558,16 @@ def main(argv=None) -> int:
     ap.add_argument("--log", default=LOG)
     ap.add_argument("--core-od", type=float, default=None,
                     help="转子铁芯 OD(mm)，默认 86.89；单变量扫描时用")
+    ap.add_argument("--od120", action="store_true",
+                    help="OD120×L200 缩小版（§9.2）；忽略 --core-od，用 od120_config 定源")
+    ap.add_argument("--od120-tpm", type=float, default=0.52,
+                    help="OD120 贴片厚度 mm（默认 0.52=0.65×0.8）")
+    ap.add_argument("--od120-cps", type=int, default=8)
     ap.add_argument("--tag", default="M1_SPM")
     args = ap.parse_args(argv)
 
-    cfg = SPMConfig()
-    if args.core_od is not None:
+    cfg = od120_config(t_pm=args.od120_tpm, cps=args.od120_cps) if args.od120 else SPMConfig()
+    if args.core_od is not None and not args.od120:
         cfg.spm_core_od = args.core_od
     # log 路径作为显式参数传入，避免模块级可变状态
     text = build_script(cfg, args.aedt, case_tag=args.tag, log_path=args.log)

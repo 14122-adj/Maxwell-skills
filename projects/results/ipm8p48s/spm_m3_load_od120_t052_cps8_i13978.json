@@ -1,0 +1,44 @@
+{
+  "case": "od120_t052_cps8_i13978",
+  "topology": "SPM_8p48s_surface_pm_parallel_mag",
+  "excitation": {
+    "current_A": 13.978,
+    "current_unit": "A_peak",
+    "phase_deg": 0.0,
+    "phase_abs_deg": 90.0,
+    "bemf_offset_deg": 90.0,
+    "sign": -1,
+    "frequency_hz": 100.0,
+    "source": "task_fixed_13.856A_no_bemf_refit"
+  },
+  "geometry": {
+    "core_od": 72.28,
+    "pm_t_mm": 0.52,
+    "stator_od": 120.0,
+    "stator_id": 74.4,
+    "stack_length": 200.0,
+    "shaft_r": 12.0,
+    "variant": "od120",
+    "pole_arc": 0.9,
+    "conductors_per_slot": 8,
+    "turns_per_phase": 128,
+    "pm_outer_r": 36.660000000000004,
+    "airgap": 0.5399999999999991,
+    "band_r": 36.93000000000001,
+    "polarity": [
+      "N",
+      "S",
+      "N",
+      "S",
+      "N",
+      "S",
+      "N",
+      "S"
+    ]
+  },
+  "p_mech_w": 3926.9908169872415,
+  "build_script": "D:/ANSYS_Run/spm_m3_build_od120_t052_cps8_i13978.py",
+  "solve_script": "D:/ANSYS_Run/spm_m3_solve_od120_t052_cps8_i13978.py",
+  "csvdir": "D:/ANSYS_Run/csv_spm_m3_od120_t052_cps8_i13978",
+  "build_script_src": "spm_build.build_script"
+}

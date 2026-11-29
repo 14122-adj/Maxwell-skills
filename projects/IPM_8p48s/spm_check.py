@@ -111,12 +111,18 @@ def check(cfg, log: dict, aedt_path: str, vectors_read: list | None = None) -> d
     checks.append(dict(name="平行充磁矢量 = sign·u(极轴)", value=vec_ok, limit=True,
                        status="PASS" if vec_ok else "FAIL"))
 
-    # 气隙自洽：贴片外表面 = rotor_od/2，气隙 = (stator_id−rotor_od)/2
+    # 气隙自洽：贴片外表面 = rotor_od/2，气隙 = (stator_id−rotor_od)/2。
+    # 判据从 cfg 推导而非写死 0.675/46.1625，使 OD120 缩放版复用同一自检
+    # （OD150 默认 cfg 仍得 0.675 / 46.1625，逐位不变）。
     gap = snap["airgap"]
-    checks.append(dict(name="气隙 = 0.675 mm", value=round(gap, 6), limit=0.675,
-                       status="PASS" if abs(gap - 0.675) < 1e-6 else "FAIL"))
-    checks.append(dict(name="Band 半径 = 气隙中线 46.1625", value=round(snap["band_r"], 6),
-                       limit=46.1625, status="PASS" if abs(snap["band_r"] - 46.1625) < 1e-6 else "FAIL"))
+    gap_want = (cfg.stator_id - cfg.rotor_od) / 2.0
+    band_want = (cfg.rotor_od + cfg.stator_id) / 4.0
+    checks.append(dict(name="气隙 = (stator_id−rotor_od)/2 mm", value=round(gap, 6),
+                       limit=round(gap_want, 6),
+                       status="PASS" if abs(gap - gap_want) < 1e-6 else "FAIL"))
+    checks.append(dict(name="Band 半径 = 气隙中线", value=round(snap["band_r"], 6),
+                       limit=round(band_want, 6),
+                       status="PASS" if abs(snap["band_r"] - band_want) < 1e-6 else "FAIL"))
 
     checks.append(dict(name="AEDT 设计校验无 intersect", value=log["validate"], limit="OK",
                        status="PASS" if log["validate"] == "OK" else "FAIL"))
@@ -141,13 +147,17 @@ def main(argv=None) -> int:
     ap.add_argument("--log", default="D:/ANSYS_Run/spm_m1.log")
     ap.add_argument("--aedt", default="D:/ANSYS_Run/SPM_8p48s_M1.aedt")
     ap.add_argument("--core-od", type=float, default=None)
+    ap.add_argument("--od120", action="store_true", help="OD120 缩放版（§9.2）")
+    ap.add_argument("--od120-tpm", type=float, default=0.52)
+    ap.add_argument("--od120-cps", type=int, default=8)
     ap.add_argument("--json", default=os.path.join(RESULTS, "m1_spm_build_check.json"))
     args = ap.parse_args(argv)
 
     with open(args.log, encoding="utf-8", errors="replace") as fh:
         log = parse_log(fh.read())
-    cfg = spm_build.SPMConfig()
-    if args.core_od is not None:
+    cfg = spm_build.od120_config(t_pm=args.od120_tpm, cps=args.od120_cps) if args.od120 \
+        else spm_build.SPMConfig()
+    if args.core_od is not None and not args.od120:
         cfg.spm_core_od = args.core_od
     res = check(cfg, log, args.aedt)
     res["log"] = args.log

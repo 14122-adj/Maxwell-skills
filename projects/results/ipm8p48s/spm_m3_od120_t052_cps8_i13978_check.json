@@ -1,0 +1,121 @@
+{
+  "stage": "M3' 401 点负载（I18 电流 + I19 平直）",
+  "torque": {
+    "t_avg_nm": 25.013391,
+    "pp_nm": 2.356811,
+    "pp_pct": 9.4222,
+    "main_harmonic_order": 24,
+    "main_harmonic_nm": 0.684847,
+    "main_harmonic_pct": 2.7379,
+    "jump_max_nm": 0.928623,
+    "jump_max_pct": 3.7125,
+    "window_samples": 200,
+    "total_rows": 401,
+    "torque_unit": "NewtonMeter",
+    "torque_scale": 1.0,
+    "spectrum_top5": [
+      [
+        24,
+        0.684847
+      ],
+      [
+        12,
+        0.508438
+      ],
+      [
+        36,
+        0.189632
+      ],
+      [
+        6,
+        0.117521
+      ],
+      [
+        48,
+        0.040567
+      ]
+    ]
+  },
+  "excitation": {
+    "current_A": 13.978,
+    "current_unit": "A_peak",
+    "phase_deg": 0.0,
+    "phase_abs_deg": 90.0,
+    "bemf_offset_deg": 90.0,
+    "sign": -1,
+    "frequency_hz": 100.0,
+    "source": "task_fixed_13.856A_no_bemf_refit"
+  },
+  "bemf_load": {
+    "sources": {
+      "A": "d(FluxLinkage(WindingA))/dt",
+      "B": "d(FluxLinkage(WindingB))/dt",
+      "C": "d(FluxLinkage(WindingC))/dt"
+    },
+    "phase": {
+      "A": {
+        "fundamental_amp_v": 244.1398,
+        "rms_v": 173.7088,
+        "phase_deg": 130.7044,
+        "n_samples": 201
+      },
+      "B": {
+        "fundamental_amp_v": 243.5794,
+        "rms_v": 173.3141,
+        "phase_deg": 10.796,
+        "n_samples": 201
+      },
+      "C": {
+        "fundamental_amp_v": 244.9151,
+        "rms_v": 174.2239,
+        "phase_deg": -109.075,
+        "n_samples": 201
+      }
+    },
+    "note": "I21: 负载 BEMF = d(FluxLinkage)/dt，第二电周期基波 DFT",
+    "fundamental_amp_mean_v": 244.2114
+  },
+  "checks": [
+    {
+      "name": "T_avg ∈ 22.5–27.5 N·m",
+      "value": 25.0134,
+      "limit": [
+        22.5,
+        27.5
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "峰峰值 ≤ 10% T_avg",
+      "value": 9.4222,
+      "limit": 10.0,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "主谐波幅值 ≤ 5% T_avg",
+      "value": 2.7379,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "单点跳变 ≤ 15% T_avg",
+      "value": 3.7125,
+      "limit": 15.0,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "负载 excitation.current_A > 0（真施加电流）",
+      "value": 13.978,
+      "limit": 0,
+      "op": ">",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "source_json": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+  "csvdir": "D:/ANSYS_Run/csv_spm_m3_od120_t052_cps8_i13978"
+}

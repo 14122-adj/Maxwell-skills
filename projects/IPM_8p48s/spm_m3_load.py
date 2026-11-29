@@ -47,17 +47,22 @@ def main(argv=None) -> int:
                     help="极弧系数（默认 0.85）；S5 峰峰优化单变量 0.80/0.85/0.90")
     ap.add_argument("--cps", type=int, default=None,
                     help="每槽导体数（默认 10）；I35 加厚磁钢时降匝数 10→8 抑制 BEMF")
+    ap.add_argument("--od120", action="store_true",
+                    help="OD120×L200 缩小版（§9.2）；用 od120_config 定源，忽略 core-od 覆盖")
+    ap.add_argument("--od120-tpm", type=float, default=0.52)
+    ap.add_argument("--od120-cps", type=int, default=8)
     ap.add_argument("--run", action="store_true")
     args = ap.parse_args(argv)
 
     phi_abs = args.phi_abs if args.phi_abs is not None else ipm_m3_load.BEMF_OFFSET_DEG + args.phi
     currents = ipm_m3_load.compute_currents(args.imax, phi_abs, args.sign)
-    cfg = spm_build.SPMConfig()
-    if args.core_od is not None:
+    cfg = spm_build.od120_config(t_pm=args.od120_tpm, cps=args.od120_cps) if args.od120 \
+        else spm_build.SPMConfig()
+    if args.core_od is not None and not args.od120:
         cfg.spm_core_od = args.core_od
-    if args.pole_arc is not None:
+    if args.pole_arc is not None and not args.od120:
         cfg.pm_pole_arc = args.pole_arc
-    if args.cps is not None:
+    if args.cps is not None and not args.od120:
         cfg.conductors_per_slot = args.cps
     snap = spm_build.spm_snapshot(cfg)
 
@@ -87,6 +92,10 @@ def main(argv=None) -> int:
                                 sign=args.sign, frequency_hz=ipm_m3_load.F_ELEC,
                                 source="task_fixed_13.856A_no_bemf_refit"),
                 geometry=dict(core_od=cfg.spm_core_od, pm_t_mm=round(snap["pm_t"], 4),
+                              stator_od=cfg.stator_od, stator_id=cfg.stator_id,
+                              stack_length=cfg.stack_length,
+                              shaft_r=cfg.rotor_id / 2.0,
+                              variant="od120" if args.od120 else "od150",
                               pole_arc=cfg.pm_pole_arc,
                               conductors_per_slot=cfg.conductors_per_slot,
                               turns_per_phase=cfg.poles * 2 * cfg.conductors_per_slot,
