@@ -1378,10 +1378,23 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 
 ## I41（**OPEN**，2026-11-30 周检新开）— 上传硬门槛缺口 + 文档漂移
 
-- **门槛缺口（阻塞 push 的唯一技术项）**：硬门槛要求「每 case 401 点 + mesh JSON」，
-  但 A 方案 4 个 case 无 mesh JSON：`mesh_spm_m2_noload_A_t065c8`、`mesh_m3_ascheme_s0/s1/s2`。
-  M2/M3 的 401 点与场 CSV 齐全，缺的只是 `ipm_mesh_check.py` 版 `ExportMeshStats` 导出。
-  修复成本 <5 min（单工程 <1 min × 4）。**补齐前 G4 硬门槛为红，push 不建议放行。**
+- **门槛缺口（已于 2026-11-30 22:14 补齐，本条子项 CLOSED）**：硬门槛要求「每 case 401 点 + mesh JSON」，
+  初检时 A 方案 4 个 case 无 mesh JSON。补齐结果（全部 4/4 PASS，气隙环 2.26–2.27 层 ≥2.0）：
+
+  | case | 元数 | Band | Stator | Rotor | PM | AirgapRing | Coil | gen 耗时 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | `m2_A_t065c8` | 56 902 | 9 268 | 19 003 | 3 198 | 2 446 | 10 296 | 1 536 | 4.7 s |
+  | `m3_ascheme_s0` | 57 598 | 9 464 | 19 499 | 3 296 | 2 402 | 10 186 | 1 564 | 2.9 s |
+  | `m3_ascheme_s1` | 57 632 | 9 268 | 19 695 | 3 198 | 2 446 | 10 264 | 1 567 | 2.8 s |
+  | `m3_ascheme_s2` | 56 392 | 8 820 | 18 980 | 3 224 | 2 420 | 10 224 | 1 540 | 3.1 s |
+
+  方法：**去掉 `GenerateMesh`，只对已求解工程设计 `ExportMeshStats`**——重剖会让 401 点解 invalidated，而这些是
+  15 min/片 的产物。核验：四个 `.aedt` mtime 仍为 13:51/14:10/14:27/14:44 未变，网格与解均未被破坏。
+  `quality_metrics` / `node_count` 仍 `unavailable`（2021.1 不导出 skewness/节点数，§18.3），未编数。
+  ⇒ **上传门禁 7/7 全过**，push 交由 12-01 每日门禁执行。
+- **环境判定的更正**：初检把 `localhost:1055` 当成 AEDT 存活，实为 `lmgrd`（FlexNet 许可守护）→ 对端 `ansyslmd`，
+  **无 `ansysedt.exe`**。据此更正 `docs/CLEANUP_REPORT_2026-11-30.md` 与 `docs/weekly_audit.json` 的对应表述，
+  清理决定（保留 `.aedt`/`.aedtresults`）改以「CSV 归档未逐 case 核对」为由，结论不变。
 - **D1 检查项单位口径打架**：`m2_noload_spm_A_t065c8_fields.json` 的 checks 里
   `{"name":"齿槽 ≤ 1.25 N·m","value":1.6109,"limit":5.0,"status":"FAIL"}`——name 用 N·m、limit 用 %、
   value 用 N·m。本次双 FAIL 结论未受影响，但该 check 不可再当机器判据复用（存在假 PASS 可能）。

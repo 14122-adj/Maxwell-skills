@@ -9,10 +9,10 @@
 | 口径 | 判定 | 一句话依据 |
 |---|---|---|
 | **技能可用** | ✅ **可用** | A 方案新几何从零重建 → M1 建模 OK → M2 空载 401 点 889.1 s → M3 三片各 401 点全 rc=0；Motor-CAD 双轨桥接代码在分支且 pytest 655 绿 |
-| **设计合格** | ❌ **不合格** | G4 未全绿：Bg 0.604 T < 0.70、齿槽 6.44 % > 5 %、η 仍解析、E8 blocked、**新 case 全缺 mesh JSON** |
-| **流程合规** | ❌ **不合规** | G9.1 无 I 号、G9.6 今日未 commit；G12 硬门槛 mesh JSON 缺 4 份；E8 未关闭 |
+| **设计合格** | ❌ **不合格** | G4 未全绿：Bg 0.604 T < 0.70、齿槽 6.44 % > 5 %、η 仍解析、E8 blocked（mesh JSON 已于 22:14 补齐，不再是缺口） |
+| **流程合规** | ❌ **不合规** | G9.1 无 I 号、G9.6 今日未 commit；E8 未关闭 |
 
-技术性结论：**P0 与 P1 的真机证据真实、可独立复算，不是解析冒充 FEA**。B_yoke 1.1572 T、T_avg 25.1466 N·m 我用原始 CSV 逐点重算，与 JSON 位级一致。但**证据链缺 mesh JSON 这一环**，硬门槛未过，因此不建议就此推送。
+技术性结论：**P0 与 P1 的真机证据真实、可独立复算，不是解析冒充 FEA**。B_yoke 1.1572 T、T_avg 25.1466 N·m 我用原始 CSV 逐点重算，与 JSON 位级一致。初检时证据链缺 mesh JSON 一环，已于 22:14 补齐 4 份（见 §7 补记），上传门禁现为 **7/7**。
 
 ---
 
@@ -70,9 +70,9 @@
 | `ruff` 全绿 | ✅ | `All checks passed!` |
 | `git status` 只剩预期 KEEP | ✅ | 4 改（SKILL.md / 账本 / ipm_geom.py / guard_baseline.json）+ 2 未跟踪（2 份新证据 JSON），**全部 KEEP** |
 | 无 license/凭证被 add | ✅ | 见 ⑥ |
-| **硬门槛：每 case 401 点 + mesh JSON** | ❌ | `projects/results/ipm8p48s/` 下**没有** A 方案的 `mesh_*.json`：M2 空载 A 方案缺 1 份，M3 ascheme 三片缺 3 份 |
+| **硬门槛：每 case 401 点 + mesh JSON** | ✅（22:14 补齐） | 4 份：`mesh_m2_A_t065c8` / `mesh_m3_ascheme_s0/s1/s2`，元数 56902 / 57598 / 57632 / 56392，四项判定全 PASS，气隙环 2.26–2.27 层 ≥2.0，详见 §7 |
 
-**7 项过 6 项**。缺的那项是硬门槛，不是可选项：`ipm_mesh_check.py` 现成，单工程 `ExportMeshStats` <1 分钟，**补 4 份合计 <5 分钟**。
+**7 项 7 过**。初检时此项为红（4 份 mesh JSON 缺失），22:12–22:14 已补齐并与 P0/P1 证据配对。
 
 ### ⑤ 上传范围 — 未擅自合并、未擅自 push
 
@@ -118,7 +118,7 @@ M4' 说明：A 方案槽型**没有重跑起动工况**，最新 `spm_m4_start_s
 |---|---|---|---|
 | 1 | 每日一个 I 号 | ❌ | 今日 P0/P1 用 `### P0（…）`/`### P1（…）` 标题，**无 I 号**。本轮补 I39/I40/I41 |
 | 2 | 定源前不填数进配置 | ✅ | 几何改动来自 commit `7d08355`；无未定源参数进 baseline |
-| 3 | 401 点先 green 后优化 | ⚠️ | 未做优化（正确），但 401 点未同批出 mesh JSON（硬门槛缺口） |
+| 3 | 401 点先 green 后优化 | ✅ | 未做优化（正确）；mesh JSON 初检缺 4 份，22:14 已补齐（§7） |
 | 4 | 解析填 FEA / 试算当性能 / 改判据 / 删失败 | ✅ | 1.3615 明确标「解析·保守高估」，未当 FEA；B_yoke 双阈值 1.45（P0）/1.50（G4）均未改；失败全留 |
 | 5 | 账本 fail 不删 | ✅ | 账本 diff = **61 insertions / 0 deletions**；FAIL 词条 93 处 |
 | 6 | 每天 commit/push、HEAD==origin/main、未 `add -A`、任务时间未改 | ❌ | **今日 13:30 任务跑完未 commit**：14:44–14:47 的产物到 18:08 仍挂在工作树（5 h 24 min）。HEAD≠origin/main 属预期（feature 领先 5）。任务时间：每日 `FREQ=DAILY;BYHOUR=13;BYMINUTE=30` ✅ 未改；周检 `FREQ=WEEKLY;BYDAY=MO;BYHOUR=0;BYMINUTE=40` 未动 |
@@ -157,8 +157,40 @@ M4' 说明：A 方案槽型**没有重跑起动工况**，最新 `spm_m4_start_s
 
 ## 6. 下一步（按优先级）
 
-1. **P0（12-01 开场，<10 min）**：补 4 份 mesh JSON（`ipm_mesh_check.py`：M2 `spm_m2_noload_A_t065c8`、M3 ascheme s0/s1/s2），落 `projects/results/ipm8p48s/mesh_*.json`。补齐后硬门槛才闭环。
+1. **P0（已完成 22:14）**：4 份 mesh JSON 已补齐并 PASS，硬门槛闭环；详见 §7。
 2. **P1（同日，≤30 min）**：`KNOWN_EVIDENCE` 加 `stale: True` 字段 + `GOLDEN_CASE` 改指新槽型证据（或明确 GOLDEN 只做数值复现、不做几何对比）；`fields.json` 齿槽 check 拆两条（D1）。
 3. **P2（同日）**：补 `docs/SPM_DESIGN_SUMMARY.md` STALE 头注 + 修 `HANDOVER.md` 三处过时描述（4 提交 / 不上传 / 干净工作树）。
-4. **P3**：AEDT 关闭后清 `ANSYS_Run` 的 `.aedt`/`.aedtresults`（约 3.9 GB），补记 11-19 G4b 失败为 I42 后清 `csv_g4b` 空表。
+4. **P3**：逐 case 核对「CSV 已归档」后清 `ANSYS_Run` 的 `.aedt`/`.aedtresults`（约 3.9 GB，AEDT 当前未运行，条件不再是障碍）；补记 11-19 G4b 失败为 I42 后清 `csv_g4b` 空表。
+
+---
+
+## 7. 补记（2026-11-30 22:12–22:20）：4 份 mesh JSON 已补齐
+
+### 7.1 执行
+
+| case | 工程 | 元数 | Band | Stator | Rotor | PM | AirgapRing | Coil | 气隙层数 | 判定 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `m2_A_t065c8` | `SPM_8p48s_M2_A_t065c8.aedt` | 56 902 | 9 268 | 19 003 | 3 198 | 2 446 | 10 296 | 1 536 | 2.27 | 4/4 PASS |
+| `m3_ascheme_s0` | `…_ascheme_s0.aedt` | 57 598 | 9 464 | 19 499 | 3 296 | 2 402 | 10 186 | 1 564 | 2.26 | 4/4 PASS |
+| `m3_ascheme_s1` | `…_ascheme_s1.aedt` | 57 632 | 9 268 | 19 695 | 3 198 | 2 446 | 10 264 | 1 567 | 2.26 | 4/4 PASS |
+| `m3_ascheme_s2` | `…_ascheme_s2.aedt` | 56 392 | 8 820 | 18 980 | 3 224 | 2 420 | 10 224 | 1 540 | 2.26 | 4/4 PASS |
+
+四项判定：`length_ops_enabled_and_match`（5 组 LengthBased 全 Enabled 且 0.25/0.9/1.2/0.5/0.15 mm 与契约一致）、
+`band_max_length_le_0p25mm`、`all_object_groups_nonzero`（六类均非 0）、`airgap_ring_min_layers`（0.3375/rms_edge ≥2.0）全 True。
+`quality_metrics` / `node_count` 仍为 `unavailable`——2021.1 `ExportMeshStats` 不导出 skewness 与节点数（§18.3 实测），不编数。
+
+### 7.2 方法学说明（与脚本文档的差异，必须记）
+
+`ipm_mesh_check.py --gen` 默认生成「`GenerateMesh` → `ExportMeshStats`」。本次**删掉 `GenerateMesh` 行**，
+只对已完成求解的工程做 `ExportMeshStats` 导出已有网格。理由：重剖会让 401 点解 `invalidated`，而这些工程是
+15 min/片的求解产物，CSV 虽已导出但重跑成本高。核验：四个 `.aedt` 的 mtime 仍是 13:51 / 14:10 / 14:27 / 14:44，**未被改写**，
+说明解与网格均未被破坏。耗时：M2 34 s（含 AEDT 冷启动），三片各 15–18 s。
+
+### 7.3 环境判定的更正（重要）
+
+初检把 `localhost:1055 LISTENING` 当成 "AEDT 存活"，**这是误判**：1055 的持有进程是 `lmgrd`（FlexNet 许可证守护，PID 27556），
+对端 32188 是 `ansyslmd`；`Get-Process` 过滤 `ansys*`/`maxwell*` 只有 `ansyslmd` 一个，**没有任何 `ansysedt.exe`**，
+四个目标工程也无 `.lock`。结论更正：**AEDT 本体未运行**，本次脚本是冷启动，不存在抢占会话风险。
+连带更正：`docs/CLEANUP_REPORT_2026-11-30.md` 中「因 AEDT 存活而保留 `.aedt`/`.aedtresults`」的理由不成立，
+真正原因是「121 个工程尚未逐 case 核对 CSV 归档」——条件同样未满足，保留决定不变。
 5. 探索维持 **LOCKED**：G4 未全绿（Bg 0.604 / 齿槽 6.44 % / E8 blocked）。

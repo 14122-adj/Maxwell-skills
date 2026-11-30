@@ -37,8 +37,8 @@
     "repo": "git@github.com:14122-adj/Maxwell-skills.git",
     "aedt_path": "D:/Program Files/AnsysEM/AnsysEM21.1/Win64/ansysedt.exe",
     "aedt_version": "2021.1.0",
-    "aedt_process_running": true,
-    "aedt_evidence": "localhost:1055 LISTENING (PID 27556) + ESTABLISHED 对端 32188；ANSYS_Run 4.1 GB 中 .aedt 220.3 MB(121) / .aedtresults 126 目录 / .log 314 个共 0.4 MB",
+    "aedt_process_running": false,
+    "aedt_evidence": "修订（2026-11-30 22:15）：初次判定误认为 AEDT 存活。实测 localhost:1055 的持有进程是 lmgrd（FlexNet 许可证守护，PID 27556），对端 32188 是 ansyslmd；Get-Process 过滤 ansys*/maxwell* 只有 ansyslmd，**无 ansysedt.exe**，四个目标 .aedt 上也无 .lock ⇒ AEDT 本体未运行",
     "python_tests": "655 passed, 3 skipped in 76.85s",
     "pytest_skips": [
       "test_motorcad_bridge_backends.py:115 需 pymotorcad",
@@ -109,9 +109,9 @@
       {"item": "ruff 全绿", "pass": true},
       {"item": "git status 只剩预期 KEEP", "pass": true},
       {"item": "无 license/凭证被 add", "pass": true},
-      {"item": "硬门槛：每 case 401 点 + mesh JSON", "pass": false, "missing": ["mesh_spm_m2_noload_A_t065c8", "mesh_m3_ascheme_s0", "mesh_m3_ascheme_s1", "mesh_m3_ascheme_s2"], "fix_cost": "<5 min（ipm_mesh_check.py 现成）"}
+      {"item": "硬门槛：每 case 401 点 + mesh JSON", "pass": true, "note": "2026-11-30 22:12–22:14 补齐 4 份（mesh_m2_A_t065c8 56902 元 / mesh_m3_ascheme_s0 57598 / s1 57632 / s2 56392），四项判定全 PASS，气隙环 2.26–2.27 层 ≥2.0；未重剖，仅导出已有网格，.aedt mtime 未变"}
     ],
-    "gate_summary": "6/7 通过；缺 mesh JSON 属硬门槛，未闭合前不建议 push",
+    "gate_summary": "7/7 通过（mesh JSON 已于 22:14 补齐）；push 仍待 12-01 每日门禁执行",
     "push_executed": false,
     "push_note": "origin 无 feature 分支；push 属 12-01 每日任务的条件性授权范围，周检不代行",
     "merge_executed": false
@@ -150,8 +150,8 @@
     "batches": 6,
     "failures": 0,
     "deferred": {
-      "aedt": {"count": 121, "mb": 220.3, "reason": "AEDT 存活"},
-      "aedtresults": {"count": 126, "approx_gb": 3.7, "reason": "AEDT 存活"},
+      "aedt": {"count": 121, "mb": 220.3, "reason": "AEDT 未运行，本来可清；但 121 个工程未逐 case 核对「CSV 已归档」，按 §4.2 条件未满足，本轮保留"},
+      "aedtresults": {"count": 126, "approx_gb": 3.7, "reason": "同上，需先核对对应 case 的 401 点 CSV 已归档"},
       "logs": {"count": 314, "mb": 0.4, "reason": "多份被证据 JSON 引用，体积可忽略"},
       "empty_csv_g4b": {"count": 12, "reason": "11-19 失败原始实证，账本无 I 号，先留痕再清"},
       "trash_2026-11-23": {"size_kb": 637, "reason": "满 7 天，彻底删除需用户单独确认"}
@@ -161,13 +161,13 @@
     "TEMP 清理：103 目录 / 14.36 MB（缓存类，可再生）",
     "账本补 I39（P0 CLOSED）/ I40（P1 CLOSED + 残留）/ I41（mesh 硬门槛 + 文档漂移，OPEN）",
     "看板 DESIGN_PROGRESS.md 周检指针更新",
-    "每日 automation 74244a4a prompt 更新（rrule 原样保留）"
+    "每日 automation 74244a4a prompt 更新（rrule 原样保留）",
+    "补 4 份 mesh JSON（22:12–22:14，只导出已有网格不重剖，.aedt 未被改写）"
   ],
   "next_steps": [
-    "P0 12-01 开场补 4 份 mesh JSON（<10 min），硬门槛闭环",
     "P1 KNOWN_EVIDENCE 加 stale + GOLDEN 口径澄清 + fields.json 齿槽 check 拆分（D1/D3）",
     "P2 SPM_DESIGN_SUMMARY STALE 头注 + HANDOVER 三处过时描述修正",
-    "P3 AEDT 关闭后清 .aedt/.aedtresults（约 3.9 GB）；补记 11-19 G4b 失败为 I42 后清 csv_g4b 空表",
+    "P3 逐 case 核对 CSV 归档后清 .aedt/.aedtresults（约 3.9 GB，AEDT 当前未运行）；补记 11-19 G4b 失败为 I42 后清 csv_g4b 空表",
     "探索维持 LOCKED（G4 未全绿）"
   ]
 }
