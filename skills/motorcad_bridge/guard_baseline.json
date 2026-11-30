@@ -34,7 +34,7 @@
     "projects/25Nm_PMSM/template_vs_manual.py": "9bd30a3ab4efef1d7715355ed7843dc15961c03bd9437ef15c0973e46d46e24d",
     "projects/25Nm_PMSM/thermal_analysis.py": "40e4f74439894698a70c32b2cc04c9abf004b784289ce018d10e6751492e313f",
     "projects/IPM_8p48s/ipm_build.py": "a65d7eb5e1338c307810fe4844029b8e79b70ec2f69143852b0ba51f1e0bfddf",
-    "projects/IPM_8p48s/ipm_geom.py": "4d3acbdaac8a24bb6de1aa5eb354de72dc08e269f32eeff28d68bdc4183c1dae",
+    "projects/IPM_8p48s/ipm_geom.py": "6a4f522864f1692916f12da4f84fa70b8d03e05bdfbaa4da3f44fe9ef6752a07",
     "projects/IPM_8p48s/ipm_m1_check.py": "0ef1e0b913540bde294295bc7ba1161bea68c1ef75d73cfa1a35b1c9dff0dd52",
     "projects/IPM_8p48s/ipm_m2_check.py": "dceda15dd0894c4268d9102c11b188f2fe62e9e55954baf8df5b9a5da714b854",
     "projects/IPM_8p48s/ipm_m2_noload.py": "fc45fcd479b002c3bc0e59355792f60f93af7f8a0913e01993c57165abcd09a0",

@@ -77,9 +77,10 @@ class IPMConfig:
     #     代价：斜肩起点内移，但绕组矩形已被约束在直身段（见 coil_layers），
     #           斜肩形状不再影响绕组边距。
     #   Hs2 13.5→16.5 + yoke_min 15.0→12.0：加长直身段，给矩形更多径向空间。
-    #     磁路复核：B_yoke 1.0892→1.3615 T，仍 ≤ 1.45 上限（余量 6.1%）。
-    #     ⚠ assumption=待验证：B_yoke 为解析估算（Bg_assumed=0.85），
-    #       轭厚削 3 mm 后须真机 FEA（M2 空载场探针）复核轭部磁密。
+    #     解析 B_yoke 1.0892→1.3615 T（Bg_assumed=0.85）为保守高估。
+    #     真机 FEA 实测（2026-11-30，M2 空载 401 点 + 场探针，r=64mm/91 点）：
+    #     B_yoke = 1.1572 T ≤ 1.45（余量 20.2%）→ P0 PASS。
+    #     证据 projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json。
     slot_Bs0: float = 1.0
     slot_Hs0: float = 0.5
     slot_Bs1: float = 1.0
@@ -135,8 +136,9 @@ class IPMConfig:
     # 2026-11-24: 16→15 mm，配合 Bs0=1.0 使槽面积回到 37.836（铜耗判据需 ≥37.776）。
     # B_yoke 实测 1.089 T ≤1.45，留有余量；轭厚削薄 1 mm 由 FEA 复核。
     # 2026-11-29 A 方案: 15→12 mm，配合 Hs2 13.5→16.5 加长直身段。
-    # B_yoke 解析 1.3615 T ≤1.45（余量 6.1%）；**须真机 FEA 复核**
-    # （Docs/ENGINEERING_ACCEPTANCE E6 类），当前标 assumption=待验证。
+    # 真机 FEA 实测 B_yoke 1.1572 T ≤1.45（2026-11-30，M2 空载 401 点场探针），
+    # 解析 1.3615 T 为保守高估。P0 CLOSED，无需回退到 13.0。
+    # 证据 projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json。
     yoke_min: float = 12.0
     J_design: float = 6.0        # A/mm²（自然冷却小机常用 5–7）
     fill_design: float = 0.55
