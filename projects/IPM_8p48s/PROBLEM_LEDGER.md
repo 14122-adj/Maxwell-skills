@@ -1410,3 +1410,33 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
   ③ 今日无 `.workbuddy/memory/2026-11-30.md` 日志（G9.9）。
 - **license 红线（复核干净，仅记录）**：`100` 仍未被 git 跟踪（`git ls-files` 0 条，`.gitignore:83` 生效），
   mtime 仍为 2026-11-29 01:09，未移动/修改/删除/伪造；Motor-CAD automation `92f05bc4` 仍 PAUSED。
+
+## I42（**OPEN**，2026-11-30 23:00）— 121 个 TEMP 工程的 CSV 归档核对 + 4 项留痕缺口
+
+- **产物**：`docs/CSV_ARCHIVE_AUDIT_2026-11-30.md`（逐工程表）+ `docs/csv_archive_audit.json`（121 条机读）。
+- **判据**：`FILE_LIFECYCLE §2.2/§4.2` —— `.aedt` 可删 = 求解已完成 **且** CSV 已归档；「已归档」指
+  `projects/results/**` 有 KEEP JSON/账本条目引用，不是「CSV 还躺在 `D:/ANSYS_Run/csv_*`」。
+
+| 类 | 含义 | n | .aedt | .aedtresults | 处置 |
+|---|---|---:|---:|---:|---|
+| A | CSV 已归档 + KEEP 证据 | 64 | 132.7 MB | 2684.5 MB | 可删（待授权） |
+| B | CSV 401 行有效但无 KEEP 引用 | 10 | 19.2 MB | 382.4 MB | 先写 KEEP JSON 再删 |
+| C | 失败求解，账本已留痕 | 3 | 6.1 MB | 58.9 MB | 可删（待授权） |
+| D | 失败/空 CSV，账本无记录 | 4 | 8.3 MB | 74.3 MB | 先补账本再删 |
+| E | 无求解产物（建模/探针） | 40 | 54.0 MB | 140.2 MB | 可删（待授权） |
+
+  合计 121 工程 / 220.3 MB + 3340.2 MB = 3.56 GB；**满足删除条件 3.00 GB**（A+C+E）。
+- **关键判断（避免误判为证据链断）**：5 个「CSV 0/81 行却有 KEEP JSON」的工程
+  （`M4_soft` / `M4_chirp2_05s` / `M4_chirtest` / `M4_cltest` / `SPM_M3_t065`）JSON 内均为
+  `solved=false` 的运行清单，**不含转矩/BEMF 数值**，故不是「有结论但数据丢了」。
+  例外：`spm_m3_load_t065.json` 带 `p_mech_w=3926.99 W`（= 25 N·m × 157.08 rad/s 的目标值），
+  属解析目标，**不得当 FEA 结果引用**。
+- **B 类待归档清单**（各写一份 KEEP JSON 即可，无需重跑）：`IPM_8p48s_M2_bhfix`、`M2_bs10`、`M2b`、`M2c`、
+  `SPM_8p48s_M2_g03`、`T4_tpl_load_n84`、`T4_tpl_n84`、`T4_tpl_s025`、`T4_tpl_s075`、`T4_tpl_s125`。
+- **D 类留痕缺口**：`IPM_8p48s_M4_chirtest` / `IPM_8p48s_M4_cltest`（81 行试算，仅 `.workbuddy/memory/2026-11-24.md` 有记）、
+  `SPM_8p48s_M2` / `SPM_8p48s_M2_clean`（CSV 仅表头，无证据无记录）。
+- **顺带确认**：11-19 G4b 场导出失败（`csv_g4b` 12 个 2 行空表 + `Solutions have been invalidated`）
+  仍只在 `.workbuddy/memory/2026-11-19.md` 留痕，账本无对应条目 —— 待补后清空表与 38 个 `g4b_*.py`。
+- **E6 归档位置纠正**：`e6_demag_full` 无 `csv_*` 目录，但证据已归档在 `projects/results/e8e6/field/`
+  （`current_a/b/c.csv` 各 401 行 + `gap_bx/by_010000us.csv` 各 121 点），属 A 类可删。
+- **本轮未删除任何 `.aedt`/`.aedtresults`**：删除属不可逆操作，清单已备，等用户单独授权。
