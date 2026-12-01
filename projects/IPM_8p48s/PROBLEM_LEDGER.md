@@ -1474,3 +1474,8 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - **push 决策**：全过 ⇒ 只 `git add` 上述 5 个 KEEP（不 `add -A`、不加 100/.venv/.aedt/__pycache__/.workbuddy），
   commit → `git push origin feature/motorcad_integration`（禁 --force）→ 核验 HEAD==origin。
   merge 到 main 不自动执行，push 后写「待用户确认是否合并 main」指令。
+- **push 结果（CLOSED）**：commit `bfcdda0`（5 文件 +85/−9）→ `git push origin feature/motorcad_integration`
+  rc=0，远程新建分支。核验 `git rev-parse HEAD == origin/feature/motorcad_integration == bfcdda0` ✅，
+  `git ls-remote` 远端 refs 一致，工作树干净（推送时点领先 main 9/落后 0），
+  tag `v1.0_maxwell_stable^{commit}` 仍 `ac8735c` 未动。
+  **待用户确认是否合并 main**（本轮未执行 merge；未碰 license/版本号/未删文件；未调 rrule）。
