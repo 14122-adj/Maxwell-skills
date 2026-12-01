@@ -4,6 +4,21 @@
 > 所有数值来自实际读取的 FEA 结果 JSON / 建模脚本 / 定源文档，凡解析推算均标 `assumption=待验证`。
 > 本文是**设计状态汇总**，不是验收报告；判据与失败记录以 `projects/IPM_8p48s/PROBLEM_LEDGER.md` 为准。
 
+> ## ⚠ STALE 头注（2026-12-01，I43）
+>
+> **本文 §1–§7 的 t_pm=0.45 / cps=10 / Imax=13.856 / T_avg=25.0004 等结论属旧槽型**
+> （Bs1=1.5、Hs2=13.5、yoke_min=15），**不适用于 A 方案新槽型**
+> （Bs1=1.0、Hs2=16.5、yoke_min=12.0，commit `7d08355` 起）。旧槽型数值仅可作数值复现基准，
+> 不得当 A 方案几何性能引用。
+>
+> **A 方案当前权威结论**（2026-11-30 I39/I40 真机实测）：
+> - P0 空载：`projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json`
+>   —— B_yoke **1.1572 T ≤ 1.45**（余量 20.2%）、B_tooth 0.9344 T、BEMF 135.02 V 均 PASS；
+>   Bg 0.6040 T / 齿槽 1.6109 N·m FAIL 属 G4/I35 已知遗留（非本轮引入）。
+> - P1 负载斜槽：`projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json`
+>   —— T_avg **25.1466** / 峰峰 **3.2266%** / 主谐波 **0.9872%** / 跳变 **1.4629%**，四项全 PASS。
+> - 其余 4 组 `KNOWN_EVIDENCE` 仍为旧槽型 STALE，未重跑，**不得引用为新几何性能**。
+
 ---
 
 ## 1. 一句话结论

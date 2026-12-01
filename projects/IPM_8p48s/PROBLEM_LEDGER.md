@@ -1440,3 +1440,37 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - **E6 归档位置纠正**：`e6_demag_full` 无 `csv_*` 目录，但证据已归档在 `projects/results/e8e6/field/`
   （`current_a/b/c.csv` 各 401 行 + `gap_bx/by_010000us.csv` 各 121 点），属 A 类可删。
 - **本轮未删除任何 `.aedt`/`.aedtresults`**：删除属不可逆操作，清单已备，等用户单独授权。
+
+## I43（OPEN→CLOSED，2026-12-01 13:30）— 口径修补 + 7 项上传门禁 + 条件 push
+
+- **开工状态（实测，覆盖任务书 11-30 23:00 快照）**：分支 `feature/motorcad_integration` @ `1ebab4b`，
+  `main`=`origin/main`=`086ff4d`，领先 8（非任务书的 7）、落后 0，origin 无 feature 分支（未 push）。
+  任务书所述 HEAD `5a13185` 之后，并发会话追加 `1ebab4b`（CSV 归档审计文档，4 文件 +1757 行），
+  工作树在本次修补前干净。`assumption=待验证`：并发会话是否仍在运行未知；本轮只碰下述 KEEP，
+  若期间再有提交以 `git status`/`git log` 复核为准，不 force、不 revert 他人提交。
+- **第 1 步核验（CLOSED）**：4 份 mesh JSON 全存在且 JSON 可解析，未重剖（避免 401 点解 invalidated）：
+  `mesh_m2_A_t065c8`(39809 B)/`mesh_m3_ascheme_s0`(39820)/`s1`(39915)/`s2`(40004)。
+- **第 2 步口径修补（三件，CLOSED）**：
+  1. `skills/motorcad_bridge/maxwell_validator.py`：`KNOWN_EVIDENCE` 5 组全加 `stale=True`（均为 A 方案前
+     旧槽型）；`GOLDEN_CASE` 上方注释明确「GOLDEN 只作数值复现基准，不作几何性能基准」。
+     `assumption=待验证`：新字段是否影响下游消费者由 pytest 全量回归判定。
+  2. `projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json`：D1 齿槽 check 拆两条——
+     `pp_pct ≤ 5 (%)` value=6.4438 FAIL 与 `pp_nm ≤ 1.25 (N·m)` value=1.6109 FAIL，name/limit/value 单位一致；
+     双 FAIL 结论与原文件一致，判据未改、失败未删。
+  3. 文档：`docs/SPM_DESIGN_SUMMARY.md` 加 STALE 头注（旧槽型 t=0.45 结论不适用 A 方案，列出 I39/I40 权威值）；
+     `HANDOVER.md` 修四处过时——领先 4→8、工作区状态、L101 上传授权、P3 中 `100` 由「移出工作区」改为
+     「禁止移动/删除/伪造/修复」（与 license 红线对齐），并同步验证快照。
+- **第 3 步上传门禁（7/7 全过）**：
+  ① P0 实测 PASS（`m2_noload_spm_A_t065c8_fields.json` B_yoke 1.1572≤1.45）✅；
+  ② P1 新槽型 M1→M3 四项 PASS（`spm_m3_skew_spm_t065c8_skew075_ascheme.json`
+     25.1466/3.2266%/0.9872%/1.4629%）✅；
+  ③ `python -m pytest tests/ -q` → **655 passed, 3 skipped, exit 0**（71.76 s；末尾
+     `PytestUnraisableExceptionWarning` 为 ScandirIterator 资源警告，非失败）✅；
+  ④ `python -m ruff check .` → All checks passed ✅；
+  ⑤ `git status --short` 仅 5 个预期 KEEP（HANDOVER / SPM_DESIGN_SUMMARY / 本账本 /
+     fields.json / maxwell_validator.py），无 100/.venv/.aedt/__pycache__/.workbuddy ✅；
+  ⑥ `git ls-files | grep '^100$'` 空，无 license/凭证被跟踪（`100` 被 `.gitignore:83` 排除）✅；
+  ⑦ 4 份 mesh JSON 存在且可解析 ✅。
+- **push 决策**：全过 ⇒ 只 `git add` 上述 5 个 KEEP（不 `add -A`、不加 100/.venv/.aedt/__pycache__/.workbuddy），
+  commit → `git push origin feature/motorcad_integration`（禁 --force）→ 核验 HEAD==origin。
+  merge 到 main 不自动执行，push 后写「待用户确认是否合并 main」指令。

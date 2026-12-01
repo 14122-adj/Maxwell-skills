@@ -4,7 +4,9 @@
 > 交接人：DeepSeek Harness 会话（电机仿真 skill 开发）
 > 接收方：WorkBuddy
 > 基线 tag：`v1.0_maxwell_stable`（main 分支，冻结的 Maxwell 资产）
-> 工作分支：`feature/motorcad_integration`，领先 main **4 个提交**，工作区干净，**未 push**
+> 工作分支：`feature/motorcad_integration`，**复核时领先 main 8 个提交**（2026-12-01；原写「4 个」已过时，
+> 其中 `1d5de9b`/`5a13185`/`1ebab4b` 为交接后新增；I43 commit 后为 9），工作区在本次修补前有 5 个
+> KEEP 文件改动，**未 push**（origin 无 feature 分支）。口径修补见 I43。
 
 ---
 
@@ -97,8 +99,10 @@
 - **不要尝试修复/伪造现有 license 文件签名**（ISSUER 为盗版组标识，-8,544 即篡改检测结果）
 
 ### P3 — 收尾
-- 根目录 `100`（license 凭证残留）移出工作区
-- 全部确认后由 WorkBuddy 决定是否 merge 到 main / push（当前约定不上传 GitHub）
+- 根目录 `100`（license 凭证残留）：**禁止移动/删除/伪造/修复**（lmcksum 输出，含 SERVER/ISSUER/SIGN2，
+  `.gitignore:83` 已排除且未被跟踪）。原交接建议「移出工作区」作废，2026-12-01 I43 更正。
+- **11-29 19:57 已获条件性授权**：满足 7 项上传门禁后由 WorkBuddy push feature 分支，无需再等批准；
+  merge 到 main 不自动执行，push 后另发「待用户确认是否合并 main」指令。原写「当前约定不上传 GitHub」作废。
 
 ## 五、机器环境的 AEDT/Motor-CAD 实战要点（接手必读）
 
@@ -120,8 +124,8 @@
 ## 六、验证状态快照（交接时点）
 
 ```
-分支: feature/motorcad_integration @ 7d08355（领先 main 4 提交，未 push）
-工作区: 干净
+分支: feature/motorcad_integration @ 1ebab4b→I43（2026-12-01 复核：领先 main 8→9 提交，push 待门禁）
+工作区: 交接时点 7d08355 干净；12-01 口径修补有 5 个 KEEP 文件改动待 commit
 全量 pytest: 655 passed / 3 skipped（66.9s）
 ruff: All checks passed
 双轨验收: Track A PASS / Track B PASS / OVERALL PASS

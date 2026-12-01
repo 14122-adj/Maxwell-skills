@@ -132,9 +132,16 @@
       "status": "FAIL"
     },
     {
-      "name": "齿槽 ≤ 1.25 N·m",
-      "value": 1.610940575360368,
+      "name": "齿槽峰峰 pp_pct ≤ 5 (%)",
+      "value": 6.443762301441472,
       "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    },
+    {
+      "name": "齿槽峰峰 pp_nm ≤ 1.25 (N·m)",
+      "value": 1.610940575360368,
+      "limit": 1.25,
       "op": "<=",
       "status": "FAIL"
     }

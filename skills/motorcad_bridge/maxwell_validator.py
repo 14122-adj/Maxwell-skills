@@ -38,6 +38,10 @@ RESULTS_DIR = REPO_ROOT / "projects" / "results" / "ipm8p48s"
 
 # 冻结基线的黄金数值（来源：projects/results/ipm8p48s/
 # spm_m3_skew_spm_t045_skew075.json，2026-11-27 I34 CLOSED）。
+# 口径声明（2026-12-01 I43）：GOLDEN 只作**数值复现基准**（验证双轨桥接/--post
+# 后处理链路是否逐位复现冻结基线），**不作几何性能基准**。该基线为旧槽型
+# t=0.45/cps=10，A 方案（Bs1=1.0/Hs2=16.5/yoke_min=12.0）几何已变更，
+# 不得用 GOLDEN 数值论证 A 方案的转矩/脉动性能；后者须引用 I40 新槽型实测。
 GOLDEN_CASE = "spm_t045_skew075"
 GOLDEN = {
     "t_avg_nm": 25.0004,
@@ -53,28 +57,40 @@ GOLDEN_TOL_REL_PCT = 0.1      # 其余三项允许 ±0.1%
 # **新增条目必须来自真实求解结果，不得手填。**
 # 每条必须带全参数：--post 会用这些参数重算并生成 CSV 目录名，
 # 参数错一个就会找不到 CSV（实测踩坑）。
+# 2026-12-01 I43：5 组全部标 stale=True —— 本 dict 登记的 case 均为
+# **A 方案前旧槽型**（Bs1=1.5/Hs2=13.5/yoke=15）求解结果。A 方案几何已变，
+# 这些 JSON 只能用于「数值复现/回归」，不得当 A 方案几何性能引用。
+# A 方案新槽型唯一已重跑证据：t065_cps8 组 I40
+# （spm_m3_skew_spm_t065c8_skew075_ascheme.json，25.1466/3.2266%/0.9872%/1.4629%），
+# 但该证据**不在本 dict**（case 名不同），故本 dict 5 组仍统称 stale。
 KNOWN_EVIDENCE: dict[str, dict] = {
     "t045_cps10": {
         "case": "spm_t045_skew075",   # 冻结基线，I34 CLOSED
         "core_od": 90.75, "cps": 10, "imax": 13.856,
+        "stale": True,
     },
     "t065_cps8": {
-        "case": "spm_t065c8_skew075",  # I35 新基线
+        "case": "spm_t065c8_skew075",  # I35 新基线（旧槽型口径）
         "core_od": 90.35, "cps": 8, "imax": 13.978,
+        "stale": True,
     },
     # ── 2026-11-29 新增：真机 401 点 × 3 切片，四组补齐矩阵 ──
-    # 数据来源全部是真机 FEA（ANALYZE_OK + Normal completion），非解析推导。
+    # 数据来源全部是真机 FEA（ANALYZE_OK + Normal completion），非解析推导；
+    # 但均为 A 方案前旧槽型，2026-12-01 起统一标 stale=True。
     "t065_cps10": {
         "case": "spm_t065cps10_skew075",
         "core_od": 90.35, "cps": 10, "imax": 11.182,
+        "stale": True,
     },
     "t090_cps8": {
         "case": "spm_t090cps8_skew075",
         "core_od": 89.85, "cps": 8, "imax": 11.993,
+        "stale": True,
     },
     "t090_cps10": {
         "case": "spm_t090cps10_skew075",
         "core_od": 89.85, "cps": 10, "imax": 9.594,
+        "stale": True,
     },
 }
 
