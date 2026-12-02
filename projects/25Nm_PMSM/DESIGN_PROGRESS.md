@@ -6,7 +6,14 @@
 > 闭环方法见 `docs/DAILY_LOOP.md`；工程判据见 `docs/ENGINEERING_ACCEPTANCE.md`；
 > 问题账本见 `PROBLEM_LEDGER.md`；探索见 `EXPLORATION_LOG.md`。
 >
-> **最近周检（2026-11-23）**：`docs/WEEKLY_AUDIT_2026-11-23.md` —— 技能可用 ✅ / IPM 设计不合格 ❌ / 流程不合规 ❌。
+> **最近周检（2026-11-30）**：`docs/WEEKLY_AUDIT_2026-11-30.md` —— 技能可用 ✅ / 设计不合格 ❌ / 流程不合规 ❌。
+> P0 B_yoke 真机 **1.1572 T ≤1.45（余量 20.2%）PASS**（解析 1.3615 为保守高估，不回退 yoke_min）；
+> P1 新槽型 t065_cps8 **T_avg 25.1466 / 峰峰 3.2266% / h24 0.9872% / 跳变 1.4629% 四项 PASS**。
+> 两项均经周检从原始 CSV 独立复算，位级一致。**上传门禁 7/7**（22:14 补齐 4 份 mesh JSON：
+> 元数 56902/57598/57632/56392，气隙环 2.26–2.27 层，四项判定全 PASS）⇒ 12-01 每日门禁执行 push。
+> 探索仍 **LOCKED**（G4 未全绿：Bg 0.604<0.70、齿槽 6.44%>5%、E8 blocked）。
+>
+> 最近周检（上一轮 2026-11-23）：`docs/WEEKLY_AUDIT_2026-11-23.md` —— 技能可用 ✅ / IPM 设计不合格 ❌ / 流程不合规 ❌。
 > M1' PASS / M2' PASS / M3' PASS / **M4' FAIL（全库无 `mesh_<case>.json`，网格剖分全缺）**。
 > G10⑤ 网格为本周第一优先；G10③ excitation 字段不全；I16「极间≤2.0」判据周检书面裁定改为
 > 「OD 桥≤2.0 且桥内 B≥1.8 T（FEA 实测，当前 unverified）」。探索仍 **LOCKED**，

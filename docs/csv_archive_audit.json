@@ -1,0 +1,1529 @@
+[
+ {
+  "aedt": "G3_depth160.aedt",
+  "stem": "G3_depth160",
+  "mb": 0.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "G3_depth180.aedt",
+  "stem": "G3_depth180",
+  "mb": 0.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "G3_generated_setup.aedt",
+  "stem": "G3_generated_setup",
+  "mb": 0.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "G3b_regen.aedt",
+  "stem": "G3b_regen",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "G3b_regen2.aedt",
+  "stem": "G3b_regen2",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "G3b_regen3.aedt",
+  "stem": "G3b_regen3",
+  "mb": 0.28,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1.aedt",
+  "stem": "IPM_8p48s_M1",
+  "mb": 3.0,
+  "res_mb": 2.65,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_airgap.aedt",
+  "stem": "IPM_8p48s_M1_airgap",
+  "mb": 2.02,
+  "res_mb": 2.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_apex33.aedt",
+  "stem": "IPM_8p48s_M1_apex33",
+  "mb": 2.01,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_bhfix.aedt",
+  "stem": "IPM_8p48s_M1_bhfix",
+  "mb": 2.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_bs10.aedt",
+  "stem": "IPM_8p48s_M1_bs10",
+  "mb": 2.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_cps10.aedt",
+  "stem": "IPM_8p48s_M1_cps10",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1_rect.aedt",
+  "stem": "IPM_8p48s_M1_rect",
+  "mb": 1.98,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1b.aedt",
+  "stem": "IPM_8p48s_M1b",
+  "mb": 3.0,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M1c.aedt",
+  "stem": "IPM_8p48s_M1c",
+  "mb": 2.83,
+  "res_mb": 2.67,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "IPM_8p48s_M2.aedt",
+  "stem": "IPM_8p48s_M2",
+  "mb": 3.18,
+  "res_mb": 50.27,
+  "csvdir": "csv_ipm_m2",
+  "rows": 401,
+  "evidence": [
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 PROBLEM_LEDGER.md"
+ },
+ {
+  "aedt": "IPM_8p48s_M2_apex33.aedt",
+  "stem": "IPM_8p48s_M2_apex33",
+  "mb": 2.19,
+  "res_mb": 40.27,
+  "csvdir": "csv_ipm_m2_apex33",
+  "rows": 401,
+  "evidence": [
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 PROBLEM_LEDGER.md"
+ },
+ {
+  "aedt": "IPM_8p48s_M2_bhfix.aedt",
+  "stem": "IPM_8p48s_M2_bhfix",
+  "mb": 2.29,
+  "res_mb": 39.81,
+  "csvdir": "csv_ipm_m2_bhfix",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "IPM_8p48s_M2_bs10.aedt",
+  "stem": "IPM_8p48s_M2_bs10",
+  "mb": 2.2,
+  "res_mb": 41.69,
+  "csvdir": "csv_ipm_m2_bs10",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "IPM_8p48s_M2_cps10.aedt",
+  "stem": "IPM_8p48s_M2_cps10",
+  "mb": 2.2,
+  "res_mb": 39.8,
+  "csvdir": "csv_ipm_m2_cps10",
+  "rows": 401,
+  "evidence": [
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 PROBLEM_LEDGER.md"
+ },
+ {
+  "aedt": "IPM_8p48s_M2_rect.aedt",
+  "stem": "IPM_8p48s_M2_rect",
+  "mb": 2.73,
+  "res_mb": 40.86,
+  "csvdir": "csv_ipm_m2rect",
+  "rows": 401,
+  "evidence": [
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 PROBLEM_LEDGER.md"
+ },
+ {
+  "aedt": "IPM_8p48s_M2b.aedt",
+  "stem": "IPM_8p48s_M2b",
+  "mb": 3.3,
+  "res_mb": 50.4,
+  "csvdir": "csv_ipm_m2b",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "IPM_8p48s_M2c.aedt",
+  "stem": "IPM_8p48s_M2c",
+  "mb": 3.11,
+  "res_mb": 46.91,
+  "csvdir": "csv_ipm_m2c",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_airgap.aedt",
+  "stem": "IPM_8p48s_M3_airgap",
+  "mb": 2.37,
+  "res_mb": 57.66,
+  "csvdir": "csv_ipm_m3_airgap",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_load_airgap.json",
+   "projects/results/ipm8p48s/m3_load_check_airgap.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_load_airgap.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_bs10.aedt",
+  "stem": "IPM_8p48s_M3_bs10",
+  "mb": 2.18,
+  "res_mb": 41.63,
+  "csvdir": "csv_ipm_m3_bs10",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_load_check_bs10.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_load_check_bs10.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_cps10.aedt",
+  "stem": "IPM_8p48s_M3_cps10",
+  "mb": 2.2,
+  "res_mb": 39.8,
+  "csvdir": "csv_ipm_m3_cps10",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_load_check_cps10.json",
+   "projects/results/ipm8p48s/m3_load_cps10.json",
+   "docs/DEMO_CASE_M4_TORQUE.md",
+   "docs/TORQUE_TROUBLESHOOTING.md",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_load_check_cps10.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_floor_e118.aedt",
+  "stem": "IPM_8p48s_M3_floor_e118",
+  "mb": 2.19,
+  "res_mb": 40.31,
+  "csvdir": "csv_ipm_m3_floor_e118",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_load_floor_e118.json",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_load_floor_e118.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_phi90.aedt",
+  "stem": "IPM_8p48s_M3_phi90",
+  "mb": 2.33,
+  "res_mb": 40.49,
+  "csvdir": "csv_ipm_m3_phi90",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_load_check.json",
+   "projects/results/ipm8p48s/m3_load_phi90.json",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_load_check.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew075_s0.aedt",
+  "stem": "IPM_8p48s_M3_skew075_s0",
+  "mb": 2.2,
+  "res_mb": 41.02,
+  "csvdir": "csv_ipm_m3_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew075.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew075_s1.aedt",
+  "stem": "IPM_8p48s_M3_skew075_s1",
+  "mb": 2.35,
+  "res_mb": 41.31,
+  "csvdir": "csv_ipm_m3_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew075.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew075_s2.aedt",
+  "stem": "IPM_8p48s_M3_skew075_s2",
+  "mb": 2.25,
+  "res_mb": 41.15,
+  "csvdir": "csv_ipm_m3_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew075.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew_bs10_s0.aedt",
+  "stem": "IPM_8p48s_M3_skew_bs10_s0",
+  "mb": 2.18,
+  "res_mb": 41.44,
+  "csvdir": "csv_ipm_m3_skew_bs10_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew_bs10.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew_bs10.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew_bs10_s1.aedt",
+  "stem": "IPM_8p48s_M3_skew_bs10_s1",
+  "mb": 2.2,
+  "res_mb": 41.65,
+  "csvdir": "csv_ipm_m3_skew_bs10_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew_bs10.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew_bs10.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M3_skew_bs10_s2.aedt",
+  "stem": "IPM_8p48s_M3_skew_bs10_s2",
+  "mb": 2.2,
+  "res_mb": 41.44,
+  "csvdir": "csv_ipm_m3_skew_bs10_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m3_skew_skew_bs10.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m3_skew_skew_bs10.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_chirp.aedt",
+  "stem": "IPM_8p48s_M4_chirp",
+  "mb": 2.22,
+  "res_mb": 34.76,
+  "csvdir": "csv_ipm_m4_chirp",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_chirp.json",
+   "projects/results/ipm8p48s/m4_start_summary_chirp.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_chirp.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_chirp2.aedt",
+  "stem": "IPM_8p48s_M4_chirp2",
+  "mb": 2.32,
+  "res_mb": 34.8,
+  "csvdir": "csv_ipm_m4_chirp2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_chirp2.json",
+   "projects/results/ipm8p48s/m4_start_summary_chirp2.json",
+   "docs/TORQUE_TROUBLESHOOTING.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_chirp2.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_chirp2_05s.aedt",
+  "stem": "IPM_8p48s_M4_chirp2_05s",
+  "mb": 2.02,
+  "res_mb": 26.29,
+  "csvdir": "csv_ipm_m4_chirp2_05s",
+  "rows": 0,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_chirp2_05s.json"
+  ],
+  "verdict": "C_FAIL_DOCUMENTED",
+  "reason": "solved=false，账本 M4 段完整记录两次 rc=127 失败与根因判断"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_chirtest.aedt",
+  "stem": "IPM_8p48s_M4_chirtest",
+  "mb": 2.3,
+  "res_mb": 34.68,
+  "csvdir": "csv_ipm_m4_chirtest",
+  "rows": 81,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_chirtest.json"
+  ],
+  "verdict": "D_FAIL_UNDOCUMENTED",
+  "reason": "solved=false，81 行试算，仅 .workbuddy/2026-11-24 留痕，账本无记录"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_cltest.aedt",
+  "stem": "IPM_8p48s_M4_cltest",
+  "mb": 2.16,
+  "res_mb": 35.25,
+  "csvdir": "csv_ipm_m4_cltest",
+  "rows": 81,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_cltest.json"
+  ],
+  "verdict": "D_FAIL_UNDOCUMENTED",
+  "reason": "同上"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_soft.aedt",
+  "stem": "IPM_8p48s_M4_soft",
+  "mb": 2.02,
+  "res_mb": 16.47,
+  "csvdir": "csv_ipm_m4_soft",
+  "rows": 0,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_soft.json"
+  ],
+  "verdict": "C_FAIL_DOCUMENTED",
+  "reason": "solved=false；账本 L1158 明确弃用「不 add、不引用、不得当 BEMF 证据」"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_start.aedt",
+  "stem": "IPM_8p48s_M4_start",
+  "mb": 2.3,
+  "res_mb": 34.92,
+  "csvdir": "csv_ipm_m4_start",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_start.json",
+   "projects/results/ipm8p48s/m4_start_summary_start.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_start.json"
+ },
+ {
+  "aedt": "IPM_8p48s_M4_steady.aedt",
+  "stem": "IPM_8p48s_M4_steady",
+  "mb": 2.16,
+  "res_mb": 49.17,
+  "csvdir": "csv_ipm_m4_steady",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_steady.json",
+   "projects/results/ipm8p48s/m4_start_summary_steady.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_steady.json"
+ },
+ {
+  "aedt": "M1_min.aedt",
+  "stem": "M1_min",
+  "mb": 0.02,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M2_25Nm.aedt",
+  "stem": "M2_25Nm",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M3_25Nm.aedt",
+  "stem": "M3_25Nm",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M3_step1.aedt",
+  "stem": "M3_step1",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M3_step2.aedt",
+  "stem": "M3_step2",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M4_25Nm.aedt",
+  "stem": "M4_25Nm",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M4_probe.aedt",
+  "stem": "M4_probe",
+  "mb": 0.27,
+  "res_mb": 0.18,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M5_25Nm.aedt",
+  "stem": "M5_25Nm",
+  "mb": 0.74,
+  "res_mb": 21.83,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M5_load_25Nm.aedt",
+  "stem": "M5_load_25Nm",
+  "mb": 0.74,
+  "res_mb": 26.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "M5_m4_final.aedt",
+  "stem": "M5_m4_final",
+  "mb": 0.56,
+  "res_mb": 22.54,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M1.aedt",
+  "stem": "SPM_8p48s_M1",
+  "mb": 1.93,
+  "res_mb": 2.11,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M1_A_t065c8.aedt",
+  "stem": "SPM_8p48s_M1_A_t065c8",
+  "mb": 1.93,
+  "res_mb": 2.11,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M1_clean.aedt",
+  "stem": "SPM_8p48s_M1_clean",
+  "mb": 1.92,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M1_g02.aedt",
+  "stem": "SPM_8p48s_M1_g02",
+  "mb": 1.92,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M1_g03.aedt",
+  "stem": "SPM_8p48s_M1_g03",
+  "mb": 2.04,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "SPM_8p48s_M2.aedt",
+  "stem": "SPM_8p48s_M2",
+  "mb": 1.92,
+  "res_mb": 2.17,
+  "csvdir": "csv_spm_m2",
+  "rows": 0,
+  "evidence": [],
+  "verdict": "D_FAIL_UNDOCUMENTED",
+  "reason": "csv_spm_m2 仅表头，无证据无账本记录（被 M2_g03/t065c8 取代）"
+ },
+ {
+  "aedt": "SPM_8p48s_M2_A_t065c8.aedt",
+  "stem": "SPM_8p48s_M2_A_t065c8",
+  "mb": 2.16,
+  "res_mb": 50.62,
+  "csvdir": "csv_spm_m2_A_t065c8",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m2_noload_spm_A_t065c8_fields.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M2_clean.aedt",
+  "stem": "SPM_8p48s_M2_clean",
+  "mb": 1.92,
+  "res_mb": 2.17,
+  "csvdir": "csv_spm_m2_clean",
+  "rows": 0,
+  "evidence": [],
+  "verdict": "D_FAIL_UNDOCUMENTED",
+  "reason": "csv_spm_m2_clean 仅表头，无证据无账本记录"
+ },
+ {
+  "aedt": "SPM_8p48s_M2_g03.aedt",
+  "stem": "SPM_8p48s_M2_g03",
+  "mb": 2.37,
+  "res_mb": 49.69,
+  "csvdir": "csv_spm_m2_g03",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "SPM_8p48s_M2_t065c8.aedt",
+  "stem": "SPM_8p48s_M2_t065c8",
+  "mb": 2.27,
+  "res_mb": 47.54,
+  "csvdir": "csv_spm_m2_t065c8",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m2_noload_spm_t065c8.json",
+   "projects/results/ipm8p48s/m2_noload_spm_t065c8_bemf.json",
+   "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m2_noload_spm_t065c8.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_od120_t052_cps8_i13978.aedt",
+  "stem": "SPM_8p48s_M3_od120_t052_cps8_i13978",
+  "mb": 2.22,
+  "res_mb": 43.98,
+  "csvdir": "csv_spm_m3_od120_t052_cps8_i13978",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+   "projects/results/ipm8p48s/spm_m3_od120_t052_cps8_i13978_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_od120_t052_cps8_i13978.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t045_skew075_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t045_skew075_s0",
+  "mb": 2.22,
+  "res_mb": 46.53,
+  "csvdir": "csv_spm_m3_spm_t045_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t045_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t045_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t045_skew075_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t045_skew075_s1",
+  "mb": 2.22,
+  "res_mb": 46.73,
+  "csvdir": "csv_spm_m3_spm_t045_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t045_skew075.json",
+   "docs/SPM_DESIGN_SUMMARY.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t045_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t045_skew075_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t045_skew075_s2",
+  "mb": 2.22,
+  "res_mb": 46.93,
+  "csvdir": "csv_spm_m3_spm_t045_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t045_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t045_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s0",
+  "mb": 2.11,
+  "res_mb": 51.07,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_ascheme_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s1",
+  "mb": 2.11,
+  "res_mb": 51.1,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_ascheme_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s2",
+  "mb": 2.11,
+  "res_mb": 50.2,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_ascheme_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_s0",
+  "mb": 2.22,
+  "res_mb": 46.77,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_s1",
+  "mb": 2.27,
+  "res_mb": 46.87,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065c8_skew075_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065c8_skew075_s2",
+  "mb": 2.22,
+  "res_mb": 46.5,
+  "csvdir": "csv_spm_m3_spm_t065c8_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065c8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065cps10_skew075_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065cps10_skew075_s0",
+  "mb": 2.27,
+  "res_mb": 47.0,
+  "csvdir": "csv_spm_m3_spm_t065cps10_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065cps10_skew075_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065cps10_skew075_s1",
+  "mb": 2.37,
+  "res_mb": 46.92,
+  "csvdir": "csv_spm_m3_spm_t065cps10_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t065cps10_skew075_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t065cps10_skew075_s2",
+  "mb": 2.58,
+  "res_mb": 46.43,
+  "csvdir": "csv_spm_m3_spm_t065cps10_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t065cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps10_skew075_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps10_skew075_s0",
+  "mb": 2.25,
+  "res_mb": 47.24,
+  "csvdir": "csv_spm_m3_spm_t090cps10_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps10_skew075_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps10_skew075_s1",
+  "mb": 2.2,
+  "res_mb": 47.65,
+  "csvdir": "csv_spm_m3_spm_t090cps10_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps10_skew075_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps10_skew075_s2",
+  "mb": 2.22,
+  "res_mb": 46.32,
+  "csvdir": "csv_spm_m3_spm_t090cps10_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps10_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps8_skew075_s0.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps8_skew075_s0",
+  "mb": 2.2,
+  "res_mb": 47.24,
+  "csvdir": "csv_spm_m3_spm_t090cps8_skew075_s0",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps8_skew075_s1.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps8_skew075_s1",
+  "mb": 2.25,
+  "res_mb": 47.22,
+  "csvdir": "csv_spm_m3_spm_t090cps8_skew075_s1",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_spm_t090cps8_skew075_s2.aedt",
+  "stem": "SPM_8p48s_M3_spm_t090cps8_skew075_s2",
+  "mb": 2.2,
+  "res_mb": 46.32,
+  "csvdir": "csv_spm_m3_spm_t090cps8_skew075_s2",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_skew_spm_t090cps8_skew075.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t045a90.aedt",
+  "stem": "SPM_8p48s_M3_t045a90",
+  "mb": 2.29,
+  "res_mb": 46.71,
+  "csvdir": "csv_spm_m3_t045a90",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t045a90.json",
+   "projects/results/ipm8p48s/spm_m3_t045a90_check.json",
+   "projects/IPM_8p48s/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t045a90.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t045a92.aedt",
+  "stem": "SPM_8p48s_M3_t045a92",
+  "mb": 2.22,
+  "res_mb": 46.51,
+  "csvdir": "csv_spm_m3_t045a92",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t045a92.json",
+   "projects/results/ipm8p48s/spm_m3_t045a92_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t045a92.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t050.aedt",
+  "stem": "SPM_8p48s_M3_t050",
+  "mb": 2.32,
+  "res_mb": 47.44,
+  "csvdir": "csv_spm_m3_t050",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t050.json",
+   "projects/results/ipm8p48s/spm_m3_t050_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t050.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t050a80.aedt",
+  "stem": "SPM_8p48s_M3_t050a80",
+  "mb": 2.36,
+  "res_mb": 47.17,
+  "csvdir": "csv_spm_m3_t050a80",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t050a80.json",
+   "projects/results/ipm8p48s/spm_m3_t050a80_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t050a80.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t050a90.aedt",
+  "stem": "SPM_8p48s_M3_t050a90",
+  "mb": 2.22,
+  "res_mb": 46.85,
+  "csvdir": "csv_spm_m3_t050a90",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t050a90.json",
+   "projects/results/ipm8p48s/spm_m3_t050a90_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t050a90.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t065.aedt",
+  "stem": "SPM_8p48s_M3_t065",
+  "mb": 2.04,
+  "res_mb": 16.12,
+  "csvdir": "csv_spm_m3_t065",
+  "rows": 0,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t065.json"
+  ],
+  "verdict": "C_FAIL_DOCUMENTED",
+  "reason": "solved=false，账本 I33 补记 2（求解中断污染 .aedtresults，重跑 solver internal error）"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t065c8.aedt",
+  "stem": "SPM_8p48s_M3_t065c8",
+  "mb": 2.22,
+  "res_mb": 46.86,
+  "csvdir": "csv_spm_m3_t065c8",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t065c8.json",
+   "projects/results/ipm8p48s/spm_m3_t065c8_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t065c8.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t065r.aedt",
+  "stem": "SPM_8p48s_M3_t065r",
+  "mb": 2.27,
+  "res_mb": 47.35,
+  "csvdir": "csv_spm_m3_t065r",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t065r.json",
+   "projects/results/ipm8p48s/spm_m3_t065r_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t065r.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t130.aedt",
+  "stem": "SPM_8p48s_M3_t130",
+  "mb": 2.29,
+  "res_mb": 48.84,
+  "csvdir": "csv_spm_m3_t130",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t130.json",
+   "projects/results/ipm8p48s/spm_m3_t130_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t130.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M3_t238_g03.aedt",
+  "stem": "SPM_8p48s_M3_t238_g03",
+  "mb": 2.37,
+  "res_mb": 49.68,
+  "csvdir": "csv_spm_m3_t238_g03",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/spm_m3_load_t238_g03.json",
+   "projects/results/ipm8p48s/spm_m3_t238_check.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 spm_m3_load_t238_g03.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M4_spm_steady.aedt",
+  "stem": "SPM_8p48s_M4_spm_steady",
+  "mb": 2.18,
+  "res_mb": 39.06,
+  "csvdir": "csv_spm_m4_spm_steady",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_summary_spm_steady.json",
+   "projects/results/ipm8p48s/spm_m4_start_spm_steady.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_summary_spm_steady.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M4_spm_t045_steady.aedt",
+  "stem": "SPM_8p48s_M4_spm_t045_steady",
+  "mb": 2.34,
+  "res_mb": 38.24,
+  "csvdir": "csv_spm_m4_spm_t045_steady",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_summary_spm_t045_steady.json",
+   "projects/results/ipm8p48s/spm_m4_start_spm_t045_steady.json",
+   "docs/SPM_DESIGN_SUMMARY.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_summary_spm_t045_steady.json"
+ },
+ {
+  "aedt": "SPM_8p48s_M4_spm_t065c8_steady.aedt",
+  "stem": "SPM_8p48s_M4_spm_t065c8_steady",
+  "mb": 2.18,
+  "res_mb": 38.98,
+  "csvdir": "csv_spm_m4_spm_t065c8_steady",
+  "rows": 401,
+  "evidence": [
+   "projects/results/ipm8p48s/m4_start_summary_spm_t065c8_steady.json",
+   "projects/results/ipm8p48s/spm_m4_start_spm_t065c8_steady.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m4_start_summary_spm_t065c8_steady.json"
+ },
+ {
+  "aedt": "SPM_OD120_M1.aedt",
+  "stem": "SPM_OD120_M1",
+  "mb": 2.04,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "T4_g4b.aedt",
+  "stem": "T4_g4b",
+  "mb": 1.18,
+  "res_mb": 30.61,
+  "csvdir": "csv_g4b",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/g4_flux_summary.json",
+   "docs/CLEANUP_REPORT_2026-11-30.md",
+   "docs/ENGINEERING_ACCEPTANCE.md",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 g4_flux_summary.json"
+ },
+ {
+  "aedt": "T4_g4b2.aedt",
+  "stem": "T4_g4b2",
+  "mb": 1.35,
+  "res_mb": 29.8,
+  "csvdir": "csv_g4b",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/g4_flux_summary.json",
+   "docs/CLEANUP_REPORT_2026-11-30.md",
+   "docs/ENGINEERING_ACCEPTANCE.md",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 g4_flux_summary.json"
+ },
+ {
+  "aedt": "T4_g4b3.aedt",
+  "stem": "T4_g4b3",
+  "mb": 1.05,
+  "res_mb": 14.29,
+  "csvdir": "csv_g4b",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/g4_flux_summary.json",
+   "docs/CLEANUP_REPORT_2026-11-30.md",
+   "docs/ENGINEERING_ACCEPTANCE.md",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 g4_flux_summary.json"
+ },
+ {
+  "aedt": "T4_g4b4.aedt",
+  "stem": "T4_g4b4",
+  "mb": 1.36,
+  "res_mb": 31.37,
+  "csvdir": "csv_g4b",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/g4_flux_summary.json",
+   "docs/CLEANUP_REPORT_2026-11-30.md",
+   "docs/ENGINEERING_ACCEPTANCE.md",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 g4_flux_summary.json"
+ },
+ {
+  "aedt": "T4_g4b5.aedt",
+  "stem": "T4_g4b5",
+  "mb": 1.46,
+  "res_mb": 30.71,
+  "csvdir": "csv_g4b",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/g4_flux_summary.json",
+   "docs/CLEANUP_REPORT_2026-11-30.md",
+   "docs/ENGINEERING_ACCEPTANCE.md",
+   "docs/WEEKLY_AUDIT_2026-11-30.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 g4_flux_summary.json"
+ },
+ {
+  "aedt": "T4_keytest.aedt",
+  "stem": "T4_keytest",
+  "mb": 1.46,
+  "res_mb": 0.0,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "T4_tpl_e1c.aedt",
+  "stem": "T4_tpl_e1c",
+  "mb": 1.18,
+  "res_mb": 18.42,
+  "csvdir": "csv_tpl_e1c",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/e1_mesh_summary.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 e1_mesh_summary.json"
+ },
+ {
+  "aedt": "T4_tpl_e1f.aedt",
+  "stem": "T4_tpl_e1f",
+  "mb": 1.18,
+  "res_mb": 42.01,
+  "csvdir": "csv_tpl_e1f",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/e1_mesh_summary.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 e1_mesh_summary.json"
+ },
+ {
+  "aedt": "T4_tpl_e1m.aedt",
+  "stem": "T4_tpl_e1m",
+  "mb": 1.18,
+  "res_mb": 30.62,
+  "csvdir": "csv_tpl_e1m",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/e1_mesh_summary.json",
+   "projects/results/fea/e2_timestep_summary.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 e1_mesh_summary.json"
+ },
+ {
+  "aedt": "T4_tpl_e2t25.aedt",
+  "stem": "T4_tpl_e2t25",
+  "mb": 1.16,
+  "res_mb": 31.04,
+  "csvdir": "csv_tpl_e2t25",
+  "rows": 801,
+  "evidence": [
+   "projects/results/fea/e2_timestep_summary.json"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 801 行 + KEEP 证据 e2_timestep_summary.json"
+ },
+ {
+  "aedt": "T4_tpl_load.aedt",
+  "stem": "T4_tpl_load",
+  "mb": 1.16,
+  "res_mb": 30.66,
+  "csvdir": "csv_tpl_load",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/m7_load_summary.json",
+   "projects/25Nm_PMSM/DESIGN_PROGRESS.md",
+   "CHANGELOG.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 m7_load_summary.json"
+ },
+ {
+  "aedt": "T4_tpl_load_n84.aedt",
+  "stem": "T4_tpl_load_n84",
+  "mb": 1.18,
+  "res_mb": 30.64,
+  "csvdir": "csv_tpl_load_n84",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "T4_tpl_n84.aedt",
+  "stem": "T4_tpl_n84",
+  "mb": 1.18,
+  "res_mb": 30.61,
+  "csvdir": "csv_tpl_n84",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "T4_tpl_noload.aedt",
+  "stem": "T4_tpl_noload",
+  "mb": 1.25,
+  "res_mb": 30.58,
+  "csvdir": "csv_tpl",
+  "rows": 401,
+  "evidence": [
+   "projects/results/fea/template_vs_manual.json",
+   "projects/results/fea/template_vs_manual_m8_pear.json",
+   "docs/WEEKLY_AUDIT_2026-11-14.md",
+   "projects/25Nm_PMSM/PROBLEM_LEDGER.md"
+  ],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 401 行 + KEEP 证据 template_vs_manual.json"
+ },
+ {
+  "aedt": "T4_tpl_s025.aedt",
+  "stem": "T4_tpl_s025",
+  "mb": 1.19,
+  "res_mb": 30.88,
+  "csvdir": "csv_tpl_s025",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "T4_tpl_s075.aedt",
+  "stem": "T4_tpl_s075",
+  "mb": 1.19,
+  "res_mb": 30.86,
+  "csvdir": "csv_tpl_s075",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "T4_tpl_s125.aedt",
+  "stem": "T4_tpl_s125",
+  "mb": 1.19,
+  "res_mb": 30.9,
+  "csvdir": "csv_tpl_s125",
+  "rows": 401,
+  "evidence": [],
+  "verdict": "B_ARCHIVE_FIRST",
+  "reason": "CSV 401 行有效但无 KEEP 引用"
+ },
+ {
+  "aedt": "e6_demag_full.aedt",
+  "stem": "e6_demag_full",
+  "mb": 1.13,
+  "res_mb": 30.76,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "A_ARCHIVED_OK",
+  "reason": "CSV 归档在 projects/results/e8e6/field/（current_a/b/c 各 401 行 + gap_bx/by 121 点），E6 证据 e6_fea.json"
+ },
+ {
+  "aedt": "e6_demag_trial.aedt",
+  "stem": "e6_demag_trial",
+  "mb": 1.13,
+  "res_mb": 30.29,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_A.aedt",
+  "stem": "probe_A",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_B.aedt",
+  "stem": "probe_B",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_C.aedt",
+  "stem": "probe_C",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_v2A.aedt",
+  "stem": "probe_v2A",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_v2B.aedt",
+  "stem": "probe_v2B",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_v3A.aedt",
+  "stem": "probe_v3A",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ },
+ {
+  "aedt": "probe_v3B.aedt",
+  "stem": "probe_v3B",
+  "mb": 2.02,
+  "res_mb": 2.17,
+  "csvdir": null,
+  "rows": 0,
+  "evidence": [],
+  "verdict": "E_NO_SOLVE",
+  "reason": "无 csv 导出：建模/探针/中间态工程，无可删性能结论"
+ }
+]

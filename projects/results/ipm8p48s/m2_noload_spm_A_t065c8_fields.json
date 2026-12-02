@@ -1,0 +1,153 @@
+{
+  "case": "spm_m2_noload_A_t065c8_fields",
+  "stage": "P0 A方案新槽型 M2 空载 401 点 + 场探针（新几何求解，非补导旧工程）",
+  "date": "2026-11-30",
+  "geometry": {
+    "topology": "SPM_8p48s",
+    "core_od": 90.35,
+    "pm_t": 0.65,
+    "pole_arc": 0.9,
+    "cps": 8,
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "airgap": 0.675,
+    "band_r": 46.1625,
+    "slot_Bs1": 1.0,
+    "slot_Hs2": 16.5,
+    "yoke_min": 12.0,
+    "note": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0；t065c8 基线转子参数"
+  },
+  "solve": {
+    "flag": "ANALYZE_OK",
+    "seconds": 889.1,
+    "points": 401,
+    "csv_dir": "D:/ANSYS_Run/csv_spm_m2_A_t065c8",
+    "log": "D:/ANSYS_Run/spm_m2_A_t065c8.log",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M2_A_t065c8.aedt",
+    "aedt_in": "D:/ANSYS_Run/SPM_8p48s_M1_A_t065c8.aedt"
+  },
+  "probe": {
+    "t_last_s": "0.02s",
+    "n_gap": 181,
+    "n_tooth": 46,
+    "n_yoke": 91,
+    "yoke_r_mm": 64.0,
+    "gap_r_mm": 46.3025,
+    "coord_unit": "m（导入后 ×1000→mm）",
+    "evidence_csv": "D:/ANSYS_Run/csv_spm_m2_A_t065c8/yoke_mag.csv"
+  },
+  "flux_density": {
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.1571747614880725,
+      "angle_at_peak_deg": 22.25000000041025,
+      "r_mm": 64.00000000005323,
+      "verdict": "PASS"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 0.9343702046421218,
+      "r_at_peak_mm": 53.199999999704076,
+      "r_span_mm": [
+        47.99999999954493,
+        61.0000000004417
+      ],
+      "verdict": "PASS"
+    },
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.6039674101973321,
+      "angle_at_peak_deg": 0.7500000000053328,
+      "r_at_peak_mm": 46.30249999950455,
+      "b_min": 0.005650848922286311,
+      "Br_max": 0.5974459240443691,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.1401745704924738,
+      "Bt_max_angle_deg": 0.4999999999922513,
+      "Br_at_pole_axis": 0.40104039898309174,
+      "Br_mean_one_slot_pitch": 0.5425588186485093,
+      "verdict": "FAIL"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 135.02278196738624,
+    "line_thd_max": 3.326726929254303
+  },
+  "cogging": {
+    "unit": "mNewtonMeter",
+    "scale": 0.001,
+    "pp_nm": 1.610940575360368,
+    "max_nm": 0.807384677097145,
+    "min_nm": -0.8035558982632229,
+    "pct": 6.443762301441472,
+    "window_samples": 201
+  },
+  "checks": [
+    {
+      "name": "B_yoke ≤ 1.45 T (P0 task gate)",
+      "value": 1.1571747614880725,
+      "limit": 1.45,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T (G4 script gate)",
+      "value": 1.1571747614880725,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 0.9343702046421218,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "相 BEMF RMS ∈ 118–145 V",
+      "value": 135.02278196738624,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "线 THD ≤ 10%",
+      "value": 3.326726929254303,
+      "limit": 10.0,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "Bg ∈ 0.70–0.90 T (G4已知遗留)",
+      "value": 0.6039674101973321,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "FAIL"
+    },
+    {
+      "name": "齿槽峰峰 pp_pct ≤ 5 (%)",
+      "value": 6.443762301441472,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    },
+    {
+      "name": "齿槽峰峰 pp_nm ≤ 1.25 (N·m)",
+      "value": 1.610940575360368,
+      "limit": 1.25,
+      "op": "<=",
+      "status": "FAIL"
+    }
+  ],
+  "p0_verdict": "PASS",
+  "status": "FAIL",
+  "note": "B_yoke 实测 1.1572 T << 1.45（解析估算 1.3615 T 为保守高估）。Bg/齿槽 FAIL 属 G4/I35 已知遗留，非本轮引入，判据未改、失败未删。yoke 探针 r=64mm 对应新槽底 63mm+1mm；旧几何 r=61mm 证据不可用于 A 方案。",
+  "evidence": "D:/ANSYS_Run/csv_spm_m2_A_t065c8/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv"
+}

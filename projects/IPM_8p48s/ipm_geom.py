@@ -69,14 +69,25 @@ class IPMConfig:
 
     # D1（I1 定源结果，derive_slot 会重算并断言与这里一致）
     # 槽口宽：2026-11-24 按书本案例（Bs0=1.0）定制，从 2.2 收窄以压制 1200 Hz 槽谐波。
-    # 联动 Bs1=1.5、Hs2=13.5（yoke 15.0），槽面积 37.836、满率 0.7606（原 0.7387）。
+    #
+    # 2026-11-29 A 方案（用户指令「绕组保持矩形 + 控制变量找最优」）：
+    #   Bs1 1.5→1.0：消除肩部台阶（Bs1=Bs0 即标准半闭口梨形槽）。
+    #     收益：① x1 处齿宽 4.652→5.152 mm（余量 1.352→1.852，冲剪公差更安全）
+    #           ② shoulder 面积减小，槽面积相对不膨胀，fill 口径更优
+    #     代价：斜肩起点内移，但绕组矩形已被约束在直身段（见 coil_layers），
+    #           斜肩形状不再影响绕组边距。
+    #   Hs2 13.5→16.5 + yoke_min 15.0→12.0：加长直身段，给矩形更多径向空间。
+    #     解析 B_yoke 1.0892→1.3615 T（Bg_assumed=0.85）为保守高估。
+    #     真机 FEA 实测（2026-11-30，M2 空载 401 点 + 场探针，r=64mm/91 点）：
+    #     B_yoke = 1.1572 T ≤ 1.45（余量 20.2%）→ P0 PASS。
+    #     证据 projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json。
     slot_Bs0: float = 1.0
     slot_Hs0: float = 0.5
-    slot_Bs1: float = 1.5
+    slot_Bs1: float = 1.0
     slot_Hs1: float = 6.0
     slot_Bs2: float = 3.5
     slot_Rs: float = 1.75
-    slot_Hs2: float = 13.5
+    slot_Hs2: float = 16.5
 
     # D2（I2 定源）
     coil_pitch: int = 5          # 槽距数（全距 6，短距 1 槽）
@@ -124,7 +135,11 @@ class IPMConfig:
     B_yoke_limit: float = 1.45
     # 2026-11-24: 16→15 mm，配合 Bs0=1.0 使槽面积回到 37.836（铜耗判据需 ≥37.776）。
     # B_yoke 实测 1.089 T ≤1.45，留有余量；轭厚削薄 1 mm 由 FEA 复核。
-    yoke_min: float = 15.0
+    # 2026-11-29 A 方案: 15→12 mm，配合 Hs2 13.5→16.5 加长直身段。
+    # 真机 FEA 实测 B_yoke 1.1572 T ≤1.45（2026-11-30，M2 空载 401 点场探针），
+    # 解析 1.3615 T 为保守高估。P0 CLOSED，无需回退到 13.0。
+    # 证据 projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json。
+    yoke_min: float = 12.0
     J_design: float = 6.0        # A/mm²（自然冷却小机常用 5–7）
     fill_design: float = 0.55
     P_cu_budget: float = 140.0
@@ -177,13 +192,18 @@ def derive_slot(cfg: IPMConfig) -> dict:
                       expr="书本案例 Hs0=0.5",
                       value_mm=hs0, note="2026-11-24 用户要求随 Bs0 收窄；矩形绕组受益"))
 
-    # ④ 肩宽：比槽口宽 0.7 mm，供线圈扩散；同时校验 x1 处齿宽
-    bs1 = round(bs0 + 0.5, 2)
+    # ④ 肩宽：2026-11-29 A 方案 —— Bs1 = Bs0（消除台阶，标准半闭口梨形）。
+    #    原「Bs0+0.5 供线圈扩散」的意图已被 coil_layers 的直身段约束取代：
+    #    矩形绕组完全落在直身段内，斜肩形状不再参与绕组定位。
+    #    收益：x1 处齿宽 4.652→5.152 mm（余量 +1.852），冲剪公差更安全。
+    #    斜肩段仍保留（Bs0→Bs2 过渡），仅肩部台阶消失。
+    bs1 = bs0
     tau_x1 = 2.0 * math.pi * (r_bore + hs0) / cfg.slots
     tooth_x1 = tau_x1 - bs1
-    steps.append(dict(step="④ 肩宽 Bs1", formula="Bs0+0.5",
-                      expr="%.2f+0.5" % bs0, value_mm=bs1,
-                      note="x1 处齿宽 %.3f mm ⇒ B_t=%.3f T" % (
+    steps.append(dict(step="④ 肩宽 Bs1", formula="=Bs0（A方案，消台阶）",
+                      expr="%.2f" % bs0, value_mm=bs1,
+                      note="x1 处齿宽 %.3f mm ⇒ B_t=%.3f T；台阶取消由"
+                           " coil_layers 直身段约束兜底" % (
                           tooth_x1, cfg.Bg_assumed * tau_bore / (tooth_x1 * K_FE))))
 
     # ⑤ 槽身宽：双层圆线排布（2 根并排 + 绝缘 0.3）
@@ -453,27 +473,42 @@ def coil_layers(cfg: IPMConfig, shrink: float = 0.86, gap: float = 0.4,
         return inside
 
     # 离槽壁 >= min_wall（真实槽绝缘 0.20~0.30 mm，取 0.20）。
-    # 关键：单一大矩形不能从槽口 x=47.55 起（那里是斜肩，槽壁收窄，边距会掉到
-    # 0.006 mm）。须把矩形起点放到直身段 x>=48.4，终点 x<=58.2（半圆底内）。
-    # 全局扫描（x_lo∈[48.4,51.5], x_hi∈[55,58.2], y_outer∈[1.0,1.55]）的最优：
-    #   x[48.40,58.20] y_outer=1.20 → 面积 9.800 mm²、边距 0.202 mm。
-    # scale=1.0（OD150/IPM 基线）时下面各域逐位复现历史硬编码；
-    # scale<1（OD120=0.8）时扫描域与槽型/线径同比缩放，避免域错位放不下绕组。
+    # 2026-11-29 A 方案：扫描域**跟随槽型**，不再硬编码 51.5/58.2/1.55。
+    # 硬编码的来历：OD150 基线 Hs2=13.5 时直身段 x[53.0, 58.25]，
+    # 当时把 51.5/58.2 当作"斜肩区/半圆底"的手工边界。
+    # Hs2=16.5 后直身段变为 x[53.0, 61.25]，硬编码会把矩形锁死在旧区间，
+    # 新增的 3 mm 直身空间完全用不上（实测：改槽型后矩形逐位不变）。
+    #
+    # 新扫描域（由槽型推导，与 scale 兼容）：
+    #   x_lo ∈ [x2 + 0.2, x2 + 3.0]   直身段起点起扫，绝不进斜肩
+    #   x_hi ∈ [x3 - 3.0, x3 - 0.2]   到半圆底圆心前收，保底不触弧
+    #   y_outer ∈ [gap/2+0.5, Bs2/2 - y_pad]
+    # scale<1（OD120）时各域同比缩放（x 基准是径向坐标，直接乘 scale 近似）。
     min_wall = 0.20 * scale
     x_pad_s, y_pad_s = x_pad * scale, y_pad * scale
     gap_s = gap * scale
     step = 0.05 * scale
-    x_lo = min(p[0] for p in coil) + x_pad_s
-    x_hi = max(p[0] for p in coil) - x_pad_s
-    y_outer = cfg.slot_Bs2 / 2.0 - y_pad_s
+
+    sc_dom = slot_only(cfg)
+    r_dom = slot_profile.pear_radii(sc_dom)
+    x2_dom, x3_dom = r_dom["x2"] * scale, r_dom["x3"] * scale
+
+    x_lo = x2_dom + x_pad_s
+    x_hi = x3_dom - x_pad_s
+    y_outer = cfg.slot_Bs2 / 2.0 * scale - y_pad_s
     best = None
     # 以 step mm 步长扫描，取满足边距的最大面积（确定性、可复现）
-    x_lo_i = int(math.ceil(x_lo / step) * step / step)
-    while x_lo_i * step <= min(x_lo + 3.0 * scale, 51.5 * scale):
+    # 矩形必须完全在直身段 [x2, x3] 内：x_lo 不越过 x2+0.2，
+    # x_hi 不越过 x3-0.2 —— 这是 2026-11-29 A 方案的核心约束，
+    # 从根上消除「矩形一角伸进斜肩区碰壁」的干涉来源。
+    lo_floor = x2_dom + 0.2 * scale
+    hi_cap = x3_dom - 0.2 * scale
+    x_lo_i = int(math.ceil(lo_floor / step) * step / step)
+    while x_lo_i * step <= min(x_lo + 3.0 * scale, hi_cap - 2.0 * scale):
         xl = x_lo_i * step
-        xh = min(x_hi, 58.2 * scale)
-        while xh >= max(xl + 2.0 * scale, 55.0 * scale):
-            yo = 1.55 * scale
+        xh = min(x_hi, hi_cap)
+        while xh >= max(xl + 2.0 * scale, lo_floor + 2.0 * scale):
+            yo = y_outer
             while yo >= gap_s / 2.0 + 0.5 * scale:
                 rect = [(xl, gap_s / 2.0), (xh, gap_s / 2.0), (xh, yo), (xl, yo)]
                 if all(in_poly(x, y, outline) for x, y in rect):

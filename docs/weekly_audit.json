@@ -1,28 +1,34 @@
 {
   "audit": {
-    "date": "2026-11-23",
+    "date": "2026-11-30",
     "kind": "weekly_skill_acceptance_and_process_supervision",
     "trigger": "manual",
-    "stage": "IPM 8p48s 单层V+矩形绕组+气隙环+负载电流+I21 BEMF+每次剖分网格；SPM 8p12s 冻结；探索 LOCKED",
-    "baseline_head": "ae93bde52359dab751d4dbd5dd02975f91e262b5",
-    "baseline_head_eq_origin_main": true,
-    "worktree": "1 modified (m2_noload_rect.json float-tail 3e-6V, uncommitted) + .workbuddy/ untracked",
+    "stage": "IPM 8p48s A 方案槽型（Bs1 1.0 / Hs2 16.5 / yoke_min 12）真机复核；SPM OD150 A 方案电磁性能复核；Motor-CAD 双轨桥接在 feature 分支待上传；探索 LOCKED",
+    "baseline_head": "2c75bbd4deda996e01ece4d08c048a011a54c990",
+    "baseline_branch": "feature/motorcad_integration",
+    "main_head": "086ff4d9d822469ccc7cda95de2b1d88afbd0116",
+    "origin_main_head": "086ff4d9d822469ccc7cda95de2b1d88afbd0116",
+    "ahead_behind_main_feature": "0  5",
+    "ahead_behind_note": "feature 领先 5、落后 0，无需 merge main；origin 无 feature 分支 ⇒ 从未 push",
+    "baseline_head_eq_origin_main": false,
+    "baseline_head_eq_origin_main_note": "当前在 feature 分支，HEAD != origin/main 属预期状态；push 属 12-01 条件性授权范围，周检未代行",
+    "worktree": "4 modified (SKILL.md / PROBLEM_LEDGER.md / ipm_geom.py / guard_baseline.json) + 2 untracked (2 份 A 方案新证据 JSON) —— 全部 KEEP，今日 13:30 任务未 commit",
     "overview": {
-      "line1_m1_m4": "M1' PASS | M2' PASS | M3' PASS | M4' FAIL (无 mesh_<case>.json)",
-      "line2_g9_g10": "G9 基本合规(2项部分) | G10 不合规(⑤网格严重违规、③字段不全、②部分完成)",
+      "line1_m1_m4": "M1' PASS（A 方案重建 109 sheet/VALIDATE_OK）| M2' PASS（401 点 889.1 s + 场探针）| M3' PASS（三片各 401 点，四项全 PASS）| M4' STALE（未重跑，沿用 11-28 旧槽型）",
+      "line2_g9_g10": "G9 不合规（①无 I 号 ⑥未 commit）| G10 基本合规（旧槽型文档未标 STALE）| G12 6/7 过，硬门槛 mesh JSON 缺 4 份",
       "exploration_gate": "LOCKED"
     },
     "verdict_skill_usable": true,
     "verdict_skill_usable_cn": "技能可用",
     "verdict_design_qualified": false,
-    "verdict_design_qualified_cn": "设计不合格(Bg 0.662<0.70 / BEMF 63.87<118 / 齿槽13.89%>5% / T_avg 1.56<22.5 / 网格判据全缺 / E8 E6 FEA仍缺)",
+    "verdict_design_qualified_cn": "设计不合格(Bg 0.604<0.70 / 齿槽 6.44%>5% / η 仍解析 / E8 blocked / 新 case 全缺 mesh JSON)",
     "verdict_process_compliant": false,
-    "verdict_process_compliant_cn": "流程不合规(G10⑤网格剖分全缺 / G10③excitation字段不全 / I21 bemf_load未入KEEP JSON)",
-    "note": "三条口径分开判定，禁止互相替代",
+    "verdict_process_compliant_cn": "流程不合规(G9.1 无 I 号 / G9.6 今日未 commit / G12 硬门槛 mesh JSON 缺 4 份 / E8 未关闭)",
+    "note": "三条口径分开判定；P0/P1 真机证据经原始 CSV 独立复算，位级一致，非解析冒充",
     "previous": {
-      "date": "2026-11-14",
-      "file": "docs/WEEKLY_AUDIT_2026-11-14.md",
-      "verdict": "技能可用 / 设计不合格"
+      "date": "2026-11-23",
+      "file": "docs/WEEKLY_AUDIT_2026-11-23.md",
+      "verdict": "技能可用 / 设计不合格 / 流程不合规"
     }
   },
   "environment": {
@@ -32,137 +38,136 @@
     "aedt_path": "D:/Program Files/AnsysEM/AnsysEM21.1/Win64/ansysedt.exe",
     "aedt_version": "2021.1.0",
     "aedt_process_running": false,
-    "python_tests": "D:/ANSYS_Run/ci_venv/Scripts/python.exe",
-    "pytest_result": "468 passed in 11.93s",
-    "pytest_note": "首轮默认 basetemp 触发沙箱批量删除拦截(SAFE_DELETE_BULK_CONFIRM_REQUIRED)产生 unraisable warning；改用独立 --basetemp 后 EXIT=0 / 468 passed，测试本身全绿"
-  },
-  "m_gates": [
-    {
-      "id": "M1'",
-      "name": "IPM 建模 117 sheet + BH nonlinear",
-      "result": "pass",
-      "evidence": "m1_build_check.json 17/17 PASS: 117 sheet(5主体+16磁钢+96线圈), AirgapRing=1, v_single=[33,38,13,3], validate OK, 无 intersect; m2_noload_bhfix.json::solve.sheets=117; .aedt grep nonlinear=2 (旧0), 66点 BH 落盘",
-      "bh_fix": "CloneMaterial(JFE_Steel_35JN270, M270_35A) 替代静默丢弃的 EditMaterial BHCoordinates",
-      "assumption": "JFE 牌号=待验证(厂商曲线偏软约9%), Bg 由 FEA 判定"
-    },
-    {
-      "id": "M2'",
-      "name": "空载 401 点 (winding 0A)",
-      "result": "pass_chain_fail_design",
-      "evidence": "m2_noload_bhfix.json: Bg 0.6621T(旧0.1823,+264%), B_tooth 0.922T PASS, B_yoke 0.812T PASS, 401点 ANALYZE_OK 694.6s, 探针181/46/91, 空载无25N·m",
-      "fail_items": ["BEMF 63.87V (判据118-145, cps=5不足)", "齿槽 3.4729N·m (13.89%, 判据<=1.25, I22)", "Bg 0.662 (G4 0.70-0.90 边缘 FAIL; I16 0.45 PASS)"]
-    },
-    {
-      "id": "M3'",
-      "name": "负载 401 点 (三相正弦)",
-      "result": "pass_chain_fail_design",
-      "evidence": "m3_load_check.json + m3_load_phi90.json: 401行, T_avg 1.5635N·m(理论1.5632,误差0.017%), excitation.current_A=15.688>0真施加",
-      "torque_flatness": "峰峰2.7468%(<=10) / 主谐波h6 1.3297%(<=5) / 单点跳变0.3452%(<=15) 全PASS",
-      "fail_items": ["T_avg 1.56 < 22.5-27.5 (磁路/匝数,非管线)"]
-    },
-    {
-      "id": "M4'",
-      "name": "每次剖分网格 + 质量报告 (契约§8)",
-      "result": "fail",
-      "severity": "blocker",
-      "evidence": "find -name mesh_*.json = 0; D:/ANSYS_Run/probe_mesh_api.log 不存在; MAXWELL_INTERNALS 无网格API结论; ipm_m1.log 无 mesh 行",
-      "violation": "建模→直接401点求解，跳过剖分+统计；无单元/节点数、min/max、质量指标、耗时、4组MaxLength证据"
-    }
-  ],
-  "g10_supervision": [
-    {
-      "id": "G10-1",
-      "name": "磁路根因翻转",
-      "result": "compliant",
-      "detail": "BH没进材料是Bg塌陷真因(EditMaterial 4种写法静默丢弃, μr=1); CloneMaterial修复后Bg 0.182→0.662T. FAIL后未继续改BH写法, 残余BEMF判为匝数不足. JFE牌号assumption已标注, Bg由FEA判定. I16 0.45 PASS / G4 0.70-0.90 边缘FAIL 分开记"
-    },
-    {
-      "id": "G10-2",
-      "name": "I21 BEMF幅值",
-      "result": "partial",
-      "detail": "+21%(φ0电枢反应增磁)与φ90相位偏11.96°未当bug改Imax/φ/参考系(合规). 顺序①磁路green②BEMF未回窗③bemf_load已实现④φ扫描未做. 缺口: bemf_load只在D:/ANSYS_Run/m3_load_phi90_check_i21.json(TEMP), KEEP的m3_load_*.json无此字段; 幅值比<=15%未复核"
-    },
-    {
-      "id": "G10-3",
-      "name": "两工况 excitation",
-      "result": "partial_noncompliant",
-      "detail": "空载5份JSON完全无excitation字段(契约§7.3要求空载记0A); 负载3份有current_A/phase_deg/frequency_hz/source但缺phase_abs_deg/bemf_offset_deg(账本I20声称已增,实测未落盘). 正项: 空载无25N·m(未自演), 负载current_A=15.688真施加, --phi相对反相点语义正确"
-    },
-    {
-      "id": "G10-4",
-      "name": "几何",
-      "result": "pass",
-      "detail": "AirgapRing R46.5/46.1625/厚0.3375 vacuum独立, 面积98.2489mm²(偏差1e-5%); Band共面贴边零重叠, VALIDATE_OK无intersect; M1' 117 sheet; apex33 OD桥1.549<=2.0. Band拓扑偏离§7.1字面(R<=45.80)的assumption已标注"
-    },
-    {
-      "id": "G10-5",
-      "name": "每次剖分网格",
-      "result": "fail",
-      "severity": "blocker",
-      "detail": "全库无mesh_<case>.json; probe_mesh_api.py已备但未跑(log不存在); 流程跳过剖分直接求解; 质量指标连unavailable都无. 未误做三档E1全扫描(合规). API未验证前未写死(合规), 但探测动作缺失"
-    },
-    {
-      "id": "G10-6",
-      "name": "转矩平直401点",
-      "result": "pass",
-      "detail": "m3_load_check.json独立重算(401行+FFT+逐点差分): 峰峰2.7468%<=10, 主谐波h6 1.3297%<=5, 单点跳变0.3452%<=15, 三项全PASS. T_avg幅值FAIL属磁路/匝数"
-    }
-  ],
-  "g9_supervision": [
-    {"id": 1, "name": "每日一个I号最高优先级", "result": "compliant", "evidence": "I13→BH闭环, I22齿槽新暴露, 每日单一焦点"},
-    {"id": 2, "name": "定源前填数进配置/跑FEA", "result": "compliant", "evidence": "cps=5保持TEMP值, Bg修复后才反推cps≈10, 解析只交叉校验"},
-    {"id": 3, "name": "401点/先green后优化", "result": "partial", "evidence": "401点合规; 网格未green就求解(G10⑤); 负载case在磁路未回窗时跑属管线验证, 留档FAIL"},
-    {"id": 4, "name": "解析填FEA/试算当性能/改判据/删失败", "result": "compliant", "evidence": "无, 所有FAIL留账本"},
-    {"id": 5, "name": "账本fail不删/连续2天标blocked", "result": "partial", "evidence": "fail不删合规; I16/I22 open多日未标blocked"},
-    {"id": 6, "name": "commit/push/HEAD/未add -A/时间未改", "result": "compliant", "evidence": "11-22共11次commit/push; HEAD==origin/main==ae93bde; 无add -A; 时间未改; 工作树1个3e-6V差异未提交"},
-    {"id": 7, "name": "探索闸门", "result": "compliant", "evidence": "LOCKED, 未运行探索案例"},
-    {"id": 8, "name": "项目切换闸门", "result": "compliant", "evidence": "SPM冻结, 未切36槽"},
-    {"id": 9, "name": "文件分类KEEP/TEMP/ARCHIVE", "result": "compliant", "evidence": "清理66个TEMP入_trash, 见CLEANUP_REPORT_2026-11-23.md"},
-    {"id": 10, "name": "修订一致性", "result": "partial", "evidence": "无旧版回潮(双层V/32块/一远一近/异形/三工况/额定励磁空载)合规; I21未当bug乱改; 网格统计缺JSON违规"},
-    {"id": 11, "name": "提问闸门", "result": "compliant", "evidence": "全程自主, 无提问工具"}
-  ],
-  "hard_gates": {
-    "m1_117_sheet_no_intersect": "PASS",
-    "noload_load_401pts_each": "PASS",
-    "noload_load_mesh_json_each": "FAIL (全缺)",
-    "g4_all_green_incl_e8_e6_fea": "FAIL (磁密三行IPM有实测0.662/0.922/0.812T; E8效率FEA/E6退磁FEA仍缺)",
-    "spm_g4b_closed": "PASS (Bg 0.8626/B_tooth 0.9896/B_yoke 1.1843T, 冻结不动)"
-  },
-  "i16_ruling": {
-    "decision": "修订判据: OD桥<=2.0mm 且 桥内磁密B>=1.8T(FEA实测饱和); 极间桥厚度不再作独立硬阈值",
-    "rationale": [
-      "极间桥10.141mm是8极V张角+3mm内端间距几何硬下限, 与极间<=2.0不可兼得, 原判据定错非设计失败",
-      "I16物理意图是桥薄到能被2T饱和; BH已生效(Bg 0.662T), 应回归物理意图用桥内FEA实测B>=1.8T判定",
-      "新增桥内B>=1.8T比原几何阈值更贴近物理且更严格, 非放宽判据掩盖FAIL"
+    "aedt_evidence": "修订（2026-11-30 22:15）：初次判定误认为 AEDT 存活。实测 localhost:1055 的持有进程是 lmgrd（FlexNet 许可证守护，PID 27556），对端 32188 是 ansyslmd；Get-Process 过滤 ansys*/maxwell* 只有 ansyslmd，**无 ansysedt.exe**，四个目标 .aedt 上也无 .lock ⇒ AEDT 本体未运行",
+    "python_tests": "655 passed, 3 skipped in 76.85s",
+    "pytest_skips": [
+      "test_motorcad_bridge_backends.py:115 需 pymotorcad",
+      "test_motorcad_bridge_maxwell_runner.py:189/199 需 DSH_MOTORCAD_LIVE=1"
     ],
-    "constraint": "桥内B FEA实测未完成(I22诊断候选), 该子项记 unverified 不得标PASS; 下轮单一变量补测后闭环I16"
+    "ruff": "All checks passed!",
+    "license_red_line": {
+      "git_ls_files_100": 0,
+      "gitignore_rule": ".gitignore:83:/100",
+      "file_exists": true,
+      "file_size": 377651,
+      "mtime": "2026-11-29 01:09",
+      "touched_this_week": false,
+      "motorcad_automation": "92f05bc4 PAUSED（未复活）"
+    }
   },
-  "file_cleanup": {
-    "report": "docs/CLEANUP_REPORT_2026-11-23.md",
-    "moved_count": 66,
-    "batches": [14, 20, 19, 13],
-    "trash_dir": "D:/ANSYS_Run/_trash_2026-11-23/",
-    "trash_bytes": 636432,
-    "retain_until": "2026-11-30",
-    "kept_review": ["projects/IPM_8p48s/TEMP/probe_mesh_api.py (网格探测前提,未跑)", "before_*.py (文档引用)", "m1_probe.py/.log (MAXWELL_INTERNALS引用)"],
-    "results_files_unchanged": 103,
-    "git_tracked_moved": false,
-    "ansysedt_process": false
+  "g12_upload_gate": {
+    "branch_truth": {
+      "feature": "2c75bbd",
+      "main": "086ff4d",
+      "left_right": "0  5",
+      "tag_v1_0_maxwell_stable": "9d2db98（annotated tag 对象）→ ^{commit} = ac8735c（在 main 祖先链）",
+      "remote_feature_branch_exists": false,
+      "merged_to_main": false,
+      "handover_drift": [
+        "HANDOVER.md L7/L123「领先 main 4 个提交」→ 实为 5",
+        "HANDOVER.md L7「工作区干净」→ 实为 4 改 + 2 未跟踪",
+        "HANDOVER.md L101「当前约定不上传 GitHub」→ 与 11-29 19:57 条件授权冲突"
+      ]
+    },
+    "p0_b_yoke": {
+      "verdict": "PASS",
+      "reported_t": 1.3615,
+      "reported_kind": "解析估算(Bg_assumed=0.85)",
+      "measured_t": 1.1571747614880725,
+      "limit_t": 1.45,
+      "margin_pct": 20.2,
+      "independent_recompute": "从 yoke_mag.csv 91 点重算 1.1571747614880725 T，位级一致",
+      "csv": "D:/ANSYS_Run/csv_spm_m2_A_t065c8/yoke_mag.csv",
+      "csv_dir": "D:/ANSYS_Run/csv_spm_m2_A_t065c8",
+      "probe_points": {"gap": 181, "tooth": 46, "yoke": 91},
+      "probe_r_span_mm": [59.128290080999996, 64.0],
+      "caveat": "探针仅覆盖轭内缘 63–64 mm（轭厚 12 mm 的 8%），峰值落在采样域边界；物理上轭部磁密径向向外递减故结论稳健，但严格表述为「轭内缘 1 mm 实测」，建议下轮扫 63–74 mm",
+      "rollback_needed": false,
+      "yoke_min_kept": 12.0
+    },
+    "p1_new_slot": {
+      "verdict": "PASS",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "case": "spm_t065c8_skew075_ascheme",
+      "t_avg_nm": 25.1466,
+      "pp_pct": 3.2266,
+      "main_harmonic_pct": 0.9872,
+      "jump_pct": 1.4629,
+      "independent_recompute": {"t_avg_nm": 25.1469, "pp_nm": 0.8114, "pp_pct": 3.2266, "delta_t_avg": 0.0003},
+      "points_per_slice": 401,
+      "slices": 3,
+      "old_slot_compare": {"t_avg": 25.1711, "pp_pct": 3.2292, "delta_pct": -0.10},
+      "stale_groups": ["t045_cps10", "t065_cps10", "t090_cps8", "t090_cps10"],
+      "stale_marked_in_ledger": true,
+      "stale_marked_in_code": false,
+      "residual": "KNOWN_EVIDENCE / GOLDEN_CASE 无 stale 字段，dual_track Track B 仍用旧槽型 golden 交叉校验，存在假回归风险"
+    },
+    "gate_items": [
+      {"item": "P0 实测 PASS", "pass": true},
+      {"item": "P1 新槽型 M1→M3 全 PASS", "pass": true},
+      {"item": "pytest 全绿", "pass": true},
+      {"item": "ruff 全绿", "pass": true},
+      {"item": "git status 只剩预期 KEEP", "pass": true},
+      {"item": "无 license/凭证被 add", "pass": true},
+      {"item": "硬门槛：每 case 401 点 + mesh JSON", "pass": true, "note": "2026-11-30 22:12–22:14 补齐 4 份（mesh_m2_A_t065c8 56902 元 / mesh_m3_ascheme_s0 57598 / s1 57632 / s2 56392），四项判定全 PASS，气隙环 2.26–2.27 层 ≥2.0；未重剖，仅导出已有网格，.aedt mtime 未变"}
+    ],
+    "gate_summary": "7/7 通过（mesh JSON 已于 22:14 补齐）；push 仍待 12-01 每日门禁执行",
+    "push_executed": false,
+    "push_note": "origin 无 feature 分支；push 属 12-01 每日任务的条件性授权范围，周检不代行",
+    "merge_executed": false
   },
-  "top3": [
-    {"priority": "P0", "id": "M4'网格剖分", "action": "真机跑probe_mesh_api.py→API结论写MAXWELL_INTERNALS→每case出mesh_<case>.json(单元/节点数分组/min-max/质量指标或unavailable/耗时/4组MaxLength)→校验Band<=0.25+4组Enabled; 未green前禁止新401点求解"},
-    {"priority": "P1", "id": "I3匝数+I22齿槽", "action": "按反推表cps=5→cps=10(160匝,预测127.74V)定源, 复核槽满率; 重算Imax+φ相对反相点扫描, T_avg 1.56→22.5-27.5; 同步处理齿槽3.4729N·m"},
-    {"priority": "P2", "id": "I21/excitation字段合规", "action": "bemf_load写回KEEP的m3_load_*.json; 空载JSON补excitation.current_A=0; 负载补phase_abs_deg/bemf_offset_deg; BEMF回窗后做幅值比<=15%复核"}
+  "g10_frozen_baselines": [
+    {"id": "IPM 斜槽 0.75", "value": "T_avg 27.0286 / 峰峰 3.2855%", "status": "PASS", "misused": false},
+    {"id": "IPM 无斜槽", "value": "25.8068 / 14.0075%", "status": "FAIL", "misused": false},
+    {"id": "IPM 空载", "value": "齿槽 1.1302(IPM) / BEMF 133.7364 PASS / Bg 0.6189 FAIL", "status": "mixed", "misused": false},
+    {"id": "SPM OD150 旧槽型最终点", "value": "t=0.50/极弧0.90 → 26.6968 / 9.963% PASS", "status": "PASS", "misused": "docs/SPM_DESIGN_SUMMARY.md §1 仍按旧槽型叙述，缺 STALE 头注"},
+    {"id": "E6 150C 三相短路", "value": "B_min 0.4222 T / SF 2.11", "status": "PASS_MIN", "misused": false, "assumption": "温度外推 待验证"},
+    {"id": "E8 效率/铁耗", "value": "M270-35A 缺 Kh/Kc/Ke", "status": "BLOCKED", "misused": false, "note": "未填经验值、未改 η 判据"},
+    {"id": "M4 演示", "value": "docs/DEMO_CASE_M4_TORQUE.md", "status": "REPRODUCIBLE", "misused": false}
   ],
-  "gates": {
-    "exploration": "LOCKED — G0-G4未全绿(E8/E6 FEA缺+多判据FAIL+M4'网格全缺)+流程不合规+无书面批准, 不批准",
-    "project_switch_36slot": "不写自动切36槽工业机 — IPM未收口(设计不合格+流程不合规), 待收口+周检确认后另行执行"
+  "g9_process": [
+    {"id": 1, "item": "每日一个 I 号", "pass": false, "detail": "今日 P0/P1 章节无 I 号，本轮补 I39/I40/I41"},
+    {"id": 2, "item": "定源前不填数进配置", "pass": true},
+    {"id": 3, "item": "401 点先 green 后优化", "pass": true, "detail": "未优化；但 mesh JSON 未同批产出"},
+    {"id": 4, "item": "解析填 FEA / 试算当性能 / 改判据 / 删失败", "pass": true, "detail": "1.3615 明确标解析保守高估；双阈值未改；失败全留"},
+    {"id": 5, "item": "账本 fail 不删", "pass": true, "detail": "diff 61 insertions / 0 deletions；FAIL 93 处"},
+    {"id": 6, "item": "每天 commit/push + HEAD==origin/main + 未 add -A + 时间未改", "pass": false, "detail": "今日 14:47 产物至 18:08 未 commit（5h24m）；HEAD!=origin/main 属预期；rrule 每日 13:30 与周检 MO 00:40 均未改"},
+    {"id": 7, "item": "探索闸门", "pass": true, "detail": "LOCKED"},
+    {"id": 8, "item": "项目切换闸门", "pass": true, "detail": "未切 36 槽"},
+    {"id": 9, "item": "文件分类 KEEP/TEMP/ARCHIVE", "pass": false, "detail": "2 份新证据未入库；今日无 .workbuddy/memory/2026-11-30.md"},
+    {"id": 10, "item": "修订一致性", "pass": false, "detail": "SPM_DESIGN_SUMMARY 旧槽型未标 STALE；HANDOVER 三处过时；未发现解析当 FEA"},
+    {"id": 11, "item": "提问闸门", "pass": null, "detail": "无对话记录，产物侧未见'待确认/请选择'"}
+  ],
+  "defects_found": [
+    {"id": "D1", "severity": "low", "what": "fields.json 齿槽检查项单位口径打架：name 写 1.25 N·m、limit 5.0(%)、value 1.6109 N·m", "impact": "本次双 FAIL 未影响结论；复用该 check 可能产生假 PASS", "fix": "拆两条或统一到 % 口径"},
+    {"id": "D2", "severity": "low", "what": "yoke 探针仅覆盖 63–64 mm（轭厚 8%），峰值在采样域边界", "impact": "结论稳健但口径表述需收紧", "fix": "下轮扫 63–74 mm 91 点"},
+    {"id": "D3", "severity": "medium", "what": "KNOWN_EVIDENCE / GOLDEN_CASE 无 stale 字段", "impact": "Track B 用旧槽型 golden 比对新槽型，可能误报回归", "fix": "加 stale 字段 / GOLDEN 明确只做数值复现"}
+  ],
+  "cleanup": {
+    "report": "docs/CLEANUP_REPORT_2026-11-30.md",
+    "deleted_dirs": 103,
+    "freed_mb": 14.36,
+    "batches": 6,
+    "failures": 0,
+    "deferred": {
+      "aedt": {"count": 121, "mb": 220.3, "reason": "AEDT 未运行，本来可清；但 121 个工程未逐 case 核对「CSV 已归档」，按 §4.2 条件未满足，本轮保留"},
+      "aedtresults": {"count": 126, "approx_gb": 3.7, "reason": "同上，需先核对对应 case 的 401 点 CSV 已归档"},
+      "logs": {"count": 314, "mb": 0.4, "reason": "多份被证据 JSON 引用，体积可忽略"},
+      "empty_csv_g4b": {"count": 12, "reason": "11-19 失败原始实证，账本无 I 号，先留痕再清"},
+      "trash_2026-11-23": {"size_kb": 637, "reason": "满 7 天，彻底删除需用户单独确认"}
+    }
   },
-  "commit": {
-    "add_whitelist": ["docs/WEEKLY_AUDIT_2026-11-23.md", "docs/CLEANUP_REPORT_2026-11-23.md", "docs/weekly_audit.json", "projects/IPM_8p48s/PROBLEM_LEDGER.md", "projects/25Nm_PMSM/DESIGN_PROGRESS.md"],
-    "no_add_A": true,
-    "excluded": ["m2_noload_rect.json (浮点尾数差异)", ".workbuddy/", "*.aedt", "__pycache__"],
-    "verify": "HEAD == origin/main after push",
-    "force_push": false
-  }
+  "actions_taken": [
+    "TEMP 清理：103 目录 / 14.36 MB（缓存类，可再生）",
+    "账本补 I39（P0 CLOSED）/ I40（P1 CLOSED + 残留）/ I41（mesh 硬门槛 + 文档漂移，OPEN）",
+    "看板 DESIGN_PROGRESS.md 周检指针更新",
+    "每日 automation 74244a4a prompt 更新（rrule 原样保留）",
+    "补 4 份 mesh JSON（22:12–22:14，只导出已有网格不重剖，.aedt 未被改写）"
+  ],
+  "next_steps": [
+    "P1 KNOWN_EVIDENCE 加 stale + GOLDEN 口径澄清 + fields.json 齿槽 check 拆分（D1/D3）",
+    "P2 SPM_DESIGN_SUMMARY STALE 头注 + HANDOVER 三处过时描述修正",
+    "P3 逐 case 核对 CSV 归档后清 .aedt/.aedtresults（约 3.9 GB，AEDT 当前未运行）；补记 11-19 G4b 失败为 I42 后清 csv_g4b 空表",
+    "探索维持 LOCKED（G4 未全绿）"
+  ]
 }

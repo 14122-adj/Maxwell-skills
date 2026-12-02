@@ -70,8 +70,11 @@ def test_i1_config_matches_derivation(cfg, i1):
 
 def test_i1_slot_area_and_yoke(i1):
     # 2026-11-24 Bs0 2.2→1.0（案例定制），槽面积 39.2→34.336
-    assert i1["areas"]["slot_analytic"] == pytest.approx(38.886, abs=0.3)
-    assert i1["radii"]["h_yoke"] == pytest.approx(15.0, abs=1e-9)
+    # 2026-11-29 A 方案 Bs1 1.5→1.0（消台阶）+ Hs2 13.5→16.5/yoke 15→12：
+    #   槽面积 38.886→47.886（直身段 +3 mm），轭厚 15→12，
+    #   B_yoke 解析 1.0892→1.3615 T 仍 ≤1.45（余量 6.1%，须真机 FEA 复核）
+    assert i1["areas"]["slot_analytic"] == pytest.approx(47.886, abs=0.3)
+    assert i1["radii"]["h_yoke"] == pytest.approx(12.0, abs=1e-9)
     assert i1["flux"]["B_tooth_min"] <= 1.65
     assert i1["flux"]["B_yoke"] <= 1.45
 
@@ -223,11 +226,21 @@ def test_i3_cps_sourced_at_10(cfg):
 
 
 def test_i3_slot_fill_passes_at_1p35(cfg):
-    """2026-11-24: Bs0=1.0+yoke15 后 cps=10/Ø1.35 fill=0.7606≤0.78；Ø1.5 越界必须 FAIL。"""
+    """槽满率边界测试。
+
+    历史：2026-11-24 Bs0=1.0+yoke15 时 cps=10/Ø1.35 fill=0.7606≤0.78，
+         Ø1.5 越界（0.9016）。
+    2026-11-29 A 方案 Hs2 13.5→16.5 后槽面积 38.686→47.686（+23%），
+    全域 fill 下移：cps=10/Ø1.35→0.6003、Ø1.5→0.7412、Ø1.6→0.8433。
+    新边界：Ø1.6 FAIL。
+    """
     good = ipm_geom.slot_fill_factor(cfg)
     assert good["cps"] == 10 and good["wires_per_slot"] == 20
     assert good["status"] == "PASS" and good["fill"] <= 0.78
-    bad = ipm_geom.slot_fill_factor(cfg, wire_mm=1.5)
+    assert good["fill"] == pytest.approx(0.6003, abs=1e-3)
+    mid = ipm_geom.slot_fill_factor(cfg, wire_mm=1.5)
+    assert mid["status"] == "PASS" and mid["fill"] <= 0.78   # A 方案后 Ø1.5 也放得下
+    bad = ipm_geom.slot_fill_factor(cfg, wire_mm=1.6)
     assert bad["status"] == "FAIL" and bad["fill"] > 0.78
 
 

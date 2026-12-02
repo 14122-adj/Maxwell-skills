@@ -1,0 +1,72 @@
+{
+  "case": "spm_t045_cps10_skew075_ascheme",
+  "topology": "SPM_8p48s_surface_pm_parallel_mag",
+  "skew_slot": 0.75,
+  "rotor_init_deg_mech": [
+    -2.8125,
+    0.0,
+    2.8125
+  ],
+  "gamma_elec_deg": 22.5,
+  "core_od": 90.75,
+  "pole_arc": 0.9,
+  "pm_t": 0.45000000000000284,
+  "cps": 10,
+  "turns_per_phase": 160,
+  "imax": 13.856,
+  "phi_rel_deg": 0.0,
+  "slices": [
+    {
+      "idx": 0,
+      "angle_deg": -2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s0",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_spm_t045_cps10_skew075_ascheme_s0.aedt"
+    },
+    {
+      "idx": 1,
+      "angle_deg": 0.0,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s1",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_spm_t045_cps10_skew075_ascheme_s1.aedt"
+    },
+    {
+      "idx": 2,
+      "angle_deg": 2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s2",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_spm_t045_cps10_skew075_ascheme_s2.aedt"
+    }
+  ],
+  "method": "3-slice FEA, phase-compensated pointwise average",
+  "torque": {
+    "t_avg_nm": 24.9632,
+    "pp_nm": 0.8971,
+    "pp_pct": 3.5938,
+    "main_harmonic_order": 24,
+    "main_harmonic_nm": 0.2599,
+    "main_harmonic_pct": 1.041,
+    "jump_max_nm": 0.4043,
+    "jump_max_pct": 1.6194,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 24.9632,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.5938,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 1.041,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.6194,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  }
+}

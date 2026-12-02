@@ -52,10 +52,20 @@ F_ELEC = ipm_m3_load.F_ELEC
 POLE_PAIRS = 4
 
 
-def gen_slice(cfg_base, angle_deg: float, idx: int, currents: dict, case: str) -> dict:
-    """生成单片建模+求解脚本（不跑）。转子几何与充磁矢量同步转 angle_deg。"""
+def gen_slice(cfg_base, angle_deg: float, idx: int, currents: dict, case: str,
+              aedt_stem: str | None = None) -> dict:
+    """生成单片建模+求解脚本（不跑）。转子几何与充磁矢量同步转 angle_deg。
+
+    2026-12-02 短名规则（每日自动化指令）：aedt_stem 非 None 时，.aedt 工程
+    名改为 ``M3_<stem>_s<i>.aedt``（≤20 字符），但 --case、CSV 目录、日志、
+    build/solve 脚本名、JSON 证据名与 case_id 全部保持长名不变，避免证据链
+    断裂。默认 None 时逐位复现旧长名行为（历史证据不受影响）。
+    """
     cfg = replace(cfg_base, rotor_init_deg=angle_deg)
-    aedt_out = "%s/SPM_8p48s_M3_%s_s%d.aedt" % (RUN_DIR, case, idx)
+    if aedt_stem:
+        aedt_out = "%s/M3_%s_s%d.aedt" % (RUN_DIR, aedt_stem, idx)
+    else:
+        aedt_out = "%s/SPM_8p48s_M3_%s_s%d.aedt" % (RUN_DIR, case, idx)
     build_py = "%s/spm_m3_build_%s_s%d.py" % (RUN_DIR, case, idx)
     solve_py = "%s/spm_m3_solve_%s_s%d.py" % (RUN_DIR, case, idx)
     build_log = "%s/spm_m3_build_%s_s%d.log" % (RUN_DIR, case, idx)
@@ -87,6 +97,9 @@ def main(argv=None) -> int:
     ap.add_argument("--phi-rel", type=float, default=0.0)
     ap.add_argument("--skew", type=float, default=0.75)
     ap.add_argument("--case", default="spm_t045_skew075")
+    ap.add_argument("--aedt-stem", default=None,
+                    help=".aedt 工程短代号（如 t65c10）；只改工程文件名，"
+                         "不动 case/CSV/JSON/判据。默认 None 用旧长名。")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--post", action="store_true")
     args = ap.parse_args(argv)
@@ -101,7 +114,8 @@ def main(argv=None) -> int:
     for i, ang in enumerate(angles):
         phi_abs = base_abs + ang * POLE_PAIRS
         currents = ipm_m3_load.compute_currents(args.imax, phi_abs, -1)
-        slices.append(gen_slice(cfg, ang, i, currents, args.case))
+        slices.append(gen_slice(cfg, ang, i, currents, args.case,
+                                aedt_stem=args.aedt_stem))
 
     print("SPM 斜槽 %s：t_pm=%.3f 极弧=%.2f Imax=%.3f 机械角=%s" %
           (args.skew, snap["pm_t"], args.pole_arc, args.imax, angles))

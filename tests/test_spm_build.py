@@ -229,13 +229,65 @@ def test_od120_scaled_geometry_selfconsistent():
     assert (0.52 / 0.54) == pytest.approx(0.65 / 0.675, rel=1e-12)
 
 
+def test_aedt_stem_short_name_isolated_from_evidence_chain(monkeypatch, tmp_path):
+    """2026-12-02 短名规则：短名只改 .aedt 工程文件名，证据链全不动。
+
+    默认 None 必须逐位复现旧长名；传 stem 时 .aedt 名 ≤20 字符，但
+    case / CSV 目录 / build+solve 脚本名 / JSON 证据名全部保持长名。
+    """
+    import spm_skew_slices as sk
+
+    monkeypatch.setattr(sk, "RUN_DIR", str(tmp_path).replace("\\", "/"))
+    cfg = sk.spm_build.SPMConfig()
+    currents = {"A": "1*sin(1*Time)", "B": "1*sin(1*Time-2.094)",
+                "C": "1*sin(1*Time+2.094)"}
+    case = "spm_t065_cps10_skew075_ascheme"
+
+    long = sk.gen_slice(cfg, -2.8125, 0, currents, case)
+    short = sk.gen_slice(cfg, -2.8125, 0, currents, case, aedt_stem="t65c10")
+
+    # 默认：旧长名逐位不变
+    assert os.path.basename(long["aedt"]) == "SPM_8p48s_M3_%s_s0.aedt" % case
+    # 短名：M3_<stem>_s<i>.aedt，去扩展名 ≤20 字符
+    assert os.path.basename(short["aedt"]) == "M3_t65c10_s0.aedt"
+    assert len(os.path.splitext(os.path.basename(short["aedt"]))[0]) <= 20
+    # 证据链隔离：脚本名 / CSV 目录 / 返回路径全部一致
+    for key in ("build_py", "solve_py", "csvdir"):
+        assert long[key] == short[key], key
+    assert short["csvdir"].endswith("csv_spm_m3_%s_s0" % case)
+    # 生成脚本内：建模脚本 AEDT_OUT 与求解脚本 AEDT_IN 都写短名
+    with open(short["build_py"], encoding="utf-8") as fh:
+        build_text = fh.read()
+    with open(short["solve_py"], encoding="utf-8") as fh:
+        solve_text = fh.read()
+    assert "M3_t65c10_s0.aedt" in build_text
+    assert "M3_t65c10_s0.aedt" in solve_text
+    # 求解脚本 CSVDIR 仍是长名（证据链不断）
+    assert ("csv_spm_m3_%s_s0" % case) in solve_text
+
+
+def test_skew_script_exposes_aedt_stem_cli():
+    """CLI 必须暴露 --aedt-stem，否则每日自动化无法指定短名。"""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(_PROJ, "spm_skew_slices.py"),
+                        "--help"], capture_output=True, text=True)
+    assert r.returncode == 0
+    assert "--aedt-stem" in r.stdout
+
+
 def test_od150_build_script_unchanged_by_od120_scaling():
-    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
+
+    哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
+    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
+    （槽型由 test_ipm_8p48s 钉）。
+    """
     import hashlib
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "596932762444214e"
+    assert h == "848200aef39daabd"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)
@@ -265,12 +317,18 @@ def test_od120_scaled_geometry_selfconsistent():
 
 
 def test_od150_build_script_unchanged_by_od120_scaling():
-    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。"""
+    """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
+
+    哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
+    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
+    （槽型由 test_ipm_8p48s 钉）。
+    """
     import hashlib
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "596932762444214e"
+    assert h == "848200aef39daabd"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)

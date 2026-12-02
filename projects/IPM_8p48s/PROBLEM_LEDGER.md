@@ -1282,3 +1282,291 @@ OD120 缩放版需从 t=0.45×0.8=0.36 起步走同一精调，不照抄旧 1.90
   `status=MISSING`、Kh/Kc/Ke 全 False，来源 `projects/25Nm_PMSM/maxwell_model/materials.py`。
 - 按任务约束：不填经验值、不跑 CoreLoss、不改 η 判据，只做一次来源复查后回第一优先。
   网络非标牌号数据、其他牌号替代一律未用。E8 维持 blocked，等厂商 Kh/Kc/Ke 标定曲线。
+
+### P0（A 方案 B_yoke 磁路复核，2026-11-30，CLOSED）— 真机实测 1.1572 T ≤ 1.45 ✅
+
+- **背景**：A 方案 commit `7d08355` 改冻结几何 yoke_min 15→12（Hs2 13.5→16.5）。
+  解析 B_yoke 1.3615 T（Bg_assumed=0.85）距上限 1.45 仅余 6.1%，标 assumption=待验证。
+- **关键判定**：现有 `SPM_8p48s_M2_t065c8.aedt`（11-27）是旧几何 yoke_min=15，
+  探针 r=61 mm；**不能补导旧工程当新几何结论**。按 A 方案新几何重建 M1
+  （core_od=90.35/极弧 0.90/cps=8，极弧 0.90 比 0.85 磁场更强更保守）→ VALIDATE_OK、
+  109 sheet、StatorOuter 8589.5999、CPS=8；再跑 M2 空载 401 点 + 场探针。
+- **真机证据（rc=0）**：M1 BUILD 31.7s；M2 `ANALYZE_OK 889.1s`、TOTAL 903.2s，
+  gap 181/tooth 46/yoke 91 点全部导出；yoke 探针 r=64 mm（=新槽底 63+1）。
+  独立重算 **B_yoke 1.1571748 T ≤1.45（余量 20.2%）→ P0 PASS**，无需回退 yoke_min。
+  B_tooth 0.9344 ≤1.65 PASS、BEMF 135.0228 V∈118–145 PASS、线 THD 3.3267%≤10 PASS。
+- **解析偏差**：1.3615（解析）vs 1.1572（实测），解析高估 +17.7%——Bg_assumed=0.85
+  高于实测气隙 Bg 0.6040（新几何空载末时刻快照），保守方向，可接受。
+- **已知遗留（非本轮引入，判据未改、失败未删）**：Bg 0.60397 <0.70（G4 老问题，
+  旧证据 0.6041 同族）、齿槽 1.6109 >1.25（I35 老问题，旧证据 1.6254 同族，
+  本轮略降 −0.9%）。两者均为末时刻快照口径，不阻塞 P0。
+- **清理**：`ipm_geom.py`（Bs1 注释 + yoke_min 注释）与 `SKILL.md`（A 方案表 + 待验证段）
+  的 B_yoke `assumption=待验证` 已改为真机值；线径/BOM 的 assumption 标注未动。
+- **证据**：`projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json`（KEEP）；
+  `D:/ANSYS_Run/csv_spm_m2_A_t065c8/*.csv` + 两份 .aedt + 日志为 TEMP。
+
+### P1 旧槽型证据时效标注（2026-11-30）
+
+A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yoke_min 15→12，
+槽面积 38.886→47.886（+23%），齿/槽比例变化。`KNOWN_EVIDENCE`（maxwell_validator.py）
+登记的 5 组证据均为 **A 方案前旧槽型**求解，不能代表新几何电磁性能：
+
+| case_id | 证据 JSON | 旧槽型 T_avg/峰峰 | 时效 |
+|---|---|---|---|
+| t045_cps10 | spm_m3_skew_spm_t045_skew075.json | 25.0004/3.6022% | STALE（旧槽型） |
+| t065_cps8 | spm_m3_skew_spm_t065c8_skew075.json | 25.1711/3.2292% | STALE（旧槽型） |
+| t065_cps10 | spm_m3_skew_spm_t065cps10_skew075.json | 25.1702/3.2292% | STALE（旧槽型） |
+| t090_cps8 | spm_m3_skew_spm_t090cps8_skew075.json | 25.4800/3.1175% | STALE（旧槽型） |
+| t090_cps10 | spm_m3_skew_spm_t090cps10_skew075.json | 25.4789/3.1175% | STALE（旧槽型） |
+
+处置：旧 JSON 文件全部保留（KEEP，不删），判据 T_avg 22.5–27.5 / 峰峰≤10% /
+主谐波≤5% / 跳变≤15% 不改；本轮按 t065_cps8 组在新几何重跑斜槽 0.75 三片 M1→M3
+（case=spm_t065c8_skew075_ascheme），新证据写入 projects/results/ipm8p48s/。
+其余 4 组暂不重跑（时间预算），仍为 STALE，不冒充新几何性能。
+
+### P1（A 方案槽型电磁性能复核，2026-11-30，CLOSED）— t065_cps8 四项全 PASS ✅
+
+- **目的**：槽面积 38.886→47.886（+23%）改变齿/槽比例，旧槽型 5 组证据不能代表新几何，
+  按矩阵 t065_cps8 组重跑 M1→M3 全链路（斜槽 0.75，与旧证据同口径可比）。
+- **参数（与旧基线一致，未改电流/判据）**：core_od 90.35 / 极弧 0.90 / cps 8 /
+  Imax 13.978 A / φ_rel 0° / 机械角 −2.8125/0/+2.8125°（0.75 槽距）。
+- **真机证据（全 rc=0）**：三片 BUILD VALIDATE_OK；SOLVE `ANALYZE_OK`
+  960.9 / 966.0 / 952.6 s，"Normal completion"；各片 tq 402 行（401 点）；
+  `--post` 独立重算逐点平均。
+- **结果**：T_avg **25.1466 N·m**（22.5–27.5）、峰峰 **3.2266%**（≤10）、
+  主谐波 h=24 **0.9872%**（≤5）、跳变 **1.4629%**（≤15）——四项全 PASS。
+- **与旧槽型对比**：旧 25.1711 / 3.2292% / 0.9894% / 1.4692%，本轮
+  −0.0245 N·m（−0.10%）/ −0.0026 pt / −0.0022 pt / −0.0063 pt，
+  逐位接近 ⇒ A 方案槽型变更对电磁性能无实质影响（几何只动定子槽形状，
+  转子/绕组/电流不变）。判据未改、旧 FAIL 未删。
+- **证据**：`projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json`（KEEP）；
+  `D:/ANSYS_Run/{SPM_8p48s_M3_*_ascheme_s*.aedt,csv_spm_m3_*_ascheme_s*,日志}` 为 TEMP。
+- **其余 4 组**（t045_cps10 / t065_cps10 / t090_cps8 / t090_cps10）仍为旧槽型 STALE，
+  本轮时间预算未重跑，不冒充新几何性能；见上方 P1 stale 标注段。
+
+---
+
+## I39（**CLOSED**，2026-11-30 周检复核）— A 方案 B_yoke 磁路门禁 ✅ 真机 1.1572 T
+
+> 编号归位：上方「P0（A 方案 B_yoke 磁路复核）」正文即本条，周检复核后补编号。
+
+- **实测**：M2 空载 401 点 + 场探针，`B_yoke = 1.1571747614880725 T ≤ 1.45`（余量 20.2 %）；
+  B_tooth 0.9344 / Bg 0.6040 / 相 BEMF 135.0228 V / 线 THD 3.3267 %。
+- **周检独立复算**（不调生成脚本，直接读 `D:/ANSYS_Run/csv_spm_m2_A_t065c8/yoke_mag.csv` 91 点）：
+  1.1571747614880725 T，**位级一致**；tooth 46 点 0.93437、gap 181 点 0.60397 同样一致；tq_noload 402 行 = 401 点。
+- **解析偏差定性**：1.3615（解析，Bg_assumed=0.85）比实测高 17.7 %，方向为保守高估，可接受。
+- **口径边界（记录在案，不掩盖）**：探针覆盖轭内缘 59.13–64.0 mm，而 A 方案轭厚 12 mm（63→75 mm），
+  即只扫了轭厚 8 %，峰值落在采样域边界 r=64。物理上轭部磁密沿径向向外递减、峰值在内缘成立，
+  且余量 20.2 % 宽，故结论稳健；**严格表述为「轭内缘 1 mm 实测 1.1572 T」**。
+  下轮把 yoke 探针拉到 63–74 mm（91 点）以消除该口径争议。
+- **回退**：不需要，`yoke_min` 保持 12.0；原计划 I39 的「超限即回退 13.0 并复测」条款未触发。
+
+## I40（**CLOSED**，2026-11-30 周检复核）— A 方案新槽型电磁性能 ✅ 四项 PASS（1/5 组）
+
+> 编号归位：上方「P1（A 方案槽型电磁性能复核）」正文即本条。
+
+- **结果**：T_avg 25.1466 N·m（22.5–27.5）/ 峰峰 3.2266 %（≤10）/ 主谐波 h24 0.9872 %（≤5）/ 跳变 1.4629 %（≤15）。
+- **周检独立复算**：三片 `tq_load.csv`（各 402 行 = 401 点）逐点均值 → T_avg **25.1469**、峰峰 **3.2266 %**；
+  与 JSON 差 0.0003 N·m（0.001 %，列取值舍入），峰峰完全一致。
+- **判据未改、旧 FAIL 未删**；与旧槽型 25.1711 / 3.2292 % 相比 −0.10 %，属槽型形状无关的预期结果。
+- **残留（未关闭部分）**：
+  ① 另 4 组（t045_cps10 / t065_cps10 / t090_cps8 / t090_cps10）仍为旧槽型 STALE，未重跑；
+  ② `maxwell_validator.py::KNOWN_EVIDENCE` 与 `GOLDEN_CASE="spm_t045_skew075"` **代码内无 stale 字段**，
+     只有账本散文标注。`dual_track` Track B 仍拿旧槽型 golden 交叉校验新槽型结果 ⇒ 存在**假回归**风险。
+     处置：下轮加 `stale: True`，GOLDEN 明确定位为「数值复现基准」而非「几何性能基准」。
+  ③ A 方案 **M4'（起动工况）未重跑**，最新 `spm_m4_start_spm_t065c8_steady.json` 为 11-28 旧槽型 ⇒ 记 STALE。
+
+## I41（**OPEN**，2026-11-30 周检新开）— 上传硬门槛缺口 + 文档漂移
+
+- **门槛缺口（已于 2026-11-30 22:14 补齐，本条子项 CLOSED）**：硬门槛要求「每 case 401 点 + mesh JSON」，
+  初检时 A 方案 4 个 case 无 mesh JSON。补齐结果（全部 4/4 PASS，气隙环 2.26–2.27 层 ≥2.0）：
+
+  | case | 元数 | Band | Stator | Rotor | PM | AirgapRing | Coil | gen 耗时 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | `m2_A_t065c8` | 56 902 | 9 268 | 19 003 | 3 198 | 2 446 | 10 296 | 1 536 | 4.7 s |
+  | `m3_ascheme_s0` | 57 598 | 9 464 | 19 499 | 3 296 | 2 402 | 10 186 | 1 564 | 2.9 s |
+  | `m3_ascheme_s1` | 57 632 | 9 268 | 19 695 | 3 198 | 2 446 | 10 264 | 1 567 | 2.8 s |
+  | `m3_ascheme_s2` | 56 392 | 8 820 | 18 980 | 3 224 | 2 420 | 10 224 | 1 540 | 3.1 s |
+
+  方法：**去掉 `GenerateMesh`，只对已求解工程设计 `ExportMeshStats`**——重剖会让 401 点解 invalidated，而这些是
+  15 min/片 的产物。核验：四个 `.aedt` mtime 仍为 13:51/14:10/14:27/14:44 未变，网格与解均未被破坏。
+  `quality_metrics` / `node_count` 仍 `unavailable`（2021.1 不导出 skewness/节点数，§18.3），未编数。
+  ⇒ **上传门禁 7/7 全过**，push 交由 12-01 每日门禁执行。
+- **环境判定的更正**：初检把 `localhost:1055` 当成 AEDT 存活，实为 `lmgrd`（FlexNet 许可守护）→ 对端 `ansyslmd`，
+  **无 `ansysedt.exe`**。据此更正 `docs/CLEANUP_REPORT_2026-11-30.md` 与 `docs/weekly_audit.json` 的对应表述，
+  清理决定（保留 `.aedt`/`.aedtresults`）改以「CSV 归档未逐 case 核对」为由，结论不变。
+- **D1 检查项单位口径打架**：`m2_noload_spm_A_t065c8_fields.json` 的 checks 里
+  `{"name":"齿槽 ≤ 1.25 N·m","value":1.6109,"limit":5.0,"status":"FAIL"}`——name 用 N·m、limit 用 %、
+  value 用 N·m。本次双 FAIL 结论未受影响，但该 check 不可再当机器判据复用（存在假 PASS 可能）。
+  处置：拆成 `pp_pct ≤ 5` 与 `pp_nm ≤ 1.25` 两条。
+- **文档漂移**：`HANDOVER.md` L7/L123「领先 main 4 个提交」（实为 5）、L7「工作区干净」（实为 4 改 + 2 未跟踪）、
+  L101「当前约定不上传 GitHub」（与 11-29 19:57 条件授权冲突）。后者会让后续会话拒绝执行已授权 push，
+  必须在 12-01 前改掉。
+- **旧槽型文档未标失效**：`docs/SPM_DESIGN_SUMMARY.md` §1 仍以「t_pm=0.45 达成」为结论（旧槽型），
+  缺 STALE 头注，易被下轮当新几何性能引用（G10③ / G9.10 一致性项）。
+- **流程偏差（本轮记录，不删不改）**：
+  ① 今日 P0/P1 章节缺 I 号（G9.1），已由 I39/I40 归位；
+  ② 今日 13:30 任务跑完未 commit，14:44–14:47 产物挂到 18:08（G9.6）；
+  ③ 今日无 `.workbuddy/memory/2026-11-30.md` 日志（G9.9）。
+- **license 红线（复核干净，仅记录）**：`100` 仍未被 git 跟踪（`git ls-files` 0 条，`.gitignore:83` 生效），
+  mtime 仍为 2026-11-29 01:09，未移动/修改/删除/伪造；Motor-CAD automation `92f05bc4` 仍 PAUSED。
+
+## I42（**OPEN**，2026-11-30 23:00）— 121 个 TEMP 工程的 CSV 归档核对 + 4 项留痕缺口
+
+- **产物**：`docs/CSV_ARCHIVE_AUDIT_2026-11-30.md`（逐工程表）+ `docs/csv_archive_audit.json`（121 条机读）。
+- **判据**：`FILE_LIFECYCLE §2.2/§4.2` —— `.aedt` 可删 = 求解已完成 **且** CSV 已归档；「已归档」指
+  `projects/results/**` 有 KEEP JSON/账本条目引用，不是「CSV 还躺在 `D:/ANSYS_Run/csv_*`」。
+
+| 类 | 含义 | n | .aedt | .aedtresults | 处置 |
+|---|---|---:|---:|---:|---|
+| A | CSV 已归档 + KEEP 证据 | 64 | 132.7 MB | 2684.5 MB | 可删（待授权） |
+| B | CSV 401 行有效但无 KEEP 引用 | 10 | 19.2 MB | 382.4 MB | 先写 KEEP JSON 再删 |
+| C | 失败求解，账本已留痕 | 3 | 6.1 MB | 58.9 MB | 可删（待授权） |
+| D | 失败/空 CSV，账本无记录 | 4 | 8.3 MB | 74.3 MB | 先补账本再删 |
+| E | 无求解产物（建模/探针） | 40 | 54.0 MB | 140.2 MB | 可删（待授权） |
+
+  合计 121 工程 / 220.3 MB + 3340.2 MB = 3.56 GB；**满足删除条件 3.00 GB**（A+C+E）。
+- **关键判断（避免误判为证据链断）**：5 个「CSV 0/81 行却有 KEEP JSON」的工程
+  （`M4_soft` / `M4_chirp2_05s` / `M4_chirtest` / `M4_cltest` / `SPM_M3_t065`）JSON 内均为
+  `solved=false` 的运行清单，**不含转矩/BEMF 数值**，故不是「有结论但数据丢了」。
+  例外：`spm_m3_load_t065.json` 带 `p_mech_w=3926.99 W`（= 25 N·m × 157.08 rad/s 的目标值），
+  属解析目标，**不得当 FEA 结果引用**。
+- **B 类待归档清单**（各写一份 KEEP JSON 即可，无需重跑）：`IPM_8p48s_M2_bhfix`、`M2_bs10`、`M2b`、`M2c`、
+  `SPM_8p48s_M2_g03`、`T4_tpl_load_n84`、`T4_tpl_n84`、`T4_tpl_s025`、`T4_tpl_s075`、`T4_tpl_s125`。
+- **D 类留痕缺口**：`IPM_8p48s_M4_chirtest` / `IPM_8p48s_M4_cltest`（81 行试算，仅 `.workbuddy/memory/2026-11-24.md` 有记）、
+  `SPM_8p48s_M2` / `SPM_8p48s_M2_clean`（CSV 仅表头，无证据无记录）。
+- **顺带确认**：11-19 G4b 场导出失败（`csv_g4b` 12 个 2 行空表 + `Solutions have been invalidated`）
+  仍只在 `.workbuddy/memory/2026-11-19.md` 留痕，账本无对应条目 —— 待补后清空表与 38 个 `g4b_*.py`。
+- **E6 归档位置纠正**：`e6_demag_full` 无 `csv_*` 目录，但证据已归档在 `projects/results/e8e6/field/`
+  （`current_a/b/c.csv` 各 401 行 + `gap_bx/by_010000us.csv` 各 121 点），属 A 类可删。
+- **本轮未删除任何 `.aedt`/`.aedtresults`**：删除属不可逆操作，清单已备，等用户单独授权。
+
+## I43（OPEN→CLOSED，2026-12-01 13:30）— 口径修补 + 7 项上传门禁 + 条件 push
+
+- **开工状态（实测，覆盖任务书 11-30 23:00 快照）**：分支 `feature/motorcad_integration` @ `1ebab4b`，
+  `main`=`origin/main`=`086ff4d`，领先 8（非任务书的 7）、落后 0，origin 无 feature 分支（未 push）。
+  任务书所述 HEAD `5a13185` 之后，并发会话追加 `1ebab4b`（CSV 归档审计文档，4 文件 +1757 行），
+  工作树在本次修补前干净。`assumption=待验证`：并发会话是否仍在运行未知；本轮只碰下述 KEEP，
+  若期间再有提交以 `git status`/`git log` 复核为准，不 force、不 revert 他人提交。
+- **第 1 步核验（CLOSED）**：4 份 mesh JSON 全存在且 JSON 可解析，未重剖（避免 401 点解 invalidated）：
+  `mesh_m2_A_t065c8`(39809 B)/`mesh_m3_ascheme_s0`(39820)/`s1`(39915)/`s2`(40004)。
+- **第 2 步口径修补（三件，CLOSED）**：
+  1. `skills/motorcad_bridge/maxwell_validator.py`：`KNOWN_EVIDENCE` 5 组全加 `stale=True`（均为 A 方案前
+     旧槽型）；`GOLDEN_CASE` 上方注释明确「GOLDEN 只作数值复现基准，不作几何性能基准」。
+     `assumption=待验证`：新字段是否影响下游消费者由 pytest 全量回归判定。
+  2. `projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json`：D1 齿槽 check 拆两条——
+     `pp_pct ≤ 5 (%)` value=6.4438 FAIL 与 `pp_nm ≤ 1.25 (N·m)` value=1.6109 FAIL，name/limit/value 单位一致；
+     双 FAIL 结论与原文件一致，判据未改、失败未删。
+  3. 文档：`docs/SPM_DESIGN_SUMMARY.md` 加 STALE 头注（旧槽型 t=0.45 结论不适用 A 方案，列出 I39/I40 权威值）；
+     `HANDOVER.md` 修四处过时——领先 4→8、工作区状态、L101 上传授权、P3 中 `100` 由「移出工作区」改为
+     「禁止移动/删除/伪造/修复」（与 license 红线对齐），并同步验证快照。
+- **第 3 步上传门禁（7/7 全过）**：
+  ① P0 实测 PASS（`m2_noload_spm_A_t065c8_fields.json` B_yoke 1.1572≤1.45）✅；
+  ② P1 新槽型 M1→M3 四项 PASS（`spm_m3_skew_spm_t065c8_skew075_ascheme.json`
+     25.1466/3.2266%/0.9872%/1.4629%）✅；
+  ③ `python -m pytest tests/ -q` → **655 passed, 3 skipped, exit 0**（71.76 s；末尾
+     `PytestUnraisableExceptionWarning` 为 ScandirIterator 资源警告，非失败）✅；
+  ④ `python -m ruff check .` → All checks passed ✅；
+  ⑤ `git status --short` 仅 5 个预期 KEEP（HANDOVER / SPM_DESIGN_SUMMARY / 本账本 /
+     fields.json / maxwell_validator.py），无 100/.venv/.aedt/__pycache__/.workbuddy ✅；
+  ⑥ `git ls-files | grep '^100$'` 空，无 license/凭证被跟踪（`100` 被 `.gitignore:83` 排除）✅；
+  ⑦ 4 份 mesh JSON 存在且可解析 ✅。
+- **push 决策**：全过 ⇒ 只 `git add` 上述 5 个 KEEP（不 `add -A`、不加 100/.venv/.aedt/__pycache__/.workbuddy），
+  commit → `git push origin feature/motorcad_integration`（禁 --force）→ 核验 HEAD==origin。
+  merge 到 main 不自动执行，push 后写「待用户确认是否合并 main」指令。
+- **push 结果（CLOSED）**：commit `bfcdda0`（5 文件 +85/−9）→ `git push origin feature/motorcad_integration`
+  rc=0，远程新建分支。核验 `git rev-parse HEAD == origin/feature/motorcad_integration == bfcdda0` ✅，
+  `git ls-remote` 远端 refs 一致，工作树干净（推送时点领先 main 9/落后 0），
+  tag `v1.0_maxwell_stable^{commit}` 仍 `ac8735c` 未动。
+  **待用户确认是否合并 main**（本轮未执行 merge；未碰 license/版本号/未删文件；未调 rrule）。
+
+### 槽型 Hs1/Hs2 参数扫描（2026-12-01，解析筛选）— 用户基准落在物理不可行区
+
+- **用户给定基准**：Hs1=1.0 mm / Hs2=21.5 mm（12-01 指令），要求 ±5% 各 50 点，
+  找满足设计要求的最合理精细值（4 位小数）。新增 `slot_hs_sweep.py`（KEEP）。
+- **判据（未改）**：ENGINEERING_ACCEPTANCE §2 + derive_slot checks 共 8 项：
+  槽口/x2 齿宽 ≥3.299、B_tooth ≤1.65、B_yoke ≤1.45、h_yoke ≥12、
+  fill ≤0.78、相邻槽底净距 ≥1.0、Rs=Bs2/2。
+- **±5% 扫描结果（2500 组合）**：**hard_ok=0，全部越界**。最高仅 4/8 PASS。
+  根因是基准本身物理不可行：Hs2=21.5 ⇒ h_yoke=7.0 mm（<12）、
+  B_yoke 解析 2.02–2.76 T（>1.45，即使按 P0 校准比 0.8501 仍 1.72–2.35 T）；
+  Hs1=1.0 ⇒ x2 处齿宽 2.78 mm（<3.299）、B_tooth 1.95 T（>1.65）。
+  **±5% 浮动不足以回到可行域**，打分最优 Hs1=1.05/Hs2=20.425 仍 4/8 FAIL。
+- **扩展扫描（判据不变，仅作对照）**：Hs1∈[1,8]×141、Hs2∈[10,22]×241，
+  可行 3640/33981。最接近用户意图且全判据 PASS 的点：
+  **Hs1=5.0000 / Hs2=16.5000**（h_yoke 12.0、B_tooth 1.647、B_yoke 1.3615、
+  x2 齿宽 3.3068、fill 0.5850、槽面积 49.136）。该点即当前 A 方案几何量级
+  （Hs1=6.0/Hs2=16.5），说明当前基准已在可行域附近。
+- **反自演纪律**：解析只作筛选，**未改任何 FEA 基准几何、未把解析值当 FEA 结论**；
+  推荐值若要落地必须重建 M1 + 401 点 FEA 复核。B_yoke 校准比 1.1572/1.3615=0.8501
+  仅参考列，不参与判据。
+- **证据**：`projects/results/ipm8p48s/slot_hs_sweep.json` + `slot_hs_sweep.png`（KEEP）。
+- **遗留**：用户需就"基准不可行"裁定方向——是接受物理可行域（Hs1≈5/Hs2≤16.5），
+  还是先改其它定源参数（Bs2 线径 / stator_od / Bg_assumed）再重扫。
+
+### 槽型精调 v2/v3（2026-12-01，解析筛选）— Hs1=1.0 联动可行 + 逐参数 ±5%×50 精调
+
+- **用户纠正**：v1 把 Bs2/stator_od/线径/cps 锁死是人为约束错误；绕组可增长、
+  定子槽长可再调，这些维度不是定死的。判据保持不变（ENGINEERING_ACCEPTANCE §2 +
+  derive_slot checks，7 项）。
+- **v2 联动扫描**（`slot_hs_sweep_v2.py`）：放开 Hs1/Hs2/stator_od/Bs2/线径/cps，
+  8,653,680 组合中 3,363,399 可行。**锁定用户基准 Hs1=1.0/Hs2=21.5** 的解：
+  OD=160.0（最小增量，保 h_yoke=12）、Bs2=2.90、线径=1.20、cps=16
+  ⇒ B_tooth 1.6098 / B_yoke 1.3615 / fill 0.6078 / 槽面积 59.748，全判据 PASS。
+  关键联动：Hs1=1.0 需 Bs2 从 3.5 减到 ≤2.98（保 x2 齿宽 3.38≥3.30）；
+  Hs2=21.5 需 OD 从 150 增到 160（保 h_yoke=12）。
+- **v3 逐参数精调**（`slot_hs_fine_tune_v3.py`）：以 v2 推荐为基准，5 连续参数
+  各 ±5%×50 点 + cps 整数枚举，逐参数全判据筛选。选定（4 位小数）：
+  **Hs1=1.0500 / Hs2=21.4781 / stator_od=160.1633 / Bs2=2.9799 / 线径=1.2400 / cps=18**。
+  终值 h_yoke 12.1035 / B_tooth 1.6454 / B_yoke 1.3499 / fill 0.7125 /
+  槽面积 61.220 mm²，**hard_ok=True 全判据 PASS**。绕组 cps 16→18（fill 0.608→0.713）。
+- **反自演**：全部解析筛选，**未改 FEA 基准几何/未填 FEA 结论**；
+  v3 推荐落地须重建 M1 + 401 点 FEA 复核。B_yoke 校准比 0.8501 仅参考不参与判据。
+- **证据**：`slot_hs_sweep_v2.json`、`slot_hs_fine_tune_v3.json`、
+  `slot_hs_compare.png`（v1 vs v2，待生成）、`slot_hs_fine_tune_v3.png`（KEEP）。
+- **遗留**：v3 精调值仅为解析最优，未做真机；当前后台 4 组槽型重跑
+  （t045~t090，A 方案旧几何）与本精调是两条独立线，不混用。
+
+### 槽型边缘精调 v4（2026-12-01，解析）— v3 基准 ±3% @ 0.1% 步长，全判据 PASS
+
+- **基准**：v3 终值 Hs1=1.0500/Hs2=21.4781/OD=160.1633/Bs2=2.9799/线径=1.2400/cps=18。
+  逐参数 ±3%、0.1% 步长（61 点/参数），判据未改（7 项）。cps 整数，±3% 覆盖 17/18/19。
+- **耦合坑（已处置）**：初版逐参数取上沿得 h_yoke=11.9376 FAIL —— hs2 与 od 共同决定
+  h_yoke（=od/2−r_bore−hs2），单独可行不代表组合可行。修正为：od 在已选 hs1/hs2/bs2/
+  wire/cps 下校验组合可行性，取满足全判据的最小 od。
+- **终值（4 位小数）**：**Hs1=1.0815 / Hs2=21.5640 / stator_od=160.1633 /
+  Bs2=2.9888 / 线径=1.2444 / cps=18**。
+  h_yoke 12.0177 / B_tooth 1.6478 ≤1.65 / B_yoke 1.3595 ≤1.45 /
+  fill 0.7128 ≤0.78 / 槽面积 61.622 mm² —— **hard_ok=True 全判据 PASS**。
+- **可行域宽度**：hs1 61/61（全可行）、hs2 35/61（上沿受 h_yoke 截断）、
+  od 32/61（下沿受 h_yoke 截断）、bs2 34/61（上沿受齿宽截断）、
+  wire 61/61、cps 3/3（17/18/19 全可行）。
+- **反自演**：解析边缘筛选，未改 FEA 基准/未填 FEA 结论；落地须重建 M1 + 401 点 FEA。
+- **证据**：`slot_hs_edge_v4.json`、`slot_hs_edge_v4.png`（KEEP）。
+
+## I44（CLOSED，2026-12-02 13:30 触发，17:45 完成）— A 方案 4 组槽型 401 点重跑，STALE 全解除
+
+- **开工实测**：HEAD==origin/feature==`12cae94`（main `086ff4d`，tag `v1.0_maxwell_stable^{commit}`=`ac8735c` 未动）；工作树有昨晚 5 个未跟踪 `slot_hs_*.py` + 账本解析段（非并发会话，mtime 12-01 21:48~23:00）。AEDT 无进程；4 份 mesh JSON 只核验存在且可解析，未重剖。
+- **t045_cps10 采纳**：`spm_m3_skew_spm_t045_cps10_skew075_ascheme.json`（12-01 21:48 昨晚并发会话产出，未提交）三片 ANALYZE_OK 856.2/971.0/1087.1s + 各 402 行 CSV + 四项 PASS ⇒ 证据链完整，采纳为本轮第 1 组，未重跑。
+- **本轮新跑 3 组**（新槽型 Bs1=1.0/Hs2=16.5/yoke_min=12.0；极弧 0.90 固定；斜槽 0.75 三片机械角 ±2.8125°/0，电流 Δ_elec=Δ_mech×4 补偿；每片 401 点）：
+
+| case | core_od | cps | imax(A) | T_avg(N·m) | 峰峰% | 主谐波% | 跳变% | 判据 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| t045_cps10 | 90.75 | 10 | 13.856 | 24.9632 | 3.5938 | 1.0410 | 1.6194 | PASS |
+| t065_cps8（I40，11-30） | 90.35 | 8 | 13.978 | 25.1466 | 3.2266 | 0.9872 | 1.4629 | PASS |
+| t065_cps10 | 90.35 | 10 | 11.182 | 25.1456 | 3.2270 | 0.9873 | 1.4630 | PASS |
+| t090_cps8 | 89.85 | 8 | 11.993 | 25.4590 | 3.1179 | 0.9927 | 1.4477 | PASS |
+| t090_cps10 | 89.85 | 10 | 9.594 | 25.4580 | 3.1181 | 0.9928 | 1.4478 | PASS |
+
+- **判据未改**（T_avg 22.5–27.5 / 峰峰 ≤10% / 主谐波 ≤5% / 跳变 ≤15%）。5 组全绿 ⇒ **A 方案槽型五组电磁性能全部有真机证据，I43 的 STALE 标记全部解除**（旧槽型 JSON 与 `stale=True` 原样保留作回归/复现，A 方案取证改走 `KNOWN_EVIDENCE[*].ascheme_case`）。
+- **失败留档（不删不改判据）**：t090_cps8 s1 首次 `M3_t90c8_s1.aedt` 求解 `ANALYZE_FAIL 8.1s` = `Internal Solver Error: 'Missing data to continue solution process!'`（AEDT 进程 rc=0 但脚本内失败，日志与工程原样保留）；换新工程名 `M3_t90c8r_s1.aedt` 重跑 `ANALYZE_OK 875.7s`。三片 CSV 均 401 数据点。
+
+### 短名 ↔ 旧长名映射（2026-12-02 用户指令，本轮落地）
+
+- 规则：`M<阶段>_<case短代号>_s<片号>.aedt`，去扩展名 ≤20 字符；**只改 `.aedt` 工程文件名**，`--case` / CSV 目录 / `projects/results/**` JSON 名 / `case_id` / 判据 / 已有证据一律不动。
+- 实现：`spm_skew_slices.py` 加可选 `--aedt-stem`（默认 None，逐位复现旧长名行为）+ `gen_slice(aedt_stem=...)`；护栏测试 2 例钉死路径隔离。guard 走官方 `--freeze` 重冻结（67→73 文件：+5 槽型解析脚本、+spm_skew_slices.py sha 更新），`FROZEN-ASSETS-OK`。
+- 映射：`t045_cps10→t45c10`（昨晚旧长名，保留）、`t065_cps8→t65c8`（I40 旧长名，保留）、`t065_cps10→t65c10`（本轮 M3_t65c10_s0/s1/s2）、`t090_cps8→t90c8`（本轮 M3_t90c8_s0/s2；s1 重试 = M3_t90c8r_s1）、`t090_cps10→t90c10`（本轮 M3_t90c10_s0/s1/s2）。
+- **证据链修复**：t090_cps8 JSON 因 `--post` 用 stem `t90c8r` 重建 slices 字典，s0/s2 的 `aedt` 字段误指不存在的 `M3_t90c8r_s0/s2.aedt`；本轮修正为实际工程 `M3_t90c8_s0/s2.aedt` 并追加 `aedt_note` 说明。数值、CSV、判据未动。
+- **会话中断处置**：16:00 会话中断致 t090_cps8 s1 后台求解被杀（s1 工程已建、留孤儿锁 `M3_t90c8_s1.aedt.lock`）；清孤儿锁后只补跑 s1/s2（s0 402 行 CSV 有效保留），未重剖网格、未重跑 s0。
+- **遗留**：E8 BLOCKED（M270-35A 缺 Kh/Kc/Ke）、G4 Bg 0.6040 FAIL（几何侧）、A 方案 M4'（起动）未重跑仍 STALE、槽型 Hs1/Hs2 解析精调 v1–v4 未做真机（独立线）。merge main 不自动执行。
+- **明日一步**：A 方案 M4' 起动曲线（新槽型，3×401 点或单片口径），或 G4 Bg 几何侧诊断；任何 merge main 需单独授权。

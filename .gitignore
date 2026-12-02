@@ -81,3 +81,13 @@ projects/results/ipm8p48s/m4_start_soft.json
 # 根目录文件名 `100` 是 lmcksum 输出重定向残留，含 license 条目、ISSUER 与 SIGN2 签名，
 # 属于凭证材料，禁止入库。
 /100
+
+# ===== Motor-CAD 桥接层运行时产物（2026-11-29 新增）=====
+# workflow_state.json / dual_track_report.json 是每次运行的产物，可随时重生成，
+# 属 TEMP（FILE_LIFECYCLE §2.2）。真正需要入库的是代码与 guard_baseline.json。
+skills/motorcad_bridge/_state/
+# Motor-CAD 内部脚本的临时输出（GUI Scripting 后端用）
+skills/motorcad_bridge/_run/
+# 统一运行日志
+logs/
+

@@ -1,0 +1,95 @@
+{
+  "basis": {
+    "hs1": 1.05,
+    "hs2": 21.4781,
+    "od": 160.1633,
+    "bs2": 2.9799,
+    "wire": 1.24,
+    "cps": 18
+  },
+  "pct": 3.0,
+  "step_pct": 0.1,
+  "n_per_axis": 61,
+  "judge": "ENGINEERING_ACCEPTANCE §2 + derive_slot checks（判据未改）",
+  "caveat": "解析边缘筛选；落地须重建 M1 + 401 点 FEA；反自演不填 FEA 结论",
+  "picks": {
+    "hs1": 1.0815,
+    "hs2": 21.564,
+    "bs2": 2.9888,
+    "cps": 18.0,
+    "wire": 1.2444,
+    "od": 160.1633
+  },
+  "final": {
+    "hs1": 1.0815,
+    "hs2": 21.564,
+    "od": 160.1633,
+    "bs2": 2.9888,
+    "wire": 1.2444,
+    "cps": 18,
+    "h_yoke": 12.0177,
+    "B_tooth": 1.6478,
+    "B_yoke": 1.3595,
+    "fill": 0.7128,
+    "area": 61.622,
+    "t_x2": 3.3051,
+    "hard_ok": true,
+    "n_pass": 7
+  },
+  "sweeps": {
+    "hs1": {
+      "base": 1.05,
+      "n_feasible": 61,
+      "n_total": 61,
+      "feasible_range": [
+        1.0185,
+        1.0815
+      ]
+    },
+    "hs2": {
+      "base": 21.4781,
+      "n_feasible": 35,
+      "n_total": 61,
+      "feasible_range": [
+        20.8338,
+        21.564
+      ]
+    },
+    "od": {
+      "base": 160.1633,
+      "n_feasible": 32,
+      "n_total": 61,
+      "feasible_range": [
+        160.0031,
+        164.9682
+      ]
+    },
+    "bs2": {
+      "base": 2.9799,
+      "n_feasible": 34,
+      "n_total": 61,
+      "feasible_range": [
+        2.8905,
+        2.9888
+      ]
+    },
+    "wire": {
+      "base": 1.24,
+      "n_feasible": 61,
+      "n_total": 61,
+      "feasible_range": [
+        1.2028,
+        1.2772
+      ]
+    },
+    "cps": {
+      "base": 18,
+      "n_feasible": 3,
+      "n_total": 3,
+      "feasible_range": [
+        17,
+        19
+      ]
+    }
+  }
+}
