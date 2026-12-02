@@ -268,9 +268,13 @@ def test_aedt_stem_short_name_isolated_from_evidence_chain(monkeypatch, tmp_path
 
 def test_skew_script_exposes_aedt_stem_cli():
     """CLI 必须暴露 --aedt-stem，否则每日自动化无法指定短名。"""
+    import os as _os
     import subprocess
-    r = subprocess.run([sys.executable, os.path.join(_PROJ, "spm_skew_slices.py"),
-                        "--help"], capture_output=True, text=True)
+    env = dict(_os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"   # GBK 控制台下 --help 含中文会崩
+    r = subprocess.run([sys.executable, _os.path.join(_PROJ, "spm_skew_slices.py"),
+                        "--help"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env=env)
     assert r.returncode == 0
     assert "--aedt-stem" in r.stdout
 

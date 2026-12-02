@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """后端适配器与协议测试（2026-11-29 新增）。
 
@@ -147,7 +147,7 @@ def test_auto_backend_falls_back_to_mock(monkeypatch):
     real = pkg.make_backend
 
     def _patched(kind, **kw):
-        if kind in ("pymotorcad", "gui-script"):
+        if kind == "pymotorcad":
             raise BackendUnavailable(f"模拟 {kind} 不可用")
         return real(kind, **kw)
 
@@ -179,7 +179,7 @@ def test_auto_backend_never_returns_unhealthy(monkeypatch):
     real = pkg.make_backend
 
     def _patched(kind, **kw):
-        if kind in ("pymotorcad", "gui-script"):
+        if kind == "pymotorcad":
             return _Bad()
         return real(kind, **kw)
 

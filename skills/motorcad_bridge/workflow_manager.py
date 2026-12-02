@@ -506,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ap = argparse.ArgumentParser(description="Motor-CAD ⇄ Maxwell 桥接工作流")
     ap.add_argument("--backend", default="mock",
-                    choices=["mock", "pymotorcad", "gui-script", "auto"])
+                    choices=["mock", "pymotorcad", "auto"])
     ap.add_argument("--matrix", default="0.65,0.90x8,10",
                     help="扫描矩阵，默认 0.65,0.90 x 8,10（4 组）")
     ap.add_argument("--top-n", type=int, default=3)

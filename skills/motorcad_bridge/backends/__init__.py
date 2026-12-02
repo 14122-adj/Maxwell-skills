@@ -36,13 +36,11 @@ def make_backend(kind: str, **kwargs):
 
         return PyMotorCADBackend(**kwargs)
 
-    if kind in ("gui-script", "guiscript"):
-        from .gui_script_backend import GuiScriptBackend
-
-        return GuiScriptBackend(**kwargs)
-
     if kind == "auto":
-        candidates = ["pymotorcad", "gui-script", "mock"]
+        # 降级顺序：pymotorcad → mock。gui-script 后端（2026-12-02 删除）：
+        # 实验性未验证（/RUN_SCRIPT 能载入脚本但 Run 点击未跑通），
+        # git 历史 c156274 可考。
+        candidates = ["pymotorcad", "mock"]
         reasons: list[str] = []
         for name in candidates:
             try:

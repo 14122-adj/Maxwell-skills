@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ansys-maxwell-motor"
-version = "4.5.0"
-description = "ANSYS Maxwell motor modeling + multiphysics MDAO orchestration skill — 19 canonical pole-slot winding layouts, Maxwell COM API bridge, 10 simulation types, NSGA-II optimization, IGBT reliability workflow"
+version = "5.0.0"
+description = "ANSYS Maxwell motor electromagnetic design skill — 19 canonical pole-slot winding layouts, Maxwell 2D build/solve chain, evidence-gated acceptance, Motor-CAD bridge"
 readme = "README.md"
 license = "Unlicense"
 license-files = ["LICENSE"]
@@ -20,12 +20,6 @@ keywords = [
     "fem",
     "electromagnetic",
     "winding",
-    "multiphysics",
-    "mdao",
-    "igbt",
-    "reliability",
-    "optimization",
-    "nsga2",
     "automation",
 ]
 classifiers = [
@@ -61,9 +55,6 @@ dependencies = [
 # Maxwell COM bridge (Windows + pywin32 only)
 mcp = [
     "pywin32>=306; sys_platform == 'win32'",
-]
-# MDAO (sqlite + optional pyansys)
-mdao = [
 ]
 # Visualization — kept as a backward-compatible alias; matplotlib/numpy are now
 # core dependencies, so `pip install -e ".[plot]"` is equivalent to `-e .`
@@ -151,7 +142,6 @@ addopts = [
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests that require ANSYS Maxwell installed",
-    "mdao: marks MDAO chain tests",
 ]
 filterwarnings = [
     "error",
@@ -268,16 +258,13 @@ ignore_missing_imports = true
 
 # Legacy modules with accumulated type debt. Keep mypy useful for the rest of
 # the package and pay this down incrementally; remove entries as they are fixed.
+# 2026-12-02 瘦身：mdao_orchestrator/motor_param_calc/motor_optimizer/
+# slot_builder/pm_builder 已删除，条目同步移除。
 [[tool.mypy.overrides]]
 module = [
-    "scripts.mdao_orchestrator",
     "scripts.maxwell_bridge",
     "scripts.motor_config",
     "scripts.mcp_connector",
-    "scripts.motor_param_calc",
-    "scripts.motor_optimizer",
-    "scripts.slot_builder",
-    "scripts.pm_builder",
     "scripts.main",
     "scripts.winding_layout",
 ]
