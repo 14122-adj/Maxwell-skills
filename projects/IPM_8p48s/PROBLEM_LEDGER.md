@@ -1570,3 +1570,12 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - **会话中断处置**：16:00 会话中断致 t090_cps8 s1 后台求解被杀（s1 工程已建、留孤儿锁 `M3_t90c8_s1.aedt.lock`）；清孤儿锁后只补跑 s1/s2（s0 402 行 CSV 有效保留），未重剖网格、未重跑 s0。
 - **遗留**：E8 BLOCKED（M270-35A 缺 Kh/Kc/Ke）、G4 Bg 0.6040 FAIL（几何侧）、A 方案 M4'（起动）未重跑仍 STALE、槽型 Hs1/Hs2 解析精调 v1–v4 未做真机（独立线）。merge main 不自动执行。
 - **明日一步**：A 方案 M4' 起动曲线（新槽型，3×401 点或单片口径），或 G4 Bg 几何侧诊断；任何 merge main 需单独授权。
+
+### 2026-12-02 20:40 — main 合并（用户明确授权）
+
+- **授权**：用户 20:39 明确授权「main 上直接看到今天的成果」，解除 I44 段「merge main 不自动执行」的待确认状态。
+- **执行**：`main` `086ff4d` → no-ff merge `feature/motorcad_integration` @ `a2bf888` → merge commit **`9159200`**，已 push（`086ff4d..9159200`）。feature 随后 `--ff-only` 追平至 `9159200` 并 push，两分支同点。
+- **merge 前门禁**：pytest 657 passed/3 skipped、ruff 绿、guard FROZEN-ASSETS-OK。
+- **门禁阻塞与修复（重要）**：首次 merge 后 guard 报 6 个文件 MODIFIED——根因是全局 `core.autocrlf=true`，`git checkout` 把仓库 LF blob 转成工作区 CRLF，guard 按二进制 sha256 比对误判为改码。修复：本仓库设 `core.autocrlf=false`（`git config --local`，可 `--unset` 回滚）+ 工作区 `git restore .` 统一回 LF；复跑 guard 恢复 FROZEN-ASSETS-OK。**未改 guard 逻辑、未改 baseline 内容**。
+- **pytest 副作用**：`tests/test_skew_slice_check.py` 会用 Windows 文本模式重写 `projects/results/fea/skew_slice_check.json`（CRLF），跑完测试后 `git restore` 该文件即可，非本轮引入。
+- **状态**：main == feature == origin == `9159200`，tag `v1.0_maxwell_stable^{commit}` 仍 `ac8735c`，`100` 未跟踪未动，工作树干净。
