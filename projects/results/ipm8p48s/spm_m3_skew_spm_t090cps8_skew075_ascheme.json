@@ -1,0 +1,73 @@
+{
+  "case": "spm_t090cps8_skew075_ascheme",
+  "topology": "SPM_8p48s_surface_pm_parallel_mag",
+  "skew_slot": 0.75,
+  "rotor_init_deg_mech": [
+    -2.8125,
+    0.0,
+    2.8125
+  ],
+  "gamma_elec_deg": 22.5,
+  "core_od": 89.85,
+  "pole_arc": 0.9,
+  "pm_t": 0.9000000000000057,
+  "cps": 8,
+  "turns_per_phase": 128,
+  "imax": 11.993,
+  "phi_rel_deg": 0.0,
+  "slices": [
+    {
+      "idx": 0,
+      "angle_deg": -2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s0",
+      "aedt": "D:/ANSYS_Run/M3_t90c8_s0.aedt"
+    },
+    {
+      "idx": 1,
+      "angle_deg": 0.0,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s1",
+      "aedt": "D:/ANSYS_Run/M3_t90c8r_s1.aedt"
+    },
+    {
+      "idx": 2,
+      "angle_deg": 2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s2",
+      "aedt": "D:/ANSYS_Run/M3_t90c8_s2.aedt"
+    }
+  ],
+  "method": "3-slice FEA, phase-compensated pointwise average",
+  "torque": {
+    "t_avg_nm": 25.459,
+    "pp_nm": 0.7938,
+    "pp_pct": 3.1179,
+    "main_harmonic_order": 24,
+    "main_harmonic_nm": 0.2527,
+    "main_harmonic_pct": 0.9927,
+    "jump_max_nm": 0.3686,
+    "jump_max_pct": 1.4477,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 25.459,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.1179,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.9927,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.4477,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "aedt_note": "s0/s2 用短名 M3_t90c8_s<i>.aedt；s1 首次 ANALYZE_FAIL (Internal Solver Error: Missing data to continue solution process)，失败工程 M3_t90c8_s1.aedt 与日志原样保留，改用 M3_t90c8r_s1.aedt 重跑 ANALYZE_OK 875.7s；三片 CSV 均 401 数据点。"
+}

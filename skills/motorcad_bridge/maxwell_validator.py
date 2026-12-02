@@ -60,19 +60,21 @@ GOLDEN_TOL_REL_PCT = 0.1      # 其余三项允许 ±0.1%
 # 2026-12-01 I43：5 组全部标 stale=True —— 本 dict 登记的 case 均为
 # **A 方案前旧槽型**（Bs1=1.5/Hs2=13.5/yoke=15）求解结果。A 方案几何已变，
 # 这些 JSON 只能用于「数值复现/回归」，不得当 A 方案几何性能引用。
-# A 方案新槽型唯一已重跑证据：t065_cps8 组 I40
-# （spm_m3_skew_spm_t065c8_skew075_ascheme.json，25.1466/3.2266%/0.9872%/1.4629%），
-# 但该证据**不在本 dict**（case 名不同），故本 dict 5 组仍统称 stale。
+# 2026-12-02 I44：5 组 A 方案新槽型证据已全部真机重跑（每片 401 点 × 3 切片），
+# 通过各条目的 `ascheme_case` 字段指向；旧 `case` 仍指旧槽型 JSON 并保持
+# stale=True（回归/复现用途，不得当 A 方案性能）。A 方案取证一律用 ascheme_case。
 KNOWN_EVIDENCE: dict[str, dict] = {
     "t045_cps10": {
         "case": "spm_t045_skew075",   # 冻结基线，I34 CLOSED
         "core_od": 90.75, "cps": 10, "imax": 13.856,
         "stale": True,
+        "ascheme_case": "spm_t045_cps10_skew075_ascheme",  # I44 A 方案新槽型证据
     },
     "t065_cps8": {
         "case": "spm_t065c8_skew075",  # I35 新基线（旧槽型口径）
         "core_od": 90.35, "cps": 8, "imax": 13.978,
         "stale": True,
+        "ascheme_case": "spm_t065c8_skew075_ascheme",  # I44 A 方案新槽型证据
     },
     # ── 2026-11-29 新增：真机 401 点 × 3 切片，四组补齐矩阵 ──
     # 数据来源全部是真机 FEA（ANALYZE_OK + Normal completion），非解析推导；
@@ -81,16 +83,19 @@ KNOWN_EVIDENCE: dict[str, dict] = {
         "case": "spm_t065cps10_skew075",
         "core_od": 90.35, "cps": 10, "imax": 11.182,
         "stale": True,
+        "ascheme_case": "spm_t065cps10_skew075_ascheme",  # I44 A 方案新槽型证据
     },
     "t090_cps8": {
         "case": "spm_t090cps8_skew075",
         "core_od": 89.85, "cps": 8, "imax": 11.993,
         "stale": True,
+        "ascheme_case": "spm_t090cps8_skew075_ascheme",  # I44 A 方案新槽型证据
     },
     "t090_cps10": {
         "case": "spm_t090cps10_skew075",
         "core_od": 89.85, "cps": 10, "imax": 9.594,
         "stale": True,
+        "ascheme_case": "spm_t090cps10_skew075_ascheme",  # I44 A 方案新槽型证据
     },
 }
 
