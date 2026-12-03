@@ -144,13 +144,15 @@ Phase:    A+   A-   A+   A-   B+   B-   B+   B-   C+  C-   C+   C-
 
 **双模域能力：**
 
-1. **电机电磁设计（v3.0 原有能力）** — 从最少2个参数出发，自动推导全部设计参数、寻找Pareto最优解、在Maxwell中构建完整FEA模型、运行全部仿真类型、生成含图表的工程报告。支持多槽型（矩形/梨形/梯形/圆形）和多永磁拓扑（SPM/IPM_Flat/IPM_V；`IPM_Spoke` 预留未实现，调用会抛 `NotImplementedError`）一键切换。
+1. **电机电磁设计** — `scripts/main.py` 一条命令从 1~2 个参数出发，生成 Maxwell 2D 建模脚本：4 种槽型（矩形/梨形/梯形/圆形）可选，永磁体为**表贴式（SPM）单一拓扑**；电磁参数按 `references/motor_design_guide.md` §3 的公式逐条推导（原 `scripts/motor_param_calc.py` 已于 5.0.0 移除，推导改由 agent 照公式执行，不再有 CLI）。
 
-> **能力边界（2026-11-24 新增，见 `docs/MOTOR_TYPE_ROADMAP.md`）**：拓扑/槽型的复选框不等于已验证。
-> 真机跑通并有 401 点性能数据的是 **SPM 8p12s** 与 **IPM 8p48s 单层V** 两个机型；
-> `IPM_Flat` 与矩形/梯形/圆形槽有完整生成代码但尚未真机验证；`BLDC/SRM/IM` 仅有
-> `MotorType` 枚举与触发词，**无几何生成器**。判断某类型是否"支持"以路线图 §2 的
-> 6 条门禁为准，不以本节列举为准。
+> **能力边界（2026-12-03 按代码复核，见 `docs/MOTOR_TYPE_ROADMAP.md`）**：拓扑/槽型能选 ≠ 已验证。
+> 真机跑通并有 401 点性能数据的是 **SPM 8p12s** 与 **IPM 8p48s 单层V** 两个机型。
+> 通用链 `scripts/main.py` 只生成 **SPM** 磁钢；`IPM_Flat` / `IPM_V` **无通用生成器**
+> （原 `pm_builder.py` 随 5.0.0 减量移除），只能走 `projects/IPM_8p48s/` 的机型专用脚本；
+> `IPM_Spoke` **无任何实现**（`param_validator.py` 仍接受该值，但下游没有生成器，也不会报错）。
+> `BLDC/SRM/IM` 仅有 `MotorType` 枚举与触发词，**无几何生成器**。判断某类型是否"支持"
+> 以路线图 §2 的 6 条门禁为准，不以本节列举为准。
 
 ## 触发条件
 
@@ -191,8 +193,8 @@ Phase:    A+   A-   A+   A-   B+   B-   B+   B-   C+  C-   C+   C-
 Step 0  采集输入: [功率][转速][电压][外径][长度] 中用户给到的项
 
 Step 1  参数推导（1~2 参数 → 全参）
-        python scripts/motor_param_calc.py --power 500 --speed 3000
-        # 20 步公式出处: motor_param_calc.compute_parameters() docstring 的 § 对照表
+        按 references/motor_design_guide.md §3 逐条推导；无 CLI（motor_param_calc.py 已于 5.0.0 移除）
+        # 原 20 步公式表仍在 §3，照公式逐项算给用户看，不要跳过中间值
         # 关键: δ=0.3+D/400 | 裂比 0.58~0.62 | Bg=Br/(1+μr·δ/hm·Cφ·k) | E=√2·π·f·Nph·Kw·φ
         #       每相匝数由此反解 → Nph = E_target/(√2·π·f·Kw·φ)
 
@@ -248,18 +250,20 @@ Step 5  向用户汇报: 每个设计量给出 数值 + 单位 + 公式出处(§
 
 参数合法性由 `scripts/param_validator.py` 自动校验（11个尺寸约束）。
 
-### 5. 永磁拓扑切换系统
+### 5. 永磁拓扑支持现状
 
-| 拓扑 | 结构 | 适用 | 状态 |
-|------|------|------|------|
-| `SPM` | 磁钢贴转子表面 | 伺服/低速 | ✅ 已真机验证（SPM 8p12s） |
-| `IPM_Flat` | 矩形磁钢埋入 | EV驱动 | ⚠️ 生成器完整，**未真机验证** |
-| `IPM_V` | V型双磁钢 | 高性能EV | ✅ 已真机验证（IPM 8p48s 单层V） |
-| `IPM_Spoke` | 辐条状 | 高转矩密度 | ❌ **预留未实现**，调用抛 `NotImplementedError` |
+| 拓扑 | 通用生成器 | 可行路径 |
+|------|------|------|
+| `SPM` | ✅ `scripts/main.py`（磁钢贴转子表面） | 通用链；真机验证见 SPM 8p12s |
+| `IPM_Flat` | ❌ 无（原 `pm_builder.py` 于 5.0.0 移除） | 仅 `projects/IPM_8p48s/` 机型专用脚本 |
+| `IPM_V` | ❌ 无（同上） | 仅 `projects/IPM_8p48s/`（已真机验证，401 点） |
+| `IPM_Spoke` | ❌ 无 | 无。`param_validator.py` 仍接受该值，但下游无实现 |
 
-> `IPM_Spoke` 历史上是 `return self._build_ipm_flat_magnet(pm_index)` 的静默退化，
-> 产出拓扑错误的一字型几何且自检不会报警。2026-11-24 已改为显式抛错，
-> 理由见 `docs/MOTOR_TYPE_ROADMAP.md` 禁令 3。
+> **5.0.0 变更**：`scripts/pm_builder.py` / `slot_builder.py` 随减量行动移除，通用多拓扑
+> 切换能力同时消失。`main.py` 从来只生成 SPM 磁钢——`pm_topology` 在该文件里只被
+> `print`（L157 / L1082），没有任何几何分支，所以此前"四拓扑一键切换"的表述与代码不符。
+> 新增拓扑请按 `docs/MOTOR_TYPE_ROADMAP.md` 的门禁补专用生成器，**不要恢复旧模块**
+> （它从未接入 `main.py` 主链，恢复也换不回"一键切换"）。
 
 ### 6. 仿真收敛保证
 
@@ -381,14 +385,19 @@ oModule.AddWindingCoils("WindingA", ["A+", "A-"])
 生成完整报告含全部图表。
 ```
 
-### 带拓扑选择
+### 按机型选择生成链
 
 ```
-设计IPM_V电机：
+设计 SPMSM（通用链，4 槽型可选）：
+功率500W，3000rpm，48V DC母线，8极12槽，外径80mm，长度50mm，槽型：梨形槽。
+运行：空载、额定负载、2x过载、气隙BFFT、150°C退磁。
+生成完整报告含全部图表。
+```
+
+```
+设计 IPM 8p48s 单层V（专用链，无通用生成器）：
 功率10kW，6000rpm，310V，8极48槽，外径180mm，长度120mm。
-槽型：梨形槽
-永磁拓扑：内置V型(IPM_V)
-运行全部10种仿真，生成NVH报告。
+→ 走 projects/IPM_8p48s/ipm_build.py + ipm_geom.py，不要调 scripts/main.py
 ```
 
 ### 自定义参数输入
@@ -415,7 +424,7 @@ python main.py --interactive
 python main.py --preset 8p36s_tutorial    # 教程模式（N/S极磁钢+自动绕组）
 python main.py --preset 8p12s_servo       # 8极12槽伺服电机
 python main.py --preset 36slot_industrial  # 36槽工业电机
-python main.py --preset 8p12s_ipm_ev      # 8极12槽IPM_V电机
+python main.py --preset 8p12s_ipm_ev      # 8极12槽 IPM_V 配置（⚠ 仅配置标签；main.py 仍按 SPM 出磁钢）
 ```
 
 ### Codex System Prompt
@@ -453,4 +462,4 @@ SYSTEM: 你是Maxwell电机设计和FEA自动化智能体。
 （多物理场/优化外挂，与电磁主链零 import 依赖）；
 \output_scripts/probe_*\（22 个一次性 AEDT 探针）；\debug/\ 10 个零引用诊断脚本；
 \projects/25Nm_PMSM/maxwell/\ m2/m3/m5 历史里程碑（证据已固化 results/）；
-01–13 编号教学链（archive/25Nm_numbered_steps/）。全部移入 \rchive/\ 或 git 可考。
+01–13 编号教学链（archive/25Nm_numbered_steps/）。全部移入 \archive/\ 或 git 可考。

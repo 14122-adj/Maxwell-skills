@@ -1,0 +1,19 @@
+# 行尾策略：仓库内一律 LF，工作区检出也用 LF。
+#
+# 背景（2026-12-03）：system 级 gitconfig 为 core.autocrlf=true，本仓库 local 设为 false，
+# 两者不一致导致工作区长期是 CRLF、blob 是 LF；index 的 stat 缓存又让 git status 看不见
+# 这个差异，于是一旦有人 git add，CRLF 就被原样提交（reduce/loc-half 的 5 个文件即如此，
+# pyproject.toml 因此产生 555 行纯行尾噪声，guard 的 sha256 也被绑到 CRLF 字节上）。
+# 显式声明属性后，git 在 add/checkout 两侧都强制 LF，不再依赖 autocrlf 的全局状态。
+
+* text=auto eol=lf
+
+# 二进制资源：不做行尾转换、不做文本 diff
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.aedt binary
+*.aedtz binary
+*.zip  binary
