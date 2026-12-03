@@ -1,0 +1,89 @@
+{
+ "case": "e8_coreloss_t65c8",
+ "topology": "SPM_8p48s_surface_pm_parallel_mag",
+ "geometry": {
+  "scheme": "A",
+  "core_od_mm": 90.35,
+  "pm_t_mm": 0.65,
+  "conductors_per_slot": 8,
+  "turns_per_phase": 128,
+  "pole_pairs": 4,
+  "slice": "s1 (center, no skew offset) of skew075 3-slice split"
+ },
+ "coreloss_objects": [
+  "StatorOuter",
+  "RotorOuter"
+ ],
+ "coreloss_flags": {
+  "model": "CoreLossMultiCurveData (curve mode, 9 frequencies)",
+  "curve_source_material": "JFE_Steel_35JN270",
+  "library_file": "D:/Program Files/AnsysEM/AnsysEM21.1/Win64/syslib/JFE_Steel.amat",
+  "unit": "w_per_kg",
+  "has_100hz": true,
+  "consider_core_loss_effect_on_field": true
+ },
+ "solve": {
+  "setup": "Setup1",
+  "stop_time_s": 0.02,
+  "time_step_s": 5e-05,
+  "n_points": 401,
+  "window_points": 200,
+  "window_note": "末电周期 200 点（2 电周期/401 点）",
+  "solve_seconds": 1801.2
+ },
+ "torque": {
+  "t_avg_nm": 24.97382,
+  "y_unit_header": "NewtonMeter",
+  "min_nm": 23.48871,
+  "max_nm": 25.96928,
+  "n_points": 401
+ },
+ "p_mech_w": 3922.8784,
+ "omega_mech_rad_s": 157.079633,
+ "losses_w": {
+  "P_cu": 161.63122,
+  "P_fe": 51.01497,
+  "P_pm": 0.0,
+  "P_stray": 0.0
+ },
+ "p_fe_split_w": {
+  "P_fe_stator": 50.90884,
+  "P_fe_rotor": 0.10613
+ },
+ "loss_share_pct": {
+  "P_cu": 76.009,
+  "P_fe": 23.991
+ },
+ "fe_split": "PER_OBJECT",
+ "fe_designlevel_crosscheck_w": 51.01497,
+ "fe_split_delta_w": 0.0,
+ "efficiency": {
+  "efficiency": 0.948581,
+  "p_mech_w": 3922.8784,
+  "p_loss_total_w": 212.6462,
+  "p_loss_breakdown_w": {
+   "P_cu": 161.6312,
+   "P_fe": 51.015,
+   "P_pm": 0.0,
+   "P_stray": 0.0
+  },
+  "source": "FEA",
+  "criterion": {
+   "target": 0.938,
+   "min": 0.93
+  },
+  "verdict": "PASS_TARGET"
+ },
+ "eta_pct": 94.8581,
+ "csv_dir": "D:/ANSYS_Run/csv_e8_coreloss_t65c8",
+ "csv_files": {
+  "torque": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/tq_load.csv",
+  "p_cu": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/stranded_loss.csv",
+  "p_pm": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/solid_loss.csv",
+  "p_fe_stator": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_stator.csv",
+  "p_fe_rotor": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_rotor.csv",
+  "p_fe_total_designlevel": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_total.csv"
+ },
+ "source": "FEA",
+ "assumption": "待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认"
+}

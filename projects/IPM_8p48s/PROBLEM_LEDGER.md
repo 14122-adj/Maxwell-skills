@@ -1579,3 +1579,66 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - **门禁阻塞与修复（重要）**：首次 merge 后 guard 报 6 个文件 MODIFIED——根因是全局 `core.autocrlf=true`，`git checkout` 把仓库 LF blob 转成工作区 CRLF，guard 按二进制 sha256 比对误判为改码。修复：本仓库设 `core.autocrlf=false`（`git config --local`，可 `--unset` 回滚）+ 工作区 `git restore .` 统一回 LF；复跑 guard 恢复 FROZEN-ASSETS-OK。**未改 guard 逻辑、未改 baseline 内容**。
 - **pytest 副作用**：`tests/test_skew_slice_check.py` 会用 Windows 文本模式重写 `projects/results/fea/skew_slice_check.json`（CRLF），跑完测试后 `git restore` 该文件即可，非本轮引入。
 - **状态**：main == feature == origin == `9159200`，tag `v1.0_maxwell_stable^{commit}` 仍 `ac8735c`，`100` 未跟踪未动，工作树干净。
+
+## I46（**CLOSED**，2026-12-03 10:00 定时任务 4ea3f8a4）— E8 效率真机取证：CoreLoss 曲线模式全链路跑通，η=94.86%
+
+- **取代关系**：本条目取代过期任务 `c280d576` 的 "E8 BLOCKED"。那个任务按 Kh/Kc/Ke 三系数 gate 判 MISSING，而 Maxwell 两种铁耗模型（系数模式 / `CoreLossMultiCurveData` 曲线模式）是**互斥替代**关系，曲线可用即应放行（gate 三态化见 commit `4a0097c`）。
+- **开工 gate 复核**（`E8E6Bridge(dry_run=False).core_loss_coefficients()`）：`status=PRESENT_CURVE`、`mode=multi_curve`、9 频点 `50/60/100/200/400Hz/1/2/5/10kHz`（含 100 Hz）、`unit=w_per_kg`、`source_file=.../syslib/JFE_Steel.amat`、`raw_data_block_chars=23791`。BLOCKED 确已解除。
+- **并发闸口**：开工 `tasklist | grep -i ansysedt` = 无进程；结束前未与 13:30 的 3D 任务重叠。求解 11:36 前结束，远早于 12:00 收尾线。
+
+### 工程与对象选择（不改证据工程）
+
+- 基线：A 方案槽型 + `t_pm=0.65 mm` + `cps=8` + `I=13.978 A`（I35/I40），取斜槽 0.75 三片中的 **s1 中心片**（无相位偏移）作纯 2D 单切片，几何 = `SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s1.aedt`。
+- **复制**为 `D:/ANSYS_Run/E8_coreloss_t65c8.aedt` 后加铁损重解，**原证据工程与 `csv_spm_m3_spm_t065c8_skew075_ascheme_s1/` 未改动**（保留 Nov-30 无铁损基线可比）。
+- 对象从工程树实读：`oEditor.GetMatchedObjectName("*")` = 109 个实体，其中材料 `M270_35A` 的只有 **`StatorOuter` / `RotorOuter`** 两个 ⇒ 只对这两个开铁损；`PM_01..08`（NdFe35_01）、`Coil_B01..48`、`Band`、`AirgapRing`（vacuum）、`Shaft` 一律不开。
+
+### API 实测（手册签名在本版本不成立，必须记住）
+
+| 调用 | 结果 | 正确做法 |
+|---|---|---|
+| `oDesign.SetCoreLoss(objs, True)` | `AttributeError: 'ADispatchWrapper' object has no attribute 'SetCoreLoss'` | **在 `BoundarySetup` 模块上**：`oDesign.GetModule("BoundarySetup").SetCoreLoss(objs, True)` |
+| `oDesign.ListSolutions()` / `GetSolutionDataPerVariation()` | 不存在 | 用 `GetModule("AnalysisSetup").GetSetups()` |
+| `oEditor` | 未定义 | `oDesign.SetActiveEditor("3D Modeler")` |
+| 报告类别 `"Standard"` + `Moving1.Torque` | **只导 1 点**（X 轴退化为 `Time [s]`） | 带运动设置的设计必须用类别 **`"Transient"`**：`CreateReport(name,"Transient","Rectangular Plot","Setup1 : Transient",...)` ⇒ 401 点 |
+| `CoreLoss(StatorOuter)` 在 `"Standard"` 下导出 | 文件未生成（rows=-1） | 同上，改 `"Transient"` ⇒ 401 点 |
+
+- 落盘校验：`BoundarySetup → GlobalBoundData` 由 `CoreLossObjectIDs[0:]` 变为 **`[2: 12, 1710]`**（对象 ID 12/1710），`GetCoreLossEffect()` 回读 Stator/Rotor 均为 1。
+- **副作用（必须记账）**：`SetCoreLoss` 会把 `ConsiderCoreLossEffectOnField` 由 `false` 改为 **`true`**（铁损参与场反作用迭代），这是本轮求解变慢与转矩略降的直接原因。
+- 工程内 M270_35A 材料块自带 `CoreLossMultiCurveData`（2 处，含 9 频点）；打开时 AEDT 告警 "original library JFE_Steel was not found, local material will be used" —— **曲线随工程落盘，离线可用**，不依赖 syslib 在线。
+
+### 求解与数值
+
+- `Setup1`：`StopTime=0.02s`、`TimeStep=5e-05s`、401 点、无机械起动（负载稳态）。**强制重解**（铁损是求解时算的）。
+- **求解耗时 1801.2 s（30.0 min）**，同工程无铁损历史 856–1087 s（14.3–18.1 min）⇒ 开销 **1.66–2.10×**，落在预算 40–90 min 内。
+- 统计口径：末电周期 **200 点**均值（与 `ipm_skew_slices.py` 一致，2 电周期/401 点）。
+
+| 量 | 数值 | 来源报告量 | 说明 |
+|---|---:|---|---|
+| `T_avg` | **24.9738 N·m** | `Moving1.Torque` | 401 点；min 23.4887 / max 25.9693 N·m |
+| ω | 157.0796 rad/s | 100 Hz 电 / 4 对极 | 机械 25 Hz |
+| `P_mech` | **3922.88 W** | `T_avg × ω` | 非旧值 |
+| `P_cu` | **161.6312 W** | `StrandedLoss` | 三相合计 |
+| `P_fe` | **51.0150 W** | `CoreLoss(Stator)+CoreLoss(Rotor)` | 定子 50.9088 / 转子 0.1061；与设计级 `CoreLoss` 合计差 **0.000 W** |
+| `P_pm` | **0 W** | `SolidLoss` | **非物理零**：`GetEddyEffect("PM_01")=0`，涡流开关未开 |
+| `P_stray` | 0 W | — | 未单独建模 |
+| `P_loss` | **212.646 W** | 四项之和 | |
+| **η** | **94.8581 %** | — | **PASS_TARGET（≥93.8%）** |
+
+- **首版计算 bug（已修，留痕）**：`losses_w` 同时塞入 `P_fe` 与 `P_fe_stator/P_fe_rotor`，而 `compute_efficiency` 对字典全量求和 ⇒ 铁损双计，总损耗虚增到 263.66 W、η 被压低到 93.70%（误判 PASS_MIN）。修正为互斥分项后 η=94.86%。脚本注释已钉死该约束。
+- **η 为上界**：`P_pm`（磁钢涡流）与 `P_stray` 未计入。距 93.8% 目标的余量 ≈ **41 W**（η 降到 93.8% 所需额外损耗），故 PM 涡流+杂散合计不超过该量级时目标仍成立；但**未实测前不得表述为"已确认达标"**。
+
+### assumption（不得删改）
+
+`assumption=待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认`（两者同为 0.35 mm / 270 级无取向硅钢，但非同厂牌号）。
+
+### 判据与文档
+
+- 判据未改：目标 ≥93.8% / 下限 ≥93.0%（`e8e6_bridge.py` 常量与 `ENGINEERING_ACCEPTANCE.md §2` 同源）。
+- `docs/ENGINEERING_ACCEPTANCE.md` η 行按真机数据更新，并**标注机型归属**（FEA 值来自 A 方案 SPM t=0.65/cps=8 基线；84 匝变体的 93.87% 仍为解析对照）。
+- 转矩脉动不并入本轮结论：本次是**单片无斜槽**口径，p-p 9.9%（23.489–25.969 N·m）；斜槽 0.75 三片合成的 3.23% 见 I44，两者不可混用。
+
+### 文件
+
+- 新增 [KEEP]：`projects/e8e6/e8_loss_analysis.py`、`projects/e8e6/e8_loss_figure.py`、`projects/results/e8e6/e8_fea.json`、`projects/results/figures/2026-12-03/e8_loss_breakdown.png`、`e8_torque.png`。
+- 求解产物（不进库）：`D:/ANSYS_Run/E8_coreloss_t65c8.aedt(+.aedtresults)`、`D:/ANSYS_Run/csv_e8_coreloss_t65c8/`（7 个 CSV，均 401 行）、探测脚本 `D:/ANSYS_Run/_e8probe/`。
+- **遗留**：① PM 涡流未开（`P_pm=0` 为上界偏差）；② 杂散损耗未建模；③ 仅单片，未做斜槽三片损耗合成；④ 铁耗牌号替代待 Epstein 实测。
