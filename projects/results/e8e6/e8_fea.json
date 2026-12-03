@@ -85,5 +85,96 @@
   "p_fe_total_designlevel": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_total.csv"
  },
  "source": "FEA",
- "assumption": "待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认"
+ "assumption": "待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认",
+ "p_extra_sensitivity": {
+  "note": "P_pm/P_stray 未计入时的效率边界。extra = P_pm + P_stray。",
+  "p_mech_w": 3922.8784,
+  "known_loss_w": 212.6462,
+  "eta_pct_extra0": 94.8581,
+  "breakeven_extra_w_target_93_8": 46.65,
+  "breakeven_extra_w_min_93_0": 82.62,
+  "rows": [
+   {
+    "p_pm_plus_p_stray_w": 0,
+    "p_loss_total_w": 212.646,
+    "eta_pct": 94.8581,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 10,
+    "p_loss_total_w": 222.646,
+    "eta_pct": 94.6292,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 20,
+    "p_loss_total_w": 232.646,
+    "eta_pct": 94.4015,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 30,
+    "p_loss_total_w": 242.646,
+    "eta_pct": 94.1749,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 40,
+    "p_loss_total_w": 252.646,
+    "eta_pct": 93.9494,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 46.66,
+    "p_loss_total_w": 259.306,
+    "eta_pct": 93.7997,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 60,
+    "p_loss_total_w": 272.646,
+    "eta_pct": 93.5015,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 82.62,
+    "p_loss_total_w": 295.266,
+    "eta_pct": 93.0001,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 100,
+    "p_loss_total_w": 312.646,
+    "eta_pct": 92.6185,
+    "verdict": "FAIL"
+   },
+   {
+    "p_pm_plus_p_stray_w": 150,
+    "p_loss_total_w": 362.646,
+    "eta_pct": 91.5379,
+    "verdict": "FAIL"
+   }
+  ]
+ },
+ "unmodelled": {
+  "P_pm": {
+   "value_w": 0.0,
+   "status": "NOT_MEASURED",
+   "root_cause": "PM 涡流效应未开启（GetEddyEffect=0），不是损耗为零；NdFe35_01 电导率 625000 S/m 可产生涡流",
+   "attempts": [
+    "BoundarySetup.SetEddyEffect(list,True) -> expects no more than 1 arguments",
+    "SetEddyEffect('PM_01') -> Output data type conversion error",
+    "SetEddyEffect(['PM_01']) / SetEddyEffect([ids]) -> call failed",
+    "SetEddyEffect(['NAME:EddyEffect','Objects:=',names|ids]) -> 返回 OK 但 GetEddyEffect 回读 0",
+    "ChangeProperty Geometry3DAttributeTab 'EddyEffects' -> call failed"
+   ],
+   "next": "在 GUI 里 Model>Set Eddy Effects 勾选 PM_01..08 后另存工程再批处理，或换 AEDT 版本"
+  },
+  "P_stray": {
+   "value_w": 0.0,
+   "status": "NOT_MODELLED",
+   "root_cause": "2D 瞬态模型无对应自由度：端部漏磁涡流、PWM 时间谐波铜/铁耗、AC 铜耗（stranded 绕组按 DC 计）均不在模型内",
+   "consequence": "无论是否开 PM 涡流，P_stray 都无法由本 FEA 给出，只能由三维/多物理或整机实测给出"
+  }
+ }
 }

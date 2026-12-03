@@ -1642,3 +1642,36 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - 新增 [KEEP]：`projects/e8e6/e8_loss_analysis.py`、`projects/e8e6/e8_loss_figure.py`、`projects/results/e8e6/e8_fea.json`、`projects/results/figures/2026-12-03/e8_loss_breakdown.png`、`e8_torque.png`。
 - 求解产物（不进库）：`D:/ANSYS_Run/E8_coreloss_t65c8.aedt(+.aedtresults)`、`D:/ANSYS_Run/csv_e8_coreloss_t65c8/`（7 个 CSV，均 401 行）、探测脚本 `D:/ANSYS_Run/_e8probe/`。
 - **遗留**：① PM 涡流未开（`P_pm=0` 为上界偏差）；② 杂散损耗未建模；③ 仅单片，未做斜槽三片损耗合成；④ 铁耗牌号替代待 Epstein 实测。
+
+### 2026-12-03 12:40 追加 — 把 P_pm / P_stray 计入"真实 η"的阻断点（**未完成，记账**）
+
+用户要求把 `P_pm` 与 `P_stray` 也计入。结论：**当前工具链给不出这两项的真机值**，给的是严格边界，不是经验值。
+
+- **P_pm 是开关问题，不是物理零**：`NdFe35_01` 电导率 **625000 S/m**，模型有能力产生涡流；`GetEddyEffect("PM_01")=0` 才是 `SolidLoss` 恒为 0 的原因。要让 P_pm 变成实测值，必须先开涡流再重解（铁损＋涡流同时生效）。
+- **脚本开不了涡流（2021.1 实测 5 种签名全失败）**：
+
+  | 调用 | 结果 |
+  |---|---|
+  | `oB.SetEddyEffect(pm, True)` | `expects no more than 1 arguments. Too many arguments: 2` |
+  | `oB.SetEddyEffect("PM_01")` / `oB.SetEddyEffect(["PM_01"])` | `Output data type conversion error` |
+  | `oB.SetEddyEffect([1725,...2061])`（对象 ID 数组） | `call failed` |
+  | `oB.SetEddyEffect(["NAME:EddyEffect","Objects:=",names\|ids])` | 返回 OK 但 `GetEddyEffect` 回读仍 0/8（**静默无效**，最坑） |
+  | `oEditor.ChangeProperty(Geometry3DAttributeTab,"EddyEffects")` | `call failed`；且 `oEditor.GetPropertyNames` 在 2021.1 不存在 |
+
+  `GlobalBoundData` 里的 `$begin 'EddyEffect'` 块始终为空 —— 确认没有任何一次调用真正落盘。**下一步只能走 GUI**：`Model > Set Eddy Effects` 勾选 `PM_01..08` 后另存工程，再对已开涡流的工程批处理重解。
+- **P_stray 在 2D 瞬态里没有对应自由度**：端部漏磁涡流、PWM 时间谐波损耗、stranded 绕组的 AC 铜耗（当前 `StrandedLoss` 是 DC 口径）都不在模型内。**即使涡流开成功，P_stray 依然是 0**，不能靠"再解一次"补上，只能靠 3D/多物理或整机实测。
+- **因此本轮不产出"真实 η"，产出的是边界**（`extra = P_pm + P_stray`）：
+
+  | extra (W) | 总损耗 (W) | η (%) | 判定 |
+  |---:|---:|---:|---|
+  | 0 | 212.65 | **94.8581** | PASS_TARGET（当前实测点） |
+  | 20 | 232.65 | 94.4015 | PASS_TARGET |
+  | 40 | 252.65 | 93.9494 | PASS_TARGET |
+  | **46.65** | 259.31 | 93.80 | **PASS_TARGET 分界** |
+  | 60 | 272.65 | 93.5015 | PASS_MIN |
+  | **82.62** | 295.27 | 93.00 | **PASS_MIN 分界** |
+  | 100 | 312.65 | 92.6185 | FAIL |
+
+  ⇒ 判定口径：`P_pm + P_stray ≤ 46.65 W` 时 η 仍 ≥93.8%；≤82.62 W 时仍 ≥93.0%。**未填任何经验值、未放宽判据**。
+- 文件：`e8_fea.json` 增 `p_extra_sensitivity` 与 `unmodelled` 两段（含 5 种失败签名原文）；`e8_loss_figure.py` 增 `plot_sensitivity()`；图 `projects/results/figures/2026-12-03/e8_eta_sensitivity.png`。
+- 失败尝试留档（不进库）：`D:/ANSYS_Run/E8_pm_eddy.aedt`、`D:/ANSYS_Run/csv_e8_pm_eddy/`、`D:/ANSYS_Run/_e8probe/stageH..stageJ`。13:30 的 3D 任务未受影响（12:50 前 AEDT 已全部退出）。

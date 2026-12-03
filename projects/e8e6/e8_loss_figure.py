@@ -138,6 +138,45 @@ def plot_torque(res: dict, out: str) -> str | None:
     return out
 
 
+def plot_sensitivity(res: dict, out: str) -> str | None:
+    """η 随 (P_pm + P_stray) 变化的边界曲线。"""
+    sens = res.get("p_extra_sensitivity")
+    if not sens:
+        return None
+    rows = sens["rows"]
+    xs = [r["p_pm_plus_p_stray_w"] for r in rows]
+    ys = [r["eta_pct"] for r in rows]
+    fig, ax = plt.subplots(figsize=(9.6, 4.9))
+    ax.plot(xs, ys, "-o", color="#2E5C8A", linewidth=1.6, markersize=4.5,
+            label="η（P_cu + P_fe 实测，附加损耗为变量）")
+    ax.axhline(93.8, color="#C0504D", linestyle="--", linewidth=1.2,
+               label="工程目标 93.8%")
+    ax.axhline(93.0, color="#9BBB59", linestyle="--", linewidth=1.2,
+               label="验收下限 93.0%")
+    be_t = sens["breakeven_extra_w_target_93_8"]
+    be_m = sens["breakeven_extra_w_min_93_0"]
+    ax.axvline(be_t, color="#C0504D", linestyle=":", linewidth=1.0)
+    ax.axvline(be_m, color="#9BBB59", linestyle=":", linewidth=1.0)
+    ax.annotate("额外损耗 ≤ %.1f W\n仍达 93.8%%" % be_t, xy=(be_t, 93.8),
+                xytext=(be_t + 6, 94.45), fontsize=9, color="#C0504D")
+    ax.annotate("≤ %.1f W\n仍达 93.0%%" % be_m, xy=(be_m, 93.0),
+                xytext=(be_m + 6, 92.35), fontsize=9, color="#5B7A2E")
+    ax.plot([0], [sens["eta_pct_extra0"]], "o", color="#C0504D", markersize=7)
+    ax.annotate("实测点 %.2f%%（P_pm/P_stray 未计）" % sens["eta_pct_extra0"],
+                xy=(0, sens["eta_pct_extra0"]), xytext=(14, 94.15),
+                fontsize=9, color="#C0504D")
+    ax.set_ylim(91.2, 95.3)
+    ax.set_xlabel("未计入损耗 P_pm + P_stray (W)", fontsize=10)
+    ax.set_ylabel("效率 η (%)", fontsize=10)
+    ax.set_title("E8 效率对未建模损耗的灵敏度边界", fontsize=11)
+    ax.grid(linestyle=":", alpha=0.55)
+    ax.legend(fontsize=9, loc="lower left")
+    fig.tight_layout()
+    fig.savefig(out, dpi=170, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="E8 损耗/转矩出图")
     ap.add_argument("--json",
@@ -154,6 +193,8 @@ def main(argv=None) -> int:
     print("wrote", p1)
     p2 = plot_torque(res, os.path.join(args.figdir, "e8_torque.png"))
     print("wrote", p2 if p2 else "SKIP (torque csv missing)")
+    p3 = plot_sensitivity(res, os.path.join(args.figdir, "e8_eta_sensitivity.png"))
+    print("wrote", p3 if p3 else "SKIP (no sensitivity block)")
     return 0
 
 
