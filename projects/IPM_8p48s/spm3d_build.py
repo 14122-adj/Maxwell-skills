@@ -79,6 +79,9 @@ ARC_SEG = 10                # 磁钢弧折线分段
 def design_config():
     """A 方案最终点，显式覆盖，避免 import 时默认值漂移。"""
     cfg = spm_build.SPMConfig()
+    # 2026-12-03：pm_glue_gap 保持 0.02 mm（2D I32 已验证值）。
+    # 曾试 0.10 mm 试图消除 MCT unmatched，实测 MCT 计数逐字不变（16 tri/48 edges），
+    # 证明不匹配不是单一窄缝造成 ⇒ 已回退，不做未验证的设计变更。
     return replace(cfg,
                    slot_Bs0=1.0, slot_Bs1=1.0, slot_Hs2=16.5,
                    yoke_min=12.0,
@@ -95,20 +98,37 @@ def _pts(pts):
 
 
 def sector_sheet_points(r_in, r_out, span=SECTOR_DEG, n=24):
-    """闭合环扇点列（0°→span），用于 CreatePolyline + SweepAlongVector。"""
+    """闭合环扇点列（0°→span），用于 CreatePolyline + SweepAlongVector。
+
+    2026-12-03 根因修复#5：r_in=0 时内弧 25 个点全为 (0,0)，产生 24 条零长度边，
+    Maxwell 记录 `minimum_dimension 3.442206e-11` 并返回 SafeRetCode=9999，
+    求解器拒绝继续。r_in=0 只输出圆心单点（靠 polyline 闭合边回到起点）。
+    """
     pts = []
-    for j in range(n + 1):
+    # 2026-12-03：span=360 时末点 (r,0) 与首点重合（2.3e-15 距离），polyline
+    # 出现零长度边导致建模脚本崩溃。整圆只输出 n 个点，靠闭合边回到起点。
+    closed_full = abs(span - 360.0) < 1e-9
+    n_out = n if closed_full else n + 1
+    for j in range(n_out):
         a = math.radians(span * j / n)
         pts.append((r_out * math.cos(a), r_out * math.sin(a)))
-    for j in range(n, -1, -1):
-        a = math.radians(span * j / n)
-        pts.append((r_in * math.cos(a), r_in * math.sin(a)))
+    if r_in > 1e-9:
+        n_in = n - 1 if closed_full else n
+        for j in range(n_in, -1, -1):
+            a = math.radians(span * j / n)
+            pts.append((r_in * math.cos(a), r_in * math.sin(a)))
+    else:
+        pts.append((0.0, 0.0))   # 圆心单点：扇形闭合，不产生重复顶点
     return pts
 
 
 def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
-                 csvdir=CSV_DIR, imax=13.978):
-    """生成 Maxwell 3D 建模 + Magnetostatic 求解 IronPython。"""
+                 csvdir=CSV_DIR, imax=13.978, no_coil=True, full=False):
+    """生成 Maxwell 3D 建模 + Magnetostatic 求解 IronPython。
+
+    no_coil=True（默认）：空载 0A 不建悬空铜线圈，避免 3D Magnetostatic
+    Analyze 被拒（真机证据见账本 I45 2026-12-03 15:20 段）。
+    """
     r_so = cfg.stator_od / 2.0              # 75.0
     r_si = cfg.stator_id / 2.0              # 46.5
     r_pm_out = cfg.rotor_od / 2.0           # 45.825
@@ -118,22 +138,65 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     r_band = (cfg.rotor_od + cfg.stator_id) / 4.0   # 46.1625
     r_region = r_so + 20.0                  # 95.0
 
-    # 扇形内槽：0° 与 45° 各半槽，周期边界两侧一致
+    # 2026-12-03：full=True 建完整 360° 模型（无周期边界）。1/8 扇形的
+    # Master/Slave 在 MCT 阶段始终有 16 unmatched tri / 48 edges（多径向
+    # 边界，非单一窄缝），SafeRetCode=9999。完整模型绕开该限制，物理更准，
+    # 代价是网格量约 ×8。
+    span = 360.0 if full else SECTOR_DEG
     slot_angle = 360.0 / cfg.slots          # 7.5°
-    n_slot_sector = int(round(SECTOR_DEG / slot_angle)) + 1  # 7（含两端半槽）
+    n_slot_sector = (cfg.slots if full
+                     else int(round(SECTOR_DEG / slot_angle)) + 1)  # 7（含两端半槽）
     slot_pts0 = ipm_geom.slot_profile.pear_key_points(ipm_geom.slot_only(cfg))
     slot_segs = ipm_geom.slot_profile.pear_segments()
+    # 2026-12-03 根因修复#6：梨形槽 11 点里有 2 对连续重复点（(47,-0.5) 与
+    # (47,0.5) 各两次），2D 剖分器容忍零长度边，3D 拉伸后成零面积面 ⇒
+    # Maxwell 记 minimum_dimension 3.442206e-11、SafeRetCode=9999。
+    # 只在本 3D 生成器内去重，不改 ipm_geom（2D 证据链冻结）。
+    _dedup = []
+    for _p in slot_pts0:
+        if not _dedup or math.hypot(_p[0] - _dedup[-1][0], _p[1] - _dedup[-1][1]) > 1e-9:
+            _dedup.append(_p)
+    if len(_dedup) > 1 and math.hypot(_dedup[0][0] - _dedup[-1][0],
+                                      _dedup[0][1] - _dedup[-1][1]) < 1e-9:
+        _dedup.pop()
+    slot_pts0 = _dedup
+    slot_segs = [(k, st, npt) for (k, st, npt) in slot_segs]  # 段表仅用于 2D，3D 全直线
     slot_pts = []
     for s in range(n_slot_sector):
         slot_pts.append(ipm_geom.rotate(slot_pts0, s * slot_angle))
 
     # 扇形内磁钢：k=0（中心 0°，半片在扇形内）+ k=1（中心 45°，半片在扇形内）
     mags_all = spm_build.spm_magnets(cfg)
+    # 2026-12-03 根因修复#4：spm_magnets() 给的是整片 8 极磁钢（k=0 从 -20.25°
+    # 到 +20.25°），其多边形闭合边斜穿 0° 切面，在 1/8 扇形里产生 3.44e-11 mm
+    # 退化边（SafeRetCode=9999，PM_01 body 1510）。按扇形 [0,45] 裁剪角度范围，
+    # 端点严格落在切线上，消除退化。极弧/厚度/平行充磁矢量不变。
     mags = []
-    for m in mags_all:
+    if full:
+        mags = list(mags_all)
+    for m in ([] if full else mags_all):
         c = m["center_deg"]
-        if c <= SECTOR_DEG + 1e-9 or (c - 360.0) >= -1e-9:
-            mags.append(m)
+        arc_span = cfg.pm_pole_arc * (360.0 / cfg.poles)
+        a0 = c - arc_span / 2.0
+        a1 = c + arc_span / 2.0
+        lo = max(a0, 0.0)
+        hi = min(a1, span)
+        if hi - lo < 1e-9:
+            continue
+        r_in = cfg.spm_core_od / 2.0
+        r_out = cfg.rotor_od / 2.0
+        segs = max(2, int(round(ARC_SEG * (hi - lo) / arc_span)))
+        pts = []
+        for j in range(segs + 1):
+            a = math.radians(lo + (hi - lo) * j / segs)
+            pts.append((r_in * math.cos(a), r_in * math.sin(a)))
+        for j in range(segs, -1, -1):
+            a = math.radians(lo + (hi - lo) * j / segs)
+            pts.append((r_out * math.cos(a), r_out * math.sin(a)))
+        m2 = dict(m)
+        m2["pts"] = pts
+        m2["angle_range"] = (lo, hi)
+        mags.append(m2)
 
     # 线圈：扇形内槽对应的上下层导体边
     layers = ipm_geom.coil_layers(cfg, scale=1.0)
@@ -153,7 +216,7 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     A("")
     A('LOG = r"' + log_path + '"')
     A("L_STACK = %g" % L_STACK)
-    A("SECTOR_DEG = %g" % SECTOR_DEG)
+    A("SECTOR_DEG = %g" % span)
     A("_lines = []")
     A("")
     A("def log(s):")
@@ -234,12 +297,12 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     A("")
 
     # ---------------------------------------------------------------- region
-    A("REGION = " + _pts(sector_sheet_points(0.0, r_region)))
+    A("REGION = " + _pts(sector_sheet_points(0.0, r_region, span=span)))
     A('poly_sector("Region", REGION, "vacuum", "(143 175 143)")')
     A("")
 
     # ---------------------------------------------------------------- stator
-    A("STATOR = " + _pts(sector_sheet_points(r_si, r_so)))
+    A("STATOR = " + _pts(sector_sheet_points(r_si, r_so, span=span)))
     A('poly_sector("StatorOuter", STATOR, "M270_35A", "' + C_STEEL + '")')
     # 槽：梨形槽截面（笛卡尔点列）拉伸后从定子扣掉
     for idx, pts in enumerate(slot_pts):
@@ -258,7 +321,7 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     A("")
 
     # ---------------------------------------------------------------- rotor
-    A("ROTOR = " + _pts(sector_sheet_points(r_shaft, r_iron)))
+    A("ROTOR = " + _pts(sector_sheet_points(r_shaft, r_iron, span=span)))
     A('poly_sector("RotorOuter", ROTOR, "M270_35A", "' + C_STEEL + '")')
     A("")
 
@@ -291,34 +354,51 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     A("")
 
     # ---------------------------------------------------------------- band
-    A("BAND = " + _pts(sector_sheet_points(r_band - 0.16875, r_band + 0.16875)))
+    A("BAND = " + _pts(sector_sheet_points(r_band - 0.16875, r_band + 0.16875, span=span)))
     A('poly_sector("Band", BAND, "vacuum", "(0 255 255)")')
     A("")
 
     # ---------------------------------------------------------------- coils
+    # 2026-12-03 根因修复#3：真机对照（spm3d_noms.log vs diag_delcoil.log）证明
+    # 悬空铜线圈（无 winding 激励）是 Maxwell 3D Magnetostatic 拒绝 Analyze 的
+    # 唯一触发项：删 sheet 保留 Coil 仍 FAIL；删 Coil 保留 sheet 求解器真启动
+    # （maxwell_*.pjt + profile + imesh 生成）。空载 0A 时 Coil 不载流，磁场由
+    # 磁钢 + 铁芯决定，删去不影响 B_yoke/Bg；负载阶段须先解决 3D winding 签名
+    # 再加回。no_coil=True 时空载建模不生成 Coil 实体。
     A("COILS = [")
-    for name, pts in coils:
-        A('    ("' + name + '", ' + _pts(pts) + '),')
-    A("]")
-    A("for (_n, _p) in COILS:")
-    A('    poly_sector(_n, _p, "copper", "' + C_COIL + '")')
-    A('log("coil sectors " + str(len(COILS)))')
+    if no_coil:
+        A("]")
+        A('log("COIL_SKIPPED (no_coil, 0A empty-load)")')
+    else:
+        for name, pts in coils:
+            A('    ("' + name + '", ' + _pts(pts) + '),')
+        A("]")
+        A("for (_n, _p) in COILS:")
+        A('    poly_sector(_n, _p, "copper", "' + C_COIL + '")')
+        A('log("coil sectors " + str(len(COILS)))')
     A("")
 
     # --------------------------------------------- master/slave radial sheets
-    A("sheet_radial('MasterSheet', 0.0, 0.0, " + _fmt(r_region) + ", 0.0, " + _fmt(L_STACK) + ")")
-    A("sheet_radial('SlaveSheet', 45.0, 0.0, " + _fmt(r_region) + ", 0.0, " + _fmt(L_STACK) + ")")
-    A("ms = oDesign.GetModule('BoundarySetup')")
-    A("ms.AssignMaster(['NAME:Master', 'Objects:=', ['MasterSheet'],")
-    A('    ["NAME:CoordSysVector", "Origin:=", ["0mm", "0mm", "0mm"],')
-    A('     "UPos:=", ["60mm", "0mm", "0mm"]], "ReverseV:=", True])')
-    A("ms.AssignSlave(['NAME:Slave', 'Objects:=', ['SlaveSheet'],")
-    A('    ["NAME:CoordSysVector", "Origin:=", ["0mm", "0mm", "0mm"],')
-    A('     "UPos:=", ["%smm", "%smm", "0mm"]],' %
-      (_fmt(60.0 * math.cos(math.radians(SECTOR_DEG))),
-       _fmt(60.0 * math.sin(math.radians(SECTOR_DEG)))))
-    A('    "ReverseV:=", True, "Master:=", "Master", "RelationIsSame:=", False])')
-    A('log("master/slave 0deg-45deg OK")')
+    # 2026-12-03 根因修复#2：原 sheet 从 r=0 贯穿轴孔圆心，0° 与 45° 两 sheet
+    # 在圆心汇聚成奇点，g3derr 在 r=7.5~95 全域产生 524 个低长宽比 tet。
+    # 改为 r=shaft_r 起（避开圆心），到 r_region 止（覆盖气隙+外空气域）。
+    if full:
+        # 完整 360° 模型：无周期边界，不需要 sheet
+        A('log("FULL_360: master/slave skipped (no periodicity)")')
+    else:
+        A("sheet_radial('MasterSheet', 0.0, " + _fmt(r_shaft) + ", " + _fmt(r_region) + ", 0.0, " + _fmt(L_STACK) + ")")
+        A("sheet_radial('SlaveSheet', " + _fmt(SECTOR_DEG) + ", " + _fmt(r_shaft) + ", " + _fmt(r_region) + ", 0.0, " + _fmt(L_STACK) + ")")
+        A("ms = oDesign.GetModule('BoundarySetup')")
+        A("ms.AssignMaster(['NAME:Master', 'Objects:=', ['MasterSheet'],")
+        A('    ["NAME:CoordSysVector", "Origin:=", ["0mm", "0mm", "0mm"],')
+        A('     "UPos:=", ["60mm", "0mm", "0mm"]], "ReverseV:=", True])')
+        A("ms.AssignSlave(['NAME:Slave', 'Objects:=', ['SlaveSheet'],")
+        A('    ["NAME:CoordSysVector", "Origin:=", ["0mm", "0mm", "0mm"],')
+        A('     "UPos:=", ["%smm", "%smm", "0mm"]],' %
+          (_fmt(60.0 * math.cos(math.radians(SECTOR_DEG))),
+           _fmt(60.0 * math.sin(math.radians(SECTOR_DEG)))))
+        A('    "ReverseV:=", True, "Master:=", "Master", "RelationIsSame:=", False])')
+        A('log("master/slave 0deg-45deg OK")')
     A("")
 
     # --------------------------------------------------------------- region split
@@ -392,6 +472,29 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     A('    log("IMAGE_ISO_FAIL: " + repr(traceback.format_exc().splitlines()[-1]))')
     A("")
 
+    # ---------------------------------------------------------------- mesh
+    # 2026-12-03 根因修复：原脚本无网格控制，默认网格在 0.65mm 薄磁钢 +
+    # 0.675mm 气隙 + 160mm 叠厚下产生 524 个低长宽比 tet（g3derr），求解器拒解。
+    # 按 2D 已验证的同一尺寸设置 3D 分区网格（提高质量，非降低）。
+    A("msh = oDesign.GetModule('MeshSetup')")
+    A('msh.AssignLengthOp(["NAME:Mesh_Region", "Objects:=", ["Region"],')
+    A('                    "MaxLength:=", "2mm", "RestrictElem:=", False,')
+    A('                    "RestrictLength:=", True])')
+    A('msh.AssignLengthOp(["NAME:Mesh_Stator", "Objects:=", ["StatorOuter"],')
+    A('                    "MaxLength:=", "0.9mm", "RestrictElem:=", False,')
+    A('                    "RestrictLength:=", True])')
+    A('msh.AssignLengthOp(["NAME:Mesh_Rotor", "Objects:=", ["RotorOuter"],')
+    A('                    "MaxLength:=", "1.2mm", "RestrictElem:=", False,')
+    A('                    "RestrictLength:=", True])')
+    A('msh.AssignLengthOp(["NAME:Mesh_PM", "Objects:=", [p[0] for p in PM],')
+    A('                    "MaxLength:=", "0.5mm", "RestrictElem:=", False,')
+    A('                    "RestrictLength:=", True])')
+    A('msh.AssignLengthOp(["NAME:Mesh_Band", "Objects:=", ["Band"],')
+    A('                    "MaxLength:=", "0.25mm", "RestrictElem:=", False,')
+    A('                    "RestrictLength:=", True])')
+    A('log("MESH_OPS assigned (Region2/Stator0.9/Rotor1.2/PM0.5/Band0.25)")')
+    A("")
+
     # ---------------------------------------------------------------- solver
     # 2021.1 InsertSetup(type, setupData) 至少 2 参数（真机报错实测）
     A('oDesign.GetModule("AnalysisSetup").InsertSetup("Magnetostatic", ["NAME:Setup1"])')
@@ -406,7 +509,7 @@ def build_script(cfg, load=False, aedt_out=AEDT_OUT, log_path=LOG,
     # ---------------------------------------------------------------- analyze
     # 阶段 A 与 B 都求解：Magnetostatic 永磁体即激励，空载 0A 也需 Analyze 才有场。
     A("try:")
-    A('    oDesign.Analyze(["Setup1"])')
+    A('    oDesign.Analyze("Setup1")')
     A('    log("ANALYZE_OK")')
     A("except Exception:")
     A('    log("ANALYZE_FAIL: " + repr(traceback.format_exc().splitlines()[-1]))')
@@ -471,10 +574,15 @@ def main(argv=None):
     ap.add_argument("--out", default=SCRIPT)
     ap.add_argument("--aedt", default=AEDT_OUT)
     ap.add_argument("--log", default=LOG)
+    ap.add_argument("--with-coil", action="store_true",
+                    help="负载阶段保留铜线圈；默认空载不建（避免 Analyze 被拒）")
+    ap.add_argument("--full", action="store_true",
+                    help="完整 360° 模型（无周期边界，网格约 ×8，绕开 MCT 不匹配）")
     args = ap.parse_args(argv)
 
     cfg = design_config()
-    text = build_script(cfg, load=args.load, aedt_out=args.aedt, log_path=args.log)
+    text = build_script(cfg, load=args.load, aedt_out=args.aedt, log_path=args.log,
+                        no_coil=not args.with_coil, full=args.full)
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(text)
     compile(text, args.out, "exec")

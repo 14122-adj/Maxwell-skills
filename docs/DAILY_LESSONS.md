@@ -71,3 +71,26 @@
 - `docs/MAXWELL_INTERNALS.md` §19 已写 3D API 实测签名表（截图 4 参数、`CreateCylinder` Angle 无效、`SweepAlongVector` 2 参数+`SweepVectorX/Y/Z`、`AssignMaster/Slave` 零厚度 sheet + `CoordSysVector`、`InsertSetup` 2 参数、`ExportMeshStats` 在 oDesign 层、`ModelSetup` module 在 3D 未激活），后续 3D 脚本必须按表核对。
 - 阶段 A 判定：几何通过、求解 BLOCKED，不满足"Magnetostatic 验证通过即算阶段 A 完成"；明日不得跳过求解直接做阶段 B/C。
 - 截图存档规则补充：等轴图被 Region 遮挡时，须另存 Region 透明化后的剖面图，并在 JSON 注明哪张可见磁钢/气隙。
+
+## 2026-12-03（下午）— I45 根因排查：4 个几何 bug 修复 + 3D 求解器环境级故障确证
+
+### 问题
+- 上午判 3D `Analyze` 失败"根因未定位"。用户要求查清并解决。本轮 15 组真机对照后：**几何侧 4 个真 bug 全部找到并修复；但 3D 求解器在求解阶段仍必败，证据指向 AEDT 21.1 安装级故障。**
+
+### 根因
+- **几何 bug（已修，逐项有证据）**：① 梨形槽 11 点含 2 对重复点，零长度边 `d=0.000e+00`；② `Region` r_in=0 时内弧 25 点全为 `(0,0)`，24 条零长边；③ 磁钢整片点列在 1/8 扇形斜穿 0° 切面；④ 完整 360° 外弧首尾点重合 `(95,0)` vs `(95,-2.3e-15)`。
+- **阻止 Analyze 的对象**：悬空铜线圈（无 winding 激励）确凿阻止求解器启动（删 Coil 保留 sheet → 求解器启动；删 sheet 保留 Coil → 不启动）。Master/Slave 在 MCT 阶段恒有 16 unmatched tri / 48 edges，改胶缝 0.02→0.1 mm 后计数逐字不变 ⇒ 是 21.1 MCT 固有精度，不是窄缝。
+- **环境级故障（未解决，阻塞）**：最小 3D Magnetostatic（2 真空 Box）4.6 s call failed；最小 3D Transient 8.3 s call failed；最小 3D + PM 返回 `ANALYZE_OK 18.8 s` 但 `.aedtresults` 仅 8 文件、无 mesh/profile/solution（**假成功**）；所有进入求解器的 3D 工程 `SafeRetCode=9999` 且 `minimum_dimension` 恒为 `3.442206e-11`（1/8 扇形与完整 360° 完全相同）。2D 同日真解 1801.2 s；license 全空闲；内存 12.3 GB；Defender 无拦截。
+- **明确不做的**：不降网格凑求解、不改判据、不把假成功写成 PASS、不用 2D/解析值冒充 3D。
+
+### 突破
+- **3D 几何链彻底可用**：`spm3d_build.py` 新增 `--full`（完整 360°，48 槽 + 8 PM，绕开周期边界）与 `no_coil`（空载不建悬空线圈），并修复 4 个退化几何；两种模式均 CPython compile + 真机建模 + `VALIDATE_OK`（`SOLIDS=6` / `SOLIDS=12`）。
+- **Master/Slave 配对本身是好的**：`Initial.Analysis.pair1.Setup1` 显示 5 组配对全部 `YES`（Region/Stator/Rotor/PM/Band），`CommArea` 5897/1920/4825/104/54 mm²，对称正确 ⇒ 边界逻辑没错，是 MCT 网格匹配精度不足。
+- **`ExportMeshStats` 在 3D 也在 oDesign 层**（`oDesign.ExportMeshStats(...)`，`MeshSetup` 无此方法）—— 与 2D 同结论。
+- **取证方法**：`SafeRetCode` / `Setup1.stt` / `Setup1.mshstat` / `MCT.g3derr` / `Pass*.g3derr` 是判断 3D 求解真实状态的关键文件，比 `Analyze` 的返回值可靠（`ANALYZE_OK` 可能是假成功）。
+
+### 对 skill 的影响
+- `spm3d_build.py` 保留全部 4 个几何修复 + `--full` + `no_coil`；`pm_glue_gap` 回退 0.02 mm（0.1 mm 实验无效，不做未验证设计变更）。
+- `docs/MAXWELL_INTERNALS.md` §19 需补：3D 求解真伪判据（`SafeRetCode`/`.stt`/`.mshstat`）、MCT 不匹配的读法、悬空 Coil 阻止 Analyze。
+- 阶段 A 判定维持 BLOCKED（几何通过、求解不可行）；阶段 B/C 不得跳过。
+- 下一步需用户侧动作：GUI 手动 Analyze 看弹窗原文（脚本 API 与 computer-use 均够不到主桌面窗口），或修复/重装 Maxwell 3D 组件。

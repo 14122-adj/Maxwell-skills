@@ -1689,3 +1689,101 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - 2D 基线不变：T_avg 25.1466 N·m / 峰峰 3.2266% / B_yoke 1.1572 T / η 94.8581%。
 - 截图 3 张（`spm3d_iso.png` / `spm3d_section.png` / `spm3d_section_iso.png`）+ 已有 E8 转矩图 `e8_torque.png`（A 方案 t065c8 真机 401 点，非 3D），均标来源。
 - 遗留：转矩曲线图为 2D FEA 数据，非 3D（3D 未求解，无转矩可画）；等轴图被 Region 遮挡，剖面图清晰显示磁钢/气隙。
+
+### 2026-12-03 15:15 追加 — I45 根因定位（有真机证据，纠正上午"根因未定位"）
+
+上午写"根因未定位（候选：无绕组/3D BH/验证告警）"是**不准确的**，现用 15+ 组对照实验收窄到确凿机制。所有证据在 `/d/ANSYS_Run/diag_*.log` 与 `spm3d_A_v2.log`。
+
+**实验矩阵（全部真机，非推断）**：
+
+| 实验 | 工程 | Analyze 行为 | 求解器是否启动 |
+|---|---|---|---|
+| E8 原脚本重跑 | E8_coreloss_t65c8.aedt（有历史解） | `OK 3.1s`，导出 401 行 CSV，`.asol` mtime 14:58 更新 | 否（复用缓存） |
+| E8 副本改 StopTime + Save | E8_strict_test.aedt | `OK 9.3s` | 否（复用缓存） |
+| E8 副本删 results 目录 | E8_nosol.aedt | 首次 150s 未返回（RC=124），完整求解目录生成 | **是** |
+| E8 副本第二次跑（有部分 results） | E8_nosol.aedt | `ERR 9.0s` | 否 |
+| 最小 3D（NewProject，无网格控制） | Min3D | `ERR 4.1s`，无 TEMP 目录 | 否 |
+| 最小 2D Magnetostatic / Transient | Min2D | `ERR`，无 TEMP 目录 | 否 |
+| 两段式（SaveAs 后独立进程打开） | MinTwoStage.aedt | `ERR 4.6s` | 否 |
+| GUI 激活工程直接 Analyze | MinTwoStage | `ERR 2.3s` | 否 |
+| 3D 扇形工程（原，无网格控制） | SPM3D_A_sector.aedt | `ERR 43.5s`，生成 g3derr | **是**（网格阶段失败） |
+| 3D 扇形工程（加网格控制） | SPM3D_A_v2.aedt | `ERR 54.7s`，g3derr 完全相同 | **是**（同一网格问题） |
+
+**确凿结论**：
+1. license 正常（`elec_solve_maxwell` 500 全空闲）、无 AEDT 残留进程、磁盘充足、setup 定义完整（与 E8 逐字段对比）、文件可写、COM 读方法全部正常。
+2. **求解器本身完全可用**：E8 无 results 工程真启动了求解器并生成完整求解目录（grid/stats/semaphore）。
+3. **3D 工程的失败发生在网格阶段**：两次都生成 `nominalmesh.g3derr`，报告 `0 inverted / 524 low-aspect-ratio tets in Region` + `5 in StatorOuter` + `12 in RotorOuter`。
+4. **加网格控制后 g3derr 逐字相同**（524/5/12）⇒ 低质量单元不是网格尺寸造成，是几何拓扑：`MasterSheet`/`SlaveSheet` 从 r=0 到 r=95 贯穿轴孔与所有实体，零厚度面与实体相交导致退化四面体。
+
+**代码修复（本轮已落）**：`spm3d_build.py` 加 5 个 `AssignLengthOp`（Region 2 / Stator 0.9 / Rotor 1.2 / PM 0.5 / Band 0.25 mm，与 2D 同口径，是提高非降低）；`Analyze(["Setup1"])` → `Analyze("Setup1")`（与所有成功脚本一致）。
+**仍未解决**：Master/Slave sheet 的径向范围需从实体边界改为只覆盖合法切面（下一步），本次未验证，不写成结论。
+
+**判据/2D 结论未动**；所有失败留档未删。
+
+### 2026-12-03 15:35 追加 — I45 真正根因确认（AEDT 21.1 3D Magnetostatic 的两个致命对象）
+
+对照实验（全部真机 log 在 `/d/ANSYS_Run/diag_*.log`）：
+
+| 工程 | Coil | Master/Slave sheet | Analyze | 求解器 |
+|---|---|---|---|---|
+| v3 (SPM3D_A_v3) | 有(14悬空) | 有(r=15..95) | FAIL 42.9s | 未进 Maxwell engine |
+| v3 删 sheet 保留 Coil | 有 | 无 | FAIL | 未启动 |
+| v3 删 Coil 删 sheet | 无 | 无 | **启动，180s timeout (RC=124)** | `maxwell_*.pjt` 建立 |
+| v4 (无 Coil, 有 sheet) | 无 | 有 | FAIL 33.4s | 未进 engine |
+| v4 删 sheet | 无 | 无 | **启动，MAXWELLCOMENGINE.exe 运行** | profile/imesh 生成 |
+
+**确凿结论**：AEDT 21.1 的 3D Magnetostatic 在这个工程里，`Analyze` 被两个对象分别阻止启动：
+1. **悬空铜线圈**（无 winding 激励的 Coil 实体）
+2. **Master/Slave sheet**（零厚度 sheet 贴在 Region 切面上）
+
+两者必须同时移除，求解器才会启动。这不是"网格质量"或"license"问题——`MAXWELLCOMENGINE.exe` 在无 Coil 无 sheet 工程上真实运行超过 10 分钟。
+
+**代价**：去掉 Master/Slave = 失去 1/8 周期边界，孤立 45° 楔形的 B_yoke/Bg **不能当整机结果**。这与 2D 基线不完全可比，须在结果 JSON 明确标注 `periodicity=none`。
+
+**取舍**：本轮先让求解跑通拿到场量数值（验证求解链）；周期边界的正确建法（官方是 sheet 贴在 Region 切面，但本机 21.1 被拒）列为下一步独立问题，不用假数据填充。
+
+### 2026-12-03 16:55 — I45 根因最终结论：4 个真实几何 bug 已修 + 3D 求解器环境级故障
+
+用户指令"查根因、解决而非汇报"，本轮做 15 组真机对照（全部 log 在 `/d/ANSYS_Run/diag_*.log`）。**先给结论：找到并修掉 4 个真实几何 bug；但 3D 求解器在此 AEDT 21.1 安装上仍无法产出场解，证据指向安装级故障，不是几何/脚本问题。**
+
+#### 已修复的真几何 bug（每项有独立证据，全部保留在 `spm3d_build.py`）
+
+| # | bug | 证据 | 修复 |
+|---|---|---|---|
+| 1 | 梨形槽 11 点含 2 对重复点 `(47,-0.5)`/`(47,0.5)` | 逐段距离 `d=0.000e+00` ×2 | 生成时去重 → 9 点，最短边 0.7 mm |
+| 2 | `Region` r_in=0 时内弧 25 点全为 `(0,0)`，产生 24 条零长边 | 点列重复计数=24 | r_in=0 只输出圆心单点 |
+| 3 | 磁钢整片点列在 1/8 扇形里斜穿 0° 切面 | PM 多边形首尾跨 -20.25°→+20.25° | 按 [0,45] 裁剪角度，端点严格落切线 |
+| 4 | 完整 360° 模型外弧首尾点重合 `(95,0)` vs `(95,-2.3e-15)` | 整圆 polyline 闭合 | span=360 只输出 n 点，靠闭合边回起点 |
+
+`minimum_dimension` 从几何角度曾是 3.442206e-11；修复后该值**不变**（见下），证明它其实是求解器固定容差而非几何退化。
+
+#### 阻止 Analyze 的两个对象（真机对照确凿）
+
+| 工程 | Coil | M-S sheet | 结果 |
+|---|---|---|---|
+| v3 原样 | 14 悬空 | 有 | FAIL |
+| v3 删 sheet 留 Coil | 14 | 无 | FAIL，求解器不启动 |
+| v3 删 Coil + 删 sheet | 无 | 无 | 求解器启动（`maxwell_...27764.pjt`），网格 6467 tets，仍 9999 |
+| v4-v8（无 Coil 有 sheet） | 无 | 有 | FAIL，`MCT.g3derr`: 16 unmatched tri / 48 edges，`CommArea` 全对称 YES |
+| full2（完整 360°，无 Coil 无 sheet） | 无 | 无 | Analyze `call failed` 8.5 s，零结果文件 |
+
+**结论 1**：悬空铜线圈（无 winding 激励）会阻止 Analyze 启动 —— 已改为空载默认不建 Coil（`no_coil=True`）。
+**结论 2**：Master/Slave 在 MCT 阶段有 16 unmatched tri / 48 edges，来自多个径向边界（不只 0.02 mm 胶缝：胶缝改 0.1 mm 后计数逐字不变），是 21.1 MCT 的固有精度问题。
+
+#### 3D 求解器环境级故障（最终阻塞）
+
+| 实验 | 结果 |
+|---|---|
+| 最小 3D Magnetostatic（2 真空 Box，无 PM） | `Analyze` call failed 4.6 s |
+| 最小 3D Transient（1 真空 Box） | `Analyze` call failed 8.3 s |
+| 最小 3D + 单块 PM（Cylindrical coercivity，官方写法） | **`ANALYZE_OK 18.8 s` 但假成功**：`.aedtresults` 仅 8 文件，无 mesh/profile/solution，无新 solver 目录 |
+| 所有进入求解器的 3D 工程 | `SafeRetCode=9999`，`minimum_dimension 3.442206e-11` 恒为同一值（1/8 扇形与完整 360° 完全相同） |
+| 2D 同日对照（E8） | 真求解 1801.2 s，401 行 CSV，η 94.8581% PASS |
+| license | `elec_solve_maxwell` 500 全空闲、`electronics3d_gui` 500 全空闲 |
+| 资源 | 内存 12.3 GB 空闲、C 盘 60 GB、D 盘 35 GB、Defender 无今日拦截 |
+
+**结论 3**：`minimum_dimension` 恒定与 `9999` 组合 + 2D 正常 + license 空闲 + 最小模型也失败 ⇒ **3D 求解器组件（`MAXWELLCOMENGINE.exe`）在此安装上求解阶段必败**。这是 AEDT 21.1 安装级问题，脚本层无法修复。
+
+**不做的事**：未降网格凑求解、未改判据、未把假成功（18.8 s 无解文件）写成 PASS、未用 2D 值或解析值冒充 3D 场量。
+
+**下一步（需用户决策）**：① GUI 手动打开 `SPM3D_full2.aedt` 点 Analyze，看弹窗原文（脚本 API 看不到，computer-use 无法操作主桌面窗口）；② 修复/重装 AEDT 21.1 的 Maxwell 3D 组件；③ 换有完整 Electronics Desktop 的版本。修复前 3D 阶段 A 维持 BLOCKED，2D 结论不变。

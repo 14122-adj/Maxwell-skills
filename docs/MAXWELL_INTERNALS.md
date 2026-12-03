@@ -1215,3 +1215,23 @@ oProject.Close()
 CreatePolyline(环扇点列, IsPolylineCovered=True, IsPolylineClosed=True)
 SweepAlongVector(selections, SweepStructure + SweepVectorX/Y/Z)
 ```
+
+### 19.1 3D 求解是否真的发生 —— 判据（2026-12-03 真机，比 `ANALYZE_OK` 可靠）
+
+`oDesign.Analyze("Setup1")` 返回成功**不等于**求解发生。本日实测到两类假阳性：
+① 有历史解的工程 3.1 s 返回 OK，实际复用缓存；
+② 最小 3D+PM 工程 `ANALYZE_OK 18.8 s`，但结果目录只有 8 个文件、无 mesh/solution。
+
+**必须查这五个文件，缺任一即为未真解：**
+
+| 文件 | 位置 | 真解应有 |
+|---|---|---|
+| `SafeRetCode` | 求解器 TEMP `maxwell_*_<pid>.pjt/` | `0 ExitCode saved to disk`；`9999` = 失败 |
+| `Setup1.stt` | 同上 | `minimum_dimension` 为实际几何量级；恒为 `3.442206e-11` 说明未进入有效求解 |
+| `Setup1.mshstat` | 同上 | `ntets` 与几何规模相称（1/8 扇形 13k、完整 360° 应 ×8） |
+| `*.aedtresults/<Design>.results/*.profile` + `*.imesh/` + `*.sd/` | 工程结果目录 | 三者齐全才代表自适应真的跑了 |
+| 求解器 TEMP 目录是否**新建** | `C:/Users/ASUS/AppData/Local/Temp/maxwell_*pjt` | 时间戳晚于本次 Analyze；没有新目录 = solver 未启动 |
+
+**另两个 3D 专项陷阱：**
+- **悬空铜线圈**（Coil 实体但无 winding 激励）会让 `Analyze` 直接拒绝启动求解器。空载 0A 应不建 Coil（`spm3d_build.py --no-coil` 默认）。
+- **Master/Slave 的 MCT 阶段**必须看 `MCT.g3derr`：出现 `unmatched tri / unmatched edges` 即为两切面网格节点不一致；`Initial.Analysis.pair1.Setup1` 里 `CommArea` 全 YES 只证明几何配对正确，不证明网格匹配。
