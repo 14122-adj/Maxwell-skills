@@ -1,9 +1,9 @@
 # 代码减量验收报告 — `reduce/loc-half`
 
-> 验收日期：2026-12-03 08:30
-> 被验分支：`reduce/loc-half` @ `4a0097c`
-> 基线：`main` @ `9159200`（`git rev-list --left-right --count main...HEAD` = `0  5`）
-> 验收方式：纯静态核查 + 本地全量测试；未启动 AEDT、未启动求解、未改任何代码
+> 验收日期：2026-12-03 08:30（M1/M2 修复与复跑：11:58）
+> 被验分支：`reduce/loc-half` @ `4a0097c`（验收基线）→ 现 `7502c71`（含 M1/M2 修复）
+> 基线：`main` @ `9159200`
+> 验收方式：纯静态核查 + 本地全量测试；未启动 AEDT、未启动求解。08:30 轮次未改任何代码，11:58 轮次仅修 M1/M2。
 
 ---
 
@@ -11,7 +11,18 @@
 
 **需修复后合入。** 减量本身（49 个文件零 import 依赖、657/3 全绿、guard 自洽）经得起复核；但分支携带 4 项必须修复的交付缺陷——**SKILL.md 仍在宣传已删除的能力**、**5 个文件以 CRLF 提交**、**版本号三处不一致**、**README/API 文档仍把已删模块列为公共 API**。这些不影响 `pytest`，但会影响 skill 被 AI 调用时的行为，属于"把幽灵模块从代码里删掉、却在契约里留住"的问题。
 
-最小修复清单见 §7，**本报告未执行任何修复**，等待指令。
+最小修复清单见 §7。**08:30 判定时未执行任何修复**；M1/M2 于 11:58 按用户指令修复（提交 `7502c71`），执行记录见 §7.1。
+
+### 修复进展（2026-12-03 11:58 更新）
+
+| 项 | 状态 | 落地提交 |
+|---|---|---|
+| M1 SKILL.md 能力声明 | ✅ 已修 | `7502c71` |
+| M2 行尾归一 + `.gitattributes` | ✅ 已修 | `7502c71` |
+| M3 版本三处不一致 | ⬜ 待办 | — |
+| M4 README / API 文档 | ⬜ 待办 | — |
+
+M1/M2 修复后复跑：`pytest` 657 passed / 3 skipped、`ruff` All checks passed、guard `FROZEN-ASSETS-OK`；`HEAD` 中 CRLF 文本文件数 = **0**。M2 的实测证据见 §7 备注。
 
 ---
 
@@ -230,6 +241,29 @@ FROZEN-ASSETS-OK：既有 Maxwell 资产未被触碰
 
 **可选（M5）**：`SKILL.md:456` 含一个字面 BEL 字符（`0x07`），文本渲染成"全部移入 `\x07rchiv/`"，是 `\a` 被当转义吃掉的产物。一行修掉即可。
 
+### 7.1 M1 / M2 实际执行记录（提交 `7502c71`）
+
+**M1 落地 5 处**（比清单多 2 处同类残留，均属"文档宣传已删能力"）：
+
+| 位置 | 改法 |
+|---|---|
+| `SKILL.md:147` | 删"多拓扑一键切换"，改为"`main.py` 只出 SPM 磁钢 + 4 槽型" |
+| `SKILL.md:149–153` | 能力边界注重写：`IPM_Flat`/`IPM_V` 标注"无通用生成器，仅走项目专用链" |
+| `SKILL.md:194` | 移除 `motor_param_calc.py` 命令，改为按 guide §3 逐步推导 |
+| `SKILL.md:253–261` | "拓扑切换系统"表 → "拓扑支持现状"表，四拓扑逐条标"有无通用生成器" |
+| `SKILL.md:384–392` | "带拓扑选择"示例 → "按机型选择生成链"（通用链 / 专用链二分） |
+| `SKILL.md:427` | `8p12s_ipm_ev` preset 加注"仅配置标签；`main.py` 仍按 SPM 出磁钢" |
+| `SKILL.md:465` | 修掉字面 BEL(`0x07`)，恢复为 `archive/`（清单里的 M5，顺手做掉） |
+
+**M2 实际范围比清单大 2 个文件**：`e8_loss_figure.py` / `e8_fea.json` 经查不是 main 遗留，而是 `5817b6e`（12-03 10:00 E8 任务）新增时即以 CRLF 提交——同一台机器的同一个成因。
+
+**关键动作：guard 重新冻结。** 因为 `.gitattributes` 的 `eol=lf` 会让下次 checkout 写出 LF 工作区，而旧 baseline 记的是 CRLF 字节哈希，届时必然全红。所以把 guard 保护范围内 13 个 `.py` 一并归一为 LF（它们的 blob 本就是 LF，**这一步 git diff 为零**），再 `--freeze`：
+
+- 条数 43 → 43，增删 0，仅 13 条哈希更新；
+- 新哈希 **43/43 等于 `git show HEAD:<path>` 的 sha256** ⇒ 基线从此绑定"仓库内容"，不再随工作区行尾漂移。
+
+**验证**：`git diff --cached --ignore-cr-at-eol --stat` 显示真实改动仅 3 个文件（`.gitattributes` 19 行、`SKILL.md` 59 行、`guard_baseline.json` 26 行），其余 6 个文件是纯行尾归一、零内容变更。
+
 **不建议现在做的**：不要恢复 `gui_script_backend.py`。它未验证、依赖 hwnd 结构、`export_maxwell` 直接抛错，恢复等于把一条会挂 30 分钟超时的路径放回 `auto` 降级链。若要做无头，应新写基于 `/RUN_SCRIPT` 的实现并配一条真机测试，而不是复活旧模块。
 
 ---
@@ -266,11 +300,12 @@ FROZEN-ASSETS-OK：既有 Maxwell 资产未被触碰
 
 ## 9. 遗留风险
 
-1. **CRLF 会让 guard 变脆**：43 条哈希现在绑定的是 CRLF 字节。任何一台 `core.autocrlf=true` 的机器 checkout 后，43 条会集体 MISMATCH。仓库无 `.gitattributes` 兜底。
-2. **`param_validator` 接受 `IPM_Spoke` 但无生成器**：配置文件通过校验 → 后续无路可走，且不报错。
+1. ~~**CRLF 会让 guard 变脆**：43 条哈希现在绑定的是 CRLF 字节。任何一台 `core.autocrlf=true` 的机器 checkout 后，43 条会集体 MISMATCH。仓库无 `.gitattributes` 兜底。~~ **已消除（`7502c71`）**：`.gitattributes` + 13 个受保护文件归一 LF + 重新 freeze，新基线 43/43 与 HEAD blob 一致。
+2. **`param_validator` 接受 `IPM_Spoke` 但无生成器**：配置文件通过校验 → 后续无路可走，且不报错。文档已如实标注（`SKILL.md` §5），代码层仍未拦截。
 3. **`HANDOVER.md:48` 仍宣称无头已打通**：与代码事实不符，会持续误导后续会话。
 4. **减量报告的行数口径不可复现**：报告称 −6,565（−17.4%），按 tracked `.py` 原始行数复算为 **46,118 → 37,787，−8,331（−18.1%）**，差 ~1,766 行（疑为剔除注释/空行后的口径）。方向一致、量级一致，但报告未声明度量方式。
 5. **`.gitignore` 第 83 行 `/100`**：凭证残留文件未被跟踪，`git ls-files | grep -x "100"` 为空，符合红线；文件本体仍在工作区（377,651 B），未动。
+6. **工作区仍有大量 CRLF 文件未被 checkout 刷新**：`.gitattributes` 已阻止它们再次入库，但 `core.autocrlf` 的 system/local 冲突依旧存在（system=true / local=false）。下次 `git checkout` 或 `git restore` 会自动写回 LF，属预期行为。
 
 ---
 
@@ -285,4 +320,15 @@ FROZEN-ASSETS-OK：既有 Maxwell 资产未被触碰
 | `python -m skills.motorcad_bridge.guard` | FROZEN-ASSETS-OK |
 | 被删模块 import 扫描（207 活 `.py`） | 0 命中 |
 | `git ls-files \| grep -x "100"` | 空 |
-| 代码改动 | **无**（仅新增本报告） |
+| 代码改动（08:30 验收） | **无**（仅新增本报告） |
+
+### 10.1 M1/M2 修复后复跑（11:58）
+
+| 动作 | 结果 |
+|---|---|
+| `pytest tests/ -q --basetemp=.audit_tmp3` | **657 passed / 3 skipped** |
+| `ruff check .` | **All checks passed** |
+| `guard`（重新 freeze 后） | **FROZEN-ASSETS-OK** |
+| baseline 哈希 vs `HEAD` blob | **43/43 一致** |
+| `HEAD` 中 CRLF 文本文件数 | **0** |
+| `git diff --cached --ignore-cr-at-eol --stat` | 真实改动仅 3 文件（19 + 59 + 26 行） |
