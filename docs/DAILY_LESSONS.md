@@ -49,3 +49,25 @@
 - license 红线重申：根目录 `100`（lmcksum 输出，含 SERVER/ISSUER/SIGN2）不移动、不删除、不修复；`git ls-files | grep '^100$'` 必须为空。
 
 ---
+
+## 2026-12-03
+
+### 问题
+- 3D 1/8 扇形几何建成（`ValidateDesign` 无异常、20 solids、Master/Slave 官方签名 OK），但 `Analyze("Setup1")` 在 Magnetostatic 下 `call failed`，批处理和 GUI 两种方式均失败。E8 同日 PASS（η=94.8581%）已入基线；减量审计判"需修复后合入"，M3/M4 为文档项不影响 3D。
+- 手册/资料与实际 API 不一致导致多轮 probe：`ExportModelImageToFile` P434 的 2 参数在 21.1 抛 "expects at least 4 arguments"；`CreateCylinder` 的 Angle/SweepAngle/ArcAngle 三种键名均被忽略（面积=完整圆柱）；`AssignMaster/Slave` 用 `Faces:=` 全失败，必须用零厚度 sheet + `Objects:=` + `CoordSysVector`；`SweepAlongVector` 用嵌套 vector 失败，正确键名 `SweepVectorX/Y/Z`；`InsertSetup` 需 2 参数。
+
+### 根因
+- **求解失败根因未定位**（不写推断为结论）。已排除周期边界：删除 Master/Slave sheet 后 Analyze 仍 FAIL（`projects/results/ipm8p48s/spm3d_noms_diag.log`）。`ValidateDesign` 返回 1；网格已生成、151 个低长宽比 tet（非致命）。候选：无绕组激励 + 14 个悬空铜块（`AssignWindingGroup` 3D 签名未定）/ 3D BH 注入 / 验证告警项。验证方法：最小工程（磁钢+空气）逐步加对象定位触发者。
+- API 探测失败根因：2021.1 的 Maxwell 3D 脚本 API 与 2D/手册存在签名漂移；仓库无 3D 实现可复用，只能真机 probe。
+
+### 突破
+- **3D 1/8 扇形建模链路打通**（`projects/IPM_8p48s/spm3d_build.py`，建模 13.0 s，A 方案 t_pm=0.65/cps=8/极弧 0.90，Bs1=1.0/Hs2=16.5/yoke_min=12.0）。证据 `projects/results/ipm8p48s/spm3d_A_status.json` + `spm3d_A_build.log`。
+- 扇形实体构造：`CreatePolyline` 闭合环扇 → `SweepAlongVector` + `SweepVectorX/Y/Z`（probe11/12 实测 36 面实体 + VALIDATE_OK）；官方 Ansys `Maxwl3DV.vbs` 给出 `AssignMaster/AssignSlave` 的 sheet + `CoordSysVector` 签名（probe6 真机 OK）。
+- 截图 4 参数签名确认：`ExportModelImageToFile(path, 1920, 1080, [])`（probe2 真机出图，推翻 12-02 记录的 2 参数结论）。3 张 3D 图归档 `projects/results/figures/2026-12-03/`。
+- 对照实验（删 Master/Slave 后仍 FAIL）把根因从"周期边界"缩到"求解配置/对象"，为下一步省一轮试错。
+
+### 对 skill 的影响
+- 新增 KEEP `spm3d_build.py` + I45 BLOCKED 段（账本）+ `spm3d_A_status.json`；不回写 2D 结论、不改判据、不填假场值。
+- `docs/MAXWELL_INTERNALS.md` §19 已写 3D API 实测签名表（截图 4 参数、`CreateCylinder` Angle 无效、`SweepAlongVector` 2 参数+`SweepVectorX/Y/Z`、`AssignMaster/Slave` 零厚度 sheet + `CoordSysVector`、`InsertSetup` 2 参数、`ExportMeshStats` 在 oDesign 层、`ModelSetup` module 在 3D 未激活），后续 3D 脚本必须按表核对。
+- 阶段 A 判定：几何通过、求解 BLOCKED，不满足"Magnetostatic 验证通过即算阶段 A 完成"；明日不得跳过求解直接做阶段 B/C。
+- 截图存档规则补充：等轴图被 Region 遮挡时，须另存 Region 透明化后的剖面图，并在 JSON 注明哪张可见磁钢/气隙。

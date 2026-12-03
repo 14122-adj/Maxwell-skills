@@ -1675,3 +1675,17 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
   ⇒ 判定口径：`P_pm + P_stray ≤ 46.65 W` 时 η 仍 ≥93.8%；≤82.62 W 时仍 ≥93.0%。**未填任何经验值、未放宽判据**。
 - 文件：`e8_fea.json` 增 `p_extra_sensitivity` 与 `unmodelled` 两段（含 5 种失败签名原文）；`e8_loss_figure.py` 增 `plot_sensitivity()`；图 `projects/results/figures/2026-12-03/e8_eta_sensitivity.png`。
 - 失败尝试留档（不进库）：`D:/ANSYS_Run/E8_pm_eddy.aedt`、`D:/ANSYS_Run/csv_e8_pm_eddy/`、`D:/ANSYS_Run/_e8probe/stageH..stageJ`。13:30 的 3D 任务未受影响（12:50 前 AEDT 已全部退出）。
+
+### I45（**BLOCKED**，2026-12-03 13:30–14:05）— SPM 3D 1/8 扇形建模成功，Magnetostatic 求解失败
+
+**阶段 A 几何部分完成，求解部分 BLOCKED。按失败处置规则：保留 2D 结论不变，不降网格、不改判据、不填假场值。**
+
+- 开工 gate：`tasklist | grep -i ansysedt` 无进程（E8 1801.2 s 已收尾）；清 3 个孤儿锁（`IPM_8p48s_M4_soft` / `M3_t65c10_s0` / `SPM_8p48s_M4_spm_t045_steady`）。减量审计 `REDUCTION_AUDIT_2026-12-03.md` 判"需修复后合入"，剩余 M3（版本号）/M4（README/API 文档）不影响 3D 专用链 ⇒ 留 `reduce/loc-half`。E8 `e8_fea.json` η=94.8581% PASS_TARGET 记入基线，本日不处理。
+- 新增 KEEP：`projects/IPM_8p48s/spm3d_build.py`（1/8 扇形生成器）。证据：`spm3d_A_status.json`、`spm3d_A_build.log`、`spm3d_noms_diag.log`、`spm3d_api_probe*.log`、图 3 张。
+- **几何成功**（真机 `SPM3D_A_sector.aedt`，建模 13.0 s）：45° 扇形 + 160 mm 拉伸；A 方案槽型 Bs1=1.0/Hs2=16.5/yoke_min=12.0；t_pm=0.65/core_od=90.35/cps=8/极弧 0.90；2 块磁钢 + 0.02 mm 胶缝 `Subtract(KeepOriginals=True)`；7 槽 + 14 线圈边 + Band + Region；Master/Slave sheet @0°/45° 官方 CoordSysVector 签名 OK。`ValidateDesign` 无异常、`SOLIDS=20`。
+- **求解 BLOCKED**：`Analyze("Setup1")` 在 `ANALYZE_FAIL: Analyze(string simulationName)(Setup1) - call failed` 失败；Setup1 确实存在（`GetSetups()=['Setup1']`）；批处理和 GUI 两种方式均失败；移除 Master/Slave sheet 后对照仍失败（`spm3d_noms_diag.log`）⇒ **排除周期边界为根因**。`ValidateDesign` 返回 1（非零）。网格已生成，151 个低长宽比 tet（Region）、0 inverted（非致命）。
+- **未定根因**（不写成结论）：候选①无绕组激励 + 14 个悬空铜块（`AssignWindingGroup` 3D 签名未定，probe13 卡住未取证）；②3D Magnetostatic 材料 BH 注入；③几何验证返回 1 的具体告警。下一步验证方法：新建最小工程（仅 1 磁钢 + 空气 Region + Setup1）跑通 Analyze，再逐个加 Stator/Coil/Band/Master-Slave 定位触发对象；另单独 probe 3D `AssignWindingGroup` 签名（官方 `Maxwl3DV.vbs` 有 3D winding 段可查）。
+- 场量 `B_yoke`/`Bg`/`B_pm` 全部 **unavailable**（JSON 为 null），未用 2D 1.1572 T 或解析值冒充。3D 网格单元数 unavailable（未求解，ExportMeshStats 仅表头），不编数。
+- 2D 基线不变：T_avg 25.1466 N·m / 峰峰 3.2266% / B_yoke 1.1572 T / η 94.8581%。
+- 截图 3 张（`spm3d_iso.png` / `spm3d_section.png` / `spm3d_section_iso.png`）+ 已有 E8 转矩图 `e8_torque.png`（A 方案 t065c8 真机 401 点，非 3D），均标来源。
+- 遗留：转矩曲线图为 2D FEA 数据，非 3D（3D 未求解，无转矩可画）；等轴图被 Region 遮挡，剖面图清晰显示磁钢/气隙。

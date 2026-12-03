@@ -1,0 +1,76 @@
+{
+ "case": "spm3d_A_1of8_sector",
+ "date": "2026-12-03",
+ "topology": "SPM_8p48s_surface_pm_parallel_mag_3D",
+ "branch": "reduce/loc-half",
+ "geometry": {
+  "scheme": "A",
+  "sector_deg": 45.0,
+  "reduction": "1/8",
+  "stack_length_mm": 160.0,
+  "stator_od_mm": 150.0,
+  "stator_id_mm": 93.0,
+  "airgap_mm": 0.675,
+  "pm_t_mm": 0.65,
+  "pm_pole_arc": 0.90,
+  "core_od_mm": 90.35,
+  "iron_r_mm": 45.155,
+  "glue_gap_mm": 0.02,
+  "conductors_per_slot": 8,
+  "Bs1_mm": 1.0,
+  "Hs2_mm": 16.5,
+  "yoke_min_mm": 12.0
+ },
+ "build": {
+  "script": "projects/IPM_8p48s/spm3d_build.py",
+  "aedt": "D:/ANSYS_Run/SPM3D_A_sector.aedt",
+  "log": "projects/results/ipm8p48s/spm3d_A_build.log",
+  "validate": "PASS (ValidateDesign no exception; return code 1 noted)",
+  "solids": 20,
+  "objects": ["Band", "Coil_B01-B07", "Coil_T01-T07", "PM_01", "PM_02",
+              "Region", "RotorOuter", "StatorOuter"],
+  "master_slave": "MasterSheet@0deg / SlaveSheet@45deg, official CoordSysVector signature",
+  "winding": "NOT ASSIGNED — 3D Magnetostatic AssignWindingGroup signature unresolved; 0A no excitation",
+  "total_seconds": 13.0
+ },
+ "mesh": {
+  "stats_file": "D:/ANSYS_Run/mesh_spm3d_A.txt",
+  "generated": true,
+  "cells": null,
+  "cells_note": "ExportMeshStats returned header only; solver did not complete so no cell counts. Unavailable — not fabricated.",
+  "g3derr": "151 low-aspect-ratio tets in Region, 0 inverted — warning, not blocker root cause"
+ },
+ "solve": {
+  "setup": "Setup1 (Magnetostatic, exists)",
+  "analyze": "FAIL",
+  "error": "Analyze(string simulationName)(Setup1) - call failed",
+  "diagnostics": [
+   "Batch -RunScriptAndExit and GUI -RunScript both fail",
+   "Remove Master/Slave sheets then Analyze — still FAIL (spm3d_noms_diag.log)",
+   "ValidateDesign returns 1 (non-zero)",
+   "Mesh generated before failure; 151 low-aspect-ratio tets (non-fatal)"
+  ],
+  "root_cause": "未定位 — 候选：无绕组激励 + 悬空铜块 / Magnetostatic 周期边界配置 / 3D 材料 BH 注入；下一步用最小工程（仅磁钢+空气）逐步加对象定位",
+  "verdict": "BLOCKED"
+ },
+ "results": {
+  "B_yoke_T": null,
+  "B_gap_T": null,
+  "pm_working_point_T": null,
+  "note": "求解未成功，所有场量 unavailable，禁止填解析值或 2D 值冒充 3D"
+ },
+ "baseline_2d_unchanged": {
+  "T_avg_Nm": 25.1466,
+  "peak_to_peak_pct": 3.2266,
+  "B_yoke_T": 1.1572,
+  "eta_pct": 94.8581,
+  "note": "2D 结论不变；3D BLOCKED 不回写 2D"
+ },
+ "figures": [
+  "projects/results/figures/2026-12-03/spm3d_iso.png",
+  "projects/results/figures/2026-12-03/spm3d_section.png",
+  "projects/results/figures/2026-12-03/spm3d_section_iso.png",
+  "projects/results/figures/2026-12-03/e8_torque.png"
+ ],
+ "assumption": "待验证：3D 扇形几何尺寸取自 2D A 方案最终点；未经 3D FEA 验证"
+}

@@ -1185,3 +1185,33 @@ oProject.Close()
 
 **禁止**：①跳过 GenerateMesh 直接 ExportMeshStats（统计可能来自旧网格/空）；
 ②把 API 名写死进任何未验证脚本（先 probe）；③质量指标/节点数导不出时编数。
+
+---
+
+## 19. Maxwell 3D 21.1 脚本 API 实测签名（2026-12-03，真机 probe 1–16）
+
+全部来自本日真机执行，证据 `projects/results/ipm8p48s/spm3d_api_probe*.log`。
+背景：2D 链 API 与手册在 3D 上存在签名漂移，写 3D 脚本前必须按本节核对，禁止照搬 2D 或手册。
+
+| API | 2D / 手册写法 | **3D 21.1 实测可用写法** | 证据 |
+|---|---|---|---|
+| `ExportModelImageToFile` | `ExportModelImageToFile(path, width)`（P434） | `ExportModelImageToFile(path, 1920, 1080, [])` — **4 参数**；2 参数抛 `expects at least 4 arguments` | probe1/2 |
+| `CreateCylinder` 扇形 | `Angle:="45deg"` | **无效**：Angle/SweepAngle/SectorAngle/ArcAngle 四种键名均生成完整圆柱（3 面面积均 314.159）。扇形改用 `CreatePolyline` 闭合环扇 → `SweepAlongVector` | probe1/4 |
+| `SweepAlongVector` | 4 参数 / 嵌套 `SweepVector` | **2 参数**：`(selections, ["NAME:SweepStructure","SweepType:=","Linear","SweepLength:=","160mm","SweepVectorX:=",0,"SweepVectorY:=",0,"SweepVectorZ:=",1])`。嵌套 vector 全失败 | probe7/8/11/12 |
+| `AssignMaster` / `AssignSlave` | `Faces:=` / `Objects:=[volume]` | **零厚度 sheet 对象** + `Objects:=` + `["NAME:CoordSysVector","Origin:=",[...],"UPos:=",[...]]` + `ReverseV` + `RelationIsSame`。`Faces:=`、体积 object 全失败。签名来源 `Examples/.../Maxwl3DV.vbs` | probe3/5/6 |
+| `SetSymmetryMultiplier` | `GetModule("ModelSetup")` | 3D 打开已存工程时 `GetModule("ModelSetup")` 抛 `call failed`；MeshSetup/AnalysisSetup 无此方法 — **unavailable** | probe5/14/final |
+| `InsertSetup` | `InsertSetup("Setup1")` | `InsertSetup("Magnetostatic", ["NAME:Setup1"])` — **2 参数** | build log / probe15 |
+| `Analyze` | `Analyze(["Setup1"])` | `Analyze("Setup1")` — **字符串**，list 抛 `IronPython.Runtime.List` | probe14/15 |
+| `ExportMeshStats` | `oMesh.ExportMeshStats` | **oDesign 层**：`oDesign.ExportMeshStats("Setup1", ["Nominal"], out, True)`；oMesh 无此方法 | probe14 |
+| `FieldsReporter.EnterPoint` | `EnterPoint(x,y,z)` | `EnterPoint(string geomName)` 仅 1 参数且需存在点对象 — 点探针改用 `ExportToFile` + points 文件（2D 同款），3D 未验证 | probe14 |
+| `Geometry3DAttributeTab` 隐藏对象 | `Visibility` | `Transparent` 属性可写（Region 透明化出剖面图）；`Visibility` 报 `Property does not exist` | section log |
+| `AssignWindingGroup`（3D Magnetostatic） | 2D 的 Type/Current/... | **未定**（probe13 卡住）；5 种候选签名未取证。此项是 3D 求解失败的首要嫌疑 | probe13 / I45 |
+
+**未解问题**：即使 Setup1 存在、网格已生成、Master/Slave 已移除，`Analyze("Setup1")` 仍 `call failed`；
+`ValidateDesign()` 返回 1。不是周期边界导致（对照实验）。根因未定位，禁写推断为结论。
+
+扇形构造可复用代码骨架（`spm3d_build.py::poly_sector`）：
+```
+CreatePolyline(环扇点列, IsPolylineCovered=True, IsPolylineClosed=True)
+SweepAlongVector(selections, SweepStructure + SweepVectorX/Y/Z)
+```
