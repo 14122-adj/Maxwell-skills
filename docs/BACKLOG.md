@@ -32,7 +32,7 @@
 
 | # | 项 | 状态 | 依赖 | 验收口径 |
 |---|---|---|---|---|
-| B1 | **`P_cu` 修到 ≤160 W**：原方案"线径 Ø1.35→Ø1.38"经 12-04 核实**因果错误**——`wind_wire_mm` 只用于槽满率解析，不进 FEA 几何，改它不改变 Maxwell `StrandedLoss` | `NEED-DECISION`（12-04） | 需授权：改线圈几何留量（`ipm_geom.coil_layers` 在冻结白名单内，且改绝缘留量牵动制造性判据）或接受 P_cu 161.63 W 超标留档 | 401 点实测 `P_cu ≤160 W`，fill ≤0.78，T_avg 仍 ≥22.5。解析预筛：只需降 1.01%（截面 +1.02%，y_pad 0.14→0.1281 或 x_pad 0.23→0.1901），但均为冻结文件+判据级变更 |
+| B1 | **`P_cu` 修到 ≤160 W**：原方案"线径 Ø1.35→Ø1.38"经 12-04 核实**因果错误**——`wind_wire_mm` 只用于槽满率解析，不进 FEA 几何，改它不改变 Maxwell `StrandedLoss` | `DONE`（12-04） | 已改 `ipm_geom.coil_layers` y_pad 0.14→0.1248（commit `e3ce405`）；线圈截面 +1.20%、槽壁净距 0.2248 mm ≥0.20；guard 与 build 哈希同步 | **401 点真机：`P_cu 157.0004 W`（修前 161.63，−2.86%）PASS**；T_avg 24.9321 N·m（vs 基线 24.9738，−0.17%）、峰峰 2.482 N·m / 9.96%；证据 `D:/ANSYS_Run/csv_param_b1_pad1248/{stranded_loss,tq_load}.csv` + `projects/results/ipm8p48s/b1_pad1248_run.json`。注：E8 效率 94.86% 是修前数据，P_cu 降 4.63 W 后 η 会微升，**未重算，不得引用为新 η** |
 | B2 | **G4 表数据同步**：`T_avg 22.6857→24.9738`、`P_cu 138.6→161.63`、`P_fe 39.0→51.02` | `DONE`（12-04） | 无 | 三行已在 `docs/ENGINEERING_ACCEPTANCE.md` 更新为 E8 真机值，逐字溯源 `projects/results/e8e6/e8_fea.json`；旧解析数保留为对照并注明来源 |
 | B3 | **参数化建模 CLI**（用户 12-03 19:19 明确要求加入）：`run_motor.py` + 全尺寸参数 + 8 项几何校验前置 | `DONE`（12-04） | 无 | 6 组 34 参数全可传；非法组合被拒并打印哪一项/实测/限值；合法组合能生成脚本。证据 `projects/results/ipm8p48s/param_{baseline,legal_bs30,reject_report}.json`；pytest +13 = 670 passed |
 | B4 | **批量扫参框架**：基于 B3 扫 `t_pm × cps × pole_arc`，自动判据 + 自动记录 + 夜间连续 | `DONE`（12-04） | B3 DONE | `sweep_motor.py`：24 组合全跑通、6 组合含 5 个 REJECTED 无中断；JSON+CSV 汇总表（有效 case 率统计）。证据 `projects/results/ipm8p48s/sweep_b4{x,mix}.json`；pytest +5 = 675 passed |
