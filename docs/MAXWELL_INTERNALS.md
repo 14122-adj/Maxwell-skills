@@ -1185,3 +1185,53 @@ oProject.Close()
 
 **禁止**：①跳过 GenerateMesh 直接 ExportMeshStats（统计可能来自旧网格/空）；
 ②把 API 名写死进任何未验证脚本（先 probe）；③质量指标/节点数导不出时编数。
+
+---
+
+## 19. Maxwell 3D 21.1 脚本 API 实测签名（2026-12-03，真机 probe 1–16）
+
+全部来自本日真机执行，证据 `projects/results/ipm8p48s/spm3d_api_probe*.log`。
+背景：2D 链 API 与手册在 3D 上存在签名漂移，写 3D 脚本前必须按本节核对，禁止照搬 2D 或手册。
+
+| API | 2D / 手册写法 | **3D 21.1 实测可用写法** | 证据 |
+|---|---|---|---|
+| `ExportModelImageToFile` | `ExportModelImageToFile(path, width)`（P434） | `ExportModelImageToFile(path, 1920, 1080, [])` — **4 参数**；2 参数抛 `expects at least 4 arguments` | probe1/2 |
+| `CreateCylinder` 扇形 | `Angle:="45deg"` | **无效**：Angle/SweepAngle/SectorAngle/ArcAngle 四种键名均生成完整圆柱（3 面面积均 314.159）。扇形改用 `CreatePolyline` 闭合环扇 → `SweepAlongVector` | probe1/4 |
+| `SweepAlongVector` | 4 参数 / 嵌套 `SweepVector` | **2 参数**：`(selections, ["NAME:SweepStructure","SweepType:=","Linear","SweepLength:=","160mm","SweepVectorX:=",0,"SweepVectorY:=",0,"SweepVectorZ:=",1])`。嵌套 vector 全失败 | probe7/8/11/12 |
+| `AssignMaster` / `AssignSlave` | `Faces:=` / `Objects:=[volume]` | **零厚度 sheet 对象** + `Objects:=` + `["NAME:CoordSysVector","Origin:=",[...],"UPos:=",[...]]` + `ReverseV` + `RelationIsSame`。`Faces:=`、体积 object 全失败。签名来源 `Examples/.../Maxwl3DV.vbs` | probe3/5/6 |
+| `SetSymmetryMultiplier` | `GetModule("ModelSetup")` | 3D 打开已存工程时 `GetModule("ModelSetup")` 抛 `call failed`；MeshSetup/AnalysisSetup 无此方法 — **unavailable** | probe5/14/final |
+| `InsertSetup` | `InsertSetup("Setup1")` | `InsertSetup("Magnetostatic", ["NAME:Setup1"])` — **2 参数** | build log / probe15 |
+| `Analyze` | `Analyze(["Setup1"])` | `Analyze("Setup1")` — **字符串**，list 抛 `IronPython.Runtime.List` | probe14/15 |
+| `ExportMeshStats` | `oMesh.ExportMeshStats` | **oDesign 层**：`oDesign.ExportMeshStats("Setup1", ["Nominal"], out, True)`；oMesh 无此方法 | probe14 |
+| `FieldsReporter.EnterPoint` | `EnterPoint(x,y,z)` | `EnterPoint(string geomName)` 仅 1 参数且需存在点对象 — 点探针改用 `ExportToFile` + points 文件（2D 同款），3D 未验证 | probe14 |
+| `Geometry3DAttributeTab` 隐藏对象 | `Visibility` | `Transparent` 属性可写（Region 透明化出剖面图）；`Visibility` 报 `Property does not exist` | section log |
+| `AssignWindingGroup`（3D Magnetostatic） | 2D 的 Type/Current/... | **未定**（probe13 卡住）；5 种候选签名未取证。此项是 3D 求解失败的首要嫌疑 | probe13 / I45 |
+
+**未解问题**：即使 Setup1 存在、网格已生成、Master/Slave 已移除，`Analyze("Setup1")` 仍 `call failed`；
+`ValidateDesign()` 返回 1。不是周期边界导致（对照实验）。根因未定位，禁写推断为结论。
+
+扇形构造可复用代码骨架（`spm3d_build.py::poly_sector`）：
+```
+CreatePolyline(环扇点列, IsPolylineCovered=True, IsPolylineClosed=True)
+SweepAlongVector(selections, SweepStructure + SweepVectorX/Y/Z)
+```
+
+### 19.1 3D 求解是否真的发生 —— 判据（2026-12-03 真机，比 `ANALYZE_OK` 可靠）
+
+`oDesign.Analyze("Setup1")` 返回成功**不等于**求解发生。本日实测到两类假阳性：
+① 有历史解的工程 3.1 s 返回 OK，实际复用缓存；
+② 最小 3D+PM 工程 `ANALYZE_OK 18.8 s`，但结果目录只有 8 个文件、无 mesh/solution。
+
+**必须查这五个文件，缺任一即为未真解：**
+
+| 文件 | 位置 | 真解应有 |
+|---|---|---|
+| `SafeRetCode` | 求解器 TEMP `maxwell_*_<pid>.pjt/` | `0 ExitCode saved to disk`；`9999` = 失败 |
+| `Setup1.stt` | 同上 | `minimum_dimension` 为实际几何量级；恒为 `3.442206e-11` 说明未进入有效求解 |
+| `Setup1.mshstat` | 同上 | `ntets` 与几何规模相称（1/8 扇形 13k、完整 360° 应 ×8） |
+| `*.aedtresults/<Design>.results/*.profile` + `*.imesh/` + `*.sd/` | 工程结果目录 | 三者齐全才代表自适应真的跑了 |
+| 求解器 TEMP 目录是否**新建** | `C:/Users/ASUS/AppData/Local/Temp/maxwell_*pjt` | 时间戳晚于本次 Analyze；没有新目录 = solver 未启动 |
+
+**另两个 3D 专项陷阱：**
+- **悬空铜线圈**（Coil 实体但无 winding 激励）会让 `Analyze` 直接拒绝启动求解器。空载 0A 应不建 Coil（`spm3d_build.py --no-coil` 默认）。
+- **Master/Slave 的 MCT 阶段**必须看 `MCT.g3derr`：出现 `unmatched tri / unmatched edges` 即为两切面网格节点不一致；`Initial.Analysis.pair1.Setup1` 里 `CommArea` 全 YES 只证明几何配对正确，不证明网格匹配。

@@ -1,0 +1,178 @@
+{
+  "case": "legal_bs30",
+  "topology": "SPM_8p48s",
+  "entry": "run_motor.py",
+  "param_groups": {
+    "stator": {
+      "stator-od": 150.0,
+      "stator-id": 93.0,
+      "airgap": 0.675,
+      "stack": 160.0,
+      "slots": 48,
+      "poles": 8
+    },
+    "slot": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs1": 1.0,
+      "Hs1": 6.0,
+      "Bs2": 3.0,
+      "Rs": 1.5,
+      "Hs2": 16.5,
+      "yoke-min": 12.0
+    },
+    "winding": {
+      "cps": 8,
+      "coil-pitch": 5,
+      "layers": 2,
+      "wire-diam": 1.5,
+      "wind-wire": 1.35
+    },
+    "rotor": {
+      "tpm": 0.65,
+      "pole-arc": 0.9,
+      "glue-gap": 0.02,
+      "rotor-id": 30.0,
+      "init-deg": 0.0
+    },
+    "execute": {
+      "imax": 13.856,
+      "phi": 0.0,
+      "freq": 100.0,
+      "stop": "0.02s",
+      "dt": "0.00005s",
+      "case": "legal_bs30",
+      "run": false
+    },
+    "validate": {
+      "check-only": false,
+      "json": null,
+      "quiet": false
+    }
+  },
+  "geometry": {
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "airgap": 0.675,
+    "stack_length": 160.0,
+    "slots": 48,
+    "poles": 8,
+    "core_od": 90.35000000000001,
+    "pm_t": 0.65,
+    "pole_arc": 0.9,
+    "cps": 8,
+    "turns_per_phase": 64,
+    "slot_dims": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs1": 1.0,
+      "Hs1": 6.0,
+      "Bs2": 3.0,
+      "Rs": 1.5,
+      "Hs2": 16.5
+    },
+    "band_r": 46.1625,
+    "n_sheets": 109
+  },
+  "geometry_check": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "槽口齿宽 ≥ b_t_min",
+        "value": 5.0868,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "x1 齿宽 ≥ b_t_min",
+        "value": 5.1523,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "齿宽最小处 B_t ≤ 上限",
+        "value": 1.3831,
+        "limit": 1.65,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭厚 ≥ yoke_min",
+        "value": 12.0,
+        "limit": 12.0,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭部 B_yoke ≤ 上限",
+        "value": 1.3615,
+        "limit": 1.45,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "槽面积 ≥ 铜耗所需",
+        "value": 41.734,
+        "limit": 37.776,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "Rs = Bs2/2 相切",
+        "value": 1.5,
+        "limit": 1.5,
+        "op": "==",
+        "status": "PASS"
+      },
+      {
+        "name": "相邻槽底净距 ≥ 1.0 mm",
+        "value": 5.05,
+        "limit": 1.0,
+        "op": ">=",
+        "status": "PASS"
+      }
+    ],
+    "dims": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs1": 1.0,
+      "Hs1": 6.0,
+      "Bs2": 3.0,
+      "Rs": 1.5,
+      "Hs2": 16.5
+    },
+    "derived": {
+      "tau_bore": 6.0868,
+      "b_tooth_min": 3.3007,
+      "tooth_at_x1": 5.1523,
+      "B_tooth_min": 1.3831,
+      "B_tooth_at_r": 53.0,
+      "h_yoke": 12.0,
+      "B_yoke": 1.3615,
+      "slot_area_mm2": 41.734,
+      "slot_effective_mm2": 41.534,
+      "a_slot_req_mm2": 37.776,
+      "gap_bottom_mm": 5.05
+    },
+    "rs_source": "explicit"
+  },
+  "derive_expect": {
+    "note": "build_script 内部 derive_slot 仅用于日志 expect；几何点由 slot_only(cfg) 用实际尺寸生成。参数化生效判据 = 脚本 SLOT_PTS 与 pear_key_points(slot_only(cfg)) 逐位一致（11 点）；脚本折线面积与解析面积差 3.65% 是圆弧离散化口径差，不作失效判据。",
+    "derive_slot_area_mm2": 47.886,
+    "script_polyline_area_mm2": 40.449999999999996,
+    "actual_check_area_mm2": 41.734,
+    "script_points": 11,
+    "expect_points": 11,
+    "points_match": true,
+    "consistent": true
+  },
+  "outputs": {
+    "script": "D:/ANSYS_Run/spm_param_legal_bs30_build.py",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_legal_bs30.aedt",
+    "log": "D:/ANSYS_Run/spm_param_legal_bs30_build.log"
+  },
+  "status": "PASS",
+  "evidence_role": "B3 合法组合：改 Bs2/Rs 后 8/8 PASS + 脚本 SLOT_PTS 跟随实参"
+}

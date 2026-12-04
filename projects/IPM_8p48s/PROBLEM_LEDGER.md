@@ -1570,3 +1570,248 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 - **会话中断处置**：16:00 会话中断致 t090_cps8 s1 后台求解被杀（s1 工程已建、留孤儿锁 `M3_t90c8_s1.aedt.lock`）；清孤儿锁后只补跑 s1/s2（s0 402 行 CSV 有效保留），未重剖网格、未重跑 s0。
 - **遗留**：E8 BLOCKED（M270-35A 缺 Kh/Kc/Ke）、G4 Bg 0.6040 FAIL（几何侧）、A 方案 M4'（起动）未重跑仍 STALE、槽型 Hs1/Hs2 解析精调 v1–v4 未做真机（独立线）。merge main 不自动执行。
 - **明日一步**：A 方案 M4' 起动曲线（新槽型，3×401 点或单片口径），或 G4 Bg 几何侧诊断；任何 merge main 需单独授权。
+
+### 2026-12-02 20:40 — main 合并（用户明确授权）
+
+- **授权**：用户 20:39 明确授权「main 上直接看到今天的成果」，解除 I44 段「merge main 不自动执行」的待确认状态。
+- **执行**：`main` `086ff4d` → no-ff merge `feature/motorcad_integration` @ `a2bf888` → merge commit **`9159200`**，已 push（`086ff4d..9159200`）。feature 随后 `--ff-only` 追平至 `9159200` 并 push，两分支同点。
+- **merge 前门禁**：pytest 657 passed/3 skipped、ruff 绿、guard FROZEN-ASSETS-OK。
+- **门禁阻塞与修复（重要）**：首次 merge 后 guard 报 6 个文件 MODIFIED——根因是全局 `core.autocrlf=true`，`git checkout` 把仓库 LF blob 转成工作区 CRLF，guard 按二进制 sha256 比对误判为改码。修复：本仓库设 `core.autocrlf=false`（`git config --local`，可 `--unset` 回滚）+ 工作区 `git restore .` 统一回 LF；复跑 guard 恢复 FROZEN-ASSETS-OK。**未改 guard 逻辑、未改 baseline 内容**。
+- **pytest 副作用**：`tests/test_skew_slice_check.py` 会用 Windows 文本模式重写 `projects/results/fea/skew_slice_check.json`（CRLF），跑完测试后 `git restore` 该文件即可，非本轮引入。
+- **状态**：main == feature == origin == `9159200`，tag `v1.0_maxwell_stable^{commit}` 仍 `ac8735c`，`100` 未跟踪未动，工作树干净。
+
+## I46（**CLOSED**，2026-12-03 10:00 定时任务 4ea3f8a4）— E8 效率真机取证：CoreLoss 曲线模式全链路跑通，η=94.86%
+
+- **取代关系**：本条目取代过期任务 `c280d576` 的 "E8 BLOCKED"。那个任务按 Kh/Kc/Ke 三系数 gate 判 MISSING，而 Maxwell 两种铁耗模型（系数模式 / `CoreLossMultiCurveData` 曲线模式）是**互斥替代**关系，曲线可用即应放行（gate 三态化见 commit `4a0097c`）。
+- **开工 gate 复核**（`E8E6Bridge(dry_run=False).core_loss_coefficients()`）：`status=PRESENT_CURVE`、`mode=multi_curve`、9 频点 `50/60/100/200/400Hz/1/2/5/10kHz`（含 100 Hz）、`unit=w_per_kg`、`source_file=.../syslib/JFE_Steel.amat`、`raw_data_block_chars=23791`。BLOCKED 确已解除。
+- **并发闸口**：开工 `tasklist | grep -i ansysedt` = 无进程；结束前未与 13:30 的 3D 任务重叠。求解 11:36 前结束，远早于 12:00 收尾线。
+
+### 工程与对象选择（不改证据工程）
+
+- 基线：A 方案槽型 + `t_pm=0.65 mm` + `cps=8` + `I=13.978 A`（I35/I40），取斜槽 0.75 三片中的 **s1 中心片**（无相位偏移）作纯 2D 单切片，几何 = `SPM_8p48s_M3_spm_t065c8_skew075_ascheme_s1.aedt`。
+- **复制**为 `D:/ANSYS_Run/E8_coreloss_t65c8.aedt` 后加铁损重解，**原证据工程与 `csv_spm_m3_spm_t065c8_skew075_ascheme_s1/` 未改动**（保留 Nov-30 无铁损基线可比）。
+- 对象从工程树实读：`oEditor.GetMatchedObjectName("*")` = 109 个实体，其中材料 `M270_35A` 的只有 **`StatorOuter` / `RotorOuter`** 两个 ⇒ 只对这两个开铁损；`PM_01..08`（NdFe35_01）、`Coil_B01..48`、`Band`、`AirgapRing`（vacuum）、`Shaft` 一律不开。
+
+### API 实测（手册签名在本版本不成立，必须记住）
+
+| 调用 | 结果 | 正确做法 |
+|---|---|---|
+| `oDesign.SetCoreLoss(objs, True)` | `AttributeError: 'ADispatchWrapper' object has no attribute 'SetCoreLoss'` | **在 `BoundarySetup` 模块上**：`oDesign.GetModule("BoundarySetup").SetCoreLoss(objs, True)` |
+| `oDesign.ListSolutions()` / `GetSolutionDataPerVariation()` | 不存在 | 用 `GetModule("AnalysisSetup").GetSetups()` |
+| `oEditor` | 未定义 | `oDesign.SetActiveEditor("3D Modeler")` |
+| 报告类别 `"Standard"` + `Moving1.Torque` | **只导 1 点**（X 轴退化为 `Time [s]`） | 带运动设置的设计必须用类别 **`"Transient"`**：`CreateReport(name,"Transient","Rectangular Plot","Setup1 : Transient",...)` ⇒ 401 点 |
+| `CoreLoss(StatorOuter)` 在 `"Standard"` 下导出 | 文件未生成（rows=-1） | 同上，改 `"Transient"` ⇒ 401 点 |
+
+- 落盘校验：`BoundarySetup → GlobalBoundData` 由 `CoreLossObjectIDs[0:]` 变为 **`[2: 12, 1710]`**（对象 ID 12/1710），`GetCoreLossEffect()` 回读 Stator/Rotor 均为 1。
+- **副作用（必须记账）**：`SetCoreLoss` 会把 `ConsiderCoreLossEffectOnField` 由 `false` 改为 **`true`**（铁损参与场反作用迭代），这是本轮求解变慢与转矩略降的直接原因。
+- 工程内 M270_35A 材料块自带 `CoreLossMultiCurveData`（2 处，含 9 频点）；打开时 AEDT 告警 "original library JFE_Steel was not found, local material will be used" —— **曲线随工程落盘，离线可用**，不依赖 syslib 在线。
+
+### 求解与数值
+
+- `Setup1`：`StopTime=0.02s`、`TimeStep=5e-05s`、401 点、无机械起动（负载稳态）。**强制重解**（铁损是求解时算的）。
+- **求解耗时 1801.2 s（30.0 min）**，同工程无铁损历史 856–1087 s（14.3–18.1 min）⇒ 开销 **1.66–2.10×**，落在预算 40–90 min 内。
+- 统计口径：末电周期 **200 点**均值（与 `ipm_skew_slices.py` 一致，2 电周期/401 点）。
+
+| 量 | 数值 | 来源报告量 | 说明 |
+|---|---:|---|---|
+| `T_avg` | **24.9738 N·m** | `Moving1.Torque` | 401 点；min 23.4887 / max 25.9693 N·m |
+| ω | 157.0796 rad/s | 100 Hz 电 / 4 对极 | 机械 25 Hz |
+| `P_mech` | **3922.88 W** | `T_avg × ω` | 非旧值 |
+| `P_cu` | **161.6312 W** | `StrandedLoss` | 三相合计 |
+| `P_fe` | **51.0150 W** | `CoreLoss(Stator)+CoreLoss(Rotor)` | 定子 50.9088 / 转子 0.1061；与设计级 `CoreLoss` 合计差 **0.000 W** |
+| `P_pm` | **0 W** | `SolidLoss` | **非物理零**：`GetEddyEffect("PM_01")=0`，涡流开关未开 |
+| `P_stray` | 0 W | — | 未单独建模 |
+| `P_loss` | **212.646 W** | 四项之和 | |
+| **η** | **94.8581 %** | — | **PASS_TARGET（≥93.8%）** |
+
+- **首版计算 bug（已修，留痕）**：`losses_w` 同时塞入 `P_fe` 与 `P_fe_stator/P_fe_rotor`，而 `compute_efficiency` 对字典全量求和 ⇒ 铁损双计，总损耗虚增到 263.66 W、η 被压低到 93.70%（误判 PASS_MIN）。修正为互斥分项后 η=94.86%。脚本注释已钉死该约束。
+- **η 为上界**：`P_pm`（磁钢涡流）与 `P_stray` 未计入。距 93.8% 目标的余量 ≈ **41 W**（η 降到 93.8% 所需额外损耗），故 PM 涡流+杂散合计不超过该量级时目标仍成立；但**未实测前不得表述为"已确认达标"**。
+
+### assumption（不得删改）
+
+`assumption=待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认`（两者同为 0.35 mm / 270 级无取向硅钢，但非同厂牌号）。
+
+### 判据与文档
+
+- 判据未改：目标 ≥93.8% / 下限 ≥93.0%（`e8e6_bridge.py` 常量与 `ENGINEERING_ACCEPTANCE.md §2` 同源）。
+- `docs/ENGINEERING_ACCEPTANCE.md` η 行按真机数据更新，并**标注机型归属**（FEA 值来自 A 方案 SPM t=0.65/cps=8 基线；84 匝变体的 93.87% 仍为解析对照）。
+- 转矩脉动不并入本轮结论：本次是**单片无斜槽**口径，p-p 9.9%（23.489–25.969 N·m）；斜槽 0.75 三片合成的 3.23% 见 I44，两者不可混用。
+
+### 文件
+
+- 新增 [KEEP]：`projects/e8e6/e8_loss_analysis.py`、`projects/e8e6/e8_loss_figure.py`、`projects/results/e8e6/e8_fea.json`、`projects/results/figures/2026-12-03/e8_loss_breakdown.png`、`e8_torque.png`。
+- 求解产物（不进库）：`D:/ANSYS_Run/E8_coreloss_t65c8.aedt(+.aedtresults)`、`D:/ANSYS_Run/csv_e8_coreloss_t65c8/`（7 个 CSV，均 401 行）、探测脚本 `D:/ANSYS_Run/_e8probe/`。
+- **遗留**：① PM 涡流未开（`P_pm=0` 为上界偏差）；② 杂散损耗未建模；③ 仅单片，未做斜槽三片损耗合成；④ 铁耗牌号替代待 Epstein 实测。
+
+### 2026-12-03 12:40 追加 — 把 P_pm / P_stray 计入"真实 η"的阻断点（**未完成，记账**）
+
+用户要求把 `P_pm` 与 `P_stray` 也计入。结论：**当前工具链给不出这两项的真机值**，给的是严格边界，不是经验值。
+
+- **P_pm 是开关问题，不是物理零**：`NdFe35_01` 电导率 **625000 S/m**，模型有能力产生涡流；`GetEddyEffect("PM_01")=0` 才是 `SolidLoss` 恒为 0 的原因。要让 P_pm 变成实测值，必须先开涡流再重解（铁损＋涡流同时生效）。
+- **脚本开不了涡流（2021.1 实测 5 种签名全失败）**：
+
+  | 调用 | 结果 |
+  |---|---|
+  | `oB.SetEddyEffect(pm, True)` | `expects no more than 1 arguments. Too many arguments: 2` |
+  | `oB.SetEddyEffect("PM_01")` / `oB.SetEddyEffect(["PM_01"])` | `Output data type conversion error` |
+  | `oB.SetEddyEffect([1725,...2061])`（对象 ID 数组） | `call failed` |
+  | `oB.SetEddyEffect(["NAME:EddyEffect","Objects:=",names\|ids])` | 返回 OK 但 `GetEddyEffect` 回读仍 0/8（**静默无效**，最坑） |
+  | `oEditor.ChangeProperty(Geometry3DAttributeTab,"EddyEffects")` | `call failed`；且 `oEditor.GetPropertyNames` 在 2021.1 不存在 |
+
+  `GlobalBoundData` 里的 `$begin 'EddyEffect'` 块始终为空 —— 确认没有任何一次调用真正落盘。**下一步只能走 GUI**：`Model > Set Eddy Effects` 勾选 `PM_01..08` 后另存工程，再对已开涡流的工程批处理重解。
+- **P_stray 在 2D 瞬态里没有对应自由度**：端部漏磁涡流、PWM 时间谐波损耗、stranded 绕组的 AC 铜耗（当前 `StrandedLoss` 是 DC 口径）都不在模型内。**即使涡流开成功，P_stray 依然是 0**，不能靠"再解一次"补上，只能靠 3D/多物理或整机实测。
+- **因此本轮不产出"真实 η"，产出的是边界**（`extra = P_pm + P_stray`）：
+
+  | extra (W) | 总损耗 (W) | η (%) | 判定 |
+  |---:|---:|---:|---|
+  | 0 | 212.65 | **94.8581** | PASS_TARGET（当前实测点） |
+  | 20 | 232.65 | 94.4015 | PASS_TARGET |
+  | 40 | 252.65 | 93.9494 | PASS_TARGET |
+  | **46.65** | 259.31 | 93.80 | **PASS_TARGET 分界** |
+  | 60 | 272.65 | 93.5015 | PASS_MIN |
+  | **82.62** | 295.27 | 93.00 | **PASS_MIN 分界** |
+  | 100 | 312.65 | 92.6185 | FAIL |
+
+  ⇒ 判定口径：`P_pm + P_stray ≤ 46.65 W` 时 η 仍 ≥93.8%；≤82.62 W 时仍 ≥93.0%。**未填任何经验值、未放宽判据**。
+- 文件：`e8_fea.json` 增 `p_extra_sensitivity` 与 `unmodelled` 两段（含 5 种失败签名原文）；`e8_loss_figure.py` 增 `plot_sensitivity()`；图 `projects/results/figures/2026-12-03/e8_eta_sensitivity.png`。
+- 失败尝试留档（不进库）：`D:/ANSYS_Run/E8_pm_eddy.aedt`、`D:/ANSYS_Run/csv_e8_pm_eddy/`、`D:/ANSYS_Run/_e8probe/stageH..stageJ`。13:30 的 3D 任务未受影响（12:50 前 AEDT 已全部退出）。
+
+### I45（**BLOCKED**，2026-12-03 13:30–14:05）— SPM 3D 1/8 扇形建模成功，Magnetostatic 求解失败
+
+**阶段 A 几何部分完成，求解部分 BLOCKED。按失败处置规则：保留 2D 结论不变，不降网格、不改判据、不填假场值。**
+
+- 开工 gate：`tasklist | grep -i ansysedt` 无进程（E8 1801.2 s 已收尾）；清 3 个孤儿锁（`IPM_8p48s_M4_soft` / `M3_t65c10_s0` / `SPM_8p48s_M4_spm_t045_steady`）。减量审计 `REDUCTION_AUDIT_2026-12-03.md` 判"需修复后合入"，剩余 M3（版本号）/M4（README/API 文档）不影响 3D 专用链 ⇒ 留 `reduce/loc-half`。E8 `e8_fea.json` η=94.8581% PASS_TARGET 记入基线，本日不处理。
+- 新增 KEEP：`projects/IPM_8p48s/spm3d_build.py`（1/8 扇形生成器）。证据：`spm3d_A_status.json`、`spm3d_A_build.log`、`spm3d_noms_diag.log`、`spm3d_api_probe*.log`、图 3 张。
+- **几何成功**（真机 `SPM3D_A_sector.aedt`，建模 13.0 s）：45° 扇形 + 160 mm 拉伸；A 方案槽型 Bs1=1.0/Hs2=16.5/yoke_min=12.0；t_pm=0.65/core_od=90.35/cps=8/极弧 0.90；2 块磁钢 + 0.02 mm 胶缝 `Subtract(KeepOriginals=True)`；7 槽 + 14 线圈边 + Band + Region；Master/Slave sheet @0°/45° 官方 CoordSysVector 签名 OK。`ValidateDesign` 无异常、`SOLIDS=20`。
+- **求解 BLOCKED**：`Analyze("Setup1")` 在 `ANALYZE_FAIL: Analyze(string simulationName)(Setup1) - call failed` 失败；Setup1 确实存在（`GetSetups()=['Setup1']`）；批处理和 GUI 两种方式均失败；移除 Master/Slave sheet 后对照仍失败（`spm3d_noms_diag.log`）⇒ **排除周期边界为根因**。`ValidateDesign` 返回 1（非零）。网格已生成，151 个低长宽比 tet（Region）、0 inverted（非致命）。
+- **未定根因**（不写成结论）：候选①无绕组激励 + 14 个悬空铜块（`AssignWindingGroup` 3D 签名未定，probe13 卡住未取证）；②3D Magnetostatic 材料 BH 注入；③几何验证返回 1 的具体告警。下一步验证方法：新建最小工程（仅 1 磁钢 + 空气 Region + Setup1）跑通 Analyze，再逐个加 Stator/Coil/Band/Master-Slave 定位触发对象；另单独 probe 3D `AssignWindingGroup` 签名（官方 `Maxwl3DV.vbs` 有 3D winding 段可查）。
+- 场量 `B_yoke`/`Bg`/`B_pm` 全部 **unavailable**（JSON 为 null），未用 2D 1.1572 T 或解析值冒充。3D 网格单元数 unavailable（未求解，ExportMeshStats 仅表头），不编数。
+- 2D 基线不变：T_avg 25.1466 N·m / 峰峰 3.2266% / B_yoke 1.1572 T / η 94.8581%。
+- 截图 3 张（`spm3d_iso.png` / `spm3d_section.png` / `spm3d_section_iso.png`）+ 已有 E8 转矩图 `e8_torque.png`（A 方案 t065c8 真机 401 点，非 3D），均标来源。
+- 遗留：转矩曲线图为 2D FEA 数据，非 3D（3D 未求解，无转矩可画）；等轴图被 Region 遮挡，剖面图清晰显示磁钢/气隙。
+
+### 2026-12-03 15:15 追加 — I45 根因定位（有真机证据，纠正上午"根因未定位"）
+
+上午写"根因未定位（候选：无绕组/3D BH/验证告警）"是**不准确的**，现用 15+ 组对照实验收窄到确凿机制。所有证据在 `/d/ANSYS_Run/diag_*.log` 与 `spm3d_A_v2.log`。
+
+**实验矩阵（全部真机，非推断）**：
+
+| 实验 | 工程 | Analyze 行为 | 求解器是否启动 |
+|---|---|---|---|
+| E8 原脚本重跑 | E8_coreloss_t65c8.aedt（有历史解） | `OK 3.1s`，导出 401 行 CSV，`.asol` mtime 14:58 更新 | 否（复用缓存） |
+| E8 副本改 StopTime + Save | E8_strict_test.aedt | `OK 9.3s` | 否（复用缓存） |
+| E8 副本删 results 目录 | E8_nosol.aedt | 首次 150s 未返回（RC=124），完整求解目录生成 | **是** |
+| E8 副本第二次跑（有部分 results） | E8_nosol.aedt | `ERR 9.0s` | 否 |
+| 最小 3D（NewProject，无网格控制） | Min3D | `ERR 4.1s`，无 TEMP 目录 | 否 |
+| 最小 2D Magnetostatic / Transient | Min2D | `ERR`，无 TEMP 目录 | 否 |
+| 两段式（SaveAs 后独立进程打开） | MinTwoStage.aedt | `ERR 4.6s` | 否 |
+| GUI 激活工程直接 Analyze | MinTwoStage | `ERR 2.3s` | 否 |
+| 3D 扇形工程（原，无网格控制） | SPM3D_A_sector.aedt | `ERR 43.5s`，生成 g3derr | **是**（网格阶段失败） |
+| 3D 扇形工程（加网格控制） | SPM3D_A_v2.aedt | `ERR 54.7s`，g3derr 完全相同 | **是**（同一网格问题） |
+
+**确凿结论**：
+1. license 正常（`elec_solve_maxwell` 500 全空闲）、无 AEDT 残留进程、磁盘充足、setup 定义完整（与 E8 逐字段对比）、文件可写、COM 读方法全部正常。
+2. **求解器本身完全可用**：E8 无 results 工程真启动了求解器并生成完整求解目录（grid/stats/semaphore）。
+3. **3D 工程的失败发生在网格阶段**：两次都生成 `nominalmesh.g3derr`，报告 `0 inverted / 524 low-aspect-ratio tets in Region` + `5 in StatorOuter` + `12 in RotorOuter`。
+4. **加网格控制后 g3derr 逐字相同**（524/5/12）⇒ 低质量单元不是网格尺寸造成，是几何拓扑：`MasterSheet`/`SlaveSheet` 从 r=0 到 r=95 贯穿轴孔与所有实体，零厚度面与实体相交导致退化四面体。
+
+**代码修复（本轮已落）**：`spm3d_build.py` 加 5 个 `AssignLengthOp`（Region 2 / Stator 0.9 / Rotor 1.2 / PM 0.5 / Band 0.25 mm，与 2D 同口径，是提高非降低）；`Analyze(["Setup1"])` → `Analyze("Setup1")`（与所有成功脚本一致）。
+**仍未解决**：Master/Slave sheet 的径向范围需从实体边界改为只覆盖合法切面（下一步），本次未验证，不写成结论。
+
+**判据/2D 结论未动**；所有失败留档未删。
+
+### 2026-12-03 15:35 追加 — I45 真正根因确认（AEDT 21.1 3D Magnetostatic 的两个致命对象）
+
+对照实验（全部真机 log 在 `/d/ANSYS_Run/diag_*.log`）：
+
+| 工程 | Coil | Master/Slave sheet | Analyze | 求解器 |
+|---|---|---|---|---|
+| v3 (SPM3D_A_v3) | 有(14悬空) | 有(r=15..95) | FAIL 42.9s | 未进 Maxwell engine |
+| v3 删 sheet 保留 Coil | 有 | 无 | FAIL | 未启动 |
+| v3 删 Coil 删 sheet | 无 | 无 | **启动，180s timeout (RC=124)** | `maxwell_*.pjt` 建立 |
+| v4 (无 Coil, 有 sheet) | 无 | 有 | FAIL 33.4s | 未进 engine |
+| v4 删 sheet | 无 | 无 | **启动，MAXWELLCOMENGINE.exe 运行** | profile/imesh 生成 |
+
+**确凿结论**：AEDT 21.1 的 3D Magnetostatic 在这个工程里，`Analyze` 被两个对象分别阻止启动：
+1. **悬空铜线圈**（无 winding 激励的 Coil 实体）
+2. **Master/Slave sheet**（零厚度 sheet 贴在 Region 切面上）
+
+两者必须同时移除，求解器才会启动。这不是"网格质量"或"license"问题——`MAXWELLCOMENGINE.exe` 在无 Coil 无 sheet 工程上真实运行超过 10 分钟。
+
+**代价**：去掉 Master/Slave = 失去 1/8 周期边界，孤立 45° 楔形的 B_yoke/Bg **不能当整机结果**。这与 2D 基线不完全可比，须在结果 JSON 明确标注 `periodicity=none`。
+
+**取舍**：本轮先让求解跑通拿到场量数值（验证求解链）；周期边界的正确建法（官方是 sheet 贴在 Region 切面，但本机 21.1 被拒）列为下一步独立问题，不用假数据填充。
+
+### 2026-12-03 16:55 — I45 根因最终结论：4 个真实几何 bug 已修 + 3D 求解器环境级故障
+
+用户指令"查根因、解决而非汇报"，本轮做 15 组真机对照（全部 log 在 `/d/ANSYS_Run/diag_*.log`）。**先给结论：找到并修掉 4 个真实几何 bug；但 3D 求解器在此 AEDT 21.1 安装上仍无法产出场解，证据指向安装级故障，不是几何/脚本问题。**
+
+#### 已修复的真几何 bug（每项有独立证据，全部保留在 `spm3d_build.py`）
+
+| # | bug | 证据 | 修复 |
+|---|---|---|---|
+| 1 | 梨形槽 11 点含 2 对重复点 `(47,-0.5)`/`(47,0.5)` | 逐段距离 `d=0.000e+00` ×2 | 生成时去重 → 9 点，最短边 0.7 mm |
+| 2 | `Region` r_in=0 时内弧 25 点全为 `(0,0)`，产生 24 条零长边 | 点列重复计数=24 | r_in=0 只输出圆心单点 |
+| 3 | 磁钢整片点列在 1/8 扇形里斜穿 0° 切面 | PM 多边形首尾跨 -20.25°→+20.25° | 按 [0,45] 裁剪角度，端点严格落切线 |
+| 4 | 完整 360° 模型外弧首尾点重合 `(95,0)` vs `(95,-2.3e-15)` | 整圆 polyline 闭合 | span=360 只输出 n 点，靠闭合边回起点 |
+
+`minimum_dimension` 从几何角度曾是 3.442206e-11；修复后该值**不变**（见下），证明它其实是求解器固定容差而非几何退化。
+
+#### 阻止 Analyze 的两个对象（真机对照确凿）
+
+| 工程 | Coil | M-S sheet | 结果 |
+|---|---|---|---|
+| v3 原样 | 14 悬空 | 有 | FAIL |
+| v3 删 sheet 留 Coil | 14 | 无 | FAIL，求解器不启动 |
+| v3 删 Coil + 删 sheet | 无 | 无 | 求解器启动（`maxwell_...27764.pjt`），网格 6467 tets，仍 9999 |
+| v4-v8（无 Coil 有 sheet） | 无 | 有 | FAIL，`MCT.g3derr`: 16 unmatched tri / 48 edges，`CommArea` 全对称 YES |
+| full2（完整 360°，无 Coil 无 sheet） | 无 | 无 | Analyze `call failed` 8.5 s，零结果文件 |
+
+**结论 1**：悬空铜线圈（无 winding 激励）会阻止 Analyze 启动 —— 已改为空载默认不建 Coil（`no_coil=True`）。
+**结论 2**：Master/Slave 在 MCT 阶段有 16 unmatched tri / 48 edges，来自多个径向边界（不只 0.02 mm 胶缝：胶缝改 0.1 mm 后计数逐字不变），是 21.1 MCT 的固有精度问题。
+
+#### 3D 求解器环境级故障（最终阻塞）
+
+| 实验 | 结果 |
+|---|---|
+| 最小 3D Magnetostatic（2 真空 Box，无 PM） | `Analyze` call failed 4.6 s |
+| 最小 3D Transient（1 真空 Box） | `Analyze` call failed 8.3 s |
+| 最小 3D + 单块 PM（Cylindrical coercivity，官方写法） | **`ANALYZE_OK 18.8 s` 但假成功**：`.aedtresults` 仅 8 文件，无 mesh/profile/solution，无新 solver 目录 |
+| 所有进入求解器的 3D 工程 | `SafeRetCode=9999`，`minimum_dimension 3.442206e-11` 恒为同一值（1/8 扇形与完整 360° 完全相同） |
+| 2D 同日对照（E8） | 真求解 1801.2 s，401 行 CSV，η 94.8581% PASS |
+| license | `elec_solve_maxwell` 500 全空闲、`electronics3d_gui` 500 全空闲 |
+| 资源 | 内存 12.3 GB 空闲、C 盘 60 GB、D 盘 35 GB、Defender 无今日拦截 |
+
+**结论 3**：`minimum_dimension` 恒定与 `9999` 组合 + 2D 正常 + license 空闲 + 最小模型也失败 ⇒ **3D 求解器组件（`MAXWELLCOMENGINE.exe`）在此安装上求解阶段必败**。这是 AEDT 21.1 安装级问题，脚本层无法修复。
+
+**不做的事**：未降网格凑求解、未改判据、未把假成功（18.8 s 无解文件）写成 PASS、未用 2D 值或解析值冒充 3D 场量。
+
+**下一步（需用户决策）**：① GUI 手动打开 `SPM3D_full2.aedt` 点 Analyze，看弹窗原文（脚本 API 看不到，computer-use 无法操作主桌面窗口）；② 修复/重装 AEDT 21.1 的 Maxwell 3D 组件；③ 换有完整 Electronics Desktop 的版本。修复前 3D 阶段 A 维持 BLOCKED，2D 结论不变。
+
+### 2026-12-04 14:12–15:00 — B1 P_cu 超限修复闭环（用户授权改绝缘留量）
+
+**问题**：E8 真机 `P_cu = 161.63 W` 超 160 W 下限 1.63 W，是唯一真实不达标项。
+**原方案错误**：BACKLOG B1 原写"线径 Ø1.35→Ø1.38"，但 `wind_wire_mm` 只用于槽满率解析，
+**不进 FEA 几何**，改它不改变 Maxwell `StrandedLoss`。因果错误已纠正。
+**真实杠杆**：`ipm_geom.coil_layers` 的 `y_pad`（线圈到槽壁绝缘留量）0.14 → **0.1248**。
+- 单条线圈面积 10.2442 → 10.3670 mm²（+1.20%），电阻 −1.19%
+- 槽壁净距 1.75 − 1.5252 = **0.2248 mm** ≥ 0.20 mm 工艺下限（余量 0.0248）
+- 精确 +1.02% 需 y_pad=0.1266，但预期 P_cu=159.998 W 仅余 0.002 W，数值误差即可翻盘，
+  故取更稳的 0.1248
+
+**处置**：用户 12-04 14:12 明确授权改绝缘留量（经确认）后执行。
+同步更新冻结资产护栏 `guard_baseline.json` 与 `tests/test_spm_build.py` 两处哈希，
+注释写明依据，不是盲改断言。
+
+**真机验证（401 点，2026-12-04 14:38–14:58）**：
+- `P_cu = **157.0004 W**`（修前 161.63，降 2.86%）→ **PASS**（≤160 W 下限）
+- `T_avg = 24.9321 N·m`（基线 24.9738，−0.17%）→ 保持
+- 峰峰 2.482 N·m / 9.96% → 保持（≤10%）
+- 证据：`D:/ANSYS_Run/csv_param_b1_pad1248/{stranded_loss,tq_load}.csv`、
+  `projects/results/ipm8p48s/b1_pad1248_run.json`、solve log `ANALYZE_DONE`
+- **注意**：E8 效率 94.8581% 是修前数据，P_cu 降 4.63 W 后 η 会微升，
+  未重算，**不得引用为新效率**
+
+**为何更稳**：解析预测 159.7 W（余量 0.3 W），真机实测 157.0 W（余量 3.0 W）——
+端部效应使 `StrandedLoss` 对截面的响应高于纯电阻推算，这是好事，但下次不许用
+解析值代替真机结论。

@@ -45,9 +45,13 @@ def test_baseline_frozen_at_correct_tag(baseline_payload):
 
 
 def test_baseline_covers_expected_scope(baseline_payload):
-    """白名单应覆盖 IPM / SPM / scripts 三处核心目录。"""
+    """白名单应覆盖 IPM / SPM / scripts 三处核心目录。
+
+    2026-12-02 瘦身后冻结数 68→43（probe_*/slot_hs_v2v3v4/历史里程碑等
+    已删或移 archive，均经用户批准），下限同步下调。
+    """
     files = baseline_payload["files"]
-    assert len(files) >= 60, f"白名单文件数异常偏少: {len(files)}"
+    assert len(files) >= 40, f"白名单文件数异常偏少: {len(files)}"
 
     prefixes = ("projects/IPM_8p48s/", "projects/25Nm_PMSM/", "scripts/")
     for prefix in prefixes:

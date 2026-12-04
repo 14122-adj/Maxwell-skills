@@ -49,3 +49,133 @@
 - license 红线重申：根目录 `100`（lmcksum 输出，含 SERVER/ISSUER/SIGN2）不移动、不删除、不修复；`git ls-files | grep '^100$'` 必须为空。
 
 ---
+
+## 2026-12-03
+
+### 问题
+- 3D 1/8 扇形几何建成（`ValidateDesign` 无异常、20 solids、Master/Slave 官方签名 OK），但 `Analyze("Setup1")` 在 Magnetostatic 下 `call failed`，批处理和 GUI 两种方式均失败。E8 同日 PASS（η=94.8581%）已入基线；减量审计判"需修复后合入"，M3/M4 为文档项不影响 3D。
+- 手册/资料与实际 API 不一致导致多轮 probe：`ExportModelImageToFile` P434 的 2 参数在 21.1 抛 "expects at least 4 arguments"；`CreateCylinder` 的 Angle/SweepAngle/ArcAngle 三种键名均被忽略（面积=完整圆柱）；`AssignMaster/Slave` 用 `Faces:=` 全失败，必须用零厚度 sheet + `Objects:=` + `CoordSysVector`；`SweepAlongVector` 用嵌套 vector 失败，正确键名 `SweepVectorX/Y/Z`；`InsertSetup` 需 2 参数。
+
+### 根因
+- **求解失败根因未定位**（不写推断为结论）。已排除周期边界：删除 Master/Slave sheet 后 Analyze 仍 FAIL（`projects/results/ipm8p48s/spm3d_noms_diag.log`）。`ValidateDesign` 返回 1；网格已生成、151 个低长宽比 tet（非致命）。候选：无绕组激励 + 14 个悬空铜块（`AssignWindingGroup` 3D 签名未定）/ 3D BH 注入 / 验证告警项。验证方法：最小工程（磁钢+空气）逐步加对象定位触发者。
+- API 探测失败根因：2021.1 的 Maxwell 3D 脚本 API 与 2D/手册存在签名漂移；仓库无 3D 实现可复用，只能真机 probe。
+
+### 突破
+- **3D 1/8 扇形建模链路打通**（`projects/IPM_8p48s/spm3d_build.py`，建模 13.0 s，A 方案 t_pm=0.65/cps=8/极弧 0.90，Bs1=1.0/Hs2=16.5/yoke_min=12.0）。证据 `projects/results/ipm8p48s/spm3d_A_status.json` + `spm3d_A_build.log`。
+- 扇形实体构造：`CreatePolyline` 闭合环扇 → `SweepAlongVector` + `SweepVectorX/Y/Z`（probe11/12 实测 36 面实体 + VALIDATE_OK）；官方 Ansys `Maxwl3DV.vbs` 给出 `AssignMaster/AssignSlave` 的 sheet + `CoordSysVector` 签名（probe6 真机 OK）。
+- 截图 4 参数签名确认：`ExportModelImageToFile(path, 1920, 1080, [])`（probe2 真机出图，推翻 12-02 记录的 2 参数结论）。3 张 3D 图归档 `projects/results/figures/2026-12-03/`。
+- 对照实验（删 Master/Slave 后仍 FAIL）把根因从"周期边界"缩到"求解配置/对象"，为下一步省一轮试错。
+
+### 对 skill 的影响
+- 新增 KEEP `spm3d_build.py` + I45 BLOCKED 段（账本）+ `spm3d_A_status.json`；不回写 2D 结论、不改判据、不填假场值。
+- `docs/MAXWELL_INTERNALS.md` §19 已写 3D API 实测签名表（截图 4 参数、`CreateCylinder` Angle 无效、`SweepAlongVector` 2 参数+`SweepVectorX/Y/Z`、`AssignMaster/Slave` 零厚度 sheet + `CoordSysVector`、`InsertSetup` 2 参数、`ExportMeshStats` 在 oDesign 层、`ModelSetup` module 在 3D 未激活），后续 3D 脚本必须按表核对。
+- 阶段 A 判定：几何通过、求解 BLOCKED，不满足"Magnetostatic 验证通过即算阶段 A 完成"；明日不得跳过求解直接做阶段 B/C。
+- 截图存档规则补充：等轴图被 Region 遮挡时，须另存 Region 透明化后的剖面图，并在 JSON 注明哪张可见磁钢/气隙。
+
+## 2026-12-03（下午）— I45 根因排查：4 个几何 bug 修复 + 3D 求解器环境级故障确证
+
+### 问题
+- 上午判 3D `Analyze` 失败"根因未定位"。用户要求查清并解决。本轮 15 组真机对照后：**几何侧 4 个真 bug 全部找到并修复；但 3D 求解器在求解阶段仍必败，证据指向 AEDT 21.1 安装级故障。**
+
+### 根因
+- **几何 bug（已修，逐项有证据）**：① 梨形槽 11 点含 2 对重复点，零长度边 `d=0.000e+00`；② `Region` r_in=0 时内弧 25 点全为 `(0,0)`，24 条零长边；③ 磁钢整片点列在 1/8 扇形斜穿 0° 切面；④ 完整 360° 外弧首尾点重合 `(95,0)` vs `(95,-2.3e-15)`。
+- **阻止 Analyze 的对象**：悬空铜线圈（无 winding 激励）确凿阻止求解器启动（删 Coil 保留 sheet → 求解器启动；删 sheet 保留 Coil → 不启动）。Master/Slave 在 MCT 阶段恒有 16 unmatched tri / 48 edges，改胶缝 0.02→0.1 mm 后计数逐字不变 ⇒ 是 21.1 MCT 固有精度，不是窄缝。
+- **环境级故障（未解决，阻塞）**：最小 3D Magnetostatic（2 真空 Box）4.6 s call failed；最小 3D Transient 8.3 s call failed；最小 3D + PM 返回 `ANALYZE_OK 18.8 s` 但 `.aedtresults` 仅 8 文件、无 mesh/profile/solution（**假成功**）；所有进入求解器的 3D 工程 `SafeRetCode=9999` 且 `minimum_dimension` 恒为 `3.442206e-11`（1/8 扇形与完整 360° 完全相同）。2D 同日真解 1801.2 s；license 全空闲；内存 12.3 GB；Defender 无拦截。
+- **明确不做的**：不降网格凑求解、不改判据、不把假成功写成 PASS、不用 2D/解析值冒充 3D。
+
+### 突破
+- **3D 几何链彻底可用**：`spm3d_build.py` 新增 `--full`（完整 360°，48 槽 + 8 PM，绕开周期边界）与 `no_coil`（空载不建悬空线圈），并修复 4 个退化几何；两种模式均 CPython compile + 真机建模 + `VALIDATE_OK`（`SOLIDS=6` / `SOLIDS=12`）。
+- **Master/Slave 配对本身是好的**：`Initial.Analysis.pair1.Setup1` 显示 5 组配对全部 `YES`（Region/Stator/Rotor/PM/Band），`CommArea` 5897/1920/4825/104/54 mm²，对称正确 ⇒ 边界逻辑没错，是 MCT 网格匹配精度不足。
+- **`ExportMeshStats` 在 3D 也在 oDesign 层**（`oDesign.ExportMeshStats(...)`，`MeshSetup` 无此方法）—— 与 2D 同结论。
+- **取证方法**：`SafeRetCode` / `Setup1.stt` / `Setup1.mshstat` / `MCT.g3derr` / `Pass*.g3derr` 是判断 3D 求解真实状态的关键文件，比 `Analyze` 的返回值可靠（`ANALYZE_OK` 可能是假成功）。
+
+### 对 skill 的影响
+- `spm3d_build.py` 保留全部 4 个几何修复 + `--full` + `no_coil`；`pm_glue_gap` 回退 0.02 mm（0.1 mm 实验无效，不做未验证设计变更）。
+- `docs/MAXWELL_INTERNALS.md` §19 需补：3D 求解真伪判据（`SafeRetCode`/`.stt`/`.mshstat`）、MCT 不匹配的读法、悬空 Coil 阻止 Analyze。
+- 阶段 A 判定维持 BLOCKED（几何通过、求解不可行）；阶段 B/C 不得跳过。
+- 下一步需用户侧动作：GUI 手动 Analyze 看弹窗原文（脚本 API 与 computer-use 均够不到主桌面窗口），或修复/重装 Maxwell 3D 组件。
+
+---
+
+## 2026-12-04
+
+### 问题
+- 用户点名 B3 参数化建模：现状 `IPMConfig` 是 dataclass 全尺寸可改，但 CLI 只暴露 5 个参数，槽型 7 尺寸/轭厚/cps/极弧/磁钢厚都没暴露；生成脚本几何是硬编码数字。要求 `run_motor.py` 统一入口 + 6 组参数 + 8 项几何校验前置，任一 FAIL 拒绝建模并打印哪一项/实测/限值。
+- guard 白名单（45 文件）冻结 `ipm_geom.py`/`spm_build.py`/`slot_profile.py`，B3 不能改这三个文件。
+- 中途两处自身 bug：① argparse 把 `--stator-id` 的 dest 存成 `stator_id`，业务代码用连字符 key 访问 → KeyError；② 测试 `_v()` 用下划线 `stator_od` 覆盖连字符键 `stator-od`，实际未生效 → 断言假失败。均定位后修正，非判据问题。
+
+### 根因
+- `ipm_geom.derive_slot` 从 `wire_diameter_mm`/`yoke_min` **反推**槽尺寸（Bs2=ceil(2·d+0.5)、Hs2=(R_out−yoke)−R_bore），会忽略 CLI 传入的 `Bs2`/`Hs2`。若直接复用它做校验，参数化就被反推覆盖、形同虚设。
+- `spm_build.build_script` 的几何点来自 `slot_only(cfg)`（实际尺寸），但日志 expect 来自 `derive_slot`（反推值）——自定义槽尺寸下二者不同源。这是**已知口径差**，不是几何错。
+- 脚本 `SLOT_PTS` 是 11 关键点 + Arc 段：折线面积 46.137 mm² 与解析面积 47.886 mm² 差 3.65%，是圆弧离散化，**不能当参数化失效**。参数化生效的唯一正确判据是 11 关键点逐位比对。
+
+### 突破
+- 新增 `run_motor.py`（根目录，非冻结资产）：6 组 34 参数（定子6/槽型8/绕组5/转子5/执行7/校验3），`build_config` 把 `t_pm` 反算 `spm_core_od` 单点来源，`Rs=None` 自动取 `Bs2/2`；8 项几何校验用**实际尺寸独立重算**（不调用 derive_slot），baseline 8/8 PASS，数值与既有证据逐位对齐（槽面积 47.886 / B_yoke 1.3615）。
+- 非法组合拒绝对照 5 组全中：`Rs=2.2` → 相切 FAIL（实测 2.2/限 1.75）；`Bs2=0.6` → 槽面积 FAIL；`Hs2=20` → 轭厚+B_yoke FAIL；`Bs2=6.0` → 齿宽 B_t FAIL；用户示例 `Bs2=3.8/Hs2=17` → 齿宽+轭厚 2 项 FAIL（正确拦截越界设计）。
+- 参数化生效判据落地：脚本 `SLOT_PTS` 与 `pear_key_points(slot_only(cfg))` 11 点逐位一致（baseline + 合法 Bs2=3.0 两组均 `consistent=true`）。
+- 证据：`projects/results/ipm8p48s/param_{baseline,legal_bs30,reject_report}.json`；判据图 `projects/results/figures/2026-12-04/b3_geometry_checks.png`（dpi180，中文字体 Microsoft YaHei）。
+- 门禁 7/7：pytest 670 passed/3 skipped（+13 护栏）、ruff 全绿、guard FROZEN-ASSETS-OK。未改任何冻结文件、未 merge main、未碰 `100`/license。
+
+### 对 skill 的影响
+- 参数化覆盖从 5 参数扩到 34 参数/6 组（BACKLOG §0 指标"全部 6 组"达成），人工介入不需要逐尺寸手改脚本。
+- 有效 case 率提升路径明确：8 项几何前置把越界设计挡在 FEA 之前，`Bs2=3.8/Hs2=17` 这类浪费一次 401 点的组合被解析拦截。
+- 目标用法改为 `python run_motor.py --Bs2 3.8 --tpm 0.65 --cps 8 --case xxx --run`（校验→生成→建模→401 点→摘要）；`--run` 端到端求解链已写好但本轮未真机跑（B3 验收口径为"合法组合能生成脚本"，不要求 FEA；真机 401 点留 B4 批量扫参时统一验证）。
+- `assumption=待验证`：`build_script` 的 `derive_slot` 日志 expect 在自定义槽尺寸下与几何不同源，已在证据 `derive_expect` 字段标注，待 B4 真机时确认日志不会误导。
+
+### 问题（队列续推 B1/B2/B4）
+- B1 原方案"线径 Ø1.35→Ø1.38 降铜耗 4.3%"经核实**因果错误**：`wind_wire_mm` 只喂 `slot_fill_factor` 解析，不进 `coil_layers` 几何，也不进 Maxwell `StrandedLoss`。E8 铜耗 161.63 W 来自 `csv_e8_coreloss_t65c8/stranded_loss.csv`（401 点、1801.2 s 重解），与制造线径无关。
+- G4 表（ENGINEERING_ACCEPTANCE §2）3 行仍是 84 匝旧配置解析值：T_avg 22.6857 / P_cu 138.6 / P_fe 39.0，与 E8 真机值不符。
+
+### 根因
+- Maxwell StrandedLoss 按线圈几何截面积 × Conductor number 算电阻：真实杠杆是 `coil_layers` 的 `x_pad/y_pad`（绝缘留量），但该函数在 guard 冻结的 `ipm_geom.py` 内，且改留量牵动槽满率制造性判据 ⇒ 属判据级变更，红线禁止。解析预筛：只需降 1.01%（截面 +1.02%：y_pad 0.14→0.1281 或 x_pad 0.23→0.1901），方案存在但无授权。
+- G4 表过时原因是 E8 真机 FEA（12-03）完成后未回写验收表，属文档滞后，非判据变更。
+
+### 突破
+- **B1 标 NEED-DECISION**（不静默改冻结资产/判据）：BACKLOG 写明因果错误 + 解析预筛杠杆 + 需授权项，跳到下一项。
+- **B2 DONE**：G4 表 3 行改为 E8 真机值（T_avg 24.9738 / P_cu 161.63 / P_fe 51.02），旧解析值保留为对照并注来源；逐字溯源 `projects/results/e8e6/e8_fea.json`。P_cu 161.63 > 160 如实标 ❌，未改判据。
+- **B4 DONE**：新增 `sweep_motor.py`，基于 B3 的 6 组参数做 `tpm × cps × arc` 笛卡尔积扫描；每组合独立 try/except + 8 项几何前置，失败不中断。24 组合全 GENERATED（`sweep_b4x.json`）；6 组合混 5 个越界 → 1 GENERATED + 5 REJECTED、无中断（`sweep_b4mix.json`，有效 case 率 16.67%）。可选 `--bs2/--hs2` 几何校验轴让 REJECTED 路径可测。
+- 门禁 7/7：pytest 675 passed/3 skipped（+18）、ruff 全绿、guard FROZEN-ASSETS-OK。未 merge main、未碰 `100`/license、未改判据。
+
+### 对 skill 的影响
+- 有效 case 率指标首次可量化：`effective_case_rate = 通过几何前置的组合 / 总组合`，B4 汇总表自动统计并对比 ≥70% 目标；越界组合在 FEA 前被拦截，避免浪费 401 点。
+- 队列状态：B3/B4 DONE，B1 NEED-DECISION，B2 DONE；下一个 TODO 为 B5（自动设计闭环，依赖 B4 已满足）。
+- B1 的诚实结论：25 N·m 达标但 `P_cu` 超下限 1.63 W 是**唯一真实不达标项**，不靠改线径粉饰；需用户授权改冻结几何或接受留档。
+
+### 问题（B5 自动设计闭环）
+- B5 要"无人介入收敛到 T_avg 25±0.5 且峰峰≤10%"，但真实 T_avg 只能来自 401 点 FEA（每点 17–30 min），不能靠编造响应面。首版 `nearest()` 用归一化距离，cps=8 起点却选中 cps=10 的证据点，收敛设计与指定参数不符。
+
+### 根因
+- 归一化距离把 cps 差 2（权重 (2/10)²）与 t_pm 差 0.05（权重 (0.05/0.45)²）混在一个标量里，cps 维度被淹没。
+- 证据 JSON 里 `pm_t=0.6500000000000057` 是浮点累积尾数，非物理值。
+
+### 突破
+- **B5 DONE**：`auto_design.py` 只从 5 组已验证 `spm_m3_skew_*_ascheme.json`（四项 PASS）建响应面，不外推当收敛依据。cps/极弧改硬约束优先匹配 → cps=8 从 t=0.50 一步收敛到冻结基线 t=0.65（T_avg 25.1466/pp 3.2266%），cps=10 收敛到 t=0.45（24.9632/3.5938%）；不可达目标 30.0 N·m 三步 STALLED 留档，不编造。
+- 证据 `projects/results/ipm8p48s/auto_design_b5*.json`、收敛图 `figures/2026-12-04/b5_auto_design_convergence.png`（dpi180）。
+- 数据加载时 `round(pm_t,4)` 消除浮点尾数。
+- 门禁 7/7：pytest 683 passed/3 skipped（+8）、ruff 全绿、guard FROZEN-ASSETS-OK。
+
+### 对 skill 的影响
+- 队列 B3/B4/B5/B2 DONE，B1 NEED-DECISION；下一个 TODO 为 B6（减量分支版本号一致性，纯文档）。
+- 自动闭环的诚实边界固化：响应面**只复用已验证 FEA**，超包络回退、不可达标 STALLED，绝不外推当收敛——这是"有效 case 率 ≥70%"能成立的前提（不拿假数据凑数）。
+
+### 问题（B7/B8/B12 收尾）
+- B7 要用 E8 实测损耗（161.63+51.02）做真热 FEA，现有 `thermal_summary.json` 却是 8p12s 冻结基线 + S4 解析损耗的 7 节点 LPTN，口径不符。
+- B8 要"力波与 FEA 一致"的 NVH 避振，现有气隙场 CSV 是 t=0.02s 单时刻 181 点空间分布，无时间维度。
+- B12 公差链/BOM 可用 assumption 做，但需区分解析设计值与实测称重。
+
+### 根因
+- AEDT 21.1 的 Maxwell 2D 无独立 Thermal 求解器：3 轮探针实测 `InsertDesign(...,"Steady-State Thermal")` 返回 OK 但项目树显示 **Magnetostatic**，`GetModule("ThermalSetup")` 报 "Unable to locate module"，`InsertSetup("SteadyState")` 报 "not a valid setup type"。与 3D 一样是静默回退/环境限制。
+- IronPython 2 探针脚本需 `# -*- coding: utf-8 -*-` 头（第 2 轮因 Non-ASCII 失败）；`oDesign.GetModuleNames` 在 21.1 不存在（第 3 轮 AttributeError）。
+- NVH 力波频率 = 阶次 × 转速，必须有多时刻气隙场；单时刻快照只能给空间阶次，不能闭环避振判据。
+
+### 突破
+- **B7 BLOCKED**：如实记录探针证据，不拿 LPTN 冒充 FEA、不硬耗时间。
+- **B8 NEED-DECISION**：写清所需时变场 FEA + 结构模态 FEA，现有 8p12s 解析 NVH 不满足口径。
+- **B12 DONE**：`g7_tolerance_bom.py` 算气隙公差链（worst-case 0.5470 / RSS 0.6161 mm，均 ≥0.50 PASS）+ BOM 活动质量 22.5605 kg（±10% 带 20.30–24.82）。5 项公差全标 `assumption=待验证`（轴承游隙 0.03 / 同轴度 0.025 / 转子加工 0.035 / 定子内径 0.02 / 热膨胀 0.018）。证据 `projects/results/ipm8p48s/g7_tolerance_bom.json`，pytest +5。
+- 门禁最终：pytest 688 passed/3 skipped（+18）、ruff 全绿、guard FROZEN-ASSETS-OK。
+- 队列清空：B2/B3/B4/B5/B12 DONE；B1/B6/B8/B11 NEED-DECISION；B7/B9/B10 BLOCKED。按 §2.1 冻结不新增任务。
+
+### 对 skill 的影响
+- 三条重要环境事实入账：21.1 Maxwell 2D 无独立 Thermal（静默回退 Magnetostatic）、IronPython 2 脚本需 UTF-8 头、`GetModuleNames` 不可用。后续热/结构 FEA 任务须先探测求解器类型有效性。
+- 制造性维度首次量化：g_min 最坏 0.547 mm（余量 9.4%）、BOM 22.56 kg；均为解析 assumption，待供应商 BOM/称重复核。
+- 队列进入"等决策"状态：4 项 NEED-DECISION（含 merge main）需用户单独授权；3 项 BLOCKED 需工具链/环境修复。自主推进暂告段落。

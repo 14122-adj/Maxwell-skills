@@ -268,9 +268,13 @@ def test_aedt_stem_short_name_isolated_from_evidence_chain(monkeypatch, tmp_path
 
 def test_skew_script_exposes_aedt_stem_cli():
     """CLI 必须暴露 --aedt-stem，否则每日自动化无法指定短名。"""
+    import os as _os
     import subprocess
-    r = subprocess.run([sys.executable, os.path.join(_PROJ, "spm_skew_slices.py"),
-                        "--help"], capture_output=True, text=True)
+    env = dict(_os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"   # GBK 控制台下 --help 含中文会崩
+    r = subprocess.run([sys.executable, _os.path.join(_PROJ, "spm_skew_slices.py"),
+                        "--help"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env=env)
     assert r.returncode == 0
     assert "--aedt-stem" in r.stdout
 
@@ -279,7 +283,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
 
     哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
-    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）后由 596932762444214e → 7078942b4f6fb8a1。
     本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
     （槽型由 test_ipm_8p48s 钉）。
     """
@@ -287,7 +291,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "848200aef39daabd"
+    assert h == "7078942b4f6fb8a1"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)
@@ -320,7 +324,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
 
     哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
-    yoke 15→12）后由 596932762444214e → 848200aef39daabd。
+    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）后由 596932762444214e → 7078942b4f6fb8a1。
     本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
     （槽型由 test_ipm_8p48s 钉）。
     """
@@ -328,7 +332,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "848200aef39daabd"
+    assert h == "7078942b4f6fb8a1"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)

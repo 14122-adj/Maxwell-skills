@@ -67,7 +67,7 @@
 | **E5** | major | 热 | 热分析仍是 7 节点解析，未用 FEA 损耗复核 | `thermal_summary.json` | 热点 ≤155°C / 磁钢 ≤120°C | open | 用 FEA 损耗重跑热网络/FEA |
 | **E6** | major | 退磁 | 退磁仍是解析，未用 FEA 校核 | `sim_summary.json` | B_min ≥0.2 T，SF ≥2 | **closed (PASS_MIN)** | 11-27 真机 150°C 三相短路 FEA：B_min **0.4222 T**、SF **2.1108**（目标 0.30/2.5，下限 0.20/2.0）⇒ 过下限未达目标；401 点、5 点试算判能解；证据 `projects/results/e8e6/e6_fea.json`、`field/`。温度系数外推标 assumption=待验证；末时刻快照局限在案 |
 | **E7** | major | 电磁 | 转矩脉动 32.39% ≥ 15% | `fea_results.json` | ≤15%（目标 ≤10%） | **closed** | 模板 M7 梨形槽 401 点：**14.688%**（≤15% 达标）；主因 600 Hz 齿槽残余（2.04 N·m 基波幅值）；**≤10% 目标未达**，转 G7 |
-| **E8** | major | 效率 | 效率 93.87% 为解析，FEA 损耗未复核 | `sim_summary.json` | ≥93.8% | **blocked** | 11-28 gate 复跑仍 MISSING、材料库复查无明文系数 ⇒ 维持 blocked，等用户提供 Kh/Kc/Ke。详见下方「2026-11-28 13:xx E8 gate 复跑」段。gate 未过，未跑 CoreLoss、未跑真机 FEA、未填经验值、未改判据、未改 ENGINEERING_ACCEPTANCE.md |
+| **E8** | major | 效率 | 效率 93.87% 为解析，FEA 损耗未复核 | `sim_summary.json` → `projects/results/e8e6/e8_fea.json` | ≥93.8% | **closed（FEA 取证完成，12-03）** | gate 已解除：Maxwell 官方库 `syslib/JFE_Steel.amat` 的 `CoreLossMultiCurveData`（9 频含 100 Hz）替代缺失的 Kh/Kc/Ke，曲线模式对 `StatorOuter`+`RotorOuter` 开铁损后重解 401 点（1801.2 s）：`P_cu 161.63 / P_fe 51.02 / T_avg 24.9738 N·m` ⇒ **η 94.86% PASS_TARGET**（上界，P_pm/P_stray 未计入）。**机型归属**：该 FEA 值取自 A 方案 SPM 基线（`t_pm=0.65 / cps=8 / 128 匝`），本机 84 匝变体的 93.87% 仍为解析对照，两者不混用。明细见 `projects/IPM_8p48s/PROBLEM_LEDGER.md` I46。历史结论「维持 blocked 等 Kh/Kc/Ke」作废，原记录保留 |
 | **E9** | major | 制造 | 槽满率/公差链/BOM 未做 | — | 满率 ≤0.78；g_min ≥0.50；BOM ±10% | open | S10 |
 | **E10** | minor | NVH | 力波/模态为解析，未用 FEA 校核 | `nvh_summary.json` | 工作区无同阶共振 | open | FEA 模态/力波 |
 | **E11** | minor | 标准 | 未对照 IEC 60034-1/2-1、F 级绝缘 | — | 报告列出标准条款/温升限值 | open | 补标准对照表 |

@@ -48,6 +48,14 @@ _MATERIALS_PY = os.path.join(
 )
 _THERMAL_JSON = os.path.join(_ROOT, "projects", "results", "thermal_summary.json")
 
+# Maxwell 官方材料库目录（syslib/*.amat）。E8 的曲线模式从这里取证：
+# M270_35A 由 CloneMaterial("JFE_Steel_35JN270") 得到，官方库自带该牌号
+# 的 CoreLossMultiCurveData（9 个频率点，含 100 Hz 工况），无需厂商 datasheet。
+# 2026-12-02 实测：M3_t90c10_s2.aedt 的 M270_35A 块内含该曲线。
+_AEDT_SYSLIB = r"D:/Program Files/AnsysEM/AnsysEM21.1/Win64/syslib"
+# M270_35A 的 clone 源牌号（见 projects/IPM_8p48s/ipm_build.py:231）
+CURVE_SOURCE_MATERIAL = "JFE_Steel_35JN270"
+
 
 class E8E6Bridge:
     """E8/E6/热网络统一入口，dry_run 模式可脱离 Maxwell 运行。"""
@@ -163,51 +171,138 @@ class E8E6Bridge:
 
     # ── E8 前置：铁耗系数 ────────────────────────────────────
     def core_loss_coefficients(self, material: str = "M270_35A") -> dict[str, Any]:
-        """检查 Maxwell 材料定义是否含 Kh/Kc/Ke 铁耗系数。
+        """检查铁耗模型是否可用 —— 两种模式任一成立即可跑 CoreLoss。
 
-        账本 E8 明确：M270_35A 无 Kh/Kc/Ke，缺厂商标定曲线，
-        补系数前不许用经验值跑 CoreLoss。此方法是真机 E8 的硬 gate。
+        2026-12-02 修正：原实现只认 Kh/Kc/Ke 三项系数，查不到就判 MISSING，
+        导致 E8 长期 blocked。但 Maxwell 有两种互斥的铁耗模型：
+
+        * **系数模式**：Kh / Kc / Ke 三个数（Bertotti）——本项目没有
+        * **曲线模式**：``CoreLossMultiCurveData`` 多频多磁密损耗曲线——
+          ``M270_35A`` 由 ``CloneMaterial("JFE_Steel_35JN270")`` 得到，
+          官方库 ``syslib/JFE_Steel.amat`` 自带该曲线（9 个频率点，含 100 Hz），
+          且真机工程 ``M3_t90c10_s2.aedt`` 的材料块内已确认继承。
+
+        两者是替代关系而非必须兼有，故本方法返回三态：
+        ``PRESENT``（系数）/ ``PRESENT_CURVE``（曲线）/ ``MISSING``（都没有）。
+
+        曲线模式的可信度受限于牌号替代：JFE 35JN270 与国标 M270-35A 同为
+        0.35 mm、270 级无取向硅钢，但非同厂同牌号 ⇒ 结果须标
+        ``assumption=待验证``，待 Epstein 方圈实测确认。
         """
         if self.dry_run:
             return {
                 "material": material,
                 "status": "MISSING",
+                "mode": None,
                 "coefficients": {},
+                "curve": None,
                 "source": "DRY_RUN_MOCK",
                 "note": (
                     "DRY_RUN mock mirrors known blocker (账本 E8): "
                     "M270_35A 缺 Kh/Kc/Ke，禁止用经验值跑 CoreLoss；"
-                    "本次未做真实材料扫描"
+                    "本次未做真实材料扫描，曲线模式亦未查（dry_run 不读 syslib）"
                 ),
             }
-        if not os.path.isfile(_MATERIALS_PY):
-            return {
-                "material": material,
-                "status": "FILE_NOT_FOUND",
-                "coefficients": {},
-                "source": os.path.basename(_MATERIALS_PY),
-                "note": "材料脚本不存在，无法定源",
-            }
-        with open(_MATERIALS_PY, encoding="utf-8") as _f:
-            text = _f.read()
-        lowered = text.lower()
-        found = {
-            key: key.lower() in lowered
-            for key in ("Kh", "Kc", "Ke", "core_loss", "coreloss")
-        }
-        # 只认 Kh/Kc/Ke 三系数同时存在；core_loss 字样单独不算（可能是注释）
-        has_all = all(found[k] for k in ("Kh", "Kc", "Ke"))
-        return {
+
+        coeff_result: dict[str, Any] = {
             "material": material,
-            "status": "PRESENT" if has_all else "MISSING",
-            "coefficients": {k: found[k] for k in ("Kh", "Kc", "Ke")},
-            "source": os.path.relpath(_MATERIALS_PY, _ROOT).replace("\\", "/"),
-            "note": (
-                "三系数齐备，可跑 CoreLoss"
-                if has_all
-                else "缺 Kh/Kc/Ke，禁止用经验值跑 CoreLoss；需厂商标定曲线（账本 E8）"
-            ),
+            "status": "MISSING",
+            "mode": None,
+            "coefficients": {},
+            "curve": None,
+            "source": "",
+            "note": "",
         }
+
+        # ── ① 系数模式：查 materials.py 是否写明 Kh/Kc/Ke ──
+        has_all = False
+        if os.path.isfile(_MATERIALS_PY):
+            with open(_MATERIALS_PY, encoding="utf-8") as _f:
+                text = _f.read()
+            lowered = text.lower()
+            found = {
+                key: key.lower() in lowered
+                for key in ("Kh", "Kc", "Ke", "core_loss", "coreloss")
+            }
+            # 只认 Kh/Kc/Ke 三系数同时存在；core_loss 字样单独不算（可能是注释）
+            has_all = all(found[k] for k in ("Kh", "Kc", "Ke"))
+            coeff_result["coefficients"] = {k: found[k] for k in ("Kh", "Kc", "Ke")}
+            coeff_result["source"] = os.path.relpath(_MATERIALS_PY, _ROOT).replace(
+                "\\", "/"
+            )
+        else:
+            coeff_result["status"] = "FILE_NOT_FOUND"
+            coeff_result["note"] = "材料脚本不存在，无法定源"
+
+        if has_all:
+            coeff_result["status"] = "PRESENT"
+            coeff_result["mode"] = "coefficients"
+            coeff_result["note"] = "三系数齐备，可跑 CoreLoss（系数模式）"
+            return coeff_result
+
+        # ── ② 曲线模式：查 Maxwell 官方库的 CoreLossMultiCurveData ──
+        curve = self._scan_official_core_loss_curve(CURVE_SOURCE_MATERIAL)
+        if curve is not None:
+            coeff_result["status"] = "PRESENT_CURVE"
+            coeff_result["mode"] = "multi_curve"
+            coeff_result["curve"] = curve
+            coeff_result["source"] = curve["source_file"]
+            coeff_result["note"] = (
+                "无 Kh/Kc/Ke，但官方库有 9 条铁损曲线（含 100 Hz 工况）⇒ 可跑"
+                " CoreLoss（曲线模式）。assumption=待验证：以 JFE 35JN270 替代"
+                " 国标 M270-35A，待 Epstein 方圈实测确认"
+            )
+            return coeff_result
+
+        coeff_result["note"] = (
+            "缺 Kh/Kc/Ke 且官方库未找到 CoreLossMultiCurveData，"
+            "禁止用经验值跑 CoreLoss（账本 E8）"
+        )
+        return coeff_result
+
+    @staticmethod
+    def _scan_official_core_loss_curve(material: str) -> dict[str, Any] | None:
+        """在 ``syslib/*.amat`` 中定位材料的 CoreLossMultiCurveData。
+
+        返回 None 表示未找到（或 syslib 不存在）。只读扫描，不修改任何文件。
+        """
+        import re
+
+        if not os.path.isdir(_AEDT_SYSLIB):
+            return None
+        for name in sorted(os.listdir(_AEDT_SYSLIB)):
+            if not name.lower().endswith(".amat"):
+                continue
+            path = os.path.join(_AEDT_SYSLIB, name)
+            try:
+                with open(path, encoding="utf-8", errors="ignore") as f:
+                    raw = f.read()
+            except OSError:
+                continue
+            marker = "$begin '%s'" % material
+            idx = raw.find(marker)
+            if idx < 0:
+                continue
+            # 边界：只认行首无缩进的顶层 ``$begin 'JFE_Steel_xxx'``。
+            # 材料块存在**嵌套同名**结构（外层块 + ``MaterialDef`` 内层同名），
+            # 若按裸 ``$begin`` 找边界会立刻撞上内层，块被截成几个字符，
+            # 导致 CoreLossMultiCurveData 被漏判（2026-12-02 实测踩到）。
+            nxt = raw.find("\n$begin 'JFE_Steel_", idx + 1)
+            blk = raw[idx : nxt if nxt > 0 else idx + 60000]
+            if "CoreLossMultiCurveData" not in blk:
+                continue
+            freqs = re.findall(r"Frequency='([^']+)'", blk)
+            unit_m = re.search(r"coreloss_unit='([^']+)'", blk)
+            return {
+                "source_file": path.replace("\\", "/"),
+                "material": material,
+                "frequencies": freqs,
+                "n_frequencies": len(freqs),
+                "unit": unit_m.group(1) if unit_m else None,
+                "has_100hz": any("100" in f for f in freqs),
+                "raw_data_block_chars": len(blk),
+            }
+        return None
 
     # ── G5 热网络 ────────────────────────────────────────────
     def thermal_nodes(self) -> dict[str, Any]:

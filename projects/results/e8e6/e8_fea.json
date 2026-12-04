@@ -1,0 +1,180 @@
+{
+ "case": "e8_coreloss_t65c8",
+ "topology": "SPM_8p48s_surface_pm_parallel_mag",
+ "geometry": {
+  "scheme": "A",
+  "core_od_mm": 90.35,
+  "pm_t_mm": 0.65,
+  "conductors_per_slot": 8,
+  "turns_per_phase": 128,
+  "pole_pairs": 4,
+  "slice": "s1 (center, no skew offset) of skew075 3-slice split"
+ },
+ "coreloss_objects": [
+  "StatorOuter",
+  "RotorOuter"
+ ],
+ "coreloss_flags": {
+  "model": "CoreLossMultiCurveData (curve mode, 9 frequencies)",
+  "curve_source_material": "JFE_Steel_35JN270",
+  "library_file": "D:/Program Files/AnsysEM/AnsysEM21.1/Win64/syslib/JFE_Steel.amat",
+  "unit": "w_per_kg",
+  "has_100hz": true,
+  "consider_core_loss_effect_on_field": true
+ },
+ "solve": {
+  "setup": "Setup1",
+  "stop_time_s": 0.02,
+  "time_step_s": 5e-05,
+  "n_points": 401,
+  "window_points": 200,
+  "window_note": "末电周期 200 点（2 电周期/401 点）",
+  "solve_seconds": 1801.2
+ },
+ "torque": {
+  "t_avg_nm": 24.97382,
+  "y_unit_header": "NewtonMeter",
+  "min_nm": 23.48871,
+  "max_nm": 25.96928,
+  "n_points": 401
+ },
+ "p_mech_w": 3922.8784,
+ "omega_mech_rad_s": 157.079633,
+ "losses_w": {
+  "P_cu": 161.63122,
+  "P_fe": 51.01497,
+  "P_pm": 0.0,
+  "P_stray": 0.0
+ },
+ "p_fe_split_w": {
+  "P_fe_stator": 50.90884,
+  "P_fe_rotor": 0.10613
+ },
+ "loss_share_pct": {
+  "P_cu": 76.009,
+  "P_fe": 23.991
+ },
+ "fe_split": "PER_OBJECT",
+ "fe_designlevel_crosscheck_w": 51.01497,
+ "fe_split_delta_w": 0.0,
+ "efficiency": {
+  "efficiency": 0.948581,
+  "p_mech_w": 3922.8784,
+  "p_loss_total_w": 212.6462,
+  "p_loss_breakdown_w": {
+   "P_cu": 161.6312,
+   "P_fe": 51.015,
+   "P_pm": 0.0,
+   "P_stray": 0.0
+  },
+  "source": "FEA",
+  "criterion": {
+   "target": 0.938,
+   "min": 0.93
+  },
+  "verdict": "PASS_TARGET"
+ },
+ "eta_pct": 94.8581,
+ "csv_dir": "D:/ANSYS_Run/csv_e8_coreloss_t65c8",
+ "csv_files": {
+  "torque": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/tq_load.csv",
+  "p_cu": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/stranded_loss.csv",
+  "p_pm": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/solid_loss.csv",
+  "p_fe_stator": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_stator.csv",
+  "p_fe_rotor": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_rotor.csv",
+  "p_fe_total_designlevel": "D:/ANSYS_Run/csv_e8_coreloss_t65c8/core_loss_total.csv"
+ },
+ "source": "FEA",
+ "assumption": "待验证：以 JFE 35JN270 库曲线替代 M270-35A，需 Epstein 方圈实测确认",
+ "p_extra_sensitivity": {
+  "note": "P_pm/P_stray 未计入时的效率边界。extra = P_pm + P_stray。",
+  "p_mech_w": 3922.8784,
+  "known_loss_w": 212.6462,
+  "eta_pct_extra0": 94.8581,
+  "breakeven_extra_w_target_93_8": 46.65,
+  "breakeven_extra_w_min_93_0": 82.62,
+  "rows": [
+   {
+    "p_pm_plus_p_stray_w": 0,
+    "p_loss_total_w": 212.646,
+    "eta_pct": 94.8581,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 10,
+    "p_loss_total_w": 222.646,
+    "eta_pct": 94.6292,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 20,
+    "p_loss_total_w": 232.646,
+    "eta_pct": 94.4015,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 30,
+    "p_loss_total_w": 242.646,
+    "eta_pct": 94.1749,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 40,
+    "p_loss_total_w": 252.646,
+    "eta_pct": 93.9494,
+    "verdict": "PASS_TARGET"
+   },
+   {
+    "p_pm_plus_p_stray_w": 46.66,
+    "p_loss_total_w": 259.306,
+    "eta_pct": 93.7997,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 60,
+    "p_loss_total_w": 272.646,
+    "eta_pct": 93.5015,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 82.62,
+    "p_loss_total_w": 295.266,
+    "eta_pct": 93.0001,
+    "verdict": "PASS_MIN"
+   },
+   {
+    "p_pm_plus_p_stray_w": 100,
+    "p_loss_total_w": 312.646,
+    "eta_pct": 92.6185,
+    "verdict": "FAIL"
+   },
+   {
+    "p_pm_plus_p_stray_w": 150,
+    "p_loss_total_w": 362.646,
+    "eta_pct": 91.5379,
+    "verdict": "FAIL"
+   }
+  ]
+ },
+ "unmodelled": {
+  "P_pm": {
+   "value_w": 0.0,
+   "status": "NOT_MEASURED",
+   "root_cause": "PM 涡流效应未开启（GetEddyEffect=0），不是损耗为零；NdFe35_01 电导率 625000 S/m 可产生涡流",
+   "attempts": [
+    "BoundarySetup.SetEddyEffect(list,True) -> expects no more than 1 arguments",
+    "SetEddyEffect('PM_01') -> Output data type conversion error",
+    "SetEddyEffect(['PM_01']) / SetEddyEffect([ids]) -> call failed",
+    "SetEddyEffect(['NAME:EddyEffect','Objects:=',names|ids]) -> 返回 OK 但 GetEddyEffect 回读 0",
+    "ChangeProperty Geometry3DAttributeTab 'EddyEffects' -> call failed"
+   ],
+   "next": "在 GUI 里 Model>Set Eddy Effects 勾选 PM_01..08 后另存工程再批处理，或换 AEDT 版本"
+  },
+  "P_stray": {
+   "value_w": 0.0,
+   "status": "NOT_MODELLED",
+   "root_cause": "2D 瞬态模型无对应自由度：端部漏磁涡流、PWM 时间谐波铜/铁耗、AC 铜耗（stranded 绕组按 DC 计）均不在模型内",
+   "consequence": "无论是否开 PM 涡流，P_stray 都无法由本 FEA 给出，只能由三维/多物理或整机实测给出"
+  }
+ }
+}

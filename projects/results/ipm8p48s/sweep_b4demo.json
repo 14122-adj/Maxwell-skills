@@ -1,0 +1,150 @@
+{
+  "entry": "sweep_motor.py",
+  "depends_on": "B3 run_motor.py",
+  "date": "2026-12-04",
+  "scan_axes": {
+    "tpm": "贴片厚度 mm",
+    "cps": "每槽导体数",
+    "arc": "极弧系数"
+  },
+  "summary": {
+    "total": 6,
+    "status_counts": {
+      "GENERATED": 6
+    },
+    "accepted": 6,
+    "rejected": 0,
+    "errors": 0,
+    "effective_case_rate": 1.0,
+    "target_effective_case_rate": 0.7,
+    "note": "effective_case_rate = 通过几何前置的组合 / 总组合；本指标衡量解析预筛是否减少无效 FEA（BACKLOG §0）。"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "case": "b4demo_t050_c08_a085",
+      "tpm": 0.5,
+      "cps": 8,
+      "arc": 0.85,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t050_c08_a085_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t050_c08_a085.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.65,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    },
+    {
+      "index": 1,
+      "case": "b4demo_t050_c08_a090",
+      "tpm": 0.5,
+      "cps": 8,
+      "arc": 0.9,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t050_c08_a090_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t050_c08_a090.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.65,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    },
+    {
+      "index": 2,
+      "case": "b4demo_t065_c08_a085",
+      "tpm": 0.65,
+      "cps": 8,
+      "arc": 0.85,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t065_c08_a085_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t065_c08_a085.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.35000000000001,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    },
+    {
+      "index": 3,
+      "case": "b4demo_t065_c08_a090",
+      "tpm": 0.65,
+      "cps": 8,
+      "arc": 0.9,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t065_c08_a090_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t065_c08_a090.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.35000000000001,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    },
+    {
+      "index": 4,
+      "case": "b4demo_t080_c08_a085",
+      "tpm": 0.8,
+      "cps": 8,
+      "arc": 0.85,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t080_c08_a085_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t080_c08_a085.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.05000000000001,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    },
+    {
+      "index": 5,
+      "case": "b4demo_t080_c08_a090",
+      "tpm": 0.8,
+      "cps": 8,
+      "arc": 0.9,
+      "status": "GENERATED",
+      "checks_pass": 8,
+      "checks_total": 8,
+      "failures": [],
+      "script": "D:/ANSYS_Run/spm_param_b4demo_t080_c08_a090_build.py",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t080_c08_a090.aedt",
+      "error": null,
+      "geometry": {
+        "core_od": 90.05000000000001,
+        "slot_area_mm2": 47.886,
+        "B_tooth": 1.5842,
+        "B_yoke": 1.3615
+      },
+      "derive_expect_consistent": true
+    }
+  ]
+}

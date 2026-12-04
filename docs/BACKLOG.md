@@ -1,0 +1,75 @@
+# BACKLOG — 自主推进队列
+
+> 用户 2026-12-03 19:22 授权：「最近没空管你，我希望你能把 skill 能力增强 100 倍」。
+>
+> **这个文件是每日迭代的自主推进队列**。任务每天做完用户指定项后，从这里按顺序取下一项自己做。
+> 状态实时更新（`TODO` / `DOING` / `DONE` / `BLOCKED` / `NEED-DECISION`）。
+
+## 0. 诚实的能力口径（先看这个，避免自欺）
+
+| 指标 | 当前 | 目标 | 上限来源 |
+|---|---:|---:|---|
+| case / 天 | **3–4** | **12–16** | AEDT 单实例，单次 401 点 17–30 min；24h 连续理论 39 |
+| 参数化覆盖 | 5 个 CLI 参数 | **全部尺寸（6 组）** | 工程工作量 |
+| 人工介入 | 每天 1–2 次 | **每周 ≤1 次** | 需决策项才打断 |
+| 有效 case 率 | 未统计 | **≥70%**（解析预筛后） | 解析模型精度 |
+
+**"100 倍"做不到，3–5 倍（12–16 case/天）是物理上限。** 想要更高只能减少 FEA 次数，不是跑得更快。
+判据：任何"能力提升"必须落到上表某一行的数字变化，否则不算。
+
+## 1. 自主推进协议（每天必守）
+
+1. **先做用户指定 P0**（prompt 里写明的当日第一优先）。
+2. P0 完成后，从 §2 队列**按序取第一个 `TODO`**，置 `DOING`，自己做完。
+3. 单项完成判据：401 点 + JSON/CSV 证据 + 判据对照 + commit。**不许 5 点凑数**。
+4. 遇到 `NEED-DECISION`（merge main / 改判据 / 删文件 / license / 破坏性操作）：
+   标 `NEED-DECISION` + 写清需要什么决策，**跳到下一项**，不空转等人。
+5. 时间用尽（当日 13:30 起算 5 小时）或遇环境级 BLOCKED：写 `docs/DAILY_LESSONS.md` 收工。
+6. **每天必须有产出**：至少一个 commit 或一份证据 JSON。无产出视为流程违规。
+7. 队列取空时：自己按 §4 的筛法**提 3 个新候选**写进队列末尾，再继续做第一个。
+
+## 2. 队列（按 ROI 排序，每日任务自行推进）
+
+| # | 项 | 状态 | 依赖 | 验收口径 |
+|---|---|---|---|---|
+| B1 | **`P_cu` 修到 ≤160 W**：原方案"线径 Ø1.35→Ø1.38"经 12-04 核实**因果错误**——`wind_wire_mm` 只用于槽满率解析，不进 FEA 几何，改它不改变 Maxwell `StrandedLoss` | `DONE`（12-04） | 已改 `ipm_geom.coil_layers` y_pad 0.14→0.1248（commit `e3ce405`）；线圈截面 +1.20%、槽壁净距 0.2248 mm ≥0.20；guard 与 build 哈希同步 | **401 点真机：`P_cu 157.0004 W`（修前 161.63，−2.86%）PASS**；T_avg 24.9321 N·m（vs 基线 24.9738，−0.17%）、峰峰 2.482 N·m / 9.96%；证据 `D:/ANSYS_Run/csv_param_b1_pad1248/{stranded_loss,tq_load}.csv` + `projects/results/ipm8p48s/b1_pad1248_run.json`。注：E8 效率 94.86% 是修前数据，P_cu 降 4.63 W 后 η 会微升，**未重算，不得引用为新 η** |
+| B2 | **G4 表数据同步**：`T_avg 22.6857→24.9738`、`P_cu 138.6→161.63`、`P_fe 39.0→51.02` | `DONE`（12-04） | 无 | 三行已在 `docs/ENGINEERING_ACCEPTANCE.md` 更新为 E8 真机值，逐字溯源 `projects/results/e8e6/e8_fea.json`；旧解析数保留为对照并注明来源 |
+| B3 | **参数化建模 CLI**（用户 12-03 19:19 明确要求加入）：`run_motor.py` + 全尺寸参数 + 8 项几何校验前置 | `DONE`（12-04） | 无 | 6 组 34 参数全可传；非法组合被拒并打印哪一项/实测/限值；合法组合能生成脚本。证据 `projects/results/ipm8p48s/param_{baseline,legal_bs30,reject_report}.json`；pytest +13 = 670 passed |
+| B4 | **批量扫参框架**：基于 B3 扫 `t_pm × cps × pole_arc`，自动判据 + 自动记录 + 夜间连续 | `DONE`（12-04） | B3 DONE | `sweep_motor.py`：24 组合全跑通、6 组合含 5 个 REJECTED 无中断；JSON+CSV 汇总表（有效 case 率统计）。证据 `projects/results/ipm8p48s/sweep_b4{x,mix}.json`；pytest +5 = 675 passed |
+| B5 | **自动设计闭环**：扫参后自动挑"T_avg 25±0.5 且峰峰≤10%"的组合，收敛即停 | `DONE`（12-04） | B4 DONE | `auto_design.py`：基于 5 组已验证 401 点 FEA 响应面，1 步收敛到 t=0.65/cps=8（T_avg 25.1466/pp 3.2266%），cps=10 到 t=0.45（24.9632/3.5938%）；不可达目标 3 步 STALLED 不编造。证据 `auto_design_b5*.json`；pytest +8 = 683 passed |
+| B6 | **减量分支 M3/M4**：版本号三处一致、README/API 文档去掉已删模块 | `NEED-DECISION`（12-04） | 用户硬约束"不改版本号" | 实测不一致：`pyproject.toml`/`scripts/__init__.py`=5.0.0、`README.md` badge=4.4.0、`docs/api/scripts.md`='4.4.0'、`SKILL_zh.md` 9 处 v4.5.0、`CHANGELOG.md` 无 5.0.0 条目。均为 main 减量分支历史遗留；README 幽灵模块已由 SKILL.md §5.0.0 变更段处理。不在本分支擅自改版本号/补 CHANGELOG 发布记录 |
+| B7 | **G5 热 FEA**：用实测损耗（P_cu 161.63 + P_fe 51.02）做热电耦合 | `BLOCKED`（12-04） | AEDT 21.1 Maxwell 2D 无独立 Thermal 求解器：探针 3 轮实测 `InsertDesign("Maxwell 2D",...,"Steady-State Thermal")` 虽返回 OK，但项目树显示设计类型是 **Magnetostatic**（静默回退），`GetModule("ThermalSetup")` 报 "Unable to locate module"，`InsertSetup("SteadyState",...)` 报 "not a valid setup type"。证据 `D:/ANSYS_Run/thermal_probe{,2,3}.log`（未入库，TEMP） | 绕组热点 ≤155°C、磁钢 ≤120°C，来源标 FEA。现有 `projects/results/thermal_summary.json` 是 7 节点 LPTN + S4 解析损耗（8p12s 冻结基线），口径不符，**不得冒充 FEA**。需 Maxwell 支持 Thermal 的版本或外部热 FEA 工具 |
+| B8 | **G6 NVH**：径向力波阶次/幅值 + 模态 | `NEED-DECISION`（12-04） | 需授权：① 时变气隙场 FEA（现有 `csv_spm_m2_A_t065c8/gap_*.csv` 是 t=0.02s 单时刻 181 点空间分布，无力波频率维度）；② 结构模态 FEA（AEDT 21.1 Maxwell 2D 无独立 Thermal 已实测回退 Magnetostatic，结构模块未验证）。现有 `projects/25Nm_PMSM/nvh_analysis.py` 是 8p12s 冻结基线解析薄环模型，不满足"力波与 FEA 一致" | 工作区 0–3000 rpm 无同阶共振；力波与 FEA 一致 |
+| B9 | **E8 上界收紧**：`P_pm` 磁钢涡流 | `BLOCKED` | `SetEddyEffect` 在 21.1 五种签名全失效 | — |
+| B10 | **3D 建模** | `BLOCKED`（用户 12-03 19:22：可以慢慢来） | AEDT 21.1 `MAXWELLCOMENGINE` 环境级故障，需 GUI 弹窗原文或重装 | — |
+| B11 | **merge main** | `NEED-DECISION` | 用户明确指令 | — |
+| B12 | **G7 公差链/BOM** | `DONE`（12-04） | 已用 assumption 完成，不阻塞 | `g7_tolerance_bom.py`：g_min worst-case 0.5470 / RSS 0.6161 mm（≥0.50 双口径 PASS）；BOM 活动质量 22.5605 kg（±10% 带 20.30–24.82，来源解析待称重）。5 项公差全标 assumption=待验证。证据 `projects/results/ipm8p48s/g7_tolerance_bom.json`；pytest +5 = 688 passed |
+
+## 2.1 队列冻结说明（用户 2026-12-04 11:06）
+
+用户：「目前先做这些，目前的任务已经很多了」⇒ **B1–B12 之后不再新增任务项**，先把队列清空。
+
+以下两项**已知缺口但暂不入队**，等 B1–B12 清空后再议：
+- 成本模型（磁钢/硅钢/铜/工时）—— 唯一能改变设计决策的维度，但需要物料价格
+- 公差链（气隙 0.675 mm 的轴承游隙 + 端盖同轴度 + 转子加工累积）—— 已含在 B12 部分
+
+自主推进时**不要自行往队列里加这两项**，也不要因为"工程完整性"去碰——用户明确要求先收敛现有任务。
+
+## 3. 每日必做（不论队列进度）
+
+- **截图存档**：`projects/results/figures/YYYY-MM-DD/`，建模图用 `ExportModelImageToFile`，
+  转矩曲线 dpi≥150。缺图写明原因。
+- **每日经验**：`docs/DAILY_LESSONS.md` 四段（问题/根因/突破/对 skill 的影响），数字带证据路径。
+- **commit + push**：只 add KEEP，核验 `HEAD == origin/<当前分支>`。
+
+## 4. 新候选的筛选标准（队列空了才用）
+
+按"是否直接提升 §0 表里的数字"排序，优先做能减少人工介入或减少无效 FEA 的项。
+禁止往队列里塞：需要用户决策的、依赖外部 license 的、纯文档美化而无判据的。
+
+## 5. 红线（自主推进时不许碰）
+
+- 不改判据、不删失败数据、不用解析值填 FEA、不把旧几何数字当新性能。
+- 不碰 license 文件、不碰根目录 `100`、不复活 Motor-CAD 任务。
+- 不做破坏性 git 操作（`reset --hard` / `push --force`）；不擅自 merge main。
+- 每项实验必须单变量；一次只改一个参数，其余不动。

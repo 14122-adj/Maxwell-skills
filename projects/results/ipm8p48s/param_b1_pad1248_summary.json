@@ -1,0 +1,16 @@
+{
+  "case": "b1_pad1248",
+  "build_script": "D:/ANSYS_Run/spm_param_b1_pad1248_build.py",
+  "solve_script": "D:/ANSYS_Run/spm_param_b1_pad1248_solve.py",
+  "csvdir": "D:/ANSYS_Run/csv_param_b1_pad1248",
+  "aedt": "D:/ANSYS_Run/SPM_8p48s_M1_b1_pad1248.aedt",
+  "excitation": {
+    "imax": 13.856,
+    "phi": 0.0,
+    "phi_abs": 90.0,
+    "freq": 100.0
+  },
+  "solve_status": "ANALYZE_DONE",
+  "build_rc": 0,
+  "solve_rc": 0
+}
