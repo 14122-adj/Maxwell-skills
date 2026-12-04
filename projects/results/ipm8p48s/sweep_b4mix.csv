@@ -1,0 +1,7 @@
+index,case,tpm,cps,arc,status,checks_pass,failures,script,aedt,error
+0,b4mix_t065_c08_a090_b06_h165,0.65,8,0.9,REJECTED,7,槽面积 ≥ 铜耗所需,,,
+1,b4mix_t065_c08_a090_b06_h200,0.65,8,0.9,REJECTED,5,轭厚 ≥ yoke_min;轭部 B_yoke ≤ 上限;槽面积 ≥ 铜耗所需,,,
+2,b4mix_t065_c08_a090_b35_h165,0.65,8,0.9,GENERATED,8,,D:/ANSYS_Run/spm_param_b4mix_t065_c08_a090_b35_h165_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4mix_t065_c08_a090_b35_h165.aedt,
+3,b4mix_t065_c08_a090_b35_h200,0.65,8,0.9,REJECTED,6,轭厚 ≥ yoke_min;轭部 B_yoke ≤ 上限,,,
+4,b4mix_t065_c08_a090_b60_h165,0.65,8,0.9,REJECTED,7,齿宽最小处 B_t ≤ 上限,,,
+5,b4mix_t065_c08_a090_b60_h200,0.65,8,0.9,REJECTED,5,齿宽最小处 B_t ≤ 上限;轭厚 ≥ yoke_min;轭部 B_yoke ≤ 上限,,,

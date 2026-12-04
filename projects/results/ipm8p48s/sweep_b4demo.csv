@@ -1,0 +1,7 @@
+index,case,tpm,cps,arc,status,checks_pass,failures,script,aedt,error
+0,b4demo_t050_c08_a085,0.5,8,0.85,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t050_c08_a085_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t050_c08_a085.aedt,
+1,b4demo_t050_c08_a090,0.5,8,0.9,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t050_c08_a090_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t050_c08_a090.aedt,
+2,b4demo_t065_c08_a085,0.65,8,0.85,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t065_c08_a085_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t065_c08_a085.aedt,
+3,b4demo_t065_c08_a090,0.65,8,0.9,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t065_c08_a090_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t065_c08_a090.aedt,
+4,b4demo_t080_c08_a085,0.8,8,0.85,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t080_c08_a085_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t080_c08_a085.aedt,
+5,b4demo_t080_c08_a090,0.8,8,0.9,GENERATED,8,,D:/ANSYS_Run/spm_param_b4demo_t080_c08_a090_build.py,D:/ANSYS_Run/SPM_8p48s_M1_b4demo_t080_c08_a090.aedt,

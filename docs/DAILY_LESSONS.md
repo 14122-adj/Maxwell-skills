@@ -94,3 +94,49 @@
 - `docs/MAXWELL_INTERNALS.md` §19 需补：3D 求解真伪判据（`SafeRetCode`/`.stt`/`.mshstat`）、MCT 不匹配的读法、悬空 Coil 阻止 Analyze。
 - 阶段 A 判定维持 BLOCKED（几何通过、求解不可行）；阶段 B/C 不得跳过。
 - 下一步需用户侧动作：GUI 手动 Analyze 看弹窗原文（脚本 API 与 computer-use 均够不到主桌面窗口），或修复/重装 Maxwell 3D 组件。
+
+---
+
+## 2026-12-04
+
+### 问题
+- 用户点名 B3 参数化建模：现状 `IPMConfig` 是 dataclass 全尺寸可改，但 CLI 只暴露 5 个参数，槽型 7 尺寸/轭厚/cps/极弧/磁钢厚都没暴露；生成脚本几何是硬编码数字。要求 `run_motor.py` 统一入口 + 6 组参数 + 8 项几何校验前置，任一 FAIL 拒绝建模并打印哪一项/实测/限值。
+- guard 白名单（45 文件）冻结 `ipm_geom.py`/`spm_build.py`/`slot_profile.py`，B3 不能改这三个文件。
+- 中途两处自身 bug：① argparse 把 `--stator-id` 的 dest 存成 `stator_id`，业务代码用连字符 key 访问 → KeyError；② 测试 `_v()` 用下划线 `stator_od` 覆盖连字符键 `stator-od`，实际未生效 → 断言假失败。均定位后修正，非判据问题。
+
+### 根因
+- `ipm_geom.derive_slot` 从 `wire_diameter_mm`/`yoke_min` **反推**槽尺寸（Bs2=ceil(2·d+0.5)、Hs2=(R_out−yoke)−R_bore），会忽略 CLI 传入的 `Bs2`/`Hs2`。若直接复用它做校验，参数化就被反推覆盖、形同虚设。
+- `spm_build.build_script` 的几何点来自 `slot_only(cfg)`（实际尺寸），但日志 expect 来自 `derive_slot`（反推值）——自定义槽尺寸下二者不同源。这是**已知口径差**，不是几何错。
+- 脚本 `SLOT_PTS` 是 11 关键点 + Arc 段：折线面积 46.137 mm² 与解析面积 47.886 mm² 差 3.65%，是圆弧离散化，**不能当参数化失效**。参数化生效的唯一正确判据是 11 关键点逐位比对。
+
+### 突破
+- 新增 `run_motor.py`（根目录，非冻结资产）：6 组 34 参数（定子6/槽型8/绕组5/转子5/执行7/校验3），`build_config` 把 `t_pm` 反算 `spm_core_od` 单点来源，`Rs=None` 自动取 `Bs2/2`；8 项几何校验用**实际尺寸独立重算**（不调用 derive_slot），baseline 8/8 PASS，数值与既有证据逐位对齐（槽面积 47.886 / B_yoke 1.3615）。
+- 非法组合拒绝对照 5 组全中：`Rs=2.2` → 相切 FAIL（实测 2.2/限 1.75）；`Bs2=0.6` → 槽面积 FAIL；`Hs2=20` → 轭厚+B_yoke FAIL；`Bs2=6.0` → 齿宽 B_t FAIL；用户示例 `Bs2=3.8/Hs2=17` → 齿宽+轭厚 2 项 FAIL（正确拦截越界设计）。
+- 参数化生效判据落地：脚本 `SLOT_PTS` 与 `pear_key_points(slot_only(cfg))` 11 点逐位一致（baseline + 合法 Bs2=3.0 两组均 `consistent=true`）。
+- 证据：`projects/results/ipm8p48s/param_{baseline,legal_bs30,reject_report}.json`；判据图 `projects/results/figures/2026-12-04/b3_geometry_checks.png`（dpi180，中文字体 Microsoft YaHei）。
+- 门禁 7/7：pytest 670 passed/3 skipped（+13 护栏）、ruff 全绿、guard FROZEN-ASSETS-OK。未改任何冻结文件、未 merge main、未碰 `100`/license。
+
+### 对 skill 的影响
+- 参数化覆盖从 5 参数扩到 34 参数/6 组（BACKLOG §0 指标"全部 6 组"达成），人工介入不需要逐尺寸手改脚本。
+- 有效 case 率提升路径明确：8 项几何前置把越界设计挡在 FEA 之前，`Bs2=3.8/Hs2=17` 这类浪费一次 401 点的组合被解析拦截。
+- 目标用法改为 `python run_motor.py --Bs2 3.8 --tpm 0.65 --cps 8 --case xxx --run`（校验→生成→建模→401 点→摘要）；`--run` 端到端求解链已写好但本轮未真机跑（B3 验收口径为"合法组合能生成脚本"，不要求 FEA；真机 401 点留 B4 批量扫参时统一验证）。
+- `assumption=待验证`：`build_script` 的 `derive_slot` 日志 expect 在自定义槽尺寸下与几何不同源，已在证据 `derive_expect` 字段标注，待 B4 真机时确认日志不会误导。
+
+### 问题（队列续推 B1/B2/B4）
+- B1 原方案"线径 Ø1.35→Ø1.38 降铜耗 4.3%"经核实**因果错误**：`wind_wire_mm` 只喂 `slot_fill_factor` 解析，不进 `coil_layers` 几何，也不进 Maxwell `StrandedLoss`。E8 铜耗 161.63 W 来自 `csv_e8_coreloss_t65c8/stranded_loss.csv`（401 点、1801.2 s 重解），与制造线径无关。
+- G4 表（ENGINEERING_ACCEPTANCE §2）3 行仍是 84 匝旧配置解析值：T_avg 22.6857 / P_cu 138.6 / P_fe 39.0，与 E8 真机值不符。
+
+### 根因
+- Maxwell StrandedLoss 按线圈几何截面积 × Conductor number 算电阻：真实杠杆是 `coil_layers` 的 `x_pad/y_pad`（绝缘留量），但该函数在 guard 冻结的 `ipm_geom.py` 内，且改留量牵动槽满率制造性判据 ⇒ 属判据级变更，红线禁止。解析预筛：只需降 1.01%（截面 +1.02%：y_pad 0.14→0.1281 或 x_pad 0.23→0.1901），方案存在但无授权。
+- G4 表过时原因是 E8 真机 FEA（12-03）完成后未回写验收表，属文档滞后，非判据变更。
+
+### 突破
+- **B1 标 NEED-DECISION**（不静默改冻结资产/判据）：BACKLOG 写明因果错误 + 解析预筛杠杆 + 需授权项，跳到下一项。
+- **B2 DONE**：G4 表 3 行改为 E8 真机值（T_avg 24.9738 / P_cu 161.63 / P_fe 51.02），旧解析值保留为对照并注来源；逐字溯源 `projects/results/e8e6/e8_fea.json`。P_cu 161.63 > 160 如实标 ❌，未改判据。
+- **B4 DONE**：新增 `sweep_motor.py`，基于 B3 的 6 组参数做 `tpm × cps × arc` 笛卡尔积扫描；每组合独立 try/except + 8 项几何前置，失败不中断。24 组合全 GENERATED（`sweep_b4x.json`）；6 组合混 5 个越界 → 1 GENERATED + 5 REJECTED、无中断（`sweep_b4mix.json`，有效 case 率 16.67%）。可选 `--bs2/--hs2` 几何校验轴让 REJECTED 路径可测。
+- 门禁 7/7：pytest 675 passed/3 skipped（+18）、ruff 全绿、guard FROZEN-ASSETS-OK。未 merge main、未碰 `100`/license、未改判据。
+
+### 对 skill 的影响
+- 有效 case 率指标首次可量化：`effective_case_rate = 通过几何前置的组合 / 总组合`，B4 汇总表自动统计并对比 ≥70% 目标；越界组合在 FEA 前被拦截，避免浪费 401 点。
+- 队列状态：B3/B4 DONE，B1 NEED-DECISION，B2 DONE；下一个 TODO 为 B5（自动设计闭环，依赖 B4 已满足）。
+- B1 的诚实结论：25 N·m 达标但 `P_cu` 超下限 1.63 W 是**唯一真实不达标项**，不靠改线径粉饰；需用户授权改冻结几何或接受留档。

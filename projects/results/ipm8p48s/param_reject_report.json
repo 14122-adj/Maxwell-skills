@@ -1,0 +1,388 @@
+{
+  "evidence_role": "B3 非法组合拒绝对照：任一 FAIL 打印哪一项/实测/限值，拒绝建模",
+  "entry": "run_motor.py",
+  "date": "2026-12-04",
+  "baseline": "t_pm=0.65/cps=8/arc=0.90/Bs1=1.0/Hs2=16.5/yoke=12.0",
+  "cases": {
+    "bad_rs_tangency": {
+      "params": {
+        "Rs": 2.2
+      },
+      "status": "FAIL",
+      "failures": [
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 2.2,
+          "limit": 1.75,
+          "op": "==",
+          "status": "FAIL"
+        }
+      ],
+      "all_checks": [
+        {
+          "name": "槽口齿宽 ≥ b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "x1 齿宽 ≥ b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 1.5842,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 12.0,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.3615,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 49.103,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 2.2,
+          "limit": 1.75,
+          "op": "==",
+          "status": "FAIL"
+        },
+        {
+          "name": "相邻槽底净距 ≥ 1.0 mm",
+          "value": 4.459,
+          "limit": 1.0,
+          "op": ">=",
+          "status": "PASS"
+        }
+      ]
+    },
+    "bad_bs2_area": {
+      "params": {
+        "Bs2": 0.6
+      },
+      "status": "FAIL",
+      "failures": [
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 11.461,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "FAIL"
+        }
+      ],
+      "all_checks": [
+        {
+          "name": "槽口齿宽 ≥ b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "x1 齿宽 ≥ b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 1.057,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 12.0,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.3615,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 11.461,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "FAIL"
+        },
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 0.3,
+          "limit": 0.3,
+          "op": "==",
+          "status": "PASS"
+        },
+        {
+          "name": "相邻槽底净距 ≥ 1.0 mm",
+          "value": 7.607,
+          "limit": 1.0,
+          "op": ">=",
+          "status": "PASS"
+        }
+      ]
+    },
+    "bad_hs2_yoke": {
+      "params": {
+        "Hs2": 20.0
+      },
+      "status": "FAIL",
+      "failures": [
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 8.5,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.9222,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "FAIL"
+        }
+      ],
+      "all_checks": [
+        {
+          "name": "槽口齿宽 ≥ b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "x1 齿宽 ≥ b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 1.5842,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 8.5,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.9222,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "FAIL"
+        },
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 60.136,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 1.75,
+          "limit": 1.75,
+          "op": "==",
+          "status": "PASS"
+        },
+        {
+          "name": "相邻槽底净距 ≥ 1.0 mm",
+          "value": 4.976,
+          "limit": 1.0,
+          "op": ">=",
+          "status": "PASS"
+        }
+      ]
+    },
+    "bad_bs2_btooth": {
+      "params": {
+        "Bs2": 6.0
+      },
+      "status": "FAIL",
+      "failures": [
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 5.8081,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "FAIL"
+        }
+      ],
+      "all_checks": [
+        {
+          "name": "槽口齿宽 ≥ b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "x1 齿宽 ≥ b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 5.8081,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 12.0,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.3615,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 77.837,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 3.0,
+          "limit": 3.0,
+          "op": "==",
+          "status": "PASS"
+        },
+        {
+          "name": "相邻槽底净距 ≥ 1.0 mm",
+          "value": 1.854,
+          "limit": 1.0,
+          "op": ">=",
+          "status": "PASS"
+        }
+      ]
+    },
+    "example_bs38_hs17": {
+      "params": {
+        "Bs2": 3.8,
+        "Hs2": 17.0
+      },
+      "status": "FAIL",
+      "failures": [
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 1.7357,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 11.5,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "FAIL"
+        }
+      ],
+      "all_checks": [
+        {
+          "name": "槽口齿宽 ≥ b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "x1 齿宽 ≥ b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "齿宽最小处 B_t ≤ 上限",
+          "value": 1.7357,
+          "limit": 1.65,
+          "op": "<=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭厚 ≥ yoke_min",
+          "value": 11.5,
+          "limit": 12.0,
+          "op": ">=",
+          "status": "FAIL"
+        },
+        {
+          "name": "轭部 B_yoke ≤ 上限",
+          "value": 1.4207,
+          "limit": 1.45,
+          "op": "<=",
+          "status": "PASS"
+        },
+        {
+          "name": "槽面积 ≥ 铜耗所需",
+          "value": 53.451,
+          "limit": 37.776,
+          "op": ">=",
+          "status": "PASS"
+        },
+        {
+          "name": "Rs = Bs2/2 相切",
+          "value": 1.9,
+          "limit": 1.9,
+          "op": "==",
+          "status": "PASS"
+        },
+        {
+          "name": "相邻槽底净距 ≥ 1.0 mm",
+          "value": 4.263,
+          "limit": 1.0,
+          "op": ">=",
+          "status": "PASS"
+        }
+      ]
+    }
+  }
+}
