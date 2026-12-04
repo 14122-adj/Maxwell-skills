@@ -42,7 +42,7 @@
 | B8 | **G6 NVH**：径向力波阶次/幅值 + 模态 | `NEED-DECISION`（12-04） | 需授权：① 时变气隙场 FEA（现有 `csv_spm_m2_A_t065c8/gap_*.csv` 是 t=0.02s 单时刻 181 点空间分布，无力波频率维度）；② 结构模态 FEA（AEDT 21.1 Maxwell 2D 无独立 Thermal 已实测回退 Magnetostatic，结构模块未验证）。现有 `projects/25Nm_PMSM/nvh_analysis.py` 是 8p12s 冻结基线解析薄环模型，不满足"力波与 FEA 一致" | 工作区 0–3000 rpm 无同阶共振；力波与 FEA 一致 |
 | B9 | **E8 上界收紧**：`P_pm` 磁钢涡流 | `BLOCKED` | `SetEddyEffect` 在 21.1 五种签名全失效 | — |
 | B10 | **3D 建模** | `BLOCKED`（用户 12-03 19:22：可以慢慢来） | AEDT 21.1 `MAXWELLCOMENGINE` 环境级故障，需 GUI 弹窗原文或重装 | — |
-| B11 | **merge main** | `NEED-DECISION` | 用户明确指令 | — |
+| B11 | **merge main** | `DONE`（12-04 19:06 用户授权） | 已完成 | `reduce/loc-half` 20 提交以 `--no-ff` 合并进 main（`d60e342`），当前 main @ `4aac902` = `origin/main`，工作树干净。合并后 guard 因 `.gitattributes` LF 生效出现 3 处哈希漂移，用官方 `guard --freeze` 重生成白名单修复（测试 688 passed / 3 skipped） |
 | B12 | **G7 公差链/BOM** | `DONE`（12-04） | 已用 assumption 完成，不阻塞 | `g7_tolerance_bom.py`：g_min worst-case 0.5470 / RSS 0.6161 mm（≥0.50 双口径 PASS）；BOM 活动质量 22.5605 kg（±10% 带 20.30–24.82，来源解析待称重）。5 项公差全标 assumption=待验证。证据 `projects/results/ipm8p48s/g7_tolerance_bom.json`；pytest +5 = 688 passed |
 
 ## 2.1 队列冻结说明（用户 2026-12-04 11:06）
@@ -54,6 +54,12 @@
 - 公差链（气隙 0.675 mm 的轴承游隙 + 端盖同轴度 + 转子加工累积）—— 已含在 B12 部分
 
 自主推进时**不要自行往队列里加这两项**，也不要因为"工程完整性"去碰——用户明确要求先收敛现有任务。
+
+## 2.2 分支状态（2026-12-04 19:35）
+
+**当前分支 `main`**，`reduce/loc-half` 已合并（20 提交）并保留分支引用。
+每日 commit/push 直接推 main；回复最后一行必须写 `已 push 到 <分支>，HEAD=<短哈希>`。
+旧约定"不擅自 merge main"已被用户 12-04 19:06 授权解除（仅本次合并，后续新分支仍不自动合）。
 
 ## 3. 每日必做（不论队列进度）
 
