@@ -1,5 +1,5 @@
 {
-  "_comment": "既有 Maxwell 资产 SHA-256 白名单。由 `python -m skills.motorcad_bridge.guard --freeze` 生成。变更此文件等同于允许修改冻结资产，必须单独评审。",
+  "_comment": "既有 Maxwell 资产 SHA-256 白名单。由 `python -m skills.motorcad_bridge.guard --freeze` 生成。变更此文件等同于允许修改冻结资产，必须单独评审。 | 2026-12-04 B1 用户授权: y_pad 0.14→0.1248 修 P_cu 超限, ipm_geom.py 哈希同步 | 2026-12-04 B1 用户授权: y_pad 0.14→0.1248 修 P_cu 超限, ipm_geom.py 哈希同步",
   "frozen_at_tag": "v1.0_maxwell_stable",
   "files": {
     "projects/25Nm_PMSM/g4_flux_check.py": "aeb92a577f6325988f1836ce686a112ed9d626c1f862f644df30e35180e721bc",
@@ -14,7 +14,7 @@
     "projects/25Nm_PMSM/skew_slice_check.py": "97e0effa985d91ece088d86d2b67a4c2bd2306262218c120bd158d649cbd1531",
     "projects/25Nm_PMSM/thermal_analysis.py": "40e4f74439894698a70c32b2cc04c9abf004b784289ce018d10e6751492e313f",
     "projects/IPM_8p48s/ipm_build.py": "17ba536e7fc053c7b8f0a34638857eb7ec4bb77a380b58fcf8cdabc617bfac6e",
-    "projects/IPM_8p48s/ipm_geom.py": "e7055dfda267991d3d91ccbc24e607aff5eae82a6440093a61f83e05d4ca58c6",
+    "projects/IPM_8p48s/ipm_geom.py": "5e029d0bc6219f8ee0a90e9cd0174b8f15e4d91a0e641343f25f3817426d399f",
     "projects/IPM_8p48s/ipm_m1_check.py": "c0187268b8674b1475b61382db944b2993e99a2704ec44b7e0d998430013477f",
     "projects/IPM_8p48s/ipm_m2_check.py": "607592fd0d078be11e47d0acbaa65e2c4688b4964162f7b7f9fba3b8932bb4ee",
     "projects/IPM_8p48s/ipm_m2_noload.py": "fc45fcd479b002c3bc0e59355792f60f93af7f8a0913e01993c57165abcd09a0",
