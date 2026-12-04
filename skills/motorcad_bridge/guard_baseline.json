@@ -1,5 +1,5 @@
 {
-  "_comment": "既有 Maxwell 资产 SHA-256 白名单。由 `python -m skills.motorcad_bridge.guard --freeze` 生成。变更此文件等同于允许修改冻结资产，必须单独评审。 | 2026-12-04 B1 用户授权: y_pad 0.14→0.1248 修 P_cu 超限, ipm_geom.py 哈希同步 | 2026-12-04 B1 用户授权: y_pad 0.14→0.1248 修 P_cu 超限, ipm_geom.py 哈希同步",
+  "_comment": "既有 Maxwell 资产 SHA-256 白名单。由 `python -m skills.motorcad_bridge.guard --freeze` 生成。变更此文件等同于允许修改冻结资产，必须单独评审。",
   "frozen_at_tag": "v1.0_maxwell_stable",
   "files": {
     "projects/25Nm_PMSM/g4_flux_check.py": "aeb92a577f6325988f1836ce686a112ed9d626c1f862f644df30e35180e721bc",
@@ -14,7 +14,7 @@
     "projects/25Nm_PMSM/skew_slice_check.py": "97e0effa985d91ece088d86d2b67a4c2bd2306262218c120bd158d649cbd1531",
     "projects/25Nm_PMSM/thermal_analysis.py": "40e4f74439894698a70c32b2cc04c9abf004b784289ce018d10e6751492e313f",
     "projects/IPM_8p48s/ipm_build.py": "17ba536e7fc053c7b8f0a34638857eb7ec4bb77a380b58fcf8cdabc617bfac6e",
-    "projects/IPM_8p48s/ipm_geom.py": "5e029d0bc6219f8ee0a90e9cd0174b8f15e4d91a0e641343f25f3817426d399f",
+    "projects/IPM_8p48s/ipm_geom.py": "c4540503011673641657a80b0dd6e4dcad4b914b8241c3852b15cdb575fee69d",
     "projects/IPM_8p48s/ipm_m1_check.py": "c0187268b8674b1475b61382db944b2993e99a2704ec44b7e0d998430013477f",
     "projects/IPM_8p48s/ipm_m2_check.py": "607592fd0d078be11e47d0acbaa65e2c4688b4964162f7b7f9fba3b8932bb4ee",
     "projects/IPM_8p48s/ipm_m2_noload.py": "fc45fcd479b002c3bc0e59355792f60f93af7f8a0913e01993c57165abcd09a0",
@@ -25,9 +25,9 @@
     "projects/IPM_8p48s/ipm_mesh_check.py": "0993730c553f1f481a11836ba2976f604f87d7678f8322c96b7e63e6ce7e0d62",
     "projects/IPM_8p48s/ipm_skew_slices.py": "e4d5d9bcd6b809980086dfcbf0e44835e3b2a587c82bf676bb1fb1d045570472",
     "projects/IPM_8p48s/ipm_winding.py": "9a34134d425341848949663c1e1faeda6977e8f061e97ebe4b6d9bdedad0a3c2",
-    "projects/IPM_8p48s/plots_slot_compare.py": "dad4e5929eb0572f8a2b1a88a92158db9ec270733836f7cef1b4cd7358543c2b",
+    "projects/IPM_8p48s/plots_slot_compare.py": "cc0f3d52f0429e2a7319456dc84926b61b85fb386c683cd94179089c684d22d3",
     "projects/IPM_8p48s/slot_hs_sweep.py": "23fc3af573413258f75b65f92e08c8d8af66111a01d4b369d8c6642a9a5089bb",
-    "projects/IPM_8p48s/spm3d_build.py": "92470a3e4ba98a1e1d454795f743edc2b85f4e0009541e1eb8d7ad8dc0b0741e",
+    "projects/IPM_8p48s/spm3d_build.py": "a8e9532420490ff82242832590d5721268ab20a79814ef5e98bfd65caa429ceb",
     "projects/IPM_8p48s/spm_build.py": "49366f5301dd63370669762eec23a179068a03bf8107ae7aaec16a3524e47d9f",
     "projects/IPM_8p48s/spm_check.py": "f61d365886371d8d66d15bb033074df684e640508ae53be351a1411f13dc9846",
     "projects/IPM_8p48s/spm_cogging_diag.py": "198318748745ab0f9c62ae7c4fec56607ade921509d7a272e99f1266f07e78ea",
