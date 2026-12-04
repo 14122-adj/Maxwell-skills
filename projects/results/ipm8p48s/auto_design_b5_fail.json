@@ -1,0 +1,155 @@
+{
+  "status": "NOT_CONVERGED",
+  "converged_design": null,
+  "response_surface": {
+    "source": "已验证 401 点 FEA（spm_m3_skew_*_ascheme.json，四项 PASS）",
+    "dT_dpm_t": 1.099556,
+    "n_points": 5,
+    "extrapolation_policy": "超已验证包络时回退最近已验证点，不把外推当收敛依据"
+  },
+  "steps": [
+    {
+      "iteration": 1,
+      "guess": {
+        "pm_t": 0.5,
+        "cps": 8,
+        "pole_arc": 0.9
+      },
+      "nearest_verified": {
+        "case": "spm_t065c8_skew075_ascheme",
+        "pm_t": 0.6500000000000057,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "t_avg": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "within_verified_domain": true,
+      "target": {
+        "t_avg": 30.0,
+        "tol": 0.1,
+        "pp_limit": 10.0
+      },
+      "criteria": {
+        "t_avg_in_band": false,
+        "pp_ok": true
+      },
+      "status": "SEARCHING",
+      "action": "外推超包络，回退最近已验证 t_pm=0.6500"
+    },
+    {
+      "iteration": 2,
+      "guess": {
+        "pm_t": 0.65,
+        "cps": 8,
+        "pole_arc": 0.9
+      },
+      "nearest_verified": {
+        "case": "spm_t065c8_skew075_ascheme",
+        "pm_t": 0.6500000000000057,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "t_avg": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "within_verified_domain": true,
+      "target": {
+        "t_avg": 30.0,
+        "tol": 0.1,
+        "pp_limit": 10.0
+      },
+      "criteria": {
+        "t_avg_in_band": false,
+        "pp_ok": true
+      },
+      "status": "SEARCHING",
+      "action": "外推超包络，回退最近已验证 t_pm=0.6500"
+    },
+    {
+      "iteration": 3,
+      "guess": {
+        "pm_t": 0.65,
+        "cps": 8,
+        "pole_arc": 0.9
+      },
+      "nearest_verified": {
+        "case": "spm_t065c8_skew075_ascheme",
+        "pm_t": 0.6500000000000057,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "t_avg": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "within_verified_domain": true,
+      "target": {
+        "t_avg": 30.0,
+        "tol": 0.1,
+        "pp_limit": 10.0
+      },
+      "criteria": {
+        "t_avg_in_band": false,
+        "pp_ok": true
+      },
+      "status": "STALLED",
+      "action": "外推超包络，回退最近已验证 t_pm=0.6500"
+    }
+  ],
+  "evidence_pool": [
+    {
+      "case": "spm_t045_cps10_skew075_ascheme",
+      "path": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t045_cps10_skew075_ascheme.json",
+      "pm_t": 0.45000000000000284,
+      "cps": 10,
+      "pole_arc": 0.9,
+      "t_avg": 24.9632,
+      "pp_pct": 3.5938,
+      "main_harmonic_pct": 1.041,
+      "jump_max_pct": 1.6194
+    },
+    {
+      "case": "spm_t065c8_skew075_ascheme",
+      "path": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "pm_t": 0.6500000000000057,
+      "cps": 8,
+      "pole_arc": 0.9,
+      "t_avg": 25.1466,
+      "pp_pct": 3.2266,
+      "main_harmonic_pct": 0.9872,
+      "jump_max_pct": 1.4629
+    },
+    {
+      "case": "spm_t065cps10_skew075_ascheme",
+      "path": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t065cps10_skew075_ascheme.json",
+      "pm_t": 0.6500000000000057,
+      "cps": 10,
+      "pole_arc": 0.9,
+      "t_avg": 25.1456,
+      "pp_pct": 3.227,
+      "main_harmonic_pct": 0.9873,
+      "jump_max_pct": 1.463
+    },
+    {
+      "case": "spm_t090cps10_skew075_ascheme",
+      "path": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t090cps10_skew075_ascheme.json",
+      "pm_t": 0.9000000000000057,
+      "cps": 10,
+      "pole_arc": 0.9,
+      "t_avg": 25.458,
+      "pp_pct": 3.1181,
+      "main_harmonic_pct": 0.9928,
+      "jump_max_pct": 1.4478
+    },
+    {
+      "case": "spm_t090cps8_skew075_ascheme",
+      "path": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t090cps8_skew075_ascheme.json",
+      "pm_t": 0.9000000000000057,
+      "cps": 8,
+      "pole_arc": 0.9,
+      "t_avg": 25.459,
+      "pp_pct": 3.1179,
+      "main_harmonic_pct": 0.9927,
+      "jump_max_pct": 1.4477
+    }
+  ],
+  "entry": "auto_design.py",
+  "date": "2026-12-04"
+}

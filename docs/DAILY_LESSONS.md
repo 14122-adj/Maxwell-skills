@@ -140,3 +140,42 @@
 - 有效 case 率指标首次可量化：`effective_case_rate = 通过几何前置的组合 / 总组合`，B4 汇总表自动统计并对比 ≥70% 目标；越界组合在 FEA 前被拦截，避免浪费 401 点。
 - 队列状态：B3/B4 DONE，B1 NEED-DECISION，B2 DONE；下一个 TODO 为 B5（自动设计闭环，依赖 B4 已满足）。
 - B1 的诚实结论：25 N·m 达标但 `P_cu` 超下限 1.63 W 是**唯一真实不达标项**，不靠改线径粉饰；需用户授权改冻结几何或接受留档。
+
+### 问题（B5 自动设计闭环）
+- B5 要"无人介入收敛到 T_avg 25±0.5 且峰峰≤10%"，但真实 T_avg 只能来自 401 点 FEA（每点 17–30 min），不能靠编造响应面。首版 `nearest()` 用归一化距离，cps=8 起点却选中 cps=10 的证据点，收敛设计与指定参数不符。
+
+### 根因
+- 归一化距离把 cps 差 2（权重 (2/10)²）与 t_pm 差 0.05（权重 (0.05/0.45)²）混在一个标量里，cps 维度被淹没。
+- 证据 JSON 里 `pm_t=0.6500000000000057` 是浮点累积尾数，非物理值。
+
+### 突破
+- **B5 DONE**：`auto_design.py` 只从 5 组已验证 `spm_m3_skew_*_ascheme.json`（四项 PASS）建响应面，不外推当收敛依据。cps/极弧改硬约束优先匹配 → cps=8 从 t=0.50 一步收敛到冻结基线 t=0.65（T_avg 25.1466/pp 3.2266%），cps=10 收敛到 t=0.45（24.9632/3.5938%）；不可达目标 30.0 N·m 三步 STALLED 留档，不编造。
+- 证据 `projects/results/ipm8p48s/auto_design_b5*.json`、收敛图 `figures/2026-12-04/b5_auto_design_convergence.png`（dpi180）。
+- 数据加载时 `round(pm_t,4)` 消除浮点尾数。
+- 门禁 7/7：pytest 683 passed/3 skipped（+8）、ruff 全绿、guard FROZEN-ASSETS-OK。
+
+### 对 skill 的影响
+- 队列 B3/B4/B5/B2 DONE，B1 NEED-DECISION；下一个 TODO 为 B6（减量分支版本号一致性，纯文档）。
+- 自动闭环的诚实边界固化：响应面**只复用已验证 FEA**，超包络回退、不可达标 STALLED，绝不外推当收敛——这是"有效 case 率 ≥70%"能成立的前提（不拿假数据凑数）。
+
+### 问题（B7/B8/B12 收尾）
+- B7 要用 E8 实测损耗（161.63+51.02）做真热 FEA，现有 `thermal_summary.json` 却是 8p12s 冻结基线 + S4 解析损耗的 7 节点 LPTN，口径不符。
+- B8 要"力波与 FEA 一致"的 NVH 避振，现有气隙场 CSV 是 t=0.02s 单时刻 181 点空间分布，无时间维度。
+- B12 公差链/BOM 可用 assumption 做，但需区分解析设计值与实测称重。
+
+### 根因
+- AEDT 21.1 的 Maxwell 2D 无独立 Thermal 求解器：3 轮探针实测 `InsertDesign(...,"Steady-State Thermal")` 返回 OK 但项目树显示 **Magnetostatic**，`GetModule("ThermalSetup")` 报 "Unable to locate module"，`InsertSetup("SteadyState")` 报 "not a valid setup type"。与 3D 一样是静默回退/环境限制。
+- IronPython 2 探针脚本需 `# -*- coding: utf-8 -*-` 头（第 2 轮因 Non-ASCII 失败）；`oDesign.GetModuleNames` 在 21.1 不存在（第 3 轮 AttributeError）。
+- NVH 力波频率 = 阶次 × 转速，必须有多时刻气隙场；单时刻快照只能给空间阶次，不能闭环避振判据。
+
+### 突破
+- **B7 BLOCKED**：如实记录探针证据，不拿 LPTN 冒充 FEA、不硬耗时间。
+- **B8 NEED-DECISION**：写清所需时变场 FEA + 结构模态 FEA，现有 8p12s 解析 NVH 不满足口径。
+- **B12 DONE**：`g7_tolerance_bom.py` 算气隙公差链（worst-case 0.5470 / RSS 0.6161 mm，均 ≥0.50 PASS）+ BOM 活动质量 22.5605 kg（±10% 带 20.30–24.82）。5 项公差全标 `assumption=待验证`（轴承游隙 0.03 / 同轴度 0.025 / 转子加工 0.035 / 定子内径 0.02 / 热膨胀 0.018）。证据 `projects/results/ipm8p48s/g7_tolerance_bom.json`，pytest +5。
+- 门禁最终：pytest 688 passed/3 skipped（+18）、ruff 全绿、guard FROZEN-ASSETS-OK。
+- 队列清空：B2/B3/B4/B5/B12 DONE；B1/B6/B8/B11 NEED-DECISION；B7/B9/B10 BLOCKED。按 §2.1 冻结不新增任务。
+
+### 对 skill 的影响
+- 三条重要环境事实入账：21.1 Maxwell 2D 无独立 Thermal（静默回退 Magnetostatic）、IronPython 2 脚本需 UTF-8 头、`GetModuleNames` 不可用。后续热/结构 FEA 任务须先探测求解器类型有效性。
+- 制造性维度首次量化：g_min 最坏 0.547 mm（余量 9.4%）、BOM 22.56 kg；均为解析 assumption，待供应商 BOM/称重复核。
+- 队列进入"等决策"状态：4 项 NEED-DECISION（含 merge main）需用户单独授权；3 项 BLOCKED 需工具链/环境修复。自主推进暂告段落。

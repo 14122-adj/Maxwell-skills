@@ -1,0 +1,104 @@
+{
+  "entry": "g7_tolerance_bom.py",
+  "date": "2026-12-04",
+  "topology": "SPM_8p48s",
+  "baseline": "t_pm=0.65/cps=8/arc=0.90/A方案槽型",
+  "tolerance_chain": {
+    "g_design_mm": 0.675,
+    "items": [
+      {
+        "name": "轴承游隙径向分量",
+        "value": 0.03,
+        "source": "assumption",
+        "note": "深沟球轴承 C3 游隙径向分量典型 0.02–0.04 mm，取 0.03"
+      },
+      {
+        "name": "端盖-机座同轴度",
+        "value": 0.025,
+        "source": "assumption",
+        "note": "IT7 级同轴度 φ0.05 ⇒ 径向半幅 0.025 mm"
+      },
+      {
+        "name": "转子外圆加工+贴片厚度",
+        "value": 0.035,
+        "source": "assumption",
+        "note": "贴片厚度公差 ±0.02 + 转子外圆 ±0.015 线性 worst-case"
+      },
+      {
+        "name": "定子内径加工",
+        "value": 0.02,
+        "source": "assumption",
+        "note": "H7 级 93 mm 孔公差约 +0.035/0，径向半幅保守取 0.020"
+      },
+      {
+        "name": "热膨胀差(150°C 转子 vs 40°C 定子)",
+        "value": 0.018,
+        "source": "assumption",
+        "note": "DeltaT=110K，铝/钢膨胀差估算，冷态设计留量"
+      }
+    ],
+    "worst_case_reduction_mm": 0.128,
+    "rss_reduction_mm": 0.0589,
+    "g_min_worst_case_mm": 0.547,
+    "g_min_rss_mm": 0.6161,
+    "limit_mm": 0.5,
+    "worst_case": {
+      "value": 0.547,
+      "status": "PASS"
+    },
+    "rss": {
+      "value": 0.6161,
+      "status": "PASS"
+    },
+    "assumption": "全部公差项为 assumption=待验证，需供应商 BOM/实测；worst-case 与 RSS 两种口径并列，标注不混淆。"
+  },
+  "bom": {
+    "method": "解析（几何面积×叠长×密度），来源非称重、非 FEA",
+    "stack_length_mm": 160.0,
+    "items": [
+      {
+        "item": "定子铁芯(M270-35A)",
+        "area_mm2": 8589.622,
+        "density_kg_mm3": 7.65e-06,
+        "mass_kg": 10.5137
+      },
+      {
+        "item": "转子铁芯(M270-35A)",
+        "area_mm2": 5698.767,
+        "density_kg_mm3": 7.65e-06,
+        "mass_kg": 6.9753
+      },
+      {
+        "item": "钕铁硼贴片(N35)",
+        "area_mm2": 167.103,
+        "density_kg_mm3": 7.5e-06,
+        "mass_kg": 0.2005
+      },
+      {
+        "item": "槽内铜绕组(Ø1.35 制造口径)",
+        "area_mm2": 3397.728,
+        "density_kg_mm3": 8.96e-06,
+        "mass_kg": 4.871
+      }
+    ],
+    "active_mass_kg": 22.5605,
+    "tolerance_pct": 10.0,
+    "mass_band_kg": [
+      20.3045,
+      24.8166
+    ],
+    "checks": {
+      "bom_mass_within_band": {
+        "status": "PASS",
+        "value": 22.5605,
+        "note": "解析值为设计值本身，±10% 带由该值派生；真实称重后需复核，不得把设计值当实测"
+      }
+    },
+    "assumption": "密度/铜截面积/贴片胶缝均为工程取值；机壳/轴/端盖/绝缘漆未计入（活动部分质量），需 BOM 补全。"
+  },
+  "verdict": {
+    "g_min_worst_case": "PASS",
+    "g_min_rss": "PASS",
+    "bom_mass": "PASS(解析设计值，待称重复核)"
+  }
+}

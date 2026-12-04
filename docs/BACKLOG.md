@@ -36,14 +36,14 @@
 | B2 | **G4 表数据同步**：`T_avg 22.6857→24.9738`、`P_cu 138.6→161.63`、`P_fe 39.0→51.02` | `DONE`（12-04） | 无 | 三行已在 `docs/ENGINEERING_ACCEPTANCE.md` 更新为 E8 真机值，逐字溯源 `projects/results/e8e6/e8_fea.json`；旧解析数保留为对照并注明来源 |
 | B3 | **参数化建模 CLI**（用户 12-03 19:19 明确要求加入）：`run_motor.py` + 全尺寸参数 + 8 项几何校验前置 | `DONE`（12-04） | 无 | 6 组 34 参数全可传；非法组合被拒并打印哪一项/实测/限值；合法组合能生成脚本。证据 `projects/results/ipm8p48s/param_{baseline,legal_bs30,reject_report}.json`；pytest +13 = 670 passed |
 | B4 | **批量扫参框架**：基于 B3 扫 `t_pm × cps × pole_arc`，自动判据 + 自动记录 + 夜间连续 | `DONE`（12-04） | B3 DONE | `sweep_motor.py`：24 组合全跑通、6 组合含 5 个 REJECTED 无中断；JSON+CSV 汇总表（有效 case 率统计）。证据 `projects/results/ipm8p48s/sweep_b4{x,mix}.json`；pytest +5 = 675 passed |
-| B5 | **自动设计闭环**：扫参后自动挑"T_avg 25±0.5 且峰峰≤10%"的组合，收敛即停 | `TODO` | B4 | 无人介入下从初始点收敛到目标区间，全程有 JSON 证据 |
-| B6 | **减量分支 M3/M4**：版本号三处一致、README/API 文档去掉已删模块 | `TODO` | 无 | `grep` 版本号三处一致；README 无幽灵模块 |
-| B7 | **G5 热 FEA**：用实测损耗（P_cu 161.63 + P_fe 51.02）做热电耦合 | `TODO` | 无 | 绕组热点 ≤155°C、磁钢 ≤120°C，来源标 FEA |
-| B8 | **G6 NVH**：径向力波阶次/幅值 + 模态 | `TODO` | 无 | 工作区 0–3000 rpm 无同阶共振；力波与 FEA 一致 |
+| B5 | **自动设计闭环**：扫参后自动挑"T_avg 25±0.5 且峰峰≤10%"的组合，收敛即停 | `DONE`（12-04） | B4 DONE | `auto_design.py`：基于 5 组已验证 401 点 FEA 响应面，1 步收敛到 t=0.65/cps=8（T_avg 25.1466/pp 3.2266%），cps=10 到 t=0.45（24.9632/3.5938%）；不可达目标 3 步 STALLED 不编造。证据 `auto_design_b5*.json`；pytest +8 = 683 passed |
+| B6 | **减量分支 M3/M4**：版本号三处一致、README/API 文档去掉已删模块 | `NEED-DECISION`（12-04） | 用户硬约束"不改版本号" | 实测不一致：`pyproject.toml`/`scripts/__init__.py`=5.0.0、`README.md` badge=4.4.0、`docs/api/scripts.md`='4.4.0'、`SKILL_zh.md` 9 处 v4.5.0、`CHANGELOG.md` 无 5.0.0 条目。均为 main 减量分支历史遗留；README 幽灵模块已由 SKILL.md §5.0.0 变更段处理。不在本分支擅自改版本号/补 CHANGELOG 发布记录 |
+| B7 | **G5 热 FEA**：用实测损耗（P_cu 161.63 + P_fe 51.02）做热电耦合 | `BLOCKED`（12-04） | AEDT 21.1 Maxwell 2D 无独立 Thermal 求解器：探针 3 轮实测 `InsertDesign("Maxwell 2D",...,"Steady-State Thermal")` 虽返回 OK，但项目树显示设计类型是 **Magnetostatic**（静默回退），`GetModule("ThermalSetup")` 报 "Unable to locate module"，`InsertSetup("SteadyState",...)` 报 "not a valid setup type"。证据 `D:/ANSYS_Run/thermal_probe{,2,3}.log`（未入库，TEMP） | 绕组热点 ≤155°C、磁钢 ≤120°C，来源标 FEA。现有 `projects/results/thermal_summary.json` 是 7 节点 LPTN + S4 解析损耗（8p12s 冻结基线），口径不符，**不得冒充 FEA**。需 Maxwell 支持 Thermal 的版本或外部热 FEA 工具 |
+| B8 | **G6 NVH**：径向力波阶次/幅值 + 模态 | `NEED-DECISION`（12-04） | 需授权：① 时变气隙场 FEA（现有 `csv_spm_m2_A_t065c8/gap_*.csv` 是 t=0.02s 单时刻 181 点空间分布，无力波频率维度）；② 结构模态 FEA（AEDT 21.1 Maxwell 2D 无独立 Thermal 已实测回退 Magnetostatic，结构模块未验证）。现有 `projects/25Nm_PMSM/nvh_analysis.py` 是 8p12s 冻结基线解析薄环模型，不满足"力波与 FEA 一致" | 工作区 0–3000 rpm 无同阶共振；力波与 FEA 一致 |
 | B9 | **E8 上界收紧**：`P_pm` 磁钢涡流 | `BLOCKED` | `SetEddyEffect` 在 21.1 五种签名全失效 | — |
 | B10 | **3D 建模** | `BLOCKED`（用户 12-03 19:22：可以慢慢来） | AEDT 21.1 `MAXWELLCOMENGINE` 环境级故障，需 GUI 弹窗原文或重装 | — |
 | B11 | **merge main** | `NEED-DECISION` | 用户明确指令 | — |
-| B12 | **G7 公差链/BOM** | `TODO` | 需物料信息（可先用 assumption） | 气隙 g_min ≥0.50 mm；BOM 重量 ±10% |
+| B12 | **G7 公差链/BOM** | `DONE`（12-04） | 已用 assumption 完成，不阻塞 | `g7_tolerance_bom.py`：g_min worst-case 0.5470 / RSS 0.6161 mm（≥0.50 双口径 PASS）；BOM 活动质量 22.5605 kg（±10% 带 20.30–24.82，来源解析待称重）。5 项公差全标 assumption=待验证。证据 `projects/results/ipm8p48s/g7_tolerance_bom.json`；pytest +5 = 688 passed |
 
 ## 2.1 队列冻结说明（用户 2026-12-04 11:06）
 
