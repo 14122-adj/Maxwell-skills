@@ -179,3 +179,29 @@
 - 三条重要环境事实入账：21.1 Maxwell 2D 无独立 Thermal（静默回退 Magnetostatic）、IronPython 2 脚本需 UTF-8 头、`GetModuleNames` 不可用。后续热/结构 FEA 任务须先探测求解器类型有效性。
 - 制造性维度首次量化：g_min 最坏 0.547 mm（余量 9.4%）、BOM 22.56 kg；均为解析 assumption，待供应商 BOM/称重复核。
 - 队列进入"等决策"状态：4 项 NEED-DECISION（含 merge main）需用户单独授权；3 项 BLOCKED 需工具链/环境修复。自主推进暂告段落。
+
+---
+
+## 2026-12-05
+
+### 问题
+- 队列 B1–B12 全部关闭/冻结、无 `TODO`，按 §2.1 不新增任务项；执行昨日既定路径「周检汇总 + 门禁复核」。
+- 门禁执行出现三处工具链偏差：① prompt 指定的 `python 3.13.12` 裸解释器无 `pytest`/`ruff` 模块；② 新建的两个周检脚本首版落在 `scripts/`，触发 guard 的 `test_frozen_assets_unmodified` 与 `test_no_untracked_py_injected_into_frozen_dirs` 两项 FAIL（2 failed / 686 passed / 3 skipped，199.82 s）；③ `evidence_audit --case spm_t045cps10_skew075` 误报"证据不存在"，实际文件名带 `_ascheme` 后缀。
+- `projects/results/fea/skew_slice_check.json` 在 `git status` 显示 `M`，但 `git diff` 与 `git diff --ignore-space-at-eol` 均为空（只有 CRLF→LF 警告），属行尾显示差异。
+
+### 根因
+- 环境分层：测试与静态检查工具装在 `~/.workbuddy/binaries/python/envs/default/Scripts/` 与 `D:/python/Scripts/`，不在裸解释器 `3.13.12` 中；未探测就假设路径导致 `No module named pytest/ruff`，不是依赖损坏。
+- `guard_baseline.json` 的 protected 范围包含 `scripts/`；B3 已确立先例——新增参数化/工具类脚本放仓库根目录（`run_motor.py`/`sweep_motor.py`/`auto_design.py`），不改白名单。首版放到 `scripts/` 属于违反既有约定。
+- `evidence_audit.py` 按 `spm_m3_skew_{case}.json` 拼路径，case 必须写完整后缀 `_ascheme`，与 JSON 内 `case` 字段一致。
+- CRLF 项是合并后 `.gitattributes` LF 生效遗留的行尾显示，非内容修改，按红线不动、不 add。
+
+### 突破
+- **周检证据可复现化**：新增根目录 `weekly_audit_snapshot.py`，从 `D:/ANSYS_Run` 下 5 组 × 3 片原始 `tq_load.csv` 逐点平均独立重算，不只读 JSON 自述。结果全 PASS：T_avg **24.9636–25.4594 N·m**、峰峰 **3.1180–3.5938 %**，与 JSON 报告值偏差 ≤**0.0016 %**；证据 `projects/results/ipm8p48s/weekly_audit_2026-12-05.json`。4 份 mesh JSON 全 `PARSE_OK`，`HEAD == origin/main == fdb6b56`。
+- **截图**：新增根目录 `plot_weekly_torque.py`，从 401 点 × 3 片 CSV 绘图（三片细线 + 逐点平均粗线 + 22.5/27.5 N·m 上下界），dpi180、SI 单位标注，存 `projects/results/figures/2026-12-05/torque_a_t065c8_skew075.png`；独立重算 T_avg 25.1469 N·m / 峰峰 0.8114 N·m（3.2266 %）。当日未运行 AEDT 建模，故不产出建模图，不以旧图冒充。
+- 脚本移到根目录后 guard 单测恢复 **10 passed**、ruff `All checks passed!`，未改白名单、未改判据。
+
+### 对 skill 的影响
+- 周检从「人工读文档 + 口头判定」升级为「一条命令生成可追溯证据 JSON」；数字来自原始 CSV，任何人可复算，减少人工介入，落到 §0 的「人工介入」指标。
+- 工具链路径固化：pytest = `~/.workbuddy/binaries/python/envs/default/Scripts/pytest`，ruff = `D:/python/Scripts/ruff`；后续会话先探测再用，不再假设 `python -m`。
+- 冻结目录纪律明确：新增工具脚本一律放仓库根目录；只有确实要改既有冻结脚本时才走 `guard --freeze` 官方流程并评审白名单 diff。
+- 证据 case 名规范：`evidence_audit --case` 必须使用带 `_ascheme` 后缀的完整 case 名，与证据 JSON 内 `case` 字段逐字一致。

@@ -79,3 +79,19 @@
 - 不碰 license 文件、不碰根目录 `100`、不复活 Motor-CAD 任务。
 - 不做破坏性 git 操作（`reset --hard` / `push --force`）；不擅自 merge main。
 - 每项实验必须单变量；一次只改一个参数，其余不动。
+
+## 6. 周检记录（2026-12-05）
+
+队列无 `TODO`，按 §2.1 冻结不新增任务项；执行昨日既定路径「周检汇总 + 门禁复核 + 基线证据复算」。本轮**不改动任何任务状态**，仅追加周检结果。
+
+| 核验项 | 结果 | 证据 |
+|---|---|---|
+| 25 N·m 基线（5 组 A 方案斜槽 0.75） | **PASS**：原始 CSV 独立重算 T_avg 24.9636–25.4594 N·m、峰峰 3.1180–3.5938 %，与 JSON 偏差 ≤0.0016 % | `weekly_audit_snapshot.py` → `projects/results/ipm8p48s/weekly_audit_2026-12-05.json` |
+| 401 点 × 3 切片 | 5 组 × 3 片 × 401 点，全组四项判据 PASS | 同上 JSON `cases[].points_per_slice` / `criteria` |
+| mesh JSON | 4 份全 `PARSE_OK` | `mesh_m2_A_t065c8` / `mesh_m3_ascheme_s{0,1,2}` |
+| guard / 判据 | 脚本移出冻结目录后 guard 单测 10 passed；未改白名单、未改判据 | `tests/test_motorcad_bridge_guard.py` |
+| ruff / dual_track / evidence_audit | ruff `All checks passed!`；dual_track `OVERALL: PASS`；5 组证据审计全 PASS | 当日命令输出 |
+| 截图 | 401 点转矩曲线 dpi180 + SI 单位，`projects/results/figures/2026-12-05/` | `torque_a_t065c8_skew075.png` |
+| 分支 | `main`，`HEAD == origin/main == fdb6b56`（提交前） | `git rev-parse` |
+
+**保留项不改**：E8 BLOCKED（Kh/Kc/Ke 缺）、G4 Bg 0.6040 FAIL、B6/B8 NEED-DECISION、B7/B9/B10 BLOCKED、SPM 8p12s 冻结 baseline 只读。CRLF 行尾项 `projects/results/fea/skew_slice_check.json` 内容无差异，按纪律不动、不 add。

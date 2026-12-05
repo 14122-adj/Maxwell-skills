@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-05",
+  "scope": "SPM A 方案 8p48s 冻结 baseline / 25 N·m 且转矩平直 / 周检证据复核",
+  "method": "401 点 × 3 切片原始 CSV 逐点平均独立重算 T_avg 与峰峰；主谐波与跳变沿用对应案例 JSON（未重新做 FFT）",
+  "cases": [
+    {
+      "case": "spm_t045_cps10_skew075_ascheme",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t045_cps10_skew075_ascheme.json",
+      "csv": [
+        "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s0/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s1/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t045_cps10_skew075_ascheme_s2/tq_load.csv"
+      ],
+      "points_per_slice": [
+        401,
+        401,
+        401
+      ],
+      "recomputed": {
+        "t_avg_nm": 24.9636,
+        "pp_nm": 0.8971,
+        "pp_pct": 3.5938
+      },
+      "json_reported": {
+        "t_avg_nm": 24.9632,
+        "pp_pct": 3.5938
+      },
+      "t_avg_delta_pct": 0.0016,
+      "h_pct": 1.041,
+      "jump_pct": 1.6194,
+      "criteria": {
+        "t_avg": true,
+        "pp_pct": true,
+        "h_pct": true,
+        "jump_pct": true
+      },
+      "status": "PASS",
+      "params": {
+        "core_od": 90.75,
+        "pm_t": 0.45,
+        "cps": 10,
+        "imax": 13.856,
+        "pole_arc": 0.9,
+        "skew_slot": 0.75
+      }
+    },
+    {
+      "case": "spm_t065c8_skew075_ascheme",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "csv": [
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065c8_skew075_ascheme_s0/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065c8_skew075_ascheme_s1/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065c8_skew075_ascheme_s2/tq_load.csv"
+      ],
+      "points_per_slice": [
+        401,
+        401,
+        401
+      ],
+      "recomputed": {
+        "t_avg_nm": 25.1469,
+        "pp_nm": 0.8114,
+        "pp_pct": 3.2266
+      },
+      "json_reported": {
+        "t_avg_nm": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "t_avg_delta_pct": 0.0012,
+      "h_pct": 0.9872,
+      "jump_pct": 1.4629,
+      "criteria": {
+        "t_avg": true,
+        "pp_pct": true,
+        "h_pct": true,
+        "jump_pct": true
+      },
+      "status": "PASS",
+      "params": {
+        "core_od": 90.35,
+        "pm_t": 0.65,
+        "cps": 8,
+        "imax": 13.978,
+        "pole_arc": 0.9,
+        "skew_slot": 0.75
+      }
+    },
+    {
+      "case": "spm_t065cps10_skew075_ascheme",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075_ascheme.json",
+      "csv": [
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065cps10_skew075_ascheme_s0/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065cps10_skew075_ascheme_s1/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t065cps10_skew075_ascheme_s2/tq_load.csv"
+      ],
+      "points_per_slice": [
+        401,
+        401,
+        401
+      ],
+      "recomputed": {
+        "t_avg_nm": 25.146,
+        "pp_nm": 0.8115,
+        "pp_pct": 3.227
+      },
+      "json_reported": {
+        "t_avg_nm": 25.1456,
+        "pp_pct": 3.227
+      },
+      "t_avg_delta_pct": 0.0016,
+      "h_pct": 0.9873,
+      "jump_pct": 1.463,
+      "criteria": {
+        "t_avg": true,
+        "pp_pct": true,
+        "h_pct": true,
+        "jump_pct": true
+      },
+      "status": "PASS",
+      "params": {
+        "core_od": 90.35,
+        "pm_t": 0.65,
+        "cps": 10,
+        "imax": 11.182,
+        "pole_arc": 0.9,
+        "skew_slot": 0.75
+      }
+    },
+    {
+      "case": "spm_t090cps8_skew075_ascheme",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075_ascheme.json",
+      "csv": [
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s0/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s1/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps8_skew075_ascheme_s2/tq_load.csv"
+      ],
+      "points_per_slice": [
+        401,
+        401,
+        401
+      ],
+      "recomputed": {
+        "t_avg_nm": 25.4594,
+        "pp_nm": 0.7938,
+        "pp_pct": 3.118
+      },
+      "json_reported": {
+        "t_avg_nm": 25.459,
+        "pp_pct": 3.1179
+      },
+      "t_avg_delta_pct": 0.0016,
+      "h_pct": 0.9927,
+      "jump_pct": 1.4477,
+      "criteria": {
+        "t_avg": true,
+        "pp_pct": true,
+        "h_pct": true,
+        "jump_pct": true
+      },
+      "status": "PASS",
+      "params": {
+        "core_od": 89.85,
+        "pm_t": 0.9,
+        "cps": 8,
+        "imax": 11.993,
+        "pole_arc": 0.9,
+        "skew_slot": 0.75
+      }
+    },
+    {
+      "case": "spm_t090cps10_skew075_ascheme",
+      "evidence": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075_ascheme.json",
+      "csv": [
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps10_skew075_ascheme_s0/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps10_skew075_ascheme_s1/tq_load.csv",
+        "D:/ANSYS_Run/csv_spm_m3_spm_t090cps10_skew075_ascheme_s2/tq_load.csv"
+      ],
+      "points_per_slice": [
+        401,
+        401,
+        401
+      ],
+      "recomputed": {
+        "t_avg_nm": 25.4583,
+        "pp_nm": 0.7938,
+        "pp_pct": 3.1182
+      },
+      "json_reported": {
+        "t_avg_nm": 25.458,
+        "pp_pct": 3.1181
+      },
+      "t_avg_delta_pct": 0.0012,
+      "h_pct": 0.9928,
+      "jump_pct": 1.4478,
+      "criteria": {
+        "t_avg": true,
+        "pp_pct": true,
+        "h_pct": true,
+        "jump_pct": true
+      },
+      "status": "PASS",
+      "params": {
+        "core_od": 89.85,
+        "pm_t": 0.9,
+        "cps": 10,
+        "imax": 9.594,
+        "pole_arc": 0.9,
+        "skew_slot": 0.75
+      }
+    }
+  ],
+  "summary": {
+    "case_count": 5,
+    "all_pass": true,
+    "t_avg_range_nm": [
+      24.9636,
+      25.4594
+    ],
+    "pp_pct_range": [
+      3.118,
+      3.5938
+    ]
+  },
+  "meshes": [
+    {
+      "file": "mesh_m2_A_t065c8.json",
+      "status": "PARSE_OK",
+      "keys": [
+        "case",
+        "design",
+        "element_size_mm",
+        "evidence",
+        "length_ops",
+        "mesh_generation_time_s",
+        "mesh_method",
+        "per_object"
+      ]
+    },
+    {
+      "file": "mesh_m3_ascheme_s0.json",
+      "status": "PARSE_OK",
+      "keys": [
+        "case",
+        "design",
+        "element_size_mm",
+        "evidence",
+        "length_ops",
+        "mesh_generation_time_s",
+        "mesh_method",
+        "per_object"
+      ]
+    },
+    {
+      "file": "mesh_m3_ascheme_s1.json",
+      "status": "PARSE_OK",
+      "keys": [
+        "case",
+        "design",
+        "element_size_mm",
+        "evidence",
+        "length_ops",
+        "mesh_generation_time_s",
+        "mesh_method",
+        "per_object"
+      ]
+    },
+    {
+      "file": "mesh_m3_ascheme_s2.json",
+      "status": "PARSE_OK",
+      "keys": [
+        "case",
+        "design",
+        "element_size_mm",
+        "evidence",
+        "length_ops",
+        "mesh_generation_time_s",
+        "mesh_method",
+        "per_object"
+      ]
+    }
+  ],
+  "auxiliary_evidence": {
+    "b1": "projects/results/ipm8p48s/b1_pad1248_run.json",
+    "e8": "projects/results/e8e6/e8_fea.json",
+    "byoke": "projects/results/fea/g4_flux_summary.json"
+  },
+  "git": {
+    "branch": "main",
+    "head": "fdb6b56e970d21a067793315b4d49a6666c57eb1",
+    "origin_main": "fdb6b56e970d21a067793315b4d49a6666c57eb1",
+    "head_equals_origin": true,
+    "status_short": "M projects/results/fea/skew_slice_check.json\n?? plot_weekly_torque.py\n?? projects/results/figures/2026-12-05/\n?? projects/results/ipm8p48s/weekly_audit_2026-12-05.json\n?? weekly_audit_snapshot.py"
+  }
+}
