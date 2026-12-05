@@ -1,0 +1,97 @@
+{
+  "case": "spm_t065c8_skew075_start",
+  "stage": "SPM M4 斜槽 0.75 起动转矩曲线（稳态口径 + 电流软启动）",
+  "topology": "SPM_8p48s_surface_pm_parallel_mag",
+  "method": "3-slice FEA, phase-compensated pointwise average, soft-start current",
+  "geometry": {
+    "core_od": 90.35,
+    "pm_t_mm": 0.65,
+    "pole_arc": 0.9,
+    "airgap": 0.675,
+    "cps": 8,
+    "turns_per_phase": 128,
+    "skew_slot": 0.75
+  },
+  "excitation": {
+    "imax_A": 13.978,
+    "base_abs_deg": 90.0,
+    "phase_abs_deg": [
+      78.75,
+      90.0,
+      101.25
+    ],
+    "rotor_init_deg_mech": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "f_hz": 100.0,
+    "soft_start_s": 0.02,
+    "mode": "steady_soft_start",
+    "sign": -1
+  },
+  "motion": {
+    "consider_mechanical_transient": false,
+    "rpm": 1500,
+    "note": "恒转速 1500 rpm；转速非 0→1500，本曲线描述电流环建立导致的转矩 0→25"
+  },
+  "timing": {
+    "stop_time": "0.2s",
+    "time_step": "0.0005s",
+    "n_points": 401,
+    "time_unit": "ms",
+    "save_fields_type": "None"
+  },
+  "slices": [
+    {
+      "idx": 0,
+      "angle_deg": -2.8125,
+      "csvdir": "D:\\ANSYS_Run\\csv_spm_m4_spm_t065c8_skew075_start_s0",
+      "aedt": "D:\\ANSYS_Run\\SPM_8p48s_M4_spm_t065c8_skew075_start_s0.aedt",
+      "points": 401
+    },
+    {
+      "idx": 1,
+      "angle_deg": 0.0,
+      "csvdir": "D:\\ANSYS_Run\\csv_spm_m4_spm_t065c8_skew075_start_s1",
+      "aedt": "D:\\ANSYS_Run\\SPM_8p48s_M4_spm_t065c8_skew075_start_s1.aedt",
+      "points": 401
+    },
+    {
+      "idx": 2,
+      "angle_deg": 2.8125,
+      "csvdir": "D:\\ANSYS_Run\\csv_spm_m4_spm_t065c8_skew075_start_s2",
+      "aedt": "D:\\ANSYS_Run\\SPM_8p48s_M4_spm_t065c8_skew075_start_s2.aedt",
+      "points": 401
+    }
+  ],
+  "torque": {
+    "status": "OK",
+    "n": 401,
+    "y_start_nm": 0.002227,
+    "y_peak_nm": 25.7539,
+    "t_peak_ms": 193.0,
+    "y_min_nm": 0.002227,
+    "y_ss_nm": 24.8826,
+    "t_settle_ms": 20.0,
+    "ss_window_tavg_nm": 24.8761,
+    "ss_window_pp_nm": 1.5324,
+    "ss_window_pp_pct": 6.1601
+  },
+  "criteria": {
+    "start_near_zero": true,
+    "t_avg_in_band": true,
+    "settle_at_soft_start": true,
+    "ss_pp_le_10pct": true,
+    "matches_frozen_baseline": true
+  },
+  "baseline_crosscheck": {
+    "case": "spm_t065c8_skew075_ascheme",
+    "t_avg_nm": 25.1466,
+    "pp_pct": 3.2266,
+    "delta_t_avg_nm": 0.2705,
+    "note": "稳态窗逐点平均对照，非重新求解 M3"
+  },
+  "figure": "projects/results/figures/2026-12-05/m4_skew_start_spm_t065c8_skew075_start.png",
+  "assumption": "待验证：电流环上升时间 20 ms 取伺服驱动器典型值；稳态窗与 M3 baseline 对照只验证同一设计点，不替代 401 点 M3 复算"
+}

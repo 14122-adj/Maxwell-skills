@@ -205,3 +205,22 @@
 - 工具链路径固化：pytest = `~/.workbuddy/binaries/python/envs/default/Scripts/pytest`，ruff = `D:/python/Scripts/ruff`；后续会话先探测再用，不再假设 `python -m`。
 - 冻结目录纪律明确：新增工具脚本一律放仓库根目录；只有确实要改既有冻结脚本时才走 `guard --freeze` 官方流程并评审白名单 diff。
 - 证据 case 名规范：`evidence_audit --case` 必须使用带 `_ascheme` 后缀的完整 case 名，与证据 JSON 内 `case` 字段逐字一致。
+
+### 问题（M4 斜槽 0.75 起动转矩曲线，当日追加）
+- 用户要在 25 N·m 达标后把「转矩从 0 上升」的曲线仿真出来。既有 `spm_m4_start_curve_t065c8.png` 是**单切片无斜槽**（稳态 25.2276 N·m），不属于当前斜槽 0.75 冻结基线（25.1466 N·m / 峰峰 3.2266 %）。
+- 已证否的机械瞬态 + 固定 100 Hz 开环、`Moving1.Position` 位置反馈、改 J 三条路线禁止重试（`docs/DEMO_CASE_M4_TORQUE.md` §2）。
+
+### 根因
+- 「0→25 后稳定」只有稳态口径 + 电流软启动可给出：恒转速 1500 rpm、固定 100 Hz，电流乘 `min(t/0.02,1)`，对应驱动器电流环 20 ms 建立时间；不是凑图。
+- 三片斜槽必须与 M3 同法：机械角 [-2.8125°, 0, +2.8125°]，电流相位补 Δ_mech × 极对数 4 = [-11.25°, 0, +11.25°] 电角，逐点平均。
+
+### 突破
+- 新增根目录 `spm_m4_skew_start.py`（不碰 guard 冻结脚本）：3 片 × 401 点（0.2 s / 0.5 ms）串行 FEA，6 次 AEDT 调用全 rc=0，耗时 53m37s。
+- 判据全 PASS：`T_start=0.002227 N·m`、`T_ss=24.8826 N·m`、`t_settle=20.0 ms`、稳态峰峰 `6.1601 %`、与 M3 baseline T_avg 差 `0.2705 N·m`。
+- 证据 `projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json`；图 `projects/results/figures/2026-12-05/m4_skew_start_spm_t065c8_skew075_start.png`（dpi180，双面板：0–200 ms 全景 + 0–30 ms 起动放大，含 N·m/ms 单位）。
+- 踩坑：`pointwise_mean` 又把三片**首点**时间 `[0,0,0]` 当全体时间轴比对，导致三片 FEA 跑完后后处理 FAIL。三片 CSV 时间轴实测逐点完全一致（401 点、0–200 ms、步长 0.5 ms）。修正后 `--post` 直接复用已求解 CSV，未重跑 53 分钟。
+
+### 对 skill 的影响
+- **口径边界（不得混用）**：M4 起动为 0.5 ms 步长（0.2 s/401 点），M3 为 0.05 ms（0.02 s/401 点）；稳态峰峰 6.1601 % vs 3.2266 % 是采样分辨率差异，不构成矛盾，T_avg 差 0.2705 N·m（1.08 %）。
+- 起动曲线判据固化为五项：起点近零 / T_avg ∈[22.5,27.5] / t_settle 与 T_soft 一致 / 稳态峰峰 ≤10 % / 与冻结 baseline 对照 ≤0.5 N·m。
+- 逐点对齐判定必须比较同一索引的时间值，不能用首点时间代表全体——同一 bug 在 `weekly_audit_snapshot.py` 与 `spm_m4_skew_start.py` 各出现一次，后续新增逐点平均脚本先对照此条。

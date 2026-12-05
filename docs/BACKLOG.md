@@ -95,3 +95,16 @@
 | 分支 | `main`，`HEAD == origin/main == fdb6b56`（提交前） | `git rev-parse` |
 
 **保留项不改**：E8 BLOCKED（Kh/Kc/Ke 缺）、G4 Bg 0.6040 FAIL、B6/B8 NEED-DECISION、B7/B9/B10 BLOCKED、SPM 8p12s 冻结 baseline 只读。CRLF 行尾项 `projects/results/fea/skew_slice_check.json` 内容无差异，按纪律不动、不 add。
+
+## 7. 当日追加产出（2026-12-05）— M4 斜槽 0.75 起动转矩曲线
+
+用户追加要求：25 N·m 达标后仿真「转矩从 0 上升到 25」的图像，口径选三片斜槽 0.75（既有单切片图不属冻结基线）。**不改任务状态、不加队列项**。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 3 片 × 401 点 FEA | 6 次 AEDT 调用全 rc=0（含 BUILD/SOLVE），53m37s | `D:/ANSYS_Run/csv_spm_m4_spm_t065c8_skew075_start_s{0,1,2}/tq_start.csv` |
+| 起动判据 | 全 PASS：T_start 0.002227 N·m、T_ss 24.8826 N·m、t_settle 20.0 ms、稳态峰峰 6.1601 %、baseline 差 0.2705 N·m | `projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json` |
+| 截图 | dpi180 双面板（全景 + 起动放大），N·m / ms 单位齐全 | `projects/results/figures/2026-12-05/m4_skew_start_spm_t065c8_skew075_start.png` |
+| 可复现脚本 | `spm_m4_skew_start.py`（根目录，不进 guard 冻结目录） | `--run` 求解 / `--post` 复用 CSV 后处理 |
+
+口径边界：M4 步长 0.5 ms、M3 步长 0.05 ms，稳态峰峰 6.1601 % vs 3.2266 % 属采样分辨率差异，不混用、不判定为回归。
