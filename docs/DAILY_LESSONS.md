@@ -224,3 +224,29 @@
 - **口径边界（不得混用）**：M4 起动为 0.5 ms 步长（0.2 s/401 点），M3 为 0.05 ms（0.02 s/401 点）；稳态峰峰 6.1601 % vs 3.2266 % 是采样分辨率差异，不构成矛盾，T_avg 差 0.2705 N·m（1.08 %）。
 - 起动曲线判据固化为五项：起点近零 / T_avg ∈[22.5,27.5] / t_settle 与 T_soft 一致 / 稳态峰峰 ≤10 % / 与冻结 baseline 对照 ≤0.5 N·m。
 - 逐点对齐判定必须比较同一索引的时间值，不能用首点时间代表全体——同一 bug 在 `weekly_audit_snapshot.py` 与 `spm_m4_skew_start.py` 各出现一次，后续新增逐点平均脚本先对照此条。
+
+---
+
+## 2026-12-06
+
+### 问题
+- 队列 B1–B12 无 `TODO`（7 DONE / 2 NEED-DECISION / 3 BLOCKED），按协议第 7 条 §4 筛法提出 E13/E14/E15 三候选，取 E13「E8 修后效率闭环」执行。
+- 遗留缺口：B1 已把 `P_cu` 修到 157.0004 W（12-04），但 E8 效率 94.8581 % 仍是修前数据（`e8_fea.json`），不得引用为新效率。
+- 零成本补导出路径被证否：B1 工程 `SPM_8p48s_M1_b1_pad1248.aedt` 的 `CoreLossObjectIDs[0:]`、`ConsiderCoreLossEffectOnField=false`，CSV 只有 `stranded_loss`/`tq_load`；铁耗是求解期量，未分配对象时事后补导出拿不到。
+
+### 根因
+- Maxwell 21.1 的铁损必须在 `BoundarySetup` 模块以 `SetCoreLoss(objs, True)` 分配后**重解**才有 `CoreLoss(...)` 报告量；`oDesign.SetCoreLoss` 不存在（`AttributeError: ADispatchWrapper`），E8 账簿 I46 已记。
+- 带运动设置的设计导出报告类别必须是 `"Transient"`；`e8e6` 账簿实测 `"Standard"` 下 `Moving1.Torque` 只导 1 点、`CoreLoss(StatorOuter)` 不出文件。
+- `SetCoreLoss` 副作用把 `ConsiderCoreLossEffectOnField` 由 false 置 true（铁损参与场反作用迭代），这是修后 T_avg 与修前差异放大的来源，不是几何回退。
+
+### 突破
+- 新增根目录 `e8_post_b1_check.py`（不进 guard 冻结目录）与 AEDT 脚本 `D:/ANSYS_Run/e8_post_b1_solve.py`：复制 B1 修后工程 → `SetCoreLoss(["StatorOuter","RotorOuter"],True)` 回读均 1 → `ANALYZE_OK 1740.6s` → 一次导出 6 份 CSV（各 401 点，类别 `Transient`）。未重解已验证的其它 case，未改判据/几何/电流。
+- 独立重算（末电周期 200 点，复用 `e8_loss_analysis`）：**T_avg 24.75645 N·m、P_cu 157.0004 W、P_fe 50.8380 W（定 50.7300 / 转 0.1080）、P_mech 3888.9 W、η 94.9265 %（修前 94.8581 %，+0.0684 pt）PASS_TARGET**。P_cu 与 B1 独立证据逐位一致；修前 `e8_fea.json` 原样保留未覆盖。证据 `projects/results/e8e6/e8_post_b1_pad1248.json`。
+- 截图 `projects/results/figures/2026-12-06/e8_post_b1_torque_loss.png`（dpi180，双面板：401 点转矩 N·m + 三项损耗 W，单位齐全，由 CSV 绘制非屏幕截图）。当日未新建几何，故不产建模图，不以旧图冒充。
+- 效率上界敏感性同步重算：`P_pm+P_stray=46.66 W` 时 η 降到 93.7997 %（PASS_MIN 边界），与修前 46.65 W 边界同量级。
+
+### 对 skill 的影响
+- 修后效率首次有 401 点 FEA 自证：E8 行今后引用 94.9265 %（`e8_post_b1_pad1248.json`），修前 94.8581 % 只作对照；消除"P_cu 修了但 η 用旧数"的口径债。
+- E14（solve 模板补全全损耗导出）的导出表达式已实测：`Moving1.Torque`/`StrandedLoss`/`SolidLoss`/`CoreLoss`/`CoreLoss(StatorOuter)`/`CoreLoss(RotorOuter)` 一律 `Transient` + 401 点，可直接落模板，不需再试错。
+- 口径边界（不得混用）：E13 是**单片无斜槽**（与修前 E8 同片），T_avg 24.75645 与斜槽 0.75 三片冻结基线 25.1466 不可直接比较；修后单片较修前单片 −0.87 % 是 y_pad 单变量 + 铁损场反作用结果，仍落 25±5 % 窗。
+- η 94.9265 % **仍是上界**：`P_pm` 涡流开关未开（NOT_MEASURED）、`P_stray` 未建模（NOT_MODELLED），未经实测不得表述为"已确认达标"；距 93.8 % 目标余量 ≈ 41 W 额外损耗。

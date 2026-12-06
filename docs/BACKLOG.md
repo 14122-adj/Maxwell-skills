@@ -108,3 +108,24 @@
 | 可复现脚本 | `spm_m4_skew_start.py`（根目录，不进 guard 冻结目录） | `--run` 求解 / `--post` 复用 CSV 后处理 |
 
 口径边界：M4 步长 0.5 ms、M3 步长 0.05 ms，稳态峰峰 6.1601 % vs 3.2266 % 属采样分辨率差异，不混用、不判定为回归。
+
+## 8. 新候选（2026-12-06，队列取空按 §4 筛法提出，均为可自主完成的非决策项）
+
+| # | 项 | 状态 | 验收口径 |
+|---|---|---|---|
+| E13 | **E8 修后效率闭环**：B1 修后几何（y_pad=0.1248）工程未分配 CoreLoss，`ConsiderCoreLossEffectOnField=false`、CSV 仅 StrandedLoss/Torque，无法零成本补导出铁耗。须在修后几何上按 E8 同款 API（`BoundarySetup.SetCoreLoss(["StatorOuter","RotorOuter"], True)`）分配铁损，重解 401 点，一次导出转矩/铜耗/铁耗(分对象)/磁钢损耗 | `DONE`（12-06） | `ANALYZE_OK 1740.6s`、6 份 CSV 各 401 点（`Transient` 类别）；独立重算 **T_avg 24.75645 / P_cu 157.0004 W / P_fe 50.8380 W / η 94.9265 % PASS_TARGET**（修前 94.8581 % 原样保留作对照）。证据 `projects/results/e8e6/e8_post_b1_pad1248.json` |
+| E14 | **损耗导出模板补全**：把 Item 3 的全损耗导出写进 `run_motor.py` solve 模板，消除 12-04 B1 暴露的"solve 模板只导出 flux/torque"缺口 | `TODO`（E13 已实测导出表达式，可直接落地） | 以后效率/损耗类 case 一次求解即拿全损耗，不需另写补导出脚本；6 组参数脚本逐字不变（护栏） |
+| E15 | **G4 Bg 几何侧诊断**：Bg 0.6040 T < 0.70 T 窗，解析预筛定子齿/槽参数后至少 1 次 401 点真机验证 | `TODO`（不占当日主预算，排在 E13/E14 后） | 给出能否到 0.70 T 的单变量证据链；不改判据、失败留档 |
+
+> 提候选依据：B1–B12 全部已结论化（DONE/NEED-DECISION/BLOCKED），无 `TODO`；按协议第 7 条队列取空须提 3 个新候选并做第一个。三项均满足 §4：直接落 §0 表数字（E13/E14 提升有效 case 率、E14 减少人工介入）、不需用户决策、不依赖 license、非纯文档美化。§2.1 冻结的是"成本模型/公差链"两项，不覆盖本节。
+
+## 9. 当日产出（2026-12-06）— E13 修后效率 401 点闭环
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 401 点重解 | 复制 B1 修后工程 → `SetCoreLoss(StatorOuter/RotorOuter)` 回读 1/1 → `ANALYZE_OK 1740.6s` → 6 份 CSV 各 401 点（类别 `Transient`） | `D:/ANSYS_Run/e8_post_b1_solve.log`、`csv_e8_post_b1_pad1248/{tq_load,stranded_loss,solid_loss,core_loss_{total,stator,rotor}}.csv` |
+| 独立重算 | T_avg **24.75645 N·m**、P_cu **157.0004 W**（B1 逐位一致）、P_fe **50.8380 W**、η **94.9265 %** → `PASS_TARGET`（≥93.8 %） | `projects/results/e8e6/e8_post_b1_pad1248.json`、`e8_post_b1_check.py --post` |
+| 判据/对照 | 判据未改；修前 `e8_fea.json`（94.8581 % / P_cu 161.63）原样保留对照，P_cu 由 161.63→157.00（−2.86 %）、η +0.0684 pt | 同上 JSON `pre_fix_reference` |
+| 截图 | 401 点转矩（N·m）+ 三项损耗（W）双面板，dpi180 | `projects/results/figures/2026-12-06/e8_post_b1_torque_loss.png` |
+
+口径边界：E13 为**单片无斜槽**（同修前 E8 片），T_avg 24.75645 与斜槽 0.75 三片冻结基线 25.1466 不可直接比较；η 94.9265 % 为上界（`P_pm` NOT_MEASURED / `P_stray` NOT_MODELLED），距 93.8 % 目标余量 ≈ 41 W 额外损耗。下一项 E14：把实测的 6 条导出表达式写入 `run_motor.py` solve 模板。
