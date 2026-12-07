@@ -250,3 +250,28 @@
 - E14（solve 模板补全全损耗导出）的导出表达式已实测：`Moving1.Torque`/`StrandedLoss`/`SolidLoss`/`CoreLoss`/`CoreLoss(StatorOuter)`/`CoreLoss(RotorOuter)` 一律 `Transient` + 401 点，可直接落模板，不需再试错。
 - 口径边界（不得混用）：E13 是**单片无斜槽**（与修前 E8 同片），T_avg 24.75645 与斜槽 0.75 三片冻结基线 25.1466 不可直接比较；修后单片较修前单片 −0.87 % 是 y_pad 单变量 + 铁损场反作用结果，仍落 25±5 % 窗。
 - η 94.9265 % **仍是上界**：`P_pm` 涡流开关未开（NOT_MEASURED）、`P_stray` 未建模（NOT_MODELLED），未经实测不得表述为"已确认达标"；距 93.8 % 目标余量 ≈ 41 W 额外损耗。
+
+---
+
+## 2026-12-07
+
+### 问题
+- 当日 P0 = E14（BACKLOG §8 唯一 `NEXT_P0`）：12-04 B1 暴露的缺口仍在——`run_motor.py::solve()` 用 `ipm_m3_load.build_solve_script` 只导 flux/tq，效率/损耗类 case 必须另写补导出脚本，且未分配 `CoreLoss` 的工程事后补导出拿不到铁耗（12-06 E13 实测）。
+- 约束：`ipm_m3_load.py`/`spm_build.py`/`ipm_geom.py`/`slot_profile.py` 全在 guard 白名单（45 文件），`--freeze` 被视为"允许改冻结资产"，不得为省事重冻结；6 组参数脚本必须逐字不变。
+
+### 根因
+- solve 模板与建模脚本是两个独立产物：改导出集合只需换 solve 段生成函数，不必也不许碰 build 段。`ipm_m3_load.build_solve_script` 是冻结资产的被调函数，直接改它等于改冻结资产；正确做法是在根目录（非冻结）新增模板函数，只让 `run_motor.py::solve()` 改调用点。
+- 报告类别：带运动设计用 `"Standard"` 只导 1 点转矩；E13 的 `export()` 对 `Transient`/`Standard` 做回退循环，E14 必须删除回退，否则任一条降级成"1 点"也不会报错。
+- 进程 `rc=0` 只证明 AEDT 脚本跑完，`ExportToFile` 可能只写表头（401 点未落地）；判据必须落在"逐条数据行 ≥400"，且由求解脚本写 JSON 回传 CPython 侧，不能靠日志文本猜。
+
+### 突破
+- 新增 `run_motor.build_full_loss_solve_script()`：6 条 `Moving1.Torque`/`StrandedLoss`/`SolidLoss`/`CoreLoss`/`CoreLoss(StatorOuter)`/`CoreLoss(RotorOuter)` 全 `Transient`，每条 `csv_rows >= 400` 才 PASS；求解前 `oB.SetCoreLoss(["StatorOuter","RotorOuter"], True)` 并回读 `GetCoreLossEffect`/`GetCoreLossEffectOnField`；导出结果写 `<csvdir>/full_loss_export.json`。`solve()` 读 JSON 判 `ANALYZE_DONE`/`EXPORT_FAIL`，缺 JSON 或任何一条不足 400 即 FAIL，写进 `param_<case>_summary.json`。
+- 护栏不做"看起来没改"的主观断言：`tests/test_run_motor.py` 锁 6 组代表 case 的 build 脚本 SHA-256（baseline/stator/slot/winding/rotor/execute），并用 mock `oDesktop/oDesign/ReportSetup` 真正执行生成的脚本——401 行全 PASS、5 行全 FAIL、`SetCoreLoss` 确实发生在 `Analyze` 之前。单文件 15→23 passed；guard 白名单未动、未 `--freeze`。
+- 回归用 12-06 六份 401 点 CSV（未跑 AEDT）：各 401 数据行、表头表达式逐字匹配；`e8_post_b1_check.py --post` 复算 η **94.9265 % PASS_TARGET**（T_avg 24.75645 / P_cu 157.0004 / P_fe 50.8380），`e14_regression_check.py` 写独立证据 `projects/results/e8e6/e14_regression_2026-12-07.json` 并出 dpi180 双面板图 `projects/results/figures/2026-12-07/e14_full_loss_regression.png`（转矩 N·m + 5 项损耗 W，`SolidLoss` 的 fW 按 1e-15 换算后同轴，未编造量级）。
+- 全量门禁：pytest **698 passed / 3 skipped**、ruff `All checks passed!`、guard `FROZEN-ASSETS-OK`。证据 `projects/results/e8e6/e14_regression_2026-12-07.json`。
+
+### 对 skill 的影响
+- "一次求解拿全损耗"现已在参数化主链路（`run_motor.py` / `sweep_motor.py --run`）成立，消除 B1 缺口；效率/损耗类 case 不再需要另写补导出脚本。但 `spm_m3_load.py`/`spm_skew_slices.py` 等冻结脚本仍用旧 flux/tq 模板，属未覆盖边界，不得宣称全库统一。
+- 新增模板改变了物理口径：`SetCoreLoss` 把 `ConsiderCoreLossEffectOnField` 置 true（铁损参与场反作用），与 E13 修后单片同口径；新 case 的 T_avg 不能与 12-06 之前未分配铁损的旧 case 直接比较。
+- 判据硬化沉淀：`rc=0` 不算成功，`full_loss_export.json` 的 6×PASS + 6×401 行才算；后续新增导出量沿用"模板内逐条计数 + JSON 回传"模式，不再用日志正则。
+- E15 接棒（Bg 0.6040 T < 0.70 T）：当日未跑新 AEDT，不占主预算的约定仍生效；η 94.9265 % 仍为上界（`P_pm` NOT_MEASURED / `P_stray` NOT_MODELLED），口径未变。

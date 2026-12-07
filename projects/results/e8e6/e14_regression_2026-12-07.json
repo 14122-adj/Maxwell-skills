@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "task": "E14 solve 模板全损耗导出回归",
+  "template": {
+    "source": "run_motor.build_full_loss_solve_script",
+    "report_category": "Transient",
+    "min_rows": 400,
+    "coreloss_prerequisite": "BoundarySetup.SetCoreLoss(['StatorOuter','RotorOuter'], True)",
+    "no_standard_fallback": true
+  },
+  "csv_checks": [
+    {
+      "file": "tq_load.csv",
+      "expression": "Moving1.Torque",
+      "header_expression": "Moving1.Torque",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    },
+    {
+      "file": "stranded_loss.csv",
+      "expression": "StrandedLoss",
+      "header_expression": "StrandedLoss",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    },
+    {
+      "file": "solid_loss.csv",
+      "expression": "SolidLoss",
+      "header_expression": "SolidLoss",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    },
+    {
+      "file": "core_loss_total.csv",
+      "expression": "CoreLoss",
+      "header_expression": "CoreLoss",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    },
+    {
+      "file": "core_loss_stator.csv",
+      "expression": "CoreLoss(StatorOuter)",
+      "header_expression": "CoreLoss(StatorOuter)",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    },
+    {
+      "file": "core_loss_rotor.csv",
+      "expression": "CoreLoss(RotorOuter)",
+      "header_expression": "CoreLoss(RotorOuter)",
+      "data_rows": 401,
+      "min_rows": 400,
+      "status": "PASS"
+    }
+  ],
+  "overall_csv_status": "PASS",
+  "recompute": {
+    "t_avg_nm": 24.75645,
+    "P_cu_w": 157.00041,
+    "P_fe_w": 50.838,
+    "eta_pct": 94.9265,
+    "expected_eta_pct": 94.9265,
+    "status": "PASS"
+  },
+  "reference_json": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\e8e6\\e8_post_b1_pad1248.json",
+  "reference_eta_pct": 94.9265,
+  "figure": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\figures\\2026-12-07\\e14_full_loss_regression.png",
+  "verdict": "PASS",
+  "scope": "单片无斜槽 E13 修后几何；与三片斜槽 0.75 冻结基线不可直接比较",
+  "note": "本脚本只复用 12-06 已求解 CSV，未跑 AEDT、未改判据、未覆盖 e8_post_b1_pad1248.json"
+}
