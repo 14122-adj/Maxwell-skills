@@ -1,0 +1,129 @@
+{
+  "case": "E15_g4_bg_t081",
+  "date": "2026-12-08",
+  "stage": "Bg 几何侧诊断：单变量 t 0.65→0.81，401 点空载 + 场探针",
+  "geometry": {
+    "core_od": 90.03,
+    "pm_t": 0.81,
+    "pole_arc": 0.9,
+    "cps": 8,
+    "airgap": 0.675,
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "single_variable": "仅 t_pm（core_od 随之 90.35→90.03）；其余继承 A 方案基线"
+  },
+  "solve": {
+    "flag": "ANALYZE_OK",
+    "csvdir": "D:/ANSYS_Run/csv_spm_m2_A_t081",
+    "log": "D:/ANSYS_Run/spm_m2_A_t081.log",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M2_A_t081.aedt"
+  },
+  "probe": {
+    "points": 181,
+    "t_last_s": "0.02s",
+    "r_mm": 46.3025,
+    "unit": "CSV 点坐标 m，导入×1000→mm"
+  },
+  "flux_density": {
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.6785243132393357,
+      "angle_at_peak_deg": 0.8749999999874916,
+      "r_at_peak_mm": 46.30250000037395,
+      "b_min": 0.006933513424608557,
+      "Br_max": 0.6756620910346709,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.1584135674285416,
+      "Bt_max_angle_deg": 0.4999999999922513,
+      "Br_at_pole_axis": 0.4514622334838973,
+      "Br_mean_one_slot_pitch": 0.609097386648577,
+      "verdict": "FAIL"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 1.0558640460800897,
+      "r_at_peak_mm": 53.48888888899422,
+      "r_span_mm": [
+        47.99999999954493,
+        61.0000000004417
+      ],
+      "verdict": "PASS"
+    },
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.2127767789933432,
+      "angle_at_peak_deg": 22.25000000041025,
+      "r_mm": 64.00000000005323,
+      "verdict": "PASS"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 151.41484128763523,
+    "line_thd_max": 3.4348581695391665
+  },
+  "cogging": {
+    "unit": "mNewtonMeter",
+    "scale": 0.001,
+    "pp_nm": 1.8963250215120881,
+    "max_nm": 0.948507252236039,
+    "min_nm": -0.9478177692760491,
+    "pct": 7.585300086048353,
+    "window_samples": 201
+  },
+  "comparison": {
+    "baseline_Bg": 0.6039674101973321,
+    "trial_Bg": 0.6785243132393357,
+    "delta_pct": 12.345,
+    "target": 0.7,
+    "reached_070": false,
+    "analytic_pred": 0.70005,
+    "analytic_error_pct": -3.075
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T (G4, 未改)",
+      "value": 0.6785243132393357,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "FAIL"
+    },
+    {
+      "name": "齿槽峰峰 ≤ 5%% (1.25 N·m)",
+      "value": 1.8963250215120881,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 1.0558640460800897,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T",
+      "value": 1.2127767789933432,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "相 BEMF RMS ∈ 118–145 V",
+      "value": 151.41484128763523,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "FAIL"
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "判据未改、失败留档；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照，单片无斜槽。t 加厚会同步抬高 BEMF/转矩，属单变量副作用，本轮只判 Bg 能否到 0.70，不改 25 N·m 冻结基线。",
+  "evidence": "D:/ANSYS_Run/csv_spm_m2_A_t081/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv"
+}

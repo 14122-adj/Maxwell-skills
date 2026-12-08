@@ -275,3 +275,27 @@
 - 新增模板改变了物理口径：`SetCoreLoss` 把 `ConsiderCoreLossEffectOnField` 置 true（铁损参与场反作用），与 E13 修后单片同口径；新 case 的 T_avg 不能与 12-06 之前未分配铁损的旧 case 直接比较。
 - 判据硬化沉淀：`rc=0` 不算成功，`full_loss_export.json` 的 6×PASS + 6×401 行才算；后续新增导出量沿用"模板内逐条计数 + JSON 回传"模式，不再用日志正则。
 - E15 接棒（Bg 0.6040 T < 0.70 T）：当日未跑新 AEDT，不占主预算的约定仍生效；η 94.9265 % 仍为上界（`P_pm` NOT_MEASURED / `P_stray` NOT_MODELLED），口径未变。
+
+---
+
+## 2026-12-08
+
+### 问题
+- 当日 P0 = E15（BACKLOG §8 唯一 `NEXT_P0`）：G4 Bg 0.603967 T < 0.70 T 窗，历史多日以"几何侧诊断"列为遗留但从未做敏感度证据链。
+- 约束：SPM A 方案基线（t=0.65/极弧0.90/cps8）已冻结为 25 N·m 主线；`spm_build.py`/`ipm_geom.py` 等在 guard 白名单不可改；判据 `BG_RANGE` 不可动；实验须单变量。
+
+### 根因
+- Bg 由气隙磁路主导，定子槽参数只通过 Carter 系数修饰：解析预筛（三轴）证明 Bs0 1.0→2.0 最多 +9.86%（0.604→0.664，仍不足），气隙 0.675→0.55 才 0.695 且低于 `g_min_worstcase=0.5470`（B12 公差链，机械不可行）。真正可动的单变量只剩磁钢厚度 t。
+- `spm_sizing_calc.bg_cal` 用 t=2.38 单点校准，解析在 t=0.65 高估约 3.8%、在 t=0.81 高估 3.075%——解析外推不能直接当 FEA 结论，这正是"必须真机验证"的根因。
+- t 加厚同时抬 BEMF（∝N·Bg），t=0.81 时 BEMF 151.41 V 已超 145 窗——单变量 t 路线即便 Bg 达标也会破坏 BEMF 判据，这是双变量（t×极弧）才能解的耦合。
+
+### 突破
+- 写根目录 `g4_bg_diagnose.py`（不进 guard 冻结目录）五段：`--prescreen` 三轴 JSON、`--gen` 单变量建模/求解脚本、`--build/--solve` 真机、`--check` 独立重算 + dpi180 三面板图。冻结资产零改动、未 `--freeze`。
+- 真机验证：M1 `VALIDATE_OK`（PM 20.8879→25.9838 mm²、气隙环 98.2489/Band 6694.6598 逐位不变证定子侧零动），M2 `ANALYZE_OK 1389.7s`、gap 181/tooth 46/yoke 91 点全导出；Bg **0.603967→0.678524 T（+12.345%）仍未达 0.70 → FAIL**，判据未改、失败留档。
+- 门禁：ruff `All checks passed!`、guard `FROZEN-ASSETS-OK`、dual_track `OVERALL: PASS`。证据 `projects/results/ipm8p48s/g4_bg_{prescreen,t081_check}_2026-12-08.json`，图 `projects/results/figures/2026-12-08/g4_bg_t081_401pt.png`。
+
+### 对 skill 的影响
+- G4 Bg 从"遗留 FAIL 数字"升级为**有完整单变量证否链的诊断项**：三轴筛法（Carter 槽口 / 气隙公差 / 磁钢厚度）+ 真机落点，成为后续同类磁路诊断的模板；解析筛选先行可避免把 401 点预算浪费在已被机械公差/物理上限排除的轴上（直接落 BACKLOG §0 "有效 case 率"与"减少无效 FEA"）。
+- 解析 Bg 模型在 0.65/0.81 两点系统高估 3.1–3.8%，E18 将用两点真机重标定 `spm_sizing_calc.bg_cal`，以后 Bg 外推误差目标 <1%。
+- 口径边界：E15 是单片无斜槽 t=0.81 空载场探针，Bg 0.6785 与斜槽三片冻结基线不可直接比较；BEMF 151.41 V 超窗属 t 加厚副作用，不通过降匝数掩盖（那会动 25 N·m 主线）。
+- E16 接棒（Bg 双变量 t×极弧）：须同时满足 Bg 0.70–0.90 T 与 BEMF 118–145 V；η 94.9265 % 仍为上界，口径未变。

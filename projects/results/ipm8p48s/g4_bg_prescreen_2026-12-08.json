@@ -1,0 +1,177 @@
+{
+  "case": "E15_g4_bg_prescreen",
+  "date": "2026-12-08",
+  "baseline": {
+    "Bg_measured": 0.6039674101973321,
+    "t_pm": 0.65,
+    "core_od": 90.35,
+    "pole_arc": 0.9,
+    "cps": 8,
+    "airgap": 0.675,
+    "evidence": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json"
+  },
+  "criterion": {
+    "Bg_range": [
+      0.7,
+      0.9
+    ],
+    "source": "docs/ENGINEERING_ACCEPTANCE.md §2 (未改)",
+    "gap_pct": 15.9
+  },
+  "bg_model": {
+    "Br": 1.23,
+    "mu_r": 1.05,
+    "calibration": 1.067146,
+    "source": "spm_sizing_calc.py, t=2.38 FEA 单点校准",
+    "assumption": "待验证：解析仅筛选，真机 gap_mag.csv 为准"
+  },
+  "axis_slot_Bs0": {
+    "points": [
+      {
+        "Bs0_mm": 0.3,
+        "kc": 1.00347,
+        "bg_scaled": 0.58437,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 0.5,
+        "kc": 1.00956,
+        "bg_scaled": 0.58792,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 0.8,
+        "kc": 1.02408,
+        "bg_scaled": 0.59637,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 1.0,
+        "kc": 1.03713,
+        "bg_scaled": 0.60397,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 1.2,
+        "kc": 1.05273,
+        "bg_scaled": 0.61305,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 1.5,
+        "kc": 1.08073,
+        "bg_scaled": 0.62936,
+        "reaches_070": false
+      },
+      {
+        "Bs0_mm": 2.0,
+        "kc": 1.13944,
+        "bg_scaled": 0.66355,
+        "reaches_070": false
+      }
+    ],
+    "conclusion": "Bs0 1.0→2.0 仅 +9.86%（0.604→0.664），达不到 0.70；且放宽槽口会重开 1200Hz 槽谐波（11-24 曾特意 2.2→1.0 压峰峰）"
+  },
+  "axis_airgap": {
+    "points": [
+      {
+        "airgap_mm": 0.675,
+        "bg_cal": 0.62792,
+        "reaches_070": false,
+        "note": ""
+      },
+      {
+        "airgap_mm": 0.6,
+        "bg_cal": 0.66655,
+        "reaches_070": false,
+        "note": ""
+      },
+      {
+        "airgap_mm": 0.55,
+        "bg_cal": 0.69506,
+        "reaches_070": false,
+        "note": ""
+      },
+      {
+        "airgap_mm": 0.5,
+        "bg_cal": 0.72611,
+        "reaches_070": true,
+        "note": "g_min_worstcase=0.5470 (B12 g7_tolerance_bom.json)"
+      },
+      {
+        "airgap_mm": 0.45,
+        "bg_cal": 0.76007,
+        "reaches_070": true,
+        "note": "g_min_worstcase=0.5470 (B12 g7_tolerance_bom.json)"
+      }
+    ],
+    "conclusion": "g 0.675→0.55 才到 0.695，仍不达 0.70；且 g_min_worstcase=0.5470 逼近公差下限，机械不可行"
+  },
+  "axis_t_pm": {
+    "points": [
+      {
+        "t_pm_mm": 0.65,
+        "core_od_mm": 90.35,
+        "bg_cal": 0.62792,
+        "reaches_070": false
+      },
+      {
+        "t_pm_mm": 0.7,
+        "core_od_mm": 90.25,
+        "bg_cal": 0.65222,
+        "reaches_070": false
+      },
+      {
+        "t_pm_mm": 0.75,
+        "core_od_mm": 90.15,
+        "bg_cal": 0.67485,
+        "reaches_070": false
+      },
+      {
+        "t_pm_mm": 0.78,
+        "core_od_mm": 90.09,
+        "bg_cal": 0.6877,
+        "reaches_070": false
+      },
+      {
+        "t_pm_mm": 0.8,
+        "core_od_mm": 90.05,
+        "bg_cal": 0.69599,
+        "reaches_070": false
+      },
+      {
+        "t_pm_mm": 0.81,
+        "core_od_mm": 90.03,
+        "bg_cal": 0.70005,
+        "reaches_070": true
+      },
+      {
+        "t_pm_mm": 0.82,
+        "core_od_mm": 90.01,
+        "bg_cal": 0.70405,
+        "reaches_070": true
+      },
+      {
+        "t_pm_mm": 0.85,
+        "core_od_mm": 89.95,
+        "bg_cal": 0.71577,
+        "reaches_070": true
+      },
+      {
+        "t_pm_mm": 0.9,
+        "core_od_mm": 89.85,
+        "bg_cal": 0.73432,
+        "reaches_070": true
+      }
+    ],
+    "t_star_for_070": 0.8099,
+    "conclusion": "t=0.81 解析 Bg=0.7000，唯一单变量可达窗；本轮真机验证该候选"
+  },
+  "decision": {
+    "chosen_axis": "t_pm",
+    "chosen_t": 0.81,
+    "chosen_core_od": 90.03,
+    "reason": "三轴中仅 t_pm 解析可达 0.70；槽口/气隙轴先被解析与机械公差排除，不浪费 401 点预算"
+  },
+  "honesty": "解析 Bg_cal(0.65)=0.6279 高于真机 0.6040 约 3.8%，外推 t=0.81 真机可能落 0.67 附近；不预断结果，由真机说话。判据不变、失败留档、不用解析值填 FEA。"
+}
