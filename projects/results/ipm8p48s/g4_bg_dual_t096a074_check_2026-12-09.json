@@ -1,0 +1,173 @@
+{
+  "case": "E16_g4_bg_dual_t096a074",
+  "date": "2026-12-09",
+  "stage": "E16 Bg 双变量定源：t 0.65→0.96 + 极弧 0.90→0.74，401 点空载 + 场探针",
+  "geometry": {
+    "core_od": 89.73,
+    "pm_t": 0.96,
+    "pole_arc": 0.74,
+    "cps": 8,
+    "airgap": 0.675,
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "dual_variable": "t 0.65→0.96（core_od 90.35→89.73）+ 极弧 0.90→0.74；cps/槽型/气隙/叠厚/电流继承 A 方案基线"
+  },
+  "solve": {
+    "flag": "ANALYZE_OK",
+    "csvdir": "D:/ANSYS_Run/csv_spm_m2_A_t096a074",
+    "log": "D:/ANSYS_Run/spm_m2_A_t096a074.log",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M2_A_t096a074.aedt"
+  },
+  "probe": {
+    "points": 181,
+    "t_last_s": "0.02s",
+    "r_mm": 46.3025,
+    "unit": "CSV 点坐标 m，导入×1000→mm"
+  },
+  "flux_density": {
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.7313299075336496,
+      "angle_at_peak_deg": 0.8749999999874916,
+      "r_at_peak_mm": 46.30250000037395,
+      "b_min": 0.00030515089052781123,
+      "Br_max": 0.7277714361803055,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.1822215426742398,
+      "Bt_max_angle_deg": 15.499999999464807,
+      "Br_at_pole_axis": 0.4884245890759179,
+      "Br_mean_one_slot_pitch": 0.6612239884489077,
+      "verdict": "PASS"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 1.1548884144996963,
+      "r_at_peak_mm": 53.199999999704076,
+      "r_span_mm": [
+        47.99999999954493,
+        61.0000000004417
+      ],
+      "verdict": "PASS"
+    },
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.1282942286946487,
+      "angle_at_peak_deg": 14.250000000176525,
+      "r_mm": 63.99999999981042,
+      "verdict": "PASS"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 151.13824817839426,
+    "line_thd_max": 3.1881187057070446
+  },
+  "cogging": {
+    "unit": "NewtonMeter",
+    "scale": 1.0,
+    "pp_nm": 2.0484828876644903,
+    "max_nm": 1.02293104022991,
+    "min_nm": -1.02555184743458,
+    "pct": 8.193931550657961,
+    "window_samples": 201
+  },
+  "comparison": {
+    "baseline_Bg": 0.6039674101973321,
+    "baseline_BEMF": 135.02278196738624,
+    "trial_Bg": 0.7313299075336496,
+    "trial_BEMF": 151.13824817839426,
+    "bg_delta_pct": 21.088,
+    "bemf_delta_pct": 11.935,
+    "analytic_pred_Bg": 0.726306,
+    "analytic_pred_BEMF": 133.5065,
+    "bg_real_vs_analytic_pct": 0.692,
+    "bemf_real_vs_analytic_pct": 13.207,
+    "target_Bg": [
+      0.7,
+      0.9
+    ],
+    "target_BEMF": [
+      118.0,
+      145.0
+    ]
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T (G4, 未改)",
+      "value": 0.7313299075336496,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF RMS ∈ 118–145 V (未改)",
+      "value": 151.13824817839426,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "FAIL"
+    },
+    {
+      "name": "齿槽峰峰 ≤ 5% (1.25 N·m)",
+      "value": 2.0484828876644903,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 1.1548884144996963,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T",
+      "value": 1.1282942286946487,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "判据未改、失败留档；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照，单片无斜槽。双变量仅 t + 极弧（E16 授权特例），其余参数继承 A 方案基线；25 N·m 冻结基线不与此单片空载口径直接比较。",
+  "evidence": "D:/ANSYS_Run/csv_spm_m2_A_t096a074/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv",
+  "bemf_arc_diagnosis": {
+    "purpose": "E16 真机三点反推极弧对 BEMF 的真实抑制力（不改判据、不删失败数据）",
+    "real_points": [
+      {
+        "t": 0.65,
+        "arc": 0.9,
+        "Bg": 0.6039674101973321,
+        "BEMF": 135.02278196738624,
+        "ratio_bemf_over_bg": 223.56
+      },
+      {
+        "t": 0.81,
+        "arc": 0.9,
+        "Bg": 0.6785243132393357,
+        "BEMF": 151.41484128763523,
+        "ratio_bemf_over_bg": 223.153
+      },
+      {
+        "t": 0.96,
+        "arc": 0.74,
+        "Bg": 0.7313299075336496,
+        "BEMF": 151.13824817839426,
+        "ratio_bemf_over_bg": 206.662
+      }
+    ],
+    "ratio_at_arc090": 223.356,
+    "ratio_at_arc074": 206.662,
+    "arc_effect_ratio": 0.9253,
+    "finding": "极弧 0.90→0.74（降17.78%）仅使 BEMF/Bg 从 223.36 降到 206.66（降7.47%），抑制力只有线性比例预期（降17.78%）的 42.0%。此前 BEMF∝Bg×极弧 模型在极弧大幅下降时不成立——降极弧几乎压不住 BEMF，t 加厚的 BEMF 抬升主导。这是 E16 双判据无法同时满足的根因。",
+    "analytic_error_bemf_pct": 13.207,
+    "assumption": "待验证：单点 arc=0.74 仅一个样本，真实曲率需 E17 再取一点确认",
+    "evidence": "本 JSON flux_density.gap.b_max + bemf.phase_rms_mean；基线 m2_noload_spm_A_t065c8_fields.json；E15 g4_bg_t081_check_2026-12-08.json"
+  }
+}
