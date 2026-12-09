@@ -1,0 +1,77 @@
+{
+  "case": "E17_cps_prescreen",
+  "date": "2026-12-09",
+  "purpose": "用 E16 真机 BEMF 反推唯一可行 cps，供明日 E17 真机验证",
+  "evidence": {
+    "E16_BEMF_v": 151.13824817839426,
+    "E16_Bg_T": 0.7313299075336496,
+    "source": "projects/results/ipm8p48s/g4_bg_dual_t096a074_check_2026-12-09.json",
+    "function": "ipm_m2_check.turns_backcalc (BEMF ∝ N_ph, N_ph=16·cps)",
+    "coils_per_phase": 16,
+    "bemf_per_turn_v": 1.180768
+  },
+  "criteria": {
+    "BEMF_range": [
+      118.0,
+      145.0
+    ],
+    "Bg_range": [
+      0.7,
+      0.9
+    ],
+    "source": "ipm_m2_check.py（未改）"
+  },
+  "table": [
+    {
+      "cps": 5,
+      "turns_per_phase": 80,
+      "bemf_est_v": 94.4614,
+      "in_bemf_window": false
+    },
+    {
+      "cps": 6,
+      "turns_per_phase": 96,
+      "bemf_est_v": 113.3537,
+      "in_bemf_window": false
+    },
+    {
+      "cps": 7,
+      "turns_per_phase": 112,
+      "bemf_est_v": 132.246,
+      "in_bemf_window": true
+    },
+    {
+      "cps": 8,
+      "turns_per_phase": 128,
+      "bemf_est_v": 151.1382,
+      "in_bemf_window": false
+    },
+    {
+      "cps": 9,
+      "turns_per_phase": 144,
+      "bemf_est_v": 170.0305,
+      "in_bemf_window": false
+    },
+    {
+      "cps": 10,
+      "turns_per_phase": 160,
+      "bemf_est_v": 188.9228,
+      "in_bemf_window": false
+    }
+  ],
+  "feasible_cps": [
+    7
+  ],
+  "chosen_cps": 7,
+  "chosen": {
+    "cps": 7,
+    "turns_per_phase": 112,
+    "bemf_est_v": 132.246,
+    "in_bemf_window": true
+  },
+  "bg_estimate": {
+    "value": 0.7313299075336496,
+    "assumption": "待验证：Bg 由气隙磁路主导、与匝数无关；cps 8→7 不改磁钢/气隙/槽型，预计维持 0.7313 T。须明日 E17 真机 gap_mag.csv 重算确认。"
+  },
+  "honesty": "本脚本只做降匝预筛，不写 FEA 结论；cps 7 的 BEMF/Bg 必须由明日 E17 真机 CSV 重算后判据对照，失败留档、判据不改。纠正昨日 DAILY_LESSONS 中'BEMF∝N 严格线性，12-04 I3 已证'的过度引用——I3 账本只证 cps=10 定源，本轮依据是仓库turns_backcalc 函数 + E16 真机反推。"
+}
