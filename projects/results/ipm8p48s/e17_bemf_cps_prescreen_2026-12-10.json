@@ -1,0 +1,227 @@
+{
+  "case": "E17_bemf_cps_prescreen",
+  "date": "2026-12-10",
+  "purpose": "真机三点曲率 + 降匝 cps=7 双路径：确认极弧抑制曲率并把 BEMF 压回 118-145 V，同时维持 Bg 0.70-0.90 T",
+  "real_points": [
+    {
+      "t": 0.65,
+      "arc": 0.9,
+      "cps": 8,
+      "bg": 0.6039674101973321,
+      "bemf": 135.02278196738624,
+      "ratio": 223.5597
+    },
+    {
+      "t": 0.81,
+      "arc": 0.9,
+      "cps": 8,
+      "bg": 0.6785243132393357,
+      "bemf": 151.41484128763523,
+      "ratio": 223.1532
+    },
+    {
+      "t": 0.96,
+      "arc": 0.74,
+      "cps": 8,
+      "bg": 0.7313299075336496,
+      "bemf": 151.13824817839426,
+      "ratio": 206.6622
+    }
+  ],
+  "curvature": {
+    "ratio_a090": 223.3564,
+    "ratio_a074": 206.6622,
+    "drop_pct_a090_to_a074": 7.474,
+    "linear_expect_pct": 17.778,
+    "ratio_a082": 215.0093,
+    "note": "极弧降 17.78% 仅使 ratio 降 7.474%（线性预期 17.778% 的 0.4%） => BEMF∝Bg×极弧 大幅降极弧时失效，降极弧压不住 BEMF。 arc=0.82 ratio 用真机两点 [0.74,0.90] 线性插值，assumption=待验证（缺第三极弧点，真机为准）。"
+  },
+  "cps_lock": {
+    "source": "e17_cps_prescreen.py (turns_backcalc + E16 真机反推)",
+    "cps_model": 8,
+    "cps_chosen": 7,
+    "bemf_cps8_at_a074": 151.1382,
+    "bemf_cps7_at_a074": 132.246,
+    "bemf_cps6_at_a074": 113.3537,
+    "unique_integer_solution": true
+  },
+  "criteria": {
+    "Bg_range": [
+      0.7,
+      0.9
+    ],
+    "BEMF_range": [
+      118.0,
+      145.0
+    ],
+    "source": "ipm_m2_check.py（未改）"
+  },
+  "grid": [
+    {
+      "pole_arc": 0.74,
+      "cps": 6,
+      "ratio": 206.6622,
+      "bg_pred": 0.73133,
+      "bemf_pred": 113.3537,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.74,
+      "cps": 7,
+      "ratio": 206.6622,
+      "bg_pred": 0.73133,
+      "bemf_pred": 132.246,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.74,
+      "cps": 8,
+      "ratio": 206.6622,
+      "bg_pred": 0.73133,
+      "bemf_pred": 151.1382,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.78,
+      "cps": 6,
+      "ratio": 210.8358,
+      "bg_pred": 0.73133,
+      "bemf_pred": 115.6429,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.78,
+      "cps": 7,
+      "ratio": 210.8358,
+      "bg_pred": 0.73133,
+      "bemf_pred": 134.9167,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.78,
+      "cps": 8,
+      "ratio": 210.8358,
+      "bg_pred": 0.73133,
+      "bemf_pred": 154.1905,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.82,
+      "cps": 6,
+      "ratio": 215.0093,
+      "bg_pred": 0.73133,
+      "bemf_pred": 117.9321,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.82,
+      "cps": 7,
+      "ratio": 215.0093,
+      "bg_pred": 0.73133,
+      "bemf_pred": 137.5874,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.82,
+      "cps": 8,
+      "ratio": 215.0093,
+      "bg_pred": 0.73133,
+      "bemf_pred": 157.2427,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.86,
+      "cps": 6,
+      "ratio": 219.1829,
+      "bg_pred": 0.73133,
+      "bemf_pred": 120.2212,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.86,
+      "cps": 7,
+      "ratio": 219.1829,
+      "bg_pred": 0.73133,
+      "bemf_pred": 140.2581,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.86,
+      "cps": 8,
+      "ratio": 219.1829,
+      "bg_pred": 0.73133,
+      "bemf_pred": 160.295,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    },
+    {
+      "pole_arc": 0.9,
+      "cps": 6,
+      "ratio": 223.3564,
+      "bg_pred": 0.73133,
+      "bemf_pred": 122.5104,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.9,
+      "cps": 7,
+      "ratio": 223.3564,
+      "bg_pred": 0.73133,
+      "bemf_pred": 142.9288,
+      "bg_ok": true,
+      "bemf_ok": true,
+      "both_ok": true
+    },
+    {
+      "pole_arc": 0.9,
+      "cps": 8,
+      "ratio": 223.3564,
+      "bg_pred": 0.73133,
+      "bemf_pred": 163.3472,
+      "bg_ok": true,
+      "bemf_ok": false,
+      "both_ok": false
+    }
+  ],
+  "feasible_count": 7,
+  "decision": {
+    "chosen": {
+      "pole_arc": 0.82,
+      "cps": 7,
+      "t_pm": 0.96,
+      "core_od": 89.73,
+      "bg_pred": 0.73133,
+      "bemf_pred": 137.5874,
+      "bg_margin_T": 0.03133,
+      "bemf_margin_V": 7.4126
+    }
+  },
+  "bg_assumption": "待验证：Bg 由气隙磁路主导、与匝数解耦；Bg 峰对极弧不敏感（极轴离贴片边缘远），arc 0.74->0.82 预计维持 0.7313 T。须真机 gap_mag.csv 重算确认；若不成立，FAIL 留档不改判据。",
+  "load_current": "待验证：t=0.96 Bg 抬升使 Kt 变，25 N·m 负载电流须重算；本轮为 401 点空载，不进负载 FEA。",
+  "honesty": "解析只筛选，不填 FEA 结论；Bg/BEMF 由真机 CSV 独立重算。不引用 12-04 I3 'BEMF∝N 严格线性已证'（I3 只证 cps=10 定源）。"
+}

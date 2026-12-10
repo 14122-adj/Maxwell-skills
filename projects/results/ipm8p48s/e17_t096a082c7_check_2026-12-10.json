@@ -1,0 +1,150 @@
+{
+  "case": "E17_t096a082c7",
+  "date": "2026-12-10",
+  "e17_core_objective": {
+    "definition": "Bg ∈ 0.70–0.90 T 且 BEMF ∈ 118–145 V 双判据同时满足（BACKLOG §8 E17 验收口径）",
+    "bg_pass": true,
+    "bemf_pass": true,
+    "verdict": "PASS",
+    "note": "全项 verdict=FAIL 仅因齿槽 1.6639 N·m 遗留（E16 为 2.0485，本轮 arc 增大反而改善），不属 E17 验收范围；判据未改、失败留档。"
+  },
+  "stage": "E17 BEMF 极弧曲率 + 降匝：t=0.96/arc=0.82/cps=7（相对 E16 arc 0.74->0.82 取第二极弧点 + cps 8->7 降匝），401 点空载 + 场探针",
+  "geometry": {
+    "core_od": 89.73,
+    "pm_t": 0.96,
+    "pole_arc": 0.82,
+    "cps": 7,
+    "airgap": 0.675,
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "delta_vs_e16": "arc 0.74->0.82 (+0.08), cps 8->7 (-1)",
+    "note": "t/槽型/气隙/叠厚/电流继承 E16/A 方案基线"
+  },
+  "solve": {
+    "flag": "ANALYZE_OK",
+    "csvdir": "D:/ANSYS_Run/csv_spm_m2_A_t096a082c7",
+    "log": "D:/ANSYS_Run/spm_m2_A_t096a082c7.log",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M2_A_t096a082c7.aedt"
+  },
+  "probe": {
+    "points": 181,
+    "t_last_s": "0.02s",
+    "r_mm": 46.3025,
+    "unit": "CSV 点坐标 m，导入×1000→mm"
+  },
+  "flux_density": {
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.7369334422353472,
+      "angle_at_peak_deg": 0.8749999999874916,
+      "r_at_peak_mm": 46.30250000037395,
+      "b_min": 0.0010811207620181399,
+      "Br_max": 0.7338302310034748,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.1718511116711608,
+      "Bt_max_angle_deg": 0.4999999999922513,
+      "Br_at_pole_axis": 0.4898852319260396,
+      "Br_mean_one_slot_pitch": 0.6620001285824487,
+      "verdict": "PASS"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 1.1519070064697734,
+      "r_at_peak_mm": 53.48888888899422,
+      "r_span_mm": [
+        47.99999999954493,
+        61.0000000004417
+      ],
+      "verdict": "PASS"
+    },
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.1774655850308722,
+      "angle_at_peak_deg": 22.25000000041025,
+      "r_mm": 64.00000000005323,
+      "verdict": "PASS"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 139.5534059809195,
+    "line_thd_max": 8.651975296960789
+  },
+  "cogging": {
+    "unit": "mNewtonMeter",
+    "scale": 0.001,
+    "pp_nm": 1.6638714905473861,
+    "max_nm": 0.833423771397041,
+    "min_nm": -0.8304477191503451,
+    "pct": 6.655485962189545,
+    "window_samples": 201
+  },
+  "comparison": {
+    "baseline_Bg": 0.6039674101973321,
+    "baseline_BEMF": 135.02278196738624,
+    "e16_Bg": 0.7313299075336496,
+    "e16_BEMF": 151.13824817839426,
+    "trial_Bg": 0.7369334422353472,
+    "trial_BEMF": 139.5534059809195,
+    "bg_vs_baseline_pct": 22.015,
+    "bemf_vs_e16_pct": -7.665,
+    "analytic_pred_Bg": 0.7313299075336496,
+    "analytic_pred_BEMF": 137.5874,
+    "bg_real_vs_analytic_pct": 0.766,
+    "bemf_real_vs_analytic_pct": 1.429,
+    "target_Bg": [
+      0.7,
+      0.9
+    ],
+    "target_BEMF": [
+      118.0,
+      145.0
+    ]
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T (G4, 未改)",
+      "value": 0.7369334422353472,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF RMS ∈ 118–145 V (未改)",
+      "value": 139.5534059809195,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽峰峰 ≤ 5% (1.25 N·m)",
+      "value": 1.6638714905473861,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 1.1519070064697734,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T",
+      "value": 1.1774655850308722,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "判据未改、失败留档；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照，单片无斜槽。Bg 与匝数解耦、对极弧不敏感为 assumption=待验证，由本轮真机 gap_mag.csv 确认；25 N·m 冻结基线不与此单片空载口径直接比较，t=0.96 负载电流须重算（assumption，不进本轮 FEA）。",
+  "evidence": "D:/ANSYS_Run/csv_spm_m2_A_t096a082c7/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv"
+}
