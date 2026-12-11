@@ -1,0 +1,169 @@
+{
+  "case": "E18_hs1485",
+  "date": "2026-12-11",
+  "e18_core_objective": {
+    "definition": "Hs2 −10% 单变量后 Bg∈0.70–0.90 且 B_tooth≤1.65 且 B_yoke≤1.45（BACKLOG §8 E18 验收口径）",
+    "bg_pass": true,
+    "b_tooth_pass": true,
+    "b_yoke_pass": true,
+    "verdict": "PASS",
+    "note": "齿槽 1.6678 N·m 为 E16/E17 遗留（E17 1.6639），不属 E18 验收范围；全项 verdict=FAIL 如实留档、判据未改"
+  },
+  "stage": "E18 Bg 槽型轴复核：E17 黄金点 t=0.96/arc=0.82/cps=7 上只改 Hs2 16.5→14.85（−10%），401 点空载 + 场探针",
+  "geometry": {
+    "core_od": 89.73,
+    "pm_t": 0.96,
+    "pole_arc": 0.82,
+    "cps": 7,
+    "airgap": 0.675,
+    "stator_od": 150.0,
+    "stator_id": 93.0,
+    "slot_Hs1": 6.0,
+    "slot_Hs2": 14.85,
+    "yoke_mm": 13.65,
+    "slot_area_mm2": 42.1106,
+    "coil_area_mm2": 16.352,
+    "fill_factor": 0.4781,
+    "delta_vs_e17": "Hs2 16.5→14.85（−10%）；t/极弧/cps/气隙/叠厚全冻结"
+  },
+  "solve": {
+    "flag": "ANALYZE_OK",
+    "csvdir": "D:/ANSYS_Run/csv_spm_m2_A_t096a082c7_hs1485",
+    "log": "D:/ANSYS_Run/spm_m2_A_t096a082c7_hs1485.log",
+    "aedt": "D:/ANSYS_Run/SPM_8p48s_M2_A_t096a082c7_hs1485.aedt"
+  },
+  "probe": {
+    "points": 181,
+    "t_last_s": "0.02s",
+    "r_mm": 46.3025,
+    "tooth_points": 46,
+    "yoke_points": 91,
+    "unit": "CSV 点坐标 m，导入×1000→mm"
+  },
+  "flux_density": {
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.7371165868290945,
+      "angle_at_peak_deg": 0.8749999999874916,
+      "r_at_peak_mm": 46.30250000037395,
+      "b_min": 0.001072866155316851,
+      "Br_max": 0.7340126379805048,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.17189273538875954,
+      "Bt_max_angle_deg": 0.4999999999922513,
+      "Br_at_pole_axis": 0.49000557424379243,
+      "Br_mean_one_slot_pitch": 0.6621641092512108,
+      "verdict": "PASS"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 1.1521375821908606,
+      "r_at_peak_mm": 53.548888888597226,
+      "r_span_mm": [
+        47.99999999954493,
+        59.34999999978874
+      ],
+      "verdict": "PASS"
+    },
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.118504943344071,
+      "angle_at_peak_deg": 22.500000000058805,
+      "r_mm": 62.34999999994129,
+      "verdict": "PASS"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 139.6039339431339,
+    "line_thd_max": 8.650063630941384
+  },
+  "cogging": {
+    "unit": "mNewtonMeter",
+    "scale": 0.001,
+    "pp_nm": 1.6678361253548681,
+    "max_nm": 0.8356790934804621,
+    "min_nm": -0.832157031874406,
+    "pct": 6.6713445014194726,
+    "window_samples": 201
+  },
+  "sensitivity": {
+    "axis": "Hs2 (槽深)",
+    "delta_pct": -10.0,
+    "e17_Bg": 0.736933,
+    "e18_Bg": 0.7371165868290945,
+    "bg_delta_pct": 0.0249,
+    "analytic_first_order_pct": 0.0,
+    "analytic_second_bound_pct": 8.9027,
+    "analytic_bg_est_T": 0.80254,
+    "real_vs_analytic_pct": -8.152,
+    "interpretation": "一阶 Carter 不经槽深（Δ=0）；真机 ΔBg=+0.0249% 是二阶齿/yoke 饱和的净效应。Bg 对槽深的单变量敏感度由本值定量给出。",
+    "assumption": "待验证：单点样本（−10%）只给该方向的局部敏感度，+10% 因 yoke<yoke_min 机械不可行，无法做对称差分"
+  },
+  "comparison": {
+    "e17_Bg": 0.736933,
+    "e17_BEMF": 139.5534,
+    "e17_B_tooth": 1.1519,
+    "e17_B_yoke": 1.1775,
+    "e18_Bg": 0.7371165868290945,
+    "e18_BEMF": 139.6039339431339,
+    "e18_B_tooth": 1.1521375821908606,
+    "e18_B_yoke": 1.118504943344071,
+    "bg_delta_pct": 0.0249,
+    "bemf_delta_pct": 0.0362,
+    "b_tooth_delta_pct": 0.0206,
+    "b_yoke_delta_pct": -5.0102
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T (E18, 未改)",
+      "value": 0.7371165868290945,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF RMS ∈ 118–145 V (未改)",
+      "value": 139.6039339431339,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T (未改)",
+      "value": 1.1521375821908606,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.45 T (E18 验收口径)",
+      "value": 1.118504943344071,
+      "limit": 1.45,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T (脚本常量, 未改)",
+      "value": 1.118504943344071,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽峰峰 ≤ 5% (1.25 N·m)",
+      "value": 1.6678361253548681,
+      "limit": 5.0,
+      "op": "<=",
+      "status": "FAIL"
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "判据未改、失败留档；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照、单片无斜槽。Hs2−10% 使线圈面积 −21.1%，本轮空载磁路诊断不含铜耗判据，标 assumption=待验证。25 N·m 冻结基线不与此单片空载口径直接比较。",
+  "evidence": "D:/ANSYS_Run/csv_spm_m2_A_t096a082c7_hs1485/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv"
+}

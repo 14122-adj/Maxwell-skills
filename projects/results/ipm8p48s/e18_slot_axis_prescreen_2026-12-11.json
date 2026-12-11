@@ -1,0 +1,353 @@
+{
+  "case": "E18_slot_axis_prescreen",
+  "date": "2026-12-11",
+  "purpose": "量化 A 方案槽型肩高 Hs1 / 槽深 Hs2 各 ±10% 对 Bg 的单变量敏感度；E15 只算过槽口 Bs0 的 Carter 上限，槽深/肩高从未单独量化",
+  "baseline": {
+    "point": "E17 黄金点 t=0.96/arc=0.82/cps=7",
+    "core_od": 89.73,
+    "Bg": 0.736933,
+    "BEMF": 139.5534,
+    "B_tooth": 1.1519,
+    "B_yoke": 1.1775,
+    "cogging": 1.6639,
+    "evidence": "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json"
+  },
+  "model": {
+    "first_order": "Bg ∝ 1/kCarter(Bs0,g)；Hs1/Hs2 不改 Bs0/g ⇒ 一阶 ΔBg=0",
+    "second_order": "R_fe/R_gap ≈ g·μr·A_fe/(L_fe·A_gap)，μr=1000 保守估计；ΔBg/Bg ≈ −ΔR_fe/(1+R_fe/R_gap)，只排序不定结论",
+    "r_fe_over_rgap_baseline": 0.72965,
+    "assumption": "待验证：一阶 Carter 不经槽深/肩高是几何事实，二阶铁磁阻上界仅为量级；Bg 真值一律由 401 点 CSV 重算"
+  },
+  "carter_baseline": 1.089469,
+  "variants": [
+    {
+      "axis": "Hs1",
+      "value_mm": 6.6,
+      "delta_pct": 10.0,
+      "geometry": {
+        "Hs1": 6.6,
+        "Hs2": 16.5,
+        "Rs": 1.75,
+        "Bs2": 3.5,
+        "slot_area_mm2": 47.1356,
+        "slot_effective_mm2": 46.9356,
+        "yoke_mm": 12.0,
+        "straight_mm": 7.65,
+        "shoulder_mm": 6.6,
+        "coil_area_mm2": 19.136,
+        "coil_wall_mm": 0.2248,
+        "fill_factor": 0.427,
+        "pts": [
+          [
+            46.3,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            53.6,
+            -1.75
+          ],
+          [
+            61.25,
+            -1.75
+          ],
+          [
+            63.0,
+            0.0
+          ],
+          [
+            61.25,
+            1.75
+          ],
+          [
+            53.6,
+            1.75
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            46.3,
+            0.5
+          ]
+        ],
+        "yoke_ok": true,
+        "coil_ok": true,
+        "fill_ok": true
+      },
+      "carter_k": 1.089469,
+      "bg_first_order_pct": 0.0,
+      "bg_second_order_bound_pct": 3.2362,
+      "bg_est_T": 0.760782,
+      "r_fe_over_rgap": 0.67367,
+      "mechanical_ok": true,
+      "verdict": "FEASIBLE",
+      "reject_reason": null
+    },
+    {
+      "axis": "Hs1",
+      "value_mm": 5.4,
+      "delta_pct": -10.0,
+      "geometry": {
+        "Hs1": 5.4,
+        "Hs2": 16.5,
+        "Rs": 1.75,
+        "Bs2": 3.5,
+        "slot_area_mm2": 48.6356,
+        "slot_effective_mm2": 48.4356,
+        "yoke_mm": 12.0,
+        "straight_mm": 8.85,
+        "shoulder_mm": 5.4,
+        "coil_area_mm2": 22.316,
+        "coil_wall_mm": 0.2248,
+        "fill_factor": 0.4137,
+        "pts": [
+          [
+            46.3,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            52.4,
+            -1.75
+          ],
+          [
+            61.25,
+            -1.75
+          ],
+          [
+            63.0,
+            0.0
+          ],
+          [
+            61.25,
+            1.75
+          ],
+          [
+            52.4,
+            1.75
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            46.3,
+            0.5
+          ]
+        ],
+        "yoke_ok": true,
+        "coil_ok": true,
+        "fill_ok": true
+      },
+      "carter_k": 1.089469,
+      "bg_first_order_pct": 0.0,
+      "bg_second_order_bound_pct": -3.2362,
+      "bg_est_T": 0.713084,
+      "r_fe_over_rgap": 0.78563,
+      "mechanical_ok": true,
+      "verdict": "FEASIBLE",
+      "reject_reason": null
+    },
+    {
+      "axis": "Hs2",
+      "value_mm": 18.15,
+      "delta_pct": 10.0,
+      "geometry": {
+        "Hs1": 6.0,
+        "Hs2": 18.15,
+        "Rs": 1.75,
+        "Bs2": 3.5,
+        "slot_area_mm2": 53.6606,
+        "slot_effective_mm2": 53.4606,
+        "yoke_mm": 10.35,
+        "straight_mm": 9.9,
+        "shoulder_mm": 6.0,
+        "coil_area_mm2": 25.1,
+        "coil_wall_mm": 0.2248,
+        "fill_factor": 0.3748,
+        "pts": [
+          [
+            46.3,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            53.0,
+            -1.75
+          ],
+          [
+            62.900000000000006,
+            -1.75
+          ],
+          [
+            64.65,
+            0.0
+          ],
+          [
+            62.900000000000006,
+            1.75
+          ],
+          [
+            53.0,
+            1.75
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            46.3,
+            0.5
+          ]
+        ],
+        "yoke_ok": false,
+        "coil_ok": true,
+        "fill_ok": true
+      },
+      "carter_k": 1.089469,
+      "bg_first_order_pct": 0.0,
+      "bg_second_order_bound_pct": -8.9027,
+      "bg_est_T": 0.671326,
+      "r_fe_over_rgap": 0.88363,
+      "mechanical_ok": false,
+      "verdict": "REJECTED",
+      "reject_reason": "yoke < yoke_min"
+    },
+    {
+      "axis": "Hs2",
+      "value_mm": 14.85,
+      "delta_pct": -10.0,
+      "geometry": {
+        "Hs1": 6.0,
+        "Hs2": 14.85,
+        "Rs": 1.75,
+        "Bs2": 3.5,
+        "slot_area_mm2": 42.1106,
+        "slot_effective_mm2": 41.9106,
+        "yoke_mm": 13.65,
+        "straight_mm": 6.6,
+        "shoulder_mm": 6.0,
+        "coil_area_mm2": 16.352,
+        "coil_wall_mm": 0.2248,
+        "fill_factor": 0.4781,
+        "pts": [
+          [
+            46.3,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            47.0,
+            -0.5
+          ],
+          [
+            53.0,
+            -1.75
+          ],
+          [
+            59.6,
+            -1.75
+          ],
+          [
+            61.35,
+            0.0
+          ],
+          [
+            59.6,
+            1.75
+          ],
+          [
+            53.0,
+            1.75
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            47.0,
+            0.5
+          ],
+          [
+            46.3,
+            0.5
+          ]
+        ],
+        "yoke_ok": true,
+        "coil_ok": true,
+        "fill_ok": true
+      },
+      "carter_k": 1.089469,
+      "bg_first_order_pct": 0.0,
+      "bg_second_order_bound_pct": 8.9027,
+      "bg_est_T": 0.80254,
+      "r_fe_over_rgap": 0.57567,
+      "mechanical_ok": true,
+      "verdict": "FEASIBLE",
+      "reject_reason": null
+    }
+  ],
+  "feasible_count": 3,
+  "total": 4,
+  "decision": {
+    "chosen_axis": "Hs2",
+    "chosen_value_mm": 14.85,
+    "chosen_delta_pct": -10.0,
+    "chosen_case": "A_t096a082c7_hs1485",
+    "reason": "Hs2+10%(18.15) 使 yoke=10.35 < yoke_min=12.0 机械不可行，唯一可行 Hs2 方向是 −10%；槽深改动幅度(1.65mm)大于肩高(0.6mm)，信息量更高；yoke 增厚到 13.65 使 B_yoke 下降、不引入新 FAIL",
+    "side_effect": "线圈面积 20.726→16.352 mm²(−21.1%)，槽面积 47.886→42.111 mm²(−12.1%)；本轮为空载磁路诊断、BEMF 由 cps=7 决定，铜耗不进判据，assumption=待验证"
+  },
+  "criteria": {
+    "Bg_range": [
+      0.7,
+      0.9
+    ],
+    "BEMF_range": [
+      118.0,
+      145.0
+    ],
+    "B_tooth_max": 1.65,
+    "B_yoke_max_script": 1.5,
+    "B_yoke_max_E18": 1.45,
+    "source": "ipm_m2_check.py（未改）+ BACKLOG §8 E18 验收口径"
+  },
+  "honesty": "解析只筛选、不填 FEA 结论；Bg/BEMF/B_tooth/B_yoke 由真机 gap_mag/tooth_mag/yoke_mag/flux CSV 独立重算，失败留档不改判据"
+}
