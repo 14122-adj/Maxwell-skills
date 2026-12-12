@@ -1,0 +1,103 @@
+{
+  "case": "E19_bg_model_recalib",
+  "date": "2026-12-12",
+  "stage": "Bg/BEMF 解析模型三点真机重标定（纯解析，零 AEDT）",
+  "model": {
+    "bg_form": "Br*t/(t+mu_r*g) * K_LS（凹饱和形状，E16 已证线性外推高估）",
+    "Br": 1.23,
+    "mu_r": 1.05,
+    "airgap_mm": 0.675,
+    "K_old_single_point_238": 1.0671455045432807,
+    "K_new_least_squares": 1.0318851127244033,
+    "K_reduction_pct": -3.3041784525877027,
+    "bemf_form": "ratio(arc) * Bg_model(t) * cps/8",
+    "R90": 223.35643492848072,
+    "R74": 206.66220076804416,
+    "cps_model": 8
+  },
+  "calibration_points": [
+    {
+      "t": 0.65,
+      "arc": 0.9,
+      "cps": 8,
+      "src": "m2_noload_spm_A_t065c8_fields.json (source=embedded)",
+      "bg_real": 0.6039674101973321,
+      "bg_old_model": 0.6279174468315385,
+      "bg_old_err_pct": 3.9654518157496765,
+      "bg_new_model": 0.6071699338532919,
+      "bg_new_err_pct": 0.5302477587182164,
+      "bemf_real": 135.02278196738624,
+      "bemf_pred": 135.61531182123272,
+      "bemf_err_pct": 0.43883694678250595
+    },
+    {
+      "t": 0.81,
+      "arc": 0.9,
+      "cps": 8,
+      "src": "g4_bg_t081_check_2026-12-08.json",
+      "bg_real": 0.6785243132393357,
+      "bg_old_model": 0.7000474509803921,
+      "bg_old_err_pct": 3.172051070403503,
+      "bg_new_model": 0.6769166339472085,
+      "bg_new_err_pct": -0.23693761015755044,
+      "bemf_real": 151.41484128763523,
+      "bemf_pred": 151.1936861022359,
+      "bemf_err_pct": -0.14605912043933467
+    },
+    {
+      "t": 0.96,
+      "arc": 0.74,
+      "cps": 8,
+      "src": "g4_bg_dual_t096a074_check_2026-12-09.json",
+      "bg_real": 0.7313299075336496,
+      "bg_old_model": 0.7551073628552543,
+      "bg_old_err_pct": 3.2512625391996064,
+      "bg_new_model": 0.7301572680778877,
+      "bg_new_err_pct": -0.16034342964538206,
+      "bemf_real": 151.13824817839426,
+      "bemf_pred": 150.89590792775908,
+      "bemf_err_pct": -0.16034342964538206
+    }
+  ],
+  "hold_out": {
+    "t": 0.96,
+    "arc": 0.82,
+    "cps": 7,
+    "src": "e17_t096a082c7_check_2026-12-10.json",
+    "bg_real": 0.7369334422353472,
+    "bemf_real": 139.5534059809195,
+    "bg_pred": 0.7301572680778877,
+    "bg_err_pct": -0.9195096557031324,
+    "ratio_real": 216.42335344635094,
+    "ratio_model": 215.00931784826244,
+    "ratio_err_pct": -0.6533655336040334,
+    "bemf_pred": 137.36678911495534,
+    "bemf_err_pct": -1.5668674301386298
+  },
+  "accuracy": {
+    "bg_max_abs_err_new_pct": 0.5302477587182164,
+    "bg_max_abs_err_old_pct": 3.9654518157496765,
+    "bemf_max_abs_err_pct": 0.43883694678250595,
+    "hold_out_ratio_abs_err_pct": 0.6533655336040334,
+    "hold_out_bemf_abs_err_pct": 1.5668674301386298,
+    "bg_target_pct": 1.0,
+    "arc_target_pct": 2.0
+  },
+  "slot_axis_decoupling": {
+    "declared": true,
+    "note": "槽型轴解耦（E18 真机证伪铁磁阻代理）：Hs2 16.5→14.85 真机 Bg 0.736933→0.737117 T（+0.0249%），解析二阶铁磁阻上界 +8.90% 被证伪；Bg 由气隙磁路主导，Bg 解析模型只用 t 并经 core_od 派生，不接受槽深/肩高变量，不再用铁磁阻代理外推。",
+    "evidence": "e18_hs1485_check_2026-12-11.json（Hs2−10% 真机 Bg +0.0249%）",
+    "iron_reluctance_proxy_rejected": true,
+    "proxy_pred_pct": 8.9,
+    "real_pct": 0.0249
+  },
+  "scope_note": "E19 验收口径原文要求写进 spm_sizing_calc.py（非冻结）；实测该文件在 guard_baseline.json 45 项冻结名单内。按红线『冻结资产零改动、不 --freeze』，新系数落在本根目录非冻结模块 + tests/test_e19_bg_model_recalib.py，不改判据、不动 guard 白名单。口径偏离标 assumption=待验证，交周检裁定。",
+  "provenance": [
+    "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\g4_bg_t081_check_2026-12-08.json (source=json)",
+    "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\g4_bg_dual_t096a074_check_2026-12-09.json (source=json)",
+    "m2_noload_spm_A_t065c8_fields.json (source=embedded)"
+  ],
+  "no_fea": true,
+  "note": "本轮纯解析重标定，未跑任何 AEDT 算例；Bg/BEMF 真机值全部来自既有 401 点证据。K_LS 为过原点最小二乘（非逐点过拟合）；E17 点未参与拟合，作为独立外推验证。bg 真机为 t=0.02s 末时刻气隙弧 |B| 峰快照、单片无斜槽，不与斜槽三片 25 N·m 冻结基线直接比较。t=0.96 负载电流重算仍标 assumption 未做。",
+  "verdict": "PASS"
+}
