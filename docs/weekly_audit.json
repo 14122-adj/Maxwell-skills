@@ -5,16 +5,17 @@
   "ci": {
     "headline": "NOT FIXED",
     "latest_run": {
-      "id": "49089721320",
-      "head_sha": "94e6b7d44cf369760bb73e5e4c8884dc95f7af2f",
-      "status": "in_progress",
+      "id": "49092317474",
+      "head_sha": "22684c19f6cf96eeffc78697d98882d52b8b1f16",
+      "status": "queued",
       "conclusion": null,
       "report_state": "pending",
-      "jobs_total": 15,
-      "jobs_success": 4,
-      "jobs_in_progress": 11,
-      "jobs_failure": 0
+      "note": "triggered by this weekly-audit commit; not yet started"
     },
+    "post_audit_runs": [
+      {"id": "49092317474", "sha": "22684c1", "status": "queued", "conclusion": null, "meaning": "this weekly-audit commit, CI not yet started"},
+      {"id": "49089721320", "sha": "94e6b7d", "status": "completed", "conclusion": "failure", "meaning": "E20 run turned FAIL after audit initially observed it in_progress - CI consecutive-red streak extended to 5 complete runs"}
+    ],
     "last_complete_run": {
       "id": "48961523700",
       "head_sha": "a81040b3e5e066ba9d7082b0198648ea1073ccf6",
