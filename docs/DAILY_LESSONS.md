@@ -447,3 +447,24 @@
 - BACKLOG 按 ROI 重排：CI 项（NEED-DECISION，需授权）插到 E21 之前；E21 保持唯一 `NEXT_P0`（负载电流重算不依赖 CI，可照常推进）。
 - 反自演（357× 证伪、E19 独立验证点、`source=embedded`）、口径债（η 94.9265% 上界、负载电流未重算）本周均无违规；推送透明度 git 层面每日已 push 可证，回复文本层 push 行因历史回复不可检索记为"待人工抽查"，CI 行 12-13 新增不追溯。
 - 证据：`docs/WEEKLY_AUDIT_2026-12-13.md`、`docs/weekly_audit.json`、`docs/CLEANUP_REPORT_2026-12-13.md`。
+
+## 2026-12-14（13:30 触发，~14:55 完成）— E21 负载电流重算闭合：25.2261 N·m 四项全 PASS
+
+### 问题
+- 唯一 `NEXT_P0`=E21：E16–E20 全程把 t=0.96 的负载电流标 `assumption=待验证`（Bg 抬升使 Kt 变，旧 Imax 13.856 A 属 t=0.65 冻结基线）。E20 空载齿槽已闭合、5 项全绿，但从未在负载上确认电流口径。
+- CI 续红：最新 run `49092383481`（HEAD `eafe949`）**4 failure**（macos/ubuntu × py3.10 + macos/ubuntu × py3.11，均在 `Run pytest with coverage`）+ windows py3.10/3.11 两个 cancelled（concurrency 取消，非通过）；smoke skipped（needs test 绿）。历史根因结论写在 `docs/WEEKLY_AUDIT_2026-12-13.md`。
+
+### 根因
+- 电流口径：旧 Imax 是 t=0.65 基线的定源值，t=0.96 使 Bg 0.604→0.736、Kt 随之变化。按 E20 斜槽实测 BEMF 136.9481898 V 用仓库 `ipm_m3_load.imax_from_bemf` 反推 **Imax 13.545548 A**（`imax_formula` 13.517530 A 交叉校验，差 0.2073%），不是手工凑数。
+- **CI 根因被独立复核推翻**：`docs/CI_INDEPENDENT_REVIEW.md`（12-13 MiniMax 独立复核）逐条实测——`scripts/` 对 numpy/matplotlib/scipy **零 import**，几何链路 100% 纯 stdlib，"pin 依赖版本可修"不成立。真分叉点是 **CPython 3.12 起 `sum()` 改用 Neumaier 补偿求和（gh-100425）**：`scripts/slot_profile.py:137` `mean_centroid()` 在 3.10/3.11 得 `cy=-1.69e-16`、3.12+ 得 `0.0`，槽底对称点在 3.11 是 `-2.025e-17`（真负数，**非**符号位零，`math.copysign` 判据 False），被 `scripts/main.py:418` `%.6f` 渲染成 `-0.000000`，与磁盘 `geometry.py:188` / `build_25Nm_SPMSM.py:331` 的 `0.000000` 逐字不等，触发 6 个生成物 drift 测试 FAIL。症状/数量/位置原结论对，归因错。
+
+### 突破
+- **E21 四项判据全 PASS**：E20 几何逐位冻结（t=0.96/arc=0.82/cps=7/core_od=89.73/斜槽 0.75 三片机械角 ±2.8125°），唯一新变量=负载电流。6 次 AEDT 全 rc=0（BUILD 38.9/36.1s + SOLVE 各 26 min，合计 1h14m35s），每片 `tq_load.csv` 401 行、单位 `[NewtonMeter]` scale=1。逐片电流相位按 Δ_elec=Δ_mech×4 补偿（φ_abs=[78.75,90,101.25]°），三片同时刻逐点平均后独立重算：**T_avg 25.2261 N·m（22.5–27.5 窗）、峰峰 3.2801%（≤10%）、主谐波 h=12 0.7808%（≤5%）、跳变 1.2877%（≤15%）**。与 `spm_m3_skew_*` JSON 自述交叉核对一致。证据 `projects/results/ipm8p48s/e21_load_current_rediagnose_2026-12-14.json`，图 `projects/results/figures/2026-12-14/e21_load_current_401pt.png`（dpi180 双面板）。
+- **assumption 转结论**：Bg/BEMF/齿槽（E20 空载口径）与负载转矩（E21）分表记账不混用；旧 Imax 13.856 不复用、新 Imax 经真机确认。此前 E16–E20 连续 5 天的口径债本轮闭合。
+- **CI 方案 D 已执行（并发会话，用户授权，commit `b28caac`）**：本 AI 按红线未自主碰冻结资产；并发会话在用户授权后把 `scripts/slot_profile.py:134-137` `mean_centroid` 的 `sum()` 改 `math.fsum()`（1 行注释+1 行实现）+ guard 白名单哈希 1 行 diff，两个磁盘基线一字未动；本地 py3.11.15 隔离 757 passed/4 skipped（修前 6 failed/746 passed/3 skipped）。**CI 效果实测**：run `49208367396`（`b28caac`）失败 job **4→1**，仅 `Test (windows-latest · py3.10)` 在 `Run pytest with coverage` failure（job `151382000037`，日志 API 403 需认证），其余 14 job success/skipped（smoke 因 test 未全绿 skipped）。方案 A/C/B 弃用（治标+重生成 2 基线 / 无效 / 违 12-09 `58db9e7`）。本地 py3.10 隔离复现排查中。
+
+### 对 skill 的影响
+- 新增根目录 `e21_load_current_rediagnose.py`（`--prescreen/--check/--plot`，非冻结）+ `tests/test_e21_load_current.py`（6 passed）：钉死 E20 BEMF 真机溯源、Imax 由仓库函数反推（非手选）、几何继承 E20 冻结、负载相位补偿、判据引用未改、真机 JSON 一致性。冻结资产零改动、未 `--freeze`、判据未改、失败数据未删。
+- 门禁：pytest **758 passed / 3 skipped**（752→758，+6）、ruff `All checks passed!`、guard `FROZEN-ASSETS-OK`、`HEAD==origin/main`。
+- 直落 BACKLOG §0 数字：E21 用 1 组解析反推 + 3 次 401 点（1 个设计轴）闭合负载电流口径，有效 case 率保持（反推命中 +0.9% 量级），人工介入 0 次。至此 t=0.96 黄金点的空载磁路（E16–E20）与负载转矩（E21）全部真机 PASS，25 N·m 目标在 0.75 斜槽口径下确认。
+- 口径边界：T_avg 25.2261 是 3 片负载斜槽平均值（非单片、非冻结 25 N·m 基线口径）；M4 起动、OD120 版仍按各自历史口径；η 94.9265% 仍是上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）。CI 仍红（1 job：windows py3.10），不得宣称"全部完成"——工程项完成，CI 待修。

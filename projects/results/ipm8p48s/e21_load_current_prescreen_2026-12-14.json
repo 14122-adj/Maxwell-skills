@@ -1,0 +1,58 @@
+{
+  "case": "E21_load_current_prescreen",
+  "date": "2026-12-14",
+  "purpose": "E16–E20 标 assumption 的 t=0.96 负载电流重算：按 E20 斜槽实测 BEMF 136.948190 V 反推 Imax，1 次 3 片 ×401 点负载真机确认",
+  "frozen": {
+    "t_pm": 0.96,
+    "pole_arc": 0.82,
+    "cps": 7,
+    "core_od": 89.73,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "airgap": 0.675,
+    "stack_mm": 160.0,
+    "skew_slot": 0.75,
+    "slices": 3,
+    "angles_mech_deg": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "note": "唯一新增变量轴=负载电流；几何继承 E20 逐位不动"
+  },
+  "bemf_source": {
+    "value_v": 136.9481897542156,
+    "bg_T": 0.73552285256,
+    "cogging_nm": 0.5283595635,
+    "source": "e20_cogging_skew_2026-12-13.json",
+    "note": "E20 三片斜槽空载平均 401 点独立重算（5 项全 PASS）"
+  },
+  "imax": {
+    "imax_interp_a": 13.545548,
+    "imax_formula_a": 13.51753,
+    "interp_vs_formula_pct": 0.2073,
+    "method": "ipm_m3_load.imax_from_bemf（契约 §7.3 √2·P/(3E) 插值表）",
+    "cross_check": "ipm_m3_load.imax_formula 解析直算",
+    "old_baseline_a": 13.856,
+    "old_baseline_note": "旧 Imax 属 t=0.65 冻结基线；Bg 抬升使 Kt 变，E21 不复用"
+  },
+  "phase": {
+    "base_abs_deg": 90.0,
+    "per_slice_abs_deg": [
+      78.75,
+      90.0,
+      101.25
+    ],
+    "note": "负载斜槽：每片电流相位补 Δ_elec=Δ_mech×4；与 E20 空载（无电流）口径正交"
+  },
+  "criteria": {
+    "t_avg_range": [
+      22.5,
+      27.5
+    ],
+    "pp_max_pct": 10.0,
+    "harmonic_max_pct": 5.0,
+    "jump_max_pct": 15.0,
+    "source": "ipm_skew_slices.check_wave（引用 ipm_m3_check，未改）"
+  },
+  "honesty": "Imax 为解析反推，assumption=待验证；必须由 3 片 ×401 点负载真机 CSV 独立重算确认后才转结论。失败留档、判据不改、冻结资产零改动。"
+}

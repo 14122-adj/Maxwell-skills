@@ -1,0 +1,122 @@
+{
+  "case": "E21_load_current_rediagnose",
+  "date": "2026-12-14",
+  "stage": "3-slice load FEA, pointwise average, independent recompute",
+  "purpose": "t=0.96 负载电流重算真机确认（assumption -> conclusion）",
+  "geometry": {
+    "t_pm": 0.96,
+    "pole_arc": 0.82,
+    "cps": 7,
+    "core_od": 89.73,
+    "pm_area": 224.127,
+    "airgap": 0.6749999999999972,
+    "band_r": 46.1625,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "unchanged_vs_e20": true
+  },
+  "excitation": {
+    "imax_a": 13.54554811376546,
+    "imax_formula_a": 13.517529713646091,
+    "imax_source": "E20 BEMF 136.948190 V via imax_from_bemf",
+    "old_imax_a": 13.856,
+    "phi_abs_deg": [
+      78.75,
+      90.0,
+      101.25
+    ],
+    "sign": -1,
+    "frequency_hz": 100.0,
+    "p_mech_w": 3926.9908169872415
+  },
+  "skew": {
+    "slot": 0.75,
+    "n_slices": 3,
+    "angles_mech_deg": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "gamma_elec_deg": 22.5,
+    "method": "3 片 × 401 点负载 FEA，电流相位补偿 Δ_elec=Δ_mech×4，逐点平均"
+  },
+  "csv_rows": [
+    401,
+    401,
+    401
+  ],
+  "torque": {
+    "t_avg_nm": 25.2261,
+    "pp_nm": 0.8274,
+    "pp_pct": 3.2801,
+    "main_harmonic_order": 12,
+    "main_harmonic_nm": 0.197,
+    "main_harmonic_pct": 0.7808,
+    "jump_max_nm": 0.3248,
+    "jump_max_pct": 1.2877,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 25.2261,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.2801,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.7808,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.2877,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "cross_check": {
+    "source": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\spm_m3_skew_e21_t096a082c7_i13546.json",
+    "available": true,
+    "t_avg_json": 25.2261,
+    "t_avg_recomputed": 25.2261,
+    "delta_pct": 0.0
+  },
+  "checks": [
+    {
+      "name": "T_avg ∈ 22.5–27.5",
+      "value": 25.2261,
+      "status": "PASS"
+    },
+    {
+      "name": "pp ≤ 10% T_avg",
+      "value": 3.2801,
+      "status": "PASS"
+    },
+    {
+      "name": "主谐波 ≤ 5% T_avg",
+      "value": 0.7808,
+      "status": "PASS"
+    },
+    {
+      "name": "跳变 ≤ 15% T_avg",
+      "value": 1.2877,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "assumption_status": "resolved_by_fea",
+  "note": "本轮唯一新变量为负载电流（几何/斜槽/极弧/匝数继承 E20）。Imax 由 E20 斜槽 BEMF 真机反推，已由 3 片 ×401 点负载真机确认；失败留档、判据不改、冻结资产零改动。Bg/BEMF/齿槽为 E20 空载口径，不与本轮负载转矩混用。",
+  "evidence": {
+    "case_json": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\spm_m3_skew_e21_t096a082c7_i13546.json",
+    "csvdirs": [
+      "D:/ANSYS_Run/csv_spm_m3_e21_t096a082c7_i13546_s0",
+      "D:/ANSYS_Run/csv_spm_m3_e21_t096a082c7_i13546_s1",
+      "D:/ANSYS_Run/csv_spm_m3_e21_t096a082c7_i13546_s2"
+    ],
+    "prescreen": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\e21_load_current_prescreen_2026-12-14.json",
+    "figure": "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\figures\\2026-12-14\\e21_load_current_401pt.png"
+  }
+}
