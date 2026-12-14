@@ -186,7 +186,11 @@ def _plan_entry(pred, rank: int, reason: str, corpus: list) -> dict:
 
 def acquisition(feasible: list, corpus: list, h: float, lam: float = kc.LAMBDA,
                 n: int = 3) -> list:
-    """信息增益驱动的下一批 FEA 计划（确定性，不依赖随机）。"""
+    """主动选点：判决翻转（最值得验证的决策变化）→ 校准 Top-1 → 覆盖度；确定性，不依赖随机。
+
+    这不是形式化的信息增益（无高斯过程后验/熵）：P1 依据的是"校准改写了静态判决，
+    一次真机即可证实/证伪"；P3 依据"距现有证据最远"补覆盖。语义吹嘘从宽，行动从严。
+    """
     measured = {_pt_key(p) for p in corpus}
     unmeasured = [p for p in feasible if _key(p.design) not in measured]
     if not unmeasured:
