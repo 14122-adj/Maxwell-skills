@@ -1,0 +1,225 @@
+{
+  "case": "E27_top1_validation",
+  "date": "2026-12-14",
+  "stage": "E26 Top-1 t=0.96/arc=0.87/cps=7/skew=0.75：3 片 ×401 点空载 + 3 片 ×401 点负载（Imax 13.4074 A），逐点平均 + 独立重算",
+  "design": {
+    "t_pm": 0.96,
+    "pole_arc": 0.87,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "core_od": 89.73,
+    "imax_a": 13.258539274399043,
+    "note": "唯一变量 vs E20/E21：极弧 0.82→0.87"
+  },
+  "no_load": {
+    "source": "projects\\results\\ipm8p48s\\e27_top1_noload_2026-12-14.json",
+    "measured": {
+      "bg_t": 0.73441479071,
+      "bemf_v": 139.9164593737569,
+      "cogging_nm": 0.46950414389,
+      "b_tooth_t": 1.1498255413,
+      "b_yoke_t": 1.2154504877
+    },
+    "checks": [
+      {
+        "name": "Bg ∈ 0.70–0.90 T",
+        "value": 0.73441479071,
+        "limit": [
+          0.7,
+          0.9
+        ],
+        "status": "PASS"
+      },
+      {
+        "name": "BEMF ∈ 118–145 V",
+        "value": 139.9164593737569,
+        "limit": [
+          118.0,
+          145.0
+        ],
+        "status": "PASS"
+      },
+      {
+        "name": "齿槽 ≤ 1.25 N·m",
+        "value": 0.46950414389,
+        "limit": 1.25,
+        "status": "PASS"
+      },
+      {
+        "name": "B_tooth ≤ 1.65 T",
+        "value": 1.1498255413,
+        "limit": 1.65,
+        "status": "PASS"
+      },
+      {
+        "name": "B_yoke ≤ 1.45 T",
+        "value": 1.2154504877,
+        "limit": 1.45,
+        "status": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "vs_e20": {
+      "bg_pct": -0.15064954761682126,
+      "bemf_pct": 2.1674398360931546,
+      "cogging_pct": -11.139274023947898,
+      "b_tooth_pct": -0.21647502801743768,
+      "b_yoke_pct": 3.581115583794925
+    }
+  },
+  "load": {
+    "source": "projects\\results\\ipm8p48s\\spm_m3_skew_e27_top1_load.json",
+    "imax_a": 13.258539274399043,
+    "t_avg_nm": 25.1686,
+    "pp_pct": 2.7849,
+    "main_harmonic_order": 24,
+    "main_harmonic_pct": 0.5995,
+    "jump_max_pct": 1.1317,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 25.1686,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 2.7849,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.5995,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.1317,
+        "status": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "vs_e21": {
+      "t_avg_pct": -0.22793852398903525,
+      "imax_pct": -2.1188425669888433
+    }
+  },
+  "kernel": {
+    "predicted": {
+      "bg_t": 0.7287596489108078,
+      "bemf_v": 138.07321467069195,
+      "cogging_bound_nm": 0.650492258874848,
+      "b_tooth_t": 1.1417243324926512,
+      "b_yoke_t": 1.1935709088812765,
+      "imax_a": 13.258539274399043,
+      "torque_nm": 24.72244934113966,
+      "eta_estimate": 0.9547439844995168
+    },
+    "errors_pct": {
+      "bg_pct": 0.7759954612805986,
+      "bemf_pct": 1.3349763076503596,
+      "b_tooth_pct": 0.7095590920500161,
+      "b_yoke_pct": 1.833119310794129,
+      "torque_pct": 1.8046377715411843
+    },
+    "checks": [
+      {
+        "name": "内核 Bg 误差 < 1%",
+        "value": 0.7759954612805986,
+        "limit": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "内核 BEMF 误差 < 2%",
+        "value": 1.3349763076503596,
+        "limit": 2.0,
+        "status": "PASS"
+      },
+      {
+        "name": "内核 T_avg 误差 < 3%",
+        "value": 1.8046377715411843,
+        "limit": 3.0,
+        "status": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "note": "η 估计 95.4744% 不在本轮验证范围：负载模板只导出 flux/torque，未导出 P_cu/P_fe，P_pm/P_stray 仍未建模。"
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T",
+      "value": 0.73441479071,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF ∈ 118–145 V",
+      "value": 139.9164593737569,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽 ≤ 1.25 N·m",
+      "value": 0.46950414389,
+      "limit": 1.25,
+      "status": "PASS"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 1.1498255413,
+      "limit": 1.65,
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.45 T",
+      "value": 1.2154504877,
+      "limit": 1.45,
+      "status": "PASS"
+    },
+    {
+      "name": "T_avg ∈ 22.5–27.5",
+      "value": 25.1686,
+      "status": "PASS"
+    },
+    {
+      "name": "pp ≤ 10% T_avg",
+      "value": 2.7849,
+      "status": "PASS"
+    },
+    {
+      "name": "主谐波 ≤ 5% T_avg",
+      "value": 0.5995,
+      "status": "PASS"
+    },
+    {
+      "name": "跳变 ≤ 15% T_avg",
+      "value": 1.1317,
+      "status": "PASS"
+    },
+    {
+      "name": "内核 Bg 误差 < 1%",
+      "value": 0.7759954612805986,
+      "limit": 1.0,
+      "status": "PASS"
+    },
+    {
+      "name": "内核 BEMF 误差 < 2%",
+      "value": 1.3349763076503596,
+      "limit": 2.0,
+      "status": "PASS"
+    },
+    {
+      "name": "内核 T_avg 误差 < 3%",
+      "value": 1.8046377715411843,
+      "limit": 3.0,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "note": "判据未改、失败留档。空载 Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照；三片逐点平均为 3 切片近似，非连续斜槽真解。负载与空载口径不混用；η 不在本轮验证范围。"
+}

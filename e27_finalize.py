@@ -54,7 +54,8 @@ def _read(path: str) -> dict:
 def build() -> dict:
     nl = _read(NOLOAD_JSON)
     ld = _read(LOAD_JSON)
-    p = mk.predict(DESIGN, imax=13.407388454363243)
+    ld_imax = float(ld["imax"])
+    p = mk.predict(DESIGN, imax=ld_imax)
     gap = nl["flux_density"]["gap"]
     bemf = nl["bemf"]
     cog = nl["cogging"]
@@ -103,7 +104,7 @@ def build() -> dict:
         stage=("E26 Top-1 t=0.96/arc=0.87/cps=7/skew=0.75：3 片 ×401 点空载 + "
                "3 片 ×401 点负载（Imax 13.4074 A），逐点平均 + 独立重算"),
         design=dict(t_pm=0.96, pole_arc=0.87, cps=7, skew_slot=0.75,
-                    core_od=89.73, imax_a=13.407388454363243,
+                    core_od=89.73, imax_a=ld_imax,
                     note="唯一变量 vs E20/E21：极弧 0.82→0.87"),
         no_load=dict(
             source=os.path.relpath(NOLOAD_JSON, _HERE),
@@ -119,14 +120,14 @@ def build() -> dict:
         ),
         load=dict(
             source=os.path.relpath(LOAD_JSON, _HERE),
-            imax_a=13.407388454363243,
+            imax_a=ld_imax,
             t_avg_nm=tq["t_avg_nm"], pp_pct=tq["pp_pct"],
             main_harmonic_order=tq["main_harmonic_order"],
             main_harmonic_pct=tq["main_harmonic_pct"],
             jump_max_pct=tq["jump_max_pct"],
             checks=load_checks, verdict="PASS" if ld_ok else "FAIL",
             vs_e21=dict(t_avg_pct=(tq["t_avg_nm"] / E21["t_avg_nm"] - 1) * 100,
-                        imax_pct=(13.407388454363243 / E21["imax_a"] - 1) * 100),
+                        imax_pct=(ld_imax / E21["imax_a"] - 1) * 100),
         ),
         kernel=dict(
             predicted=dict(bg_t=p.bg_t, bemf_v=p.bemf_v,
@@ -199,18 +200,27 @@ def _plot(out: dict) -> None:
                  fontsize=12)
 
     nl = out["no_load"]
-    labels = ["Bg (T)", "BEMF (V)", "齿槽 (N·m)", "B_tooth (T)", "B_yoke (T)"]
+    labels = ["Bg", "BEMF", "齿槽", "B_tooth", "B_yoke"]
     vals = [nl["measured"]["bg_t"], nl["measured"]["bemf_v"],
             nl["measured"]["cogging_nm"], nl["measured"]["b_tooth_t"],
             nl["measured"]["b_yoke_t"]]
     lims = [0.90, 145.0, 1.25, 1.65, 1.45]
-    axes[0].bar(range(len(labels)), vals, color="#2ca02c", alpha=0.85)
-    for i, (v, lim) in enumerate(zip(vals, lims)):
-        axes[0].text(i, v, "%.4g" % v, ha="center", va="bottom", fontsize=8)
-        axes[0].axhline(lim, color="#d62728", ls="--", lw=0.8)
+    units = ["T", "V", "N·m", "T", "T"]
+    pct = [v / lim * 100.0 for v, lim in zip(vals, lims)]
+    axes[0].bar(range(len(labels)), pct,
+                color=["#2ca02c" if p < 100 else "#d62728" for p in pct],
+                alpha=0.85)
+    for i, (v, u, p) in enumerate(zip(vals, units, pct)):
+        axes[0].text(i, p + 2, "%.4g %s\n(%.1f%%)" % (v, u, p),
+                     ha="center", va="bottom", fontsize=7)
+    axes[0].axhline(100, color="#d62728", ls="--", lw=1.0, label="判据上限=100%")
+    axes[0].set_ylim(0, 120)
     axes[0].set_xticks(range(len(labels)))
-    axes[0].set_xticklabels(labels, rotation=20, fontsize=7)
-    axes[0].set_title("空载五判据（虚线=上限）"); axes[0].grid(alpha=0.3, axis="y")
+    axes[0].set_xticklabels(labels, rotation=15, fontsize=8)
+    axes[0].set_ylabel("占判据上限 (%)")
+    axes[0].set_title("空载五判据归一化")
+    axes[0].legend(fontsize=7)
+    axes[0].grid(alpha=0.3, axis="y")
 
     ld = out["load"]
     names = ["T_avg", "峰峰", "主谐波", "跳变"]
