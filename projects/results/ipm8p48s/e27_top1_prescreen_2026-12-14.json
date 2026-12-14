@@ -1,0 +1,67 @@
+{
+  "case": "E27_top1_prescreen",
+  "date": "2026-12-14",
+  "purpose": "E26 Top-1 空载真机验证：相对 E20 只改极弧 0.82→0.87，3 片 ×401 点空载，确认 Bg/BEMF/齿槽/磁密不越窗",
+  "frozen": {
+    "t_pm": 0.96,
+    "pole_arc": 0.87,
+    "cps": 7,
+    "core_od": 89.73,
+    "skew_slot": 0.75,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "airgap": 0.675,
+    "stack_mm": 160.0,
+    "note": "唯一变量=极弧 0.82→0.87；t/cps/斜槽/槽型/气隙/叠厚全冻结"
+  },
+  "e20_reference": {
+    "t_pm": 0.96,
+    "pole_arc": 0.82,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "bg_t": 0.73552285256,
+    "bemf_v": 136.9481897542156,
+    "cogging_nm": 0.5283595635,
+    "b_tooth_t": 1.1523200264,
+    "b_yoke_t": 1.1734286514,
+    "source": "e20_cogging_skew_2026-12-13.json"
+  },
+  "kernel": {
+    "bg_t": 0.7287596489108078,
+    "bg_band": [
+      0.7218801578250897,
+      0.7356391399965257
+    ],
+    "bemf_v": 138.07321467069195,
+    "bemf_band": [
+      135.86128177166745,
+      140.28514756971643
+    ],
+    "imax_at_25_a": 13.407388454363243,
+    "cogging_bound_nm": 0.650492258874848,
+    "b_tooth_t": 1.1417243324926512,
+    "b_yoke_t": 1.1935709088812765,
+    "min_margin": 0.082599,
+    "validated": true,
+    "source": "motor_kernel.predict(E26 Top-1)"
+  },
+  "expected_delta_vs_e20": {
+    "bemf_pct": 0.821,
+    "bg_pct": -0.92,
+    "imax_pct": -1.02,
+    "note": "内核认为 Bg 对极弧不敏感（E19 模型），BEMF 随 ratio(arc) 升约 0.8%；真机若 Bg 也升，BEMF 会高于预测，须以 CSV 重算为准"
+  },
+  "criteria": {
+    "bg": [
+      0.7,
+      0.9
+    ],
+    "bemf": [
+      118.0,
+      145.0
+    ],
+    "cogging_nm": 1.25,
+    "b_tooth": 1.65,
+    "b_yoke": 1.45
+  },
+  "honesty": "解析只筛选，不填 FEA 结论；真值由三片平均 CSV 独立重算。失败留档、判据不改、冻结资产零改动。"
+}
