@@ -484,7 +484,8 @@
 ### 突破
 - **E22 DONE（纯解析零 AEDT）**：新增根目录 `e22_prescreen.py`（非冻结，单一真源复用 E19 的 K/ratio + `ipm_m2_check` 判据）。`prescreen(tpm,cps,arc)` 给 Bg/BEMF 先验与 verdict（WORTH_FEA/SKIP_FEA，明确"非 FEA 结论"）。三点误差复现 Bg 0.530%/BEMF 0.439%、E17 hold-out ratio 0.653%/BEMF 1.567% 全 <判据；旧 K 高估 3.965% 把 Bg 出窗组合误判进窗已证。`sweep_motor.py`/`auto_design.py` 加 `--magnetic-prescreen`（默认关→既有测试与 6 组 build SHA 逐位不变），12 组合端到端 10 个出窗组合 MAG_SKIPPED 不送 FEA、2 个 GENERATED。护栏 `tests/test_e22_prescreen.py` 11 passed（文件名无下划线拼写错误以实际为准）。证据 `e22_prescreen_chain_2026-12-14.json`、`e22_sweep_demo_2026-12-14.{json,csv}`、图 `figures/2026-12-14/e22_prescreen_chain.png`（dpi180 三面板，中文无缺字）。
 - **CI 第二根因修复已落（本地验证）**：`tests/test_motorcad_bridge_mock.py` 加 `_subprocess_env()`（os.name=='nt' 补 SYSTEMROOT/WINDIR），py3.10 定向 2 failed→2 passed、py3.13 无回归，py3.10 全量复现确认中。不改判据、不碰冻结资产、不弱化 mock-vs-老脚本对拍。**CI 仍红未推**：本地生效≠GitHub 转绿，须 push 后用 API 核验 head_sha/status/conclusion 才能写"CI 已绿"。
-- 门禁：pytest **795 passed/3 skipped**（758 + 并发 E26 的 26 + 本轮 E22 的 11）、ruff 全绿、guard FROZEN-ASSETS-OK（冻结资产零改动）。**py3.10 隔离全量 795 passed/3 skipped、0 failed**（修前 756 passed/2 failed）——CI 唯一红 job 的根因在本地完全根治，待 push 后 GitHub CI 核验。
+- 门禁：pytest **795 passed/3 skipped**（758 + 并发 E26 的 26 + 本轮 E22 的 11）、ruff 全绿、guard FROZEN-ASSETS-OK（冻结资产零改动）。**py3.10 隔离全量 795 passed/3 skipped、0 failed**（修前 756 passed/2 failed）。
+- **CI 终态核验（纪律要求）**：push 后新 run `49223398639`（head `511de78a` 与本地逐位一致）16 job = **14 success + windows py3.11 cancelled（并发 `cancel-in-progress`，非失败）+ smoke skipped + 0 failure**；此前唯一红的 `Test (windows-latest · py3.10)` = **success**。两个 CI bug 均根治，连续红自 12-09 起首次无 failure job。run 整体 conclusion=cancelled 是流程性取消非代码问题；如需 16/16 全绿 run 需无并发 push 窗口重跑。
 
 ### 对 skill 的影响
 - E22 把 E19 解析精度（Bg<1%）转成"送 FEA 前的闸门"，直接落 §0 有效 case 率（12 组合挡 10 个无效 FEA）与减少人工介入。诚实口径：预筛 verdict 是解析先验、非 FEA 结论，PASS 仅表示值得送 401 点。
