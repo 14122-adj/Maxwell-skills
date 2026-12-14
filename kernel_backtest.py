@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""E23 内核回测 —— 用仓库全部 401 点真机证据检验解析内核（KEEP，纯解析零 AEDT）。
+"""E26 内核回测 —— 用仓库全部 401 点真机证据检验解析内核（KEEP，纯解析零 AEDT）。
 
 为什么必须回测
 --------------
@@ -38,8 +38,8 @@ import motor_kernel as mk  # noqa: E402
 
 RESULTS = mk.RESULTS
 FIG_DIR = os.path.join(_HERE, "projects", "results", "figures", "2026-12-14")
-JSON_PATH = os.path.join(RESULTS, "e23_kernel_backtest_2026-12-14.json")
-FIG_PATH = os.path.join(FIG_DIR, "e23_kernel_backtest.png")
+JSON_PATH = os.path.join(RESULTS, "e26_kernel_backtest_2026-12-14.json")
+FIG_PATH = os.path.join(FIG_DIR, "e26_kernel_backtest.png")
 
 # 空载证据：(name, file, t, arc, cps, skew, slot_axis)
 NO_LOAD_CASES = [
@@ -141,7 +141,7 @@ def run_backtest() -> dict:
     verdict = "PASS" if all(c["status"] == "PASS" for c in checks) else "FAIL"
 
     return dict(
-        case="E23_kernel_backtest",
+        case="E26_kernel_backtest",
         date=date.today().isoformat(),
         stage="全量 401 点证据回测（6 空载 + 3 负载，纯解析零 AEDT）",
         kernel=mk.provenance(),
@@ -204,7 +204,7 @@ def _plot(out: dict) -> None:
     os.makedirs(FIG_DIR, exist_ok=True)
 
     fig, axes = plt.subplots(2, 2, figsize=(12.5, 10))
-    fig.suptitle("E23 解析设计内核回测 — 6 组空载 + 3 组负载 401 点证据（2026-12-14）",
+    fig.suptitle("E26 解析设计内核回测 — 6 组空载 + 3 组负载 401 点证据（2026-12-14）",
                  fontsize=13)
 
     def parity(ax, pairs, title, tol, unit):
@@ -261,7 +261,7 @@ def _plot(out: dict) -> None:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="E23 内核全量回测")
+    ap = argparse.ArgumentParser(description="E26 内核全量回测")
     ap.add_argument("--run", action="store_true", help="写 JSON + 图")
     ap.add_argument("--show", action="store_true", help="只打印回测表")
     args = ap.parse_args(argv)

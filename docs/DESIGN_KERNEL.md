@@ -1,9 +1,9 @@
-# 设计内核（E23）— 从"跑一个点"到"反解一组设计"
+# 设计内核（E26）— 从"跑一个点"到"反解一组设计"
 
 > 2026-12-14 · 纯解析零 AEDT · 代码 `motor_kernel.py` / `kernel_backtest.py` / `design_spec.py`
-> 证据 `projects/results/ipm8p48s/e23_kernel_backtest_2026-12-14.json`、
-> `e23_inverse_design_2026-12-14.json`
-> 图 `projects/results/figures/2026-12-14/e23_kernel_backtest.png`、`e23_inverse_design.png`
+> 证据 `projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json`、
+> `e26_inverse_design_2026-12-14.json`
+> 图 `projects/results/figures/2026-12-14/e26_kernel_backtest.png`、`e26_inverse_design.png`
 
 ## 1. 为什么做这一步
 
@@ -14,7 +14,7 @@ E17–E21 已经把 25 N·m 设计点逐项打通：Bg 0.7355 T、BEMF 136.95 V�
 E19 已经证明解析模型可以做到 Bg <1%、BEMF <2%；E21 证明负载电流可由 BEMF 反推。
 缺的不是精度，而是**把精度组织成可反解的设计能力**：
 
-| 之前 | E23 之后 |
+| 之前 | E26 之后 |
 |---|---|
 | 给定一个点 → 跑 26 min FEA → 看是否 PASS | 给定指标窗 → 0.2 s 枚举 3264 组 → 输出可行域、Pareto、FEA 计划 |
 | 一次只能回答一个"如果" | 一次回答整个设计空间的"哪些可行、哪个最稳、哪个最省电" |
@@ -28,14 +28,14 @@ e19_bg_model_recalib      ← 单一真源：K=1.031885、R90=223.356、R74=206.
         │
         ├── e22_prescreen.py     ← E22 闸门：单点 Bg/BEMF 是否值得送 FEA
         │
-        └── motor_kernel.py      ← E23 内核：前向预测 + 不确定度带 + 置信域
+        └── motor_kernel.py      ← E26 内核：前向预测 + 不确定度带 + 置信域
                 │
-                └── design_spec.py  ← E23 反向设计：枚举 / 排序 / Pareto / FEA 计划
+                └── design_spec.py  ← E26 反向设计：枚举 / 排序 / Pareto / FEA 计划
 ```
 
 `motor_kernel` 不复制 E19 系数，全部 `import e19_bg_model_recalib` 后调用；
 斜槽/齿槽/磁密比/相电阻从既有 401 点 JSON 实读，`provenance()` 逐条标注来源。
-E22 与 E23 是同一真源的两个消费者，不互相覆盖。
+E22 与 E26 是同一真源的两个消费者，不互相覆盖。
 
 ## 3. 前向模型
 
@@ -154,7 +154,7 @@ FEA 计划直接给命令，例如 Top-1：
 ```bash
 python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 \
   --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 \
-  --case e23_t096_a087_c07_s75 --run
+  --case e26_t096_a087_c07_s75 --run
 ```
 
 ## 7. 边界（必须写清楚）

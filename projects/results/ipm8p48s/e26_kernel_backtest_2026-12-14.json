@@ -1,5 +1,5 @@
 {
-  "case": "E23_kernel_backtest",
+  "case": "E26_kernel_backtest",
   "date": "2026-12-14",
   "stage": "全量 401 点证据回测（6 空载 + 3 负载，纯解析零 AEDT）",
   "kernel": {

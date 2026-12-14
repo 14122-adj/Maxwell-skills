@@ -1,5 +1,5 @@
 {
-  "case": "E23_inverse_design",
+  "case": "E26_inverse_design",
   "date": "2026-12-14",
   "stage": "反向设计：指标窗 → 枚举 → 几何/磁路双筛 → 排序 → Pareto → FEA 计划（纯解析零 AEDT）",
   "spec": {
@@ -1606,7 +1606,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e23_t096_a087_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e26_t096_a087_c07_s75 --run"
     },
     {
       "rank": 2,
@@ -1722,7 +1722,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.86 --cps 7 --imax 13.4712 --skew 0.75 --case e23_t096_a086_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.86 --cps 7 --imax 13.4712 --skew 0.75 --case e26_t096_a086_c07_s75 --run"
     },
     {
       "rank": 3,
@@ -1838,7 +1838,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.85 --cps 7 --imax 13.5356 --skew 0.75 --case e23_t096_a085_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.85 --cps 7 --imax 13.5356 --skew 0.75 --case e26_t096_a085_c07_s75 --run"
     },
     {
       "rank": 4,
@@ -1954,7 +1954,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.84 --cps 7 --imax 13.6007 --skew 0.75 --case e23_t096_a084_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.84 --cps 7 --imax 13.6007 --skew 0.75 --case e26_t096_a084_c07_s75 --run"
     },
     {
       "rank": 5,
@@ -2070,7 +2070,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.83 --cps 7 --imax 13.6664 --skew 0.75 --case e23_t096_a083_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.83 --cps 7 --imax 13.6664 --skew 0.75 --case e26_t096_a083_c07_s75 --run"
     },
     {
       "rank": 6,
@@ -2186,7 +2186,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.82 --cps 7 --imax 13.7327 --skew 0.75 --case e23_t096_a082_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.82 --cps 7 --imax 13.7327 --skew 0.75 --case e26_t096_a082_c07_s75 --run"
     },
     {
       "rank": 7,
@@ -2302,7 +2302,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.81 --cps 7 --imax 13.7997 --skew 0.75 --case e23_t096_a081_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.81 --cps 7 --imax 13.7997 --skew 0.75 --case e26_t096_a081_c07_s75 --run"
     },
     {
       "rank": 8,
@@ -2418,7 +2418,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.80 --cps 7 --imax 13.8673 --skew 0.75 --case e23_t096_a080_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.80 --cps 7 --imax 13.8673 --skew 0.75 --case e26_t096_a080_c07_s75 --run"
     },
     {
       "rank": 9,
@@ -2534,7 +2534,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.79 --cps 7 --imax 13.9356 --skew 0.75 --case e23_t096_a079_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.79 --cps 7 --imax 13.9356 --skew 0.75 --case e26_t096_a079_c07_s75 --run"
     },
     {
       "rank": 10,
@@ -2650,7 +2650,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.78 --cps 7 --imax 14.0045 --skew 0.75 --case e23_t096_a078_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.78 --cps 7 --imax 14.0045 --skew 0.75 --case e26_t096_a078_c07_s75 --run"
     }
   ],
   "pareto": {
@@ -2776,7 +2776,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.90 --cps 7 --imax 13.2195 --skew 0.75 --case e23_t096_a090_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.90 --cps 7 --imax 13.2195 --skew 0.75 --case e26_t096_a090_c07_s75 --run"
       },
       {
         "rank": 2,
@@ -2892,7 +2892,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7500 --pole-arc 0.90 --cps 7 --imax 13.2786 --skew 0.75 --case e23_t095_a090_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7500 --pole-arc 0.90 --cps 7 --imax 13.2786 --skew 0.75 --case e26_t095_a090_c07_s75 --run"
       },
       {
         "rank": 3,
@@ -3008,7 +3008,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7700 --pole-arc 0.90 --cps 7 --imax 13.3390 --skew 0.75 --case e23_t094_a090_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7700 --pole-arc 0.90 --cps 7 --imax 13.3390 --skew 0.75 --case e26_t094_a090_c07_s75 --run"
       },
       {
         "rank": 4,
@@ -3124,7 +3124,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.89 --cps 7 --imax 13.2815 --skew 0.75 --case e23_t096_a089_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.89 --cps 7 --imax 13.2815 --skew 0.75 --case e26_t096_a089_c07_s75 --run"
       },
       {
         "rank": 5,
@@ -3240,7 +3240,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7500 --pole-arc 0.89 --cps 7 --imax 13.3409 --skew 0.75 --case e23_t095_a089_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7500 --pole-arc 0.89 --cps 7 --imax 13.3409 --skew 0.75 --case e26_t095_a089_c07_s75 --run"
       },
       {
         "rank": 6,
@@ -3356,7 +3356,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.88 --cps 7 --imax 13.3442 --skew 0.75 --case e23_t096_a088_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.88 --cps 7 --imax 13.3442 --skew 0.75 --case e26_t096_a088_c07_s75 --run"
       },
       {
         "rank": 7,
@@ -3472,7 +3472,7 @@
             "status": "PASS"
           }
         ],
-        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e23_t096_a087_c07_s75 --run"
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e26_t096_a087_c07_s75 --run"
       }
     ]
   },
@@ -3591,7 +3591,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e23_t096_a087_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.87 --cps 7 --imax 13.4074 --skew 0.75 --case e26_t096_a087_c07_s75 --run"
     },
     {
       "rank": 2,
@@ -3707,7 +3707,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8100 --pole-arc 0.74 --cps 7 --imax 14.5512 --skew 0.75 --case e23_t092_a074_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8100 --pole-arc 0.74 --cps 7 --imax 14.5512 --skew 0.75 --case e26_t092_a074_c07_s75 --run"
     },
     {
       "rank": 3,
@@ -3823,7 +3823,7 @@
           "status": "PASS"
         }
       ],
-      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.80 --cps 7 --imax 13.8673 --skew 0.75 --case e23_t096_a080_c07_s75 --run"
+      "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.80 --cps 7 --imax 13.8673 --skew 0.75 --case e26_t096_a080_c07_s75 --run"
     }
   ],
   "e21_recovery": {

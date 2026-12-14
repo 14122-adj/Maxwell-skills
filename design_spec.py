@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""E23 反向设计 —— 给定指标窗，反解一组候选设计（KEEP，2026-12-14，纯解析零 AEDT）。
+"""E26 反向设计 —— 给定指标窗，反解一组候选设计（KEEP，2026-12-14，纯解析零 AEDT）。
 
 它解决什么问题
 --------------
@@ -47,8 +47,8 @@ import run_motor  # noqa: E402
 
 RESULTS = mk.RESULTS
 FIG_DIR = os.path.join(_HERE, "projects", "results", "figures", "2026-12-14")
-JSON_PATH = os.path.join(RESULTS, "e23_inverse_design_2026-12-14.json")
-FIG_PATH = os.path.join(FIG_DIR, "e23_inverse_design.png")
+JSON_PATH = os.path.join(RESULTS, "e26_inverse_design_2026-12-14.json")
+FIG_PATH = os.path.join(FIG_DIR, "e26_inverse_design.png")
 
 # E21 真机值（用于"内核能否复现金标准点"的验收，不是设计输入）
 E21 = dict(t_pm=0.96, pole_arc=0.82, cps=7, skew_slot=0.75,
@@ -234,7 +234,7 @@ def e21_recovery(preds: list) -> dict:
 
 def _cmd(p) -> str:
     core_od = round(91.65 - 2.0 * p.design.t_pm, 4)
-    case = "e23_t%03d_a%03d_c%02d_s%02d" % (
+    case = "e26_t%03d_a%03d_c%02d_s%02d" % (
         round(p.design.t_pm * 100), round(p.design.pole_arc * 100),
         p.design.cps, round(p.design.skew_slot * 100))
     return ("python projects/IPM_8p48s/spm_skew_slices.py --core-od %.4f "
@@ -268,7 +268,7 @@ def _point(p) -> dict:
 def build(spec: Spec) -> dict:
     preds, stats = enumerate_designs(spec)
     if not preds:
-        return dict(case="E23_inverse_design", date=date.today().isoformat(),
+        return dict(case="E26_inverse_design", date=date.today().isoformat(),
                     spec=asdict(spec), grid=stats, verdict="FAIL",
                     note="无可行设计：检查指标窗或放开 --explore")
     ordered = rank(preds, spec.objective)
@@ -290,7 +290,7 @@ def build(spec: Spec) -> dict:
     ]
     verdict = "PASS" if all(c["status"] == "PASS" for c in checks) else "FAIL"
     return dict(
-        case="E23_inverse_design",
+        case="E26_inverse_design",
         date=date.today().isoformat(),
         stage="反向设计：指标窗 → 枚举 → 几何/磁路双筛 → 排序 → Pareto → FEA 计划（纯解析零 AEDT）",
         spec=asdict(spec),
@@ -378,7 +378,7 @@ def _plot(out: dict) -> None:
         return
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
-    fig.suptitle("E23 反向设计 — 指标窗反解（2026-12-14，纯解析预筛）", fontsize=13)
+    fig.suptitle("E26 反向设计 — 指标窗反解（2026-12-14，纯解析预筛）", fontsize=13)
 
     ax = axes[0]
     sc = ax.scatter([r["design"]["t_pm"] for r in pts],
@@ -417,7 +417,7 @@ def _plot(out: dict) -> None:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="E23 反向设计：指标窗 → 候选设计")
+    ap = argparse.ArgumentParser(description="E26 反向设计：指标窗 → 候选设计")
     ap.add_argument("--target-torque", type=float, default=25.0)
     ap.add_argument("--objective", default="robust",
                     choices=["robust", "efficient", "current", "quiet"])

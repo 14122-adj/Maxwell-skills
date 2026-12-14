@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""E23 电机解析设计内核 —— 从"预测一个点"到"反解一组设计"（KEEP，2026-12-14，纯解析零 AEDT）。
+"""E26 电机解析设计内核 —— 从"预测一个点"到"反解一组设计"（KEEP，2026-12-14，纯解析零 AEDT）。
 
 背景
 ----
@@ -439,7 +439,7 @@ def provenance() -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="E23 电机解析设计内核")
+    ap = argparse.ArgumentParser(description="E26 电机解析设计内核")
     ap.add_argument("--show", action="store_true", help="打印系数、E21 复现、置信域")
     args = ap.parse_args(argv)
     p = provenance()
