@@ -132,9 +132,19 @@ def polygon_area(pts) -> float:
 
 
 def mean_centroid(pts) -> tuple:
-    """顶点算术平均（不是面积形心）—— 与 G4 起沿用的内缩基准保持一致。"""
+    """顶点算术平均（不是面积形心）—— 与 G4 起沿用的内缩基准保持一致。
+
+    2026-12-14 修 CI 跨版本漂移（方案 D，MiniMax 独立复核定位）：
+    内置 ``sum()`` 在 CPython 3.12 起改用 Neumaier 补偿求和（gh-100425），
+    3.10/3.11 仍是朴素左折叠 —— 同一组顶点在 3.11 得 cy=-1.69e-16、
+    3.12+ 得 0.0，槽底对称点随之成为 -2.03e-17 vs 0.0，
+    ``scripts/main.py`` 的 ``"%.6f"`` 渲染成 ``-0.000000`` vs ``0.000000``，
+    使 ``gen_maxwell_model.check()`` 逐字比对判 drift、6 个测试红。
+    改用 ``math.fsum``（Shewchuk 精确求和）后与解释器版本无关，
+    3.10–3.13 产出逐字节一致；3.12/3.13 是 no-op，无需重生成任何基线。
+    """
     n = len(pts)
-    return (sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n)
+    return (math.fsum(p[0] for p in pts) / n, math.fsum(p[1] for p in pts) / n)
 
 
 def shrink_toward_centroid(pts, s: float) -> list:
