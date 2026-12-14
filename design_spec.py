@@ -233,7 +233,9 @@ def e21_recovery(preds: list) -> dict:
 
 
 def _cmd(p) -> str:
-    core_od = round(91.65 - 2.0 * p.design.t_pm, 4)
+    v = run_motor.defaults()
+    rotor_od = v["stator-id"] - 2.0 * v["airgap"]
+    core_od = round(rotor_od - 2.0 * p.design.t_pm, 4)
     case = "e26_t%03d_a%03d_c%02d_s%02d" % (
         round(p.design.t_pm * 100), round(p.design.pole_arc * 100),
         p.design.cps, round(p.design.skew_slot * 100))
