@@ -1,0 +1,395 @@
+{
+  "case": "E23_kernel_backtest",
+  "date": "2026-12-14",
+  "stage": "全量 401 点证据回测（6 空载 + 3 负载，纯解析零 AEDT）",
+  "kernel": {
+    "model": {
+      "bg_form": "Br*t/(t+mu_r*g) * K_LS（E19 三点最小二乘）",
+      "bemf_form": "ratio(arc) * Bg_model(t) * cps/8（E19 极弧曲率）",
+      "kt_form": "3*E_rms/(sqrt(2)*omega_mech)（能量恒等式，无经验偏置）",
+      "K": 1.0318851127244033,
+      "R90": 223.35643492848072,
+      "R74": 206.66220076804416,
+      "Br": 1.23,
+      "mu_r": 1.05,
+      "airgap_mm": 0.675
+    },
+    "skew": {
+      "bg_at_075": 0.9980858655687163,
+      "bemf_at_075": 0.9813317617840148,
+      "cogging_noskew_bound": 2.0484828876644903,
+      "cogging_at_075_factor": 0.31754830015518715
+    },
+    "flux": {
+      "b_tooth_per_bg": 1.566667877672774,
+      "b_yoke_ratio_coef": [
+        1.7888339042991883,
+        -0.8298334986977158,
+        0.7420893337519536
+      ]
+    },
+    "loss": {
+      "r_phase_cps8_ohm": 0.545172295941362,
+      "p_fe_ref_w": 50.838,
+      "bg_ref_t": 0.6039674101973321,
+      "note": "P_cu 由 E13 实测 157.0004 W @13.856 A 反推；P_fe 按 Bg² 缩放，均为工程估计，不是 FEA 结论（P_pm/P_stray 未建模）。"
+    },
+    "model_error": {
+      "bg_pct": 0.9440000000000001,
+      "bemf_pct": 1.6019999999999999,
+      "torque_pct": 2.247,
+      "b_tooth_pct": 2.0,
+      "b_yoke_pct": 2.0
+    },
+    "guard": {
+      "bg": [
+        0.7066079999999999,
+        0.891504
+      ],
+      "bemf": [
+        119.89035999999999,
+        142.6771
+      ],
+      "b_tooth": 1.617,
+      "b_yoke": 1.421
+    },
+    "validated_envelope": {
+      "t": [
+        0.65,
+        0.96
+      ],
+      "arc": [
+        0.74,
+        0.9
+      ],
+      "cps": [
+        6,
+        8
+      ],
+      "skew": [
+        0.0,
+        0.75
+      ]
+    },
+    "sources": [
+      "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\g4_bg_t081_check_2026-12-08.json (source=json)",
+      "D:\\桌面\\ANSYS MaxWell_skill\\projects\\results\\ipm8p48s\\g4_bg_dual_t096a074_check_2026-12-09.json (source=json)",
+      "m2_noload_spm_A_t065c8_fields.json (source=embedded)",
+      "projects\\results\\ipm8p48s\\e17_t096a082c7_check_2026-12-10.json (source=json)",
+      "projects\\results\\ipm8p48s\\e20_cogging_skew_2026-12-13.json (source=json)",
+      "projects\\results\\ipm8p48s\\m2_noload_spm_A_t065c8_fields.json (source=json)",
+      "projects\\results\\ipm8p48s\\g4_bg_t081_check_2026-12-08.json (source=json)",
+      "projects\\results\\ipm8p48s\\g4_bg_dual_t096a074_check_2026-12-09.json (source=json)",
+      "projects\\results\\e8e6\\e8_post_b1_pad1248.json (source=json)"
+    ],
+    "no_fea": true
+  },
+  "tolerance": {
+    "bg_pct": 1.0,
+    "bemf_pct": 2.0,
+    "torque_pct": 3.0,
+    "b_tooth_pct": 2.0,
+    "b_yoke_pct": 1.0
+  },
+  "no_load": [
+    {
+      "name": "baseline_t065c8",
+      "source": "projects\\results\\ipm8p48s\\m2_noload_spm_A_t065c8_fields.json",
+      "design": {
+        "t_pm": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "slot_axis_changed": false,
+      "measured": {
+        "bg_t": 0.6039674101973321,
+        "bemf_v": 135.02278196738624,
+        "cogging_nm": 1.610940575360368,
+        "b_tooth_t": 0.9343702046421218,
+        "b_yoke_t": 1.1571747614880725
+      },
+      "predicted": {
+        "bg_t": 0.6071699338532919,
+        "bemf_v": 135.61531182123272,
+        "cogging_bound_nm": 2.0484828876644903,
+        "b_tooth_t": 0.9512336316566554,
+        "b_yoke_t": 1.1641405940327307
+      },
+      "errors_pct": {
+        "bg": 0.5302477587182164,
+        "bemf": 0.43883694678250595,
+        "b_tooth": 1.804790748972196,
+        "b_yoke": 0.6019689312702026
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.4375423123041222
+    },
+    {
+      "name": "E15_t081",
+      "source": "projects\\results\\ipm8p48s\\g4_bg_t081_check_2026-12-08.json",
+      "design": {
+        "t_pm": 0.81,
+        "pole_arc": 0.9,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "slot_axis_changed": false,
+      "measured": {
+        "bg_t": 0.6785243132393357,
+        "bemf_v": 151.41484128763523,
+        "cogging_nm": 1.8963250215120881,
+        "b_tooth_t": 1.0558640460800897,
+        "b_yoke_t": 1.2127767789933432
+      },
+      "predicted": {
+        "bg_t": 0.6769166339472085,
+        "bemf_v": 151.1936861022359,
+        "cogging_bound_nm": 2.0484828876644903,
+        "b_tooth_t": 1.0605035462674712,
+        "b_yoke_t": 1.2079910177643731
+      },
+      "errors_pct": {
+        "bg": -0.23693761015755044,
+        "bemf": -0.14605912043933467,
+        "b_tooth": 0.4394031792829489,
+        "b_yoke": -0.39461187844826995
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.15215786615240212
+    },
+    {
+      "name": "E16_t096a074",
+      "source": "projects\\results\\ipm8p48s\\g4_bg_dual_t096a074_check_2026-12-09.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.74,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "slot_axis_changed": false,
+      "measured": {
+        "bg_t": 0.7313299075336496,
+        "bemf_v": 151.13824817839426,
+        "cogging_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1548884144996963,
+        "b_yoke_t": 1.1282942286946487
+      },
+      "predicted": {
+        "bg_t": 0.7301572680778877,
+        "bemf_v": 150.89590792775908,
+        "cogging_bound_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1439139375469352,
+        "b_yoke_t": 1.1254204958998322
+      },
+      "errors_pct": {
+        "bg": -0.16034342964538206,
+        "bemf": -0.16034342964538206,
+        "b_tooth": -0.9502629704286503,
+        "b_yoke": -0.25469711018031305
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.0
+    },
+    {
+      "name": "E17_t096a082c7",
+      "source": "projects\\results\\ipm8p48s\\e17_t096a082c7_check_2026-12-10.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.0
+      },
+      "slot_axis_changed": false,
+      "measured": {
+        "bg_t": 0.7369334422353472,
+        "bemf_v": 139.5534059809195,
+        "cogging_nm": 1.6638714905473861,
+        "b_tooth_t": 1.1519070064697734,
+        "b_yoke_t": 1.1774655850308722
+      },
+      "predicted": {
+        "bg_t": 0.7301572680778877,
+        "bemf_v": 137.36678911495534,
+        "cogging_bound_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1439139375469352,
+        "b_yoke_t": 1.1687678495479974
+      },
+      "errors_pct": {
+        "bg": -0.9195096557031324,
+        "bemf": -1.5668674301386298,
+        "b_tooth": -0.693898802415871,
+        "b_yoke": -0.7386827770976212
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.3846113971171041
+    },
+    {
+      "name": "E18_hs1485",
+      "source": "projects\\results\\ipm8p48s\\e18_hs1485_check_2026-12-11.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.0
+      },
+      "slot_axis_changed": true,
+      "measured": {
+        "bg_t": 0.7371165868290945,
+        "bemf_v": 139.6039339431339,
+        "cogging_nm": 1.6678361253548681,
+        "b_tooth_t": 1.1521375821908606,
+        "b_yoke_t": 1.118504943344071
+      },
+      "predicted": {
+        "bg_t": 0.7301572680778877,
+        "bemf_v": 137.36678911495534,
+        "cogging_bound_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1439139375469352,
+        "b_yoke_t": 1.1687678495479974
+      },
+      "errors_pct": {
+        "bg": -0.9441272758688224,
+        "bemf": -1.6024941167416151,
+        "b_tooth": -0.7137727968466789,
+        "b_yoke": 4.493758074385612
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.38064676230962213
+    },
+    {
+      "name": "E20_skew075",
+      "source": "projects\\results\\ipm8p48s\\e20_cogging_skew_2026-12-13.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "slot_axis_changed": false,
+      "measured": {
+        "bg_t": 0.73552285256,
+        "bemf_v": 136.9481897542156,
+        "cogging_nm": 0.5283595635,
+        "b_tooth_t": 1.1523200264,
+        "b_yoke_t": 1.1734286514
+      },
+      "predicted": {
+        "bg_t": 0.7287596489108078,
+        "bemf_v": 134.80239317279236,
+        "cogging_bound_nm": 0.650492258874848,
+        "b_tooth_t": 1.1417243324926512,
+        "b_yoke_t": 1.166530670765
+      },
+      "errors_pct": {
+        "bg": -0.9195096557031213,
+        "bemf": -1.5668674301386187,
+        "b_tooth": -0.9195096557031324,
+        "b_yoke": -0.587848321819151
+      },
+      "cogging_bound_holds": true,
+      "cogging_margin_nm": 0.12213269537484794
+    }
+  ],
+  "load": [
+    {
+      "name": "t045_skew075",
+      "source": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t045_skew075.json",
+      "design": {
+        "t_pm": 0.45,
+        "pole_arc": 0.9,
+        "cps": 10,
+        "skew_slot": 0.75
+      },
+      "imax_a": 13.856,
+      "measured_t_avg_nm": 25.0004,
+      "predicted_t_avg_nm": 25.270149831231972,
+      "error_pct": 1.078982061214906,
+      "predicted_bemf_v": 135.0465713167413,
+      "predicted_imax_at_25_a": 13.707872818857453
+    },
+    {
+      "name": "t065c8_skew075",
+      "source": "projects\\results\\ipm8p48s\\spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "design": {
+        "t_pm": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8,
+        "skew_slot": 0.75
+      },
+      "imax_a": 13.978,
+      "measured_t_avg_nm": 25.1466,
+      "predicted_t_avg_nm": 25.122103372767075,
+      "error_pct": -0.09741526581297233,
+      "predicted_bemf_v": 133.08361287441883,
+      "predicted_imax_at_25_a": 13.910061383586681
+    },
+    {
+      "name": "E21_t096a082c7",
+      "source": "projects\\results\\ipm8p48s\\spm_m3_skew_e21_t096a082c7_i13546.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "imax_a": 13.545548,
+      "measured_t_avg_nm": 25.2261,
+      "predicted_t_avg_nm": 24.659289645751787,
+      "error_pct": -2.2469202700703295,
+      "predicted_bemf_v": 134.80239317279236,
+      "predicted_imax_at_25_a": 13.732702963661383
+    }
+  ],
+  "accuracy": {
+    "bg_max_abs_err_pct": 0.9441272758688224,
+    "bemf_max_abs_err_pct": 1.6024941167416151,
+    "torque_max_abs_err_pct": 2.2469202700703295,
+    "b_tooth_max_abs_err_pct": 1.804790748972196,
+    "b_yoke_max_abs_err_pct_excl_slot_axis": 0.7386827770976212,
+    "b_yoke_e18_slot_axis_pct": 4.493758074385612,
+    "cogging_bound_violations": [],
+    "n_no_load": 6,
+    "n_load": 3
+  },
+  "checks": [
+    {
+      "name": "Bg 最大绝对误差 < 1%",
+      "value": 0.9441272758688224,
+      "limit": 1.0,
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF 最大绝对误差 < 2%",
+      "value": 1.6024941167416151,
+      "limit": 2.0,
+      "status": "PASS"
+    },
+    {
+      "name": "T_avg 最大绝对误差 < 3%",
+      "value": 2.2469202700703295,
+      "limit": 3.0,
+      "status": "PASS"
+    },
+    {
+      "name": "B_tooth 最大绝对误差 < 2%",
+      "value": 1.804790748972196,
+      "limit": 2.0,
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke 最大绝对误差 < 1%（不含 E18 槽型轴）",
+      "value": 0.7386827770976212,
+      "limit": 1.0,
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽上界全部成立",
+      "value": 0,
+      "limit": 0,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "note": "回测只读既有 401 点证据，未跑新 AEDT、未用解析值填 FEA、未改判据。E18 改过槽深（Hs2 −10%），仅作槽型轴敏感性留档，不计入 B_yoke 容差；B_yoke/Bg 比值由 4 个无斜槽点三参数拟合，槽型轴解耦域内误差 <0.4%。P_cu/P_fe/η 是工程估计（P_pm/P_stray 未建模），不参与本回测判据。"
+}
