@@ -1827,3 +1827,27 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 | 1 | **CI-1** | blocker | CI 连续红：12-09~12-13 连续红；最新 `49092383481`（HEAD `eafe949`）**4 failure**（macos/ubuntu py3.10 + macos/ubuntu py3.11，均在 `Run pytest with coverage`）+ 2 cancelled（windows py3.10/3.11）。症状：生成物逐字比对 `coil_pts` 一个坐标 `-0.000000` vs 磁盘 `0.000000`（数值等价，单字符漂移）。**12-14 独立复核推翻旧根因**：不是依赖漂移（scripts/ 对 numpy/matplotlib/scipy 零 import），真正分叉点是 CPython 3.12 起 `sum()` 改用 Neumaier 补偿求和（gh-100425），`scripts/slot_profile.py:137` `mean_centroid()` 在 3.10/3.11 得到 `-1.69e-16`、3.12+ 得 `0.0`，经槽底对称点 `-2.03e-17` 被 `%.6f` 渲染为 `-0.000000` | `docs/WEEKLY_AUDIT_2026-12-13.md`；`docs/CI_INDEPENDENT_REVIEW.md`（12-13 MiniMax 独立复核，逐条推翻/支持）；真 py3.11 全量 `6 failed, 746 passed, 3 skipped`；行级 diff `geometry.py:188` / `build_25Nm_SPMSM.py:331` | `in_progress`（**方案 D 已执行，CI 仍红 1 job**） | 方案 D 已由用户授权 + 并发会话 commit `b28caac` 执行：`scripts/slot_profile.py:134-137` `sum()`→`math.fsum()` + guard 哈希 1 行 diff，两磁盘基线一字未动、py3.11 隔离 757 passed/4 skipped（修前 6 failed）。CI run `49208367396`（`b28caac`）失败 job **4→1**：仅 `Test (windows-latest · py3.10)` 在 `Run pytest with coverage` failure（job `151382000037`，日志 API 403 需认证）；本地 py3.10 隔离复现排查中。方案 A/C/B 均弃用（治标/无效/违红线）。**CI 未绿，不许写 CI 已修复** |
 | 2 | **E21** | major | t=0.96 的 25 N·m 负载电流重算未做：Bg 抬升使 Kt 变，E16–E20 全标 `assumption=待验证`，η 94.9265% 仍是上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED） | BACKLOG §8 E21；DAILY_LESSONS 12-13 口径边界 | `CLOSED`（12-14，真机确认） | 已闭合：BEMF 136.9481898 V → Imax 13.545548 A（仓库函数反推、公式校验差 0.2073%），3 片 ×401 点负载 T_avg **25.2261 N·m** / 峰峰 3.2801% / 主谐波 0.7808% / 跳变 1.2877% 四项 PASS；证据 `e21_load_current_rediagnose_2026-12-14.json`。η 上界口径未变（P_pm/P_stray 仍未测） |
 | 3 | **E20-1** | minor | E20 证据 JSON `csv_rows` 字段 8 个值全为 `0`（带引号科学计数表头误判），与 CSV 实存 402 行不符，机器读者可能误判缺数据 | `e20_cogging_skew_2026-12-13.json::csv_rows`；周检实读 402 行 | `mitigated`（12-14） | E21 新诊断脚本 `--check` 的 `csv_rows` 已用 `len(w)` 实值输出（三片全 401），护栏测试断言；E20 历史 JSON 原样保留不删、判据不改，机器读者以新证据为准 |
+
+---
+
+## 2026-12-14 E26 — 解析设计内核 + 反向设计（并行突破，非日更 P0）
+
+> **编号说明**：本项原按 E23 落盘（commit `c37ea65`），同日并发会话把 BACKLOG
+> E23 分配给「磁路预筛接入 `run_motor.py --check-only`」。为保住日更链
+> E22→E23→E24→E25 与代码前缀不冲突，本项重编号 **E26**（commit `34b0186`
+> 代码/证据/图/测试同步 e26）。E26 是并行能力突破，不占唯一 `NEXT_P0`。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 动机 | E17–E21 把 25 N·m 设计点逐项打通，但每问一个"如果 t/极弧改成 X"都要重跑 17–30 min 的 401 点 FEA；E22 的预筛只回答"单点值不值得跑"，不能反解"给定指标窗该取哪组设计" | `docs/DESIGN_KERNEL.md` §1 |
+| 内核 | 新增根目录 `motor_kernel.py`（非冻结）：Bg/BEMF 全部 `import e19_bg_model_recalib`（K=1.031885、R90/R74，不复制第二份系数）；斜槽/齿槽/磁密比/相电阻从既有 401 点 JSON 实读；输出 Bg/BEMF/Kt/Imax@25N·m/T_avg/齿槽上界/B_tooth/B_yoke/P_cu/P_fe/η + 不确定度带 + 置信域标记 | `motor_kernel.py::provenance()`；`coefficients()` 逐条标 `source=json` |
+| 回测 | 新增 `kernel_backtest.py`：6 组空载 + 3 组负载 401 点全量回测 **PASS**——Bg max **0.944%** <1%、BEMF max **1.602%** <2%、T_avg max **2.247%** <3%、B_tooth max **1.805%** <2%、B_yoke max **0.739%**（不含 E18 槽型轴）<1%、齿槽上界 6/6 成立。E18 Hs2−10% 的 B_yoke +4.494% 单列留档，不计入容差（槽型轴解耦声明） | `projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json`，图 `figures/2026-12-14/e26_kernel_backtest.png`（dpi180） |
+| 不确定度带 | 判据不拿点估计硬判：Bg ±0.944%、BEMF ±1.602%、T ±2.247%、B_tooth ±2%、B_yoke ±2%、P_cu +4.5%；护栏窗内缩（Bg 0.707–0.891 T、BEMF 120.36–142.10 V、B_tooth 1.617、B_yoke 1.421）。`t=0.90` 的 Bg 点估计 0.7106 仍在 0.70–0.90 内，但带下沿 0.7039 跌破 0.707 → FAIL（护栏测试钉死） | `motor_kernel.py::GUARD_*`；`tests/test_motor_kernel.py::test_guard_band_can_reject_point_inside_raw_window` |
+| 反向设计 | 新增 `design_spec.py`：置信域内枚举 3264 组 → 8 项几何前置 → 磁路带判据 → robust/efficient/current/quiet 排序 → 四目标 Pareto → 最远点采样 FEA 计划 + 可复制命令。**可行 85 组全部在置信域内**，可行域坍缩为 `t∈[0.92,0.96]`、`cps=7`、`skew=0.75`，极弧 0.74–0.90 是唯一自由旋钮 | `projects/results/ipm8p48s/e26_inverse_design_2026-12-14.json`，图 `figures/2026-12-14/e26_inverse_design.png`（dpi180） |
+| 核心结果 | Top-1（robust）`t=0.96/arc=0.87/cps=7/skew=0.75`：Bg 0.7288 T（带 0.7219–0.7356）、BEMF 138.07 V（带 135.86–140.29）、Imax@25N·m **13.407 A**、η 估计 **95.465%**、齿槽上界 0.6505 N·m、最小裕度 **0.083**。该点是**等裕度点**：Bg 下沿与 BEMF 上沿裕度相等，把 E21 未用的 BEMF 裕度换成 −2.4% 电流 / +0.13 pt η | 同上 JSON `top[0]` |
+| E21 复现 | 金标准点 `t=0.96/arc=0.82/cps=7/skew=0.75` 在可行集内：Bg **−0.920%** / BEMF **−1.567%** / Imax **+1.382%** / T **−2.247%**，四项 <判据 → PASS；robust 排名 **6/85（top 7%）**、efficient 排名 24/85。差异仅在极弧 0.82→0.87，不是模型挑参数 | 同上 JSON `e21_recovery` |
+| 外推模式 | `--explore` 放开 t≤1.05：Top-1 `t=1.05/arc=0.74`，最小裕度 **0.204**（E21 的 2.5 倍），但 η 降到 95.19%（Bg 抬高使铁耗增加）；所有域外点标 `extrapolation`，必须 401 点验证 | `design_spec.py --explore --show` |
+| 护栏 | `tests/test_motor_kernel.py` + `tests/test_design_spec.py` **26 passed**；ruff `All checks passed!`；不改判据、不删失败数据、冻结资产零改动、零 AEDT | 当日命令输出 |
+| 边界 | P_pm/P_stray 未建模（η 仍是上界估计）；B_yoke 为 4 点经验拟合、槽型轴改 Hs2 时失效；斜槽只验证 0/0.75 槽；温度未耦合；机械前置不含公差/工艺 | `docs/DESIGN_KERNEL.md` §7 |
+| 下一步 | **E27**：真机验证 Top-1（`t=0.96/arc=0.87/cps=7/skew=0.75`）——1 次 3 片 ×401 点空载 + 1 次负载，确认 arc 0.82→0.87 的 +0.13 pt η / −2.4% 电流是否成立；未跑之前 Top-1 只是"最值得验证的假设"，不是"更好的设计" | `design_spec.py` 输出的 `spm_skew_slices.py` 命令 |
+
