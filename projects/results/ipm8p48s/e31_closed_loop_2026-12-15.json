@@ -1,0 +1,3846 @@
+{
+  "case": "E31_closed_loop",
+  "date": "2026-12-15",
+  "stage": "E31",
+  "purpose": "闭环自校准设计智能体：证据入库 → 残差自校准(LOO) → 重新反解 → 主动选点",
+  "loop_version": "1.0",
+  "corpus": [
+    {
+      "name": "baseline_t065c8",
+      "source": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+      "design": {
+        "t_pm": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "measured": {
+        "bg": 0.6039674101973321,
+        "bemf": 135.02278196738624,
+        "b_tooth": 0.9343702046421218,
+        "b_yoke": 1.1571747614880725
+      },
+      "skew_from_default": true
+    },
+    {
+      "name": "E15_t081",
+      "source": "projects/results/ipm8p48s/g4_bg_t081_check_2026-12-08.json",
+      "design": {
+        "t_pm": 0.81,
+        "pole_arc": 0.9,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "measured": {
+        "bg": 0.6785243132393357,
+        "bemf": 151.41484128763523,
+        "b_tooth": 1.0558640460800897,
+        "b_yoke": 1.2127767789933432
+      },
+      "skew_from_default": true
+    },
+    {
+      "name": "E16_t096a074",
+      "source": "projects/results/ipm8p48s/g4_bg_dual_t096a074_check_2026-12-09.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.74,
+        "cps": 8,
+        "skew_slot": 0.0
+      },
+      "measured": {
+        "bg": 0.7313299075336496,
+        "bemf": 151.13824817839426,
+        "b_tooth": 1.1548884144996963,
+        "b_yoke": 1.1282942286946487
+      },
+      "skew_from_default": true
+    },
+    {
+      "name": "E17_t096a082c7",
+      "source": "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.0
+      },
+      "measured": {
+        "bg": 0.7369334422353472,
+        "bemf": 139.5534059809195,
+        "b_tooth": 1.1519070064697734,
+        "b_yoke": 1.1774655850308722
+      },
+      "skew_from_default": true
+    },
+    {
+      "name": "E20_skew075",
+      "source": "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "measured": {
+        "bg": 0.73552285256,
+        "bemf": 136.9481897542156,
+        "b_tooth": 1.1523200264,
+        "b_yoke": 1.1734286514
+      },
+      "skew_from_default": false
+    },
+    {
+      "name": "E27_top1",
+      "source": "projects/results/ipm8p48s/e27_top1_noload_2026-12-14.json",
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.87,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "measured": {
+        "bg": 0.73441479071,
+        "bemf": 139.9164593737569,
+        "b_tooth": 1.1498255413,
+        "b_yoke": 1.2154504877
+      },
+      "skew_from_default": false
+    }
+  ],
+  "calibration": {
+    "method": "高斯残差记忆 + 先验收缩：cal=static·exp(α·Σw·ln(meas/static))",
+    "lambda_": 0.25,
+    "bandwidth_selection": {
+      "rule": "min_h max_q(LOO_max_q / 声明带_q)，并列取较小 h",
+      "selected_h": 0.7,
+      "table": [
+        {
+          "h": 0.5,
+          "worst_normalized": 0.8241708549366789,
+          "loo_max_pct": {
+            "bg": 0.6142125283273625,
+            "bemf": 1.001862587304092,
+            "b_tooth": 1.6483417098733577,
+            "b_yoke": 1.3966757543897312
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        },
+        {
+          "h": 0.6,
+          "worst_normalized": 0.7930042554803451,
+          "loo_max_pct": {
+            "bg": 0.6523765606714305,
+            "bemf": 0.8640073561795969,
+            "b_tooth": 1.5860085109606903,
+            "b_yoke": 1.3506433244443117
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        },
+        {
+          "h": 0.7,
+          "worst_normalized": 0.7820829890995085,
+          "loo_max_pct": {
+            "bg": 0.6869486841285966,
+            "bemf": 0.8177765064404041,
+            "b_tooth": 1.564165978199017,
+            "b_yoke": 1.3287444410489235
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        },
+        {
+          "h": 0.8,
+          "worst_normalized": 0.7927291080313426,
+          "loo_max_pct": {
+            "bg": 0.7293856856661618,
+            "bemf": 0.9141468303415445,
+            "b_tooth": 1.585458216062685,
+            "b_yoke": 1.3248266556045496
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        },
+        {
+          "h": 0.9,
+          "worst_normalized": 0.8270419987699472,
+          "loo_max_pct": {
+            "bg": 0.7807276468388302,
+            "bemf": 0.968313701599488,
+            "b_tooth": 1.6431094332547191,
+            "b_yoke": 1.332690882933374
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        },
+        {
+          "h": 1.0,
+          "worst_normalized": 0.883876140043935,
+          "loo_max_pct": {
+            "bg": 0.8343790762014747,
+            "bemf": 0.9843333644697472,
+            "b_tooth": 1.7211368472910493,
+            "b_yoke": 1.3469069427071267
+          },
+          "static_max_pct": {
+            "bg": 0.9195096557031324,
+            "bemf": 1.5668674301386298,
+            "b_tooth": 1.804790748972196,
+            "b_yoke": 1.8001209461132706
+          }
+        }
+      ],
+      "lam": 0.25
+    },
+    "declared_bands": {
+      "bg": 0.00944,
+      "bemf": 0.01602,
+      "b_tooth": 0.02,
+      "b_yoke": 0.02
+    },
+    "loo": {
+      "h": 0.7,
+      "lam": 0.25,
+      "quantities": {
+        "bg": {
+          "rows": [
+            {
+              "name": "baseline_t065c8",
+              "design": {
+                "t_pm": 0.65,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 0.6039674101973321,
+              "static_pred": 0.6071699338532919,
+              "calibrated_pred": 0.6081163563742482,
+              "static_err_pct": 0.5302477587182164,
+              "calibrated_err_pct": 0.6869486841285966
+            },
+            {
+              "name": "E15_t081",
+              "design": {
+                "t_pm": 0.81,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 0.6785243132393357,
+              "static_pred": 0.6769166339472085,
+              "calibrated_pred": 0.6771491926068336,
+              "static_err_pct": -0.23693761015755044,
+              "calibrated_err_pct": -0.20266342792304437
+            },
+            {
+              "name": "E16_t096a074",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.74,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 0.7313299075336496,
+              "static_pred": 0.7301572680778877,
+              "calibrated_pred": 0.7342532928662203,
+              "static_err_pct": -0.16034342964538206,
+              "calibrated_err_pct": 0.39973550957728143
+            },
+            {
+              "name": "E17_t096a082c7",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.0
+              },
+              "measured": 0.7369334422353472,
+              "static_pred": 0.7301572680778877,
+              "calibrated_pred": 0.7335991569941456,
+              "static_err_pct": -0.9195096557031324,
+              "calibrated_err_pct": -0.4524540548855649
+            },
+            {
+              "name": "E20_skew075",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 0.73552285256,
+              "static_pred": 0.7287596489108078,
+              "calibrated_pred": 0.7332544868195362,
+              "static_err_pct": -0.9195096557031213,
+              "calibrated_err_pct": -0.3084018032300073
+            },
+            {
+              "name": "E27_top1",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.87,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 0.73441479071,
+              "static_pred": 0.7287596489108078,
+              "calibrated_pred": 0.7336908080462079,
+              "static_err_pct": -0.7700201399436835,
+              "calibrated_err_pct": -0.09857953202334624
+            }
+          ],
+          "static_max_abs_pct": 0.9195096557031324,
+          "calibrated_max_abs_pct": 0.6869486841285966,
+          "within_declared_band": true,
+          "declared_band_pct": 0.9440000000000001
+        },
+        "bemf": {
+          "rows": [
+            {
+              "name": "baseline_t065c8",
+              "design": {
+                "t_pm": 0.65,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 135.02278196738624,
+              "static_pred": 135.61531182123272,
+              "calibrated_pred": 135.77338388911068,
+              "static_err_pct": 0.43883694678250595,
+              "calibrated_err_pct": 0.5559076111361305
+            },
+            {
+              "name": "E15_t081",
+              "design": {
+                "t_pm": 0.81,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 151.41484128763523,
+              "static_pred": 151.1936861022359,
+              "calibrated_pred": 151.574110731687,
+              "static_err_pct": -0.14605912043933467,
+              "calibrated_err_pct": 0.10518747217731494
+            },
+            {
+              "name": "E16_t096a074",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.74,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 151.13824817839426,
+              "static_pred": 150.89590792775908,
+              "calibrated_pred": 152.3424107046303,
+              "static_err_pct": -0.16034342964538206,
+              "calibrated_err_pct": 0.7967291805676568
+            },
+            {
+              "name": "E17_t096a082c7",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.0
+              },
+              "measured": 139.5534059809195,
+              "static_pred": 137.36678911495534,
+              "calibrated_pred": 138.41217101287015,
+              "static_err_pct": -1.5668674301386298,
+              "calibrated_err_pct": -0.8177765064404041
+            },
+            {
+              "name": "E20_skew075",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 136.9481897542156,
+              "static_pred": 134.80239317279236,
+              "calibrated_pred": 136.2097314641544,
+              "static_err_pct": -1.5668674301386187,
+              "calibrated_err_pct": -0.5392245719980204
+            },
+            {
+              "name": "E27_top1",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.87,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 139.9164593737569,
+              "static_pred": 138.07321467069195,
+              "calibrated_pred": 139.64681472136627,
+              "static_err_pct": -1.317389470341812,
+              "calibrated_err_pct": -0.19271832177395476
+            }
+          ],
+          "static_max_abs_pct": 1.5668674301386298,
+          "calibrated_max_abs_pct": 0.8177765064404041,
+          "within_declared_band": true,
+          "declared_band_pct": 1.6019999999999999
+        },
+        "b_tooth": {
+          "rows": [
+            {
+              "name": "baseline_t065c8",
+              "design": {
+                "t_pm": 0.65,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 0.9343702046421218,
+              "static_pred": 0.9512336316566554,
+              "calibrated_pred": 0.9489853054935624,
+              "static_err_pct": 1.804790748972196,
+              "calibrated_err_pct": 1.564165978199017
+            },
+            {
+              "name": "E15_t081",
+              "design": {
+                "t_pm": 0.81,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 1.0558640460800897,
+              "static_pred": 1.0605035462674712,
+              "calibrated_pred": 1.0550246934188392,
+              "static_err_pct": 0.4394031792829489,
+              "calibrated_err_pct": -0.0794943879722565
+            },
+            {
+              "name": "E16_t096a074",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.74,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 1.1548884144996963,
+              "static_pred": 1.1439139375469352,
+              "calibrated_pred": 1.1491064576115726,
+              "static_err_pct": -0.9502629704286503,
+              "calibrated_err_pct": -0.5006506962517587
+            },
+            {
+              "name": "E17_t096a082c7",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.0
+              },
+              "measured": 1.1519070064697734,
+              "static_pred": 1.1439139375469352,
+              "calibrated_pred": 1.1504205241058345,
+              "static_err_pct": -0.693898802415871,
+              "calibrated_err_pct": -0.12904534442363946
+            },
+            {
+              "name": "E20_skew075",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 1.1523200264,
+              "static_pred": 1.1417243324926512,
+              "calibrated_pred": 1.1481477371611595,
+              "static_err_pct": -0.9195096557031324,
+              "calibrated_err_pct": -0.3620772999906374
+            },
+            {
+              "name": "E27_top1",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.87,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 1.1498255413,
+              "static_pred": 1.1417243324926512,
+              "calibrated_pred": 1.1484373194511626,
+              "static_err_pct": -0.7045598237615747,
+              "calibrated_err_pct": -0.12073325900100462
+            }
+          ],
+          "static_max_abs_pct": 1.804790748972196,
+          "calibrated_max_abs_pct": 1.564165978199017,
+          "within_declared_band": true,
+          "declared_band_pct": 2.0
+        },
+        "b_yoke": {
+          "rows": [
+            {
+              "name": "baseline_t065c8",
+              "design": {
+                "t_pm": 0.65,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 1.1571747614880725,
+              "static_pred": 1.1641405940327307,
+              "calibrated_pred": 1.1670892147242753,
+              "static_err_pct": 0.6019689312702026,
+              "calibrated_err_pct": 0.8567809777888069
+            },
+            {
+              "name": "E15_t081",
+              "design": {
+                "t_pm": 0.81,
+                "pole_arc": 0.9,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 1.2127767789933432,
+              "static_pred": 1.2079910177643731,
+              "calibrated_pred": 1.2090087430947674,
+              "static_err_pct": -0.39461187844826995,
+              "calibrated_err_pct": -0.3106949245601065
+            },
+            {
+              "name": "E16_t096a074",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.74,
+                "cps": 8,
+                "skew_slot": 0.0
+              },
+              "measured": 1.1282942286946487,
+              "static_pred": 1.1254204958998322,
+              "calibrated_pred": 1.1306336890342157,
+              "static_err_pct": -0.25469711018031305,
+              "calibrated_err_pct": 0.2073448822186741
+            },
+            {
+              "name": "E17_t096a082c7",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.0
+              },
+              "measured": 1.1774655850308722,
+              "static_pred": 1.1687678495479974,
+              "calibrated_pred": 1.1759298620264529,
+              "static_err_pct": -0.7386827770976212,
+              "calibrated_err_pct": -0.13042614781637596
+            },
+            {
+              "name": "E20_skew075",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.82,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 1.1734286514,
+              "static_pred": 1.166530670765,
+              "calibrated_pred": 1.1790943401267897,
+              "static_err_pct": -0.587848321819151,
+              "calibrated_err_pct": 0.48283197449030535
+            },
+            {
+              "name": "E27_top1",
+              "design": {
+                "t_pm": 0.96,
+                "pole_arc": 0.87,
+                "cps": 7,
+                "skew_slot": 0.75
+              },
+              "measured": 1.2154504877,
+              "static_pred": 1.1935709088812765,
+              "calibrated_pred": 1.1993002569109843,
+              "static_err_pct": -1.8001209461132706,
+              "calibrated_err_pct": -1.3287444410489235
+            }
+          ],
+          "static_max_abs_pct": 1.8001209461132706,
+          "calibrated_max_abs_pct": 1.3287444410489235,
+          "within_declared_band": true,
+          "declared_band_pct": 2.0
+        }
+      }
+    },
+    "loo_max_pct": {
+      "bg": 0.6869486841285966,
+      "bemf": 0.8177765064404041,
+      "b_tooth": 1.564165978199017,
+      "b_yoke": 1.3287444410489235
+    },
+    "static_loo_max_pct": {
+      "bg": 0.9195096557031324,
+      "bemf": 1.5668674301386298,
+      "b_tooth": 1.804790748972196,
+      "b_yoke": 1.8001209461132706
+    },
+    "guards": {
+      "declared_bands_unchanged": true,
+      "guard_bg": [
+        0.7066079999999999,
+        0.891504
+      ],
+      "guard_bemf": [
+        119.89035999999999,
+        142.6771
+      ]
+    }
+  },
+  "design": {
+    "grid": {
+      "static": {
+        "n_total": 3264,
+        "n_mechanical_rejected": 0,
+        "n_magnetic_rejected": 3179,
+        "n_feasible": 85,
+        "n_validated": 85,
+        "t_grid": 32,
+        "arc_grid": 17,
+        "cps": [
+          6,
+          7,
+          8
+        ],
+        "skew": [
+          0.0,
+          0.75
+        ],
+        "explore": false
+      },
+      "calibrated": {
+        "n_total": 3264,
+        "n_mechanical_rejected": 0,
+        "n_magnetic_rejected": 3154,
+        "n_feasible": 110,
+        "n_validated": 110,
+        "t_grid": 32,
+        "arc_grid": 17,
+        "cps": [
+          6,
+          7,
+          8
+        ],
+        "skew": [
+          0.0,
+          0.75
+        ],
+        "explore": false
+      },
+      "n_verdict_flip": 28,
+      "flip_t_values": [
+        0.9,
+        0.91
+      ],
+      "flip_arc_range": [
+        0.74,
+        0.9
+      ]
+    },
+    "static_top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.87,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7287596489108078,
+      "bemf_v": 138.07321467069195,
+      "imax_a": 13.407388454363243,
+      "eta": 0.9546468458781523,
+      "min_margin": 0.082599
+    },
+    "calibrated_top10": [
+      {
+        "rank": 1,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7342089113059326,
+        "bemf_v": 137.1831927423777,
+        "imax_a": 13.494373379318443,
+        "torque_nm": 25.0,
+        "eta": 0.9540493646170616,
+        "p_cu_w": 114.01095629367366,
+        "p_fe_w": 75.12781353922395,
+        "b_tooth_t": 1.1497567314116943,
+        "b_yoke_t": 1.1827394569242504,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.111792,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.734209,
+            "band": [
+              0.727278,
+              0.74114
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.111792,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 137.183193,
+            "band": [
+              134.985518,
+              139.380867
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.144656,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149757,
+            "band": [
+              1.126762,
+              1.172752
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274736,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.182739,
+            "band": [
+              1.159085,
+              1.206394
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.151024,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 114.010956,
+            "band": [
+              114.010956,
+              119.141449
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.255366,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.83 --cps 7 --imax 13.4944 --skew 0.75 --case e31_t096_a083_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0074774480218123,
+            "bemf": 1.0127467824535374,
+            "b_tooth": 1.007035322529657,
+            "b_yoke": 1.0092161291085673
+          },
+          "alpha": {
+            "bg": 0.8998180943582479,
+            "bemf": 0.8998180943582479,
+            "b_tooth": 0.8998180943582479,
+            "b_yoke": 0.8998180943582479
+          },
+          "nearest": {
+            "bg": 0.1250000000000001,
+            "bemf": 0.1250000000000001,
+            "b_tooth": 0.1250000000000001,
+            "b_yoke": 0.1250000000000001
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.84,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7341978208762859,
+        "bemf_v": 137.84215752893905,
+        "imax_a": 13.4298625138975,
+        "torque_nm": 25.0,
+        "eta": 0.954302014826175,
+        "p_cu_w": 112.92348601000037,
+        "p_fe_w": 75.12554390336179,
+        "b_tooth_t": 1.1496197957594136,
+        "b_yoke_t": 1.1886992282706832,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.111733,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.734198,
+            "band": [
+              0.727267,
+              0.741129
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.111733,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 137.842158,
+            "band": [
+              135.633926,
+              140.050389
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.115274,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.14962,
+            "band": [
+              1.126627,
+              1.172612
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274822,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.188699,
+            "band": [
+              1.164925,
+              1.212473
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.146747,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 112.923486,
+            "band": [
+              112.923486,
+              118.005043
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.262468,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.84 --cps 7 --imax 13.4299 --skew 0.75 --case e31_t096_a084_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0074622297949756,
+            "bemf": 1.0127207888875045,
+            "b_tooth": 1.0069153849506955,
+            "b_yoke": 1.0096424117234646
+          },
+          "alpha": {
+            "bg": 0.9006753883953521,
+            "bemf": 0.9006753883953521,
+            "b_tooth": 0.9006753883953521,
+            "b_yoke": 0.9006753883953521
+          },
+          "nearest": {
+            "bg": 0.2500000000000002,
+            "bemf": 0.2500000000000002,
+            "b_tooth": 0.2500000000000002,
+            "b_yoke": 0.2500000000000002
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7341888072843719,
+        "bemf_v": 136.51368879021084,
+        "imax_a": 13.560553821657475,
+        "torque_nm": 25.0,
+        "eta": 0.9537905526548939,
+        "p_cu_w": 115.13198614799342,
+        "p_fe_w": 75.1236993137452,
+        "b_tooth_t": 1.1498659952685146,
+        "b_yoke_t": 1.1767552647123962,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.111685,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.734189,
+            "band": [
+              0.727258,
+              0.74112
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.111685,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 136.513689,
+            "band": [
+              134.326739,
+              138.700638
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.174508,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149866,
+            "band": [
+              1.126869,
+              1.172863
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274667,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.176755,
+            "band": [
+              1.15322,
+              1.20029
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.15532,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 115.131986,
+            "band": [
+              115.131986,
+              120.312926
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.248044,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.82 --cps 7 --imax 13.5606 --skew 0.75 --case e31_t096_a082_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.007449861393504,
+            "bemf": 1.012694845967793,
+            "b_tooth": 1.0071310232638104,
+            "b_yoke": 1.0087649593822432
+          },
+          "alpha": {
+            "bg": 0.8969335922085185,
+            "bemf": 0.8969335922085185,
+            "b_tooth": 0.8969335922085185,
+            "b_yoke": 0.8969335922085185
+          },
+          "nearest": {
+            "bg": 0.0,
+            "bemf": 0.0,
+            "b_tooth": 0.0,
+            "b_yoke": 0.0
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.81,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.734133355816773,
+        "bemf_v": 135.83241983372474,
+        "imax_a": 13.628566924588005,
+        "torque_nm": 25.0,
+        "eta": 0.9535250452435631,
+        "p_cu_w": 116.28977375238834,
+        "p_fe_w": 75.11235192728596,
+        "b_tooth_t": 1.1499466738881827,
+        "b_yoke_t": 1.170752666737579,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.111388,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.734133,
+            "band": [
+              0.727203,
+              0.741064
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.111388,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 135.83242,
+            "band": [
+              133.656384,
+              138.008455
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.204884,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149947,
+            "band": [
+              1.126948,
+              1.172946
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274616,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.170753,
+            "band": [
+              1.147338,
+              1.194168
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.159629,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 116.289774,
+            "band": [
+              116.289774,
+              121.522814
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.240482,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.81 --cps 7 --imax 13.6286 --skew 0.75 --case e31_t096_a081_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0073737711932824,
+            "bemf": 1.0125547014273595,
+            "b_tooth": 1.007201687098654,
+            "b_yoke": 1.0082937352213301
+          },
+          "alpha": {
+            "bg": 0.8919176898029744,
+            "bemf": 0.8919176898029744,
+            "b_tooth": 0.8919176898029744,
+            "b_yoke": 0.8919176898029744
+          },
+          "nearest": {
+            "bg": 0.12499999999999872,
+            "bemf": 0.12499999999999872,
+            "b_tooth": 0.12499999999999872,
+            "b_yoke": 0.12499999999999872
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.8,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7340379275360766,
+        "bemf_v": 135.13804079608587,
+        "imax_a": 13.698594513635058,
+        "torque_nm": 25.0,
+        "eta": 0.9532522424302337,
+        "p_cu_w": 117.48790622850058,
+        "p_fe_w": 75.09282583796951,
+        "b_tooth_t": 1.1499972352777315,
+        "b_yoke_t": 1.1647357597533228,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.110876,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.734038,
+            "band": [
+              0.727109,
+              0.740967
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.110876,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 135.138041,
+            "band": [
+              132.973129,
+              137.302952
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.235845,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149997,
+            "band": [
+              1.126997,
+              1.172997
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274584,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.164736,
+            "band": [
+              1.141441,
+              1.18803
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.163948,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 117.487906,
+            "band": [
+              117.487906,
+              122.774862
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.232657,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.80 --cps 7 --imax 13.6986 --skew 0.75 --case e31_t096_a080_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0072428250290169,
+            "bemf": 1.012314976157959,
+            "b_tooth": 1.0072459722103133,
+            "b_yoke": 1.007805719877493
+          },
+          "alpha": {
+            "bg": 0.8845746385728859,
+            "bemf": 0.8845746385728859,
+            "b_tooth": 0.8845746385728859,
+            "b_yoke": 0.8845746385728859
+          },
+          "nearest": {
+            "bg": 0.24999999999999883,
+            "bemf": 0.24999999999999883,
+            "b_tooth": 0.24999999999999883,
+            "b_yoke": 0.24999999999999883
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.79,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7338978190386461,
+        "bemf_v": 134.42922756286546,
+        "imax_a": 13.77082393311338,
+        "torque_nm": 25.0,
+        "eta": 0.9529715089942817,
+        "p_cu_w": 118.73014400698075,
+        "p_fe_w": 75.06416209050677,
+        "b_tooth_t": 1.1500154021336446,
+        "b_yoke_t": 1.1587071780534994,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.110126,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.733898,
+            "band": [
+              0.72697,
+              0.740826
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.110126,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 134.429228,
+            "band": [
+              132.275671,
+              136.582784
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.26745,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.150015,
+            "band": [
+              1.127015,
+              1.173016
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274573,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.158707,
+            "band": [
+              1.135533,
+              1.181881
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.168275,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 118.730144,
+            "band": [
+              118.730144,
+              124.073
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.224544,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.79 --cps 7 --imax 13.7708 --skew 0.75 --case e31_t096_a079_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.00705056891599,
+            "bemf": 1.0119642312703792,
+            "b_tooth": 1.007261883981129,
+            "b_yoke": 1.0073029666045938
+          },
+          "alpha": {
+            "bg": 0.874620138103741,
+            "bemf": 0.874620138103741,
+            "b_tooth": 0.874620138103741,
+            "b_yoke": 0.874620138103741
+          },
+          "nearest": {
+            "bg": 0.37499999999999895,
+            "bemf": 0.37499999999999895,
+            "b_tooth": 0.37499999999999895,
+            "b_yoke": 0.37499999999999895
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.78,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7337088731686959,
+        "bemf_v": 133.70488699035968,
+        "imax_a": 13.845426789569233,
+        "torque_nm": 25.0,
+        "eta": 0.9526822286754196,
+        "p_cu_w": 120.0200596709391,
+        "p_fe_w": 75.02551573596506,
+        "b_tooth_t": 1.1499980104972893,
+        "b_yoke_t": 1.1526687507164293,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.109114,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.733709,
+            "band": [
+              0.726783,
+              0.740635
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.109114,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 133.704887,
+            "band": [
+              131.562935,
+              135.846839
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.299747,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149998,
+            "band": [
+              1.126998,
+              1.172998
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274584,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.152669,
+            "band": [
+              1.129615,
+              1.175722
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.172609,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 120.02006,
+            "band": [
+              120.02006,
+              125.420962
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.216119,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.78 --cps 7 --imax 13.8454 --skew 0.75 --case e31_t096_a078_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0067912984277947,
+            "bemf": 1.011492548758668,
+            "b_tooth": 1.0072466512004477,
+            "b_yoke": 1.0067868641441504
+          },
+          "alpha": {
+            "bg": 0.8616856529202405,
+            "bemf": 0.8616856529202405,
+            "b_tooth": 0.8616856529202405,
+            "b_yoke": 0.8616856529202405
+          },
+          "nearest": {
+            "bg": 0.49999999999999906,
+            "bemf": 0.49999999999999906,
+            "b_tooth": 0.49999999999999906,
+            "b_yoke": 0.49999999999999906
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.77,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7334683333198558,
+        "bemf_v": 132.96443867992252,
+        "imax_a": 13.922528779961539,
+        "torque_nm": 25.0,
+        "eta": 0.9523838857949366,
+        "p_cu_w": 121.36050973114324,
+        "p_fe_w": 74.9763309198557,
+        "b_tooth_t": 1.1499408873611376,
+        "b_yoke_t": 1.1466223201378791,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.107825,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.733468,
+            "band": [
+              0.726544,
+              0.740392
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.107825,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 132.964439,
+            "band": [
+              130.834348,
+              135.094529
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.332762,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149941,
+            "band": [
+              1.126942,
+              1.17294
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.27462,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.146622,
+            "band": [
+              1.12369,
+              1.169555
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.176949,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 121.36051,
+            "band": [
+              121.36051,
+              126.821733
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.207364,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.77 --cps 7 --imax 13.9225 --skew 0.75 --case e31_t096_a077_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.006461230964263,
+            "bemf": 1.0108937115764982,
+            "b_tooth": 1.007196618863809,
+            "b_yoke": 1.0062588392888718
+          },
+          "alpha": {
+            "bg": 0.8453267182839838,
+            "bemf": 0.8453267182839838,
+            "b_tooth": 0.8453267182839838,
+            "b_yoke": 0.8453267182839838
+          },
+          "nearest": {
+            "bg": 0.6249999999999991,
+            "bemf": 0.6249999999999991,
+            "b_tooth": 0.6249999999999991,
+            "b_yoke": 0.6249999999999991
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.76,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7331758664105379,
+        "bemf_v": 132.20814286011972,
+        "imax_a": 14.002172515132298,
+        "torque_nm": 25.0,
+        "eta": 0.9520761713246246,
+        "p_cu_w": 122.75296514834716,
+        "p_fe_w": 74.91654995067206,
+        "b_tooth_t": 1.1498387936763057,
+        "b_yoke_t": 1.1405706108447489,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.106258,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.733176,
+            "band": [
+              0.726255,
+              0.740097
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.106258,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 132.208143,
+            "band": [
+              130.090168,
+              134.326117
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.366484,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149839,
+            "band": [
+              1.126842,
+              1.172836
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274684,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.140571,
+            "band": [
+              1.117759,
+              1.163382
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.181293,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 122.752965,
+            "band": [
+              122.752965,
+              128.276849
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.19827,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.76 --cps 7 --imax 14.0022 --skew 0.75 --case e31_t096_a076_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0060599094726643,
+            "bemf": 1.0101678013913493,
+            "b_tooth": 1.0071071982550628,
+            "b_yoke": 1.0057211238839008
+          },
+          "alpha": {
+            "bg": 0.8250376730123851,
+            "bemf": 0.8250376730123851,
+            "b_tooth": 0.8250376730123851,
+            "b_yoke": 0.8250376730123851
+          },
+          "nearest": {
+            "bg": 0.7499999999999992,
+            "bemf": 0.7499999999999992,
+            "b_tooth": 0.7499999999999992,
+            "b_yoke": 0.7499999999999992
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.75,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7328345691906539,
+        "bemf_v": 131.4374097297357,
+        "imax_a": 14.084279567279443,
+        "torque_nm": 25.0,
+        "eta": 0.9517590984095038,
+        "p_cu_w": 124.19680320713529,
+        "p_fe_w": 74.84681808909615,
+        "b_tooth_t": 1.1496854897839972,
+        "b_yoke_t": 1.1345179603776248,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.10443,
+        "verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "checks": [
+          {
+            "name": "Bg ∈ 0.70–0.90 T",
+            "value": 0.732835,
+            "band": [
+              0.725917,
+              0.739753
+            ],
+            "limit": [
+              0.7,
+              0.9
+            ],
+            "guarded": [
+              0.7066079999999999,
+              0.891504
+            ],
+            "op": "in",
+            "margin": 0.10443,
+            "status": "PASS"
+          },
+          {
+            "name": "BEMF ∈ 118–145 V",
+            "value": 131.43741,
+            "band": [
+              129.331782,
+              133.543037
+            ],
+            "limit": [
+              118.0,
+              145.0
+            ],
+            "guarded": [
+              119.89035999999999,
+              142.6771
+            ],
+            "op": "in",
+            "margin": 0.40085,
+            "status": "PASS"
+          },
+          {
+            "name": "B_tooth ≤ 1.65 T",
+            "value": 1.149685,
+            "band": [
+              1.126692,
+              1.172679
+            ],
+            "limit": 1.65,
+            "guarded": 1.617,
+            "op": "<=",
+            "margin": 0.274781,
+            "status": "PASS"
+          },
+          {
+            "name": "B_yoke ≤ 1.45 T",
+            "value": 1.134518,
+            "band": [
+              1.111828,
+              1.157208
+            ],
+            "limit": 1.45,
+            "guarded": 1.421,
+            "op": "<=",
+            "margin": 0.185638,
+            "status": "PASS"
+          },
+          {
+            "name": "齿槽峰峰 ≤ 1.25 N·m",
+            "value": 0.650492,
+            "band": [
+              0.650492,
+              0.650492
+            ],
+            "limit": 1.25,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.479606,
+            "status": "PASS"
+          },
+          {
+            "name": "P_cu ≤ 160 W",
+            "value": 124.196803,
+            "band": [
+              124.196803,
+              129.785659
+            ],
+            "limit": 160.0,
+            "guarded": null,
+            "op": "<=",
+            "margin": 0.18884,
+            "status": "PASS"
+          }
+        ],
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.75 --cps 7 --imax 14.0843 --skew 0.75 --case e31_t096_a075_c07_s75 --run",
+        "calibration": {
+          "h": 0.7,
+          "lam": 0.25,
+          "factors": {
+            "bg": 1.0055915832962712,
+            "bemf": 1.009323732271793,
+            "b_tooth": 1.006972924255687,
+            "b_yoke": 1.0051774216722793
+          },
+          "alpha": {
+            "bg": 0.8002744639522229,
+            "bemf": 0.8002744639522229,
+            "b_tooth": 0.8002744639522229,
+            "b_yoke": 0.8002744639522229
+          },
+          "nearest": {
+            "bg": 0.8749999999999993,
+            "bemf": 0.8749999999999993,
+            "b_tooth": 0.8749999999999993,
+            "b_yoke": 0.8749999999999993
+          }
+        }
+      }
+    ],
+    "recovery": {
+      "e21": {
+        "label": "E21",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "measured": {
+          "bg_t": 0.73552285256,
+          "bemf_v": 136.9481897542156,
+          "imax_a": 13.54554811376546,
+          "t_avg_nm": 25.2261,
+          "cogging_nm": 0.5283595635
+        },
+        "in_sample": {
+          "mode": "in_sample",
+          "n_corpus": 6,
+          "predicted": {
+            "bg_t": 0.7341888072843719,
+            "bemf_v": 136.51368879021084,
+            "imax_at_25_a": 13.560553821657475,
+            "torque_at_meas_imax_nm": 24.972335739215808,
+            "cogging_bound_nm": 0.650492258874848,
+            "eta": 0.9537905526548939
+          },
+          "errors_pct": {
+            "bg_pct": -0.18137373583770877,
+            "bemf_pct": -0.3172739740368802,
+            "imax_pct": 0.1107796285981788,
+            "torque_pct": -1.0059591485968578
+          },
+          "static_errors_pct": {
+            "bg_pct": -0.9195096557031213,
+            "bemf_pct": -1.5668674301386187,
+            "imax_pct": 1.3816705556988884,
+            "torque_pct": -2.2469194490681854
+          },
+          "checks": [
+            {
+              "name": "Bg 误差 < 1%",
+              "value": 0.18137373583770877,
+              "limit": 1.0,
+              "status": "PASS"
+            },
+            {
+              "name": "BEMF 误差 < 2%",
+              "value": 0.3172739740368802,
+              "limit": 2.0,
+              "status": "PASS"
+            },
+            {
+              "name": "Imax 误差 < 2.5%",
+              "value": 0.1107796285981788,
+              "limit": 2.5,
+              "status": "PASS"
+            },
+            {
+              "name": "T_avg 误差 < 3%",
+              "value": 1.0059591485968578,
+              "limit": 3.0,
+              "status": "PASS"
+            },
+            {
+              "name": "齿槽上界成立",
+              "value": 0.650492258874848,
+              "limit": 0.5283595635,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "loo": {
+          "mode": "leave_design_out",
+          "n_corpus": 5,
+          "predicted": {
+            "bg_t": 0.7332544868195362,
+            "bemf_v": 136.2097314641544,
+            "imax_at_25_a": 13.590814726184403,
+            "torque_at_meas_imax_nm": 24.916733077944674,
+            "cogging_bound_nm": 0.650492258874848,
+            "eta": 0.9537156556280364
+          },
+          "errors_pct": {
+            "bg_pct": -0.3084018032300073,
+            "bemf_pct": -0.5392245719980204,
+            "imax_pct": 0.3341807362740923,
+            "torque_pct": -1.2263763405969463
+          },
+          "static_errors_pct": {
+            "bg_pct": -0.9195096557031213,
+            "bemf_pct": -1.5668674301386187,
+            "imax_pct": 1.3816705556988884,
+            "torque_pct": -2.2469194490681854
+          },
+          "checks": [
+            {
+              "name": "Bg 误差 < 1%",
+              "value": 0.3084018032300073,
+              "limit": 1.0,
+              "status": "PASS"
+            },
+            {
+              "name": "BEMF 误差 < 2%",
+              "value": 0.5392245719980204,
+              "limit": 2.0,
+              "status": "PASS"
+            },
+            {
+              "name": "Imax 误差 < 2.5%",
+              "value": 0.3341807362740923,
+              "limit": 2.5,
+              "status": "PASS"
+            },
+            {
+              "name": "T_avg 误差 < 3%",
+              "value": 1.2263763405969463,
+              "limit": 3.0,
+              "status": "PASS"
+            },
+            {
+              "name": "齿槽上界成立",
+              "value": 0.650492258874848,
+              "limit": 0.5283595635,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "source": "e20_cogging_skew_2026-12-13.json + e21_load_current_rediagnose_2026-12-14.json"
+      },
+      "e27": {
+        "label": "E27",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.87,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "measured": {
+          "bg_t": 0.73441479071,
+          "bemf_v": 139.9164593737569,
+          "imax_a": 13.258539274399043,
+          "t_avg_nm": 25.1686,
+          "cogging_nm": 0.46950414389
+        },
+        "in_sample": {
+          "mode": "in_sample",
+          "n_corpus": 6,
+          "predicted": {
+            "bg_t": 0.7340074200726951,
+            "bemf_v": 139.7647044169515,
+            "imax_at_25_a": 13.245126743230376,
+            "torque_at_meas_imax_nm": 25.02531597361936,
+            "cogging_bound_nm": 0.650492258874848,
+            "eta": 0.9550270979551312
+          },
+          "errors_pct": {
+            "bg_pct": -0.055468740888386936,
+            "bemf_pct": -0.10846111850216777,
+            "imax_pct": -0.1011614544489503,
+            "torque_pct": -0.5692967681183769
+          },
+          "static_errors_pct": {
+            "bg_pct": -0.7700201399436835,
+            "bemf_pct": -1.317389470341812,
+            "imax_pct": 1.1226665086071286,
+            "torque_pct": -1.7726478980171323
+          },
+          "checks": [
+            {
+              "name": "Bg 误差 < 1%",
+              "value": 0.055468740888386936,
+              "limit": 1.0,
+              "status": "PASS"
+            },
+            {
+              "name": "BEMF 误差 < 2%",
+              "value": 0.10846111850216777,
+              "limit": 2.0,
+              "status": "PASS"
+            },
+            {
+              "name": "Imax 误差 < 2.5%",
+              "value": 0.1011614544489503,
+              "limit": 2.5,
+              "status": "PASS"
+            },
+            {
+              "name": "T_avg 误差 < 3%",
+              "value": 0.5692967681183769,
+              "limit": 3.0,
+              "status": "PASS"
+            },
+            {
+              "name": "齿槽上界成立",
+              "value": 0.650492258874848,
+              "limit": 0.46950414389,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "loo": {
+          "mode": "leave_design_out",
+          "n_corpus": 5,
+          "predicted": {
+            "bg_t": 0.7336908080462079,
+            "bemf_v": 139.64681472136627,
+            "imax_at_25_a": 13.256308265435965,
+            "torque_at_meas_imax_nm": 25.00420744772678,
+            "cogging_bound_nm": 0.650492258874848,
+            "eta": 0.9549990498436663
+          },
+          "errors_pct": {
+            "bg_pct": -0.09857953202334624,
+            "bemf_pct": -0.19271832177395476,
+            "imax_pct": -0.01682695896512154,
+            "torque_pct": -0.6531652625621609
+          },
+          "static_errors_pct": {
+            "bg_pct": -0.7700201399436835,
+            "bemf_pct": -1.317389470341812,
+            "imax_pct": 1.1226665086071286,
+            "torque_pct": -1.7726478980171323
+          },
+          "checks": [
+            {
+              "name": "Bg 误差 < 1%",
+              "value": 0.09857953202334624,
+              "limit": 1.0,
+              "status": "PASS"
+            },
+            {
+              "name": "BEMF 误差 < 2%",
+              "value": 0.19271832177395476,
+              "limit": 2.0,
+              "status": "PASS"
+            },
+            {
+              "name": "Imax 误差 < 2.5%",
+              "value": 0.01682695896512154,
+              "limit": 2.5,
+              "status": "PASS"
+            },
+            {
+              "name": "T_avg 误差 < 3%",
+              "value": 0.6531652625621609,
+              "limit": 3.0,
+              "status": "PASS"
+            },
+            {
+              "name": "齿槽上界成立",
+              "value": 0.650492258874848,
+              "limit": 0.46950414389,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "source": "e27_top1_noload_2026-12-14.json + spm_m3_skew_e27_top1_load.json"
+      }
+    },
+    "map": {
+      "static_feasible": [
+        [
+          0.92,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.9,
+          7,
+          0.75
+        ]
+      ],
+      "calibrated_feasible": [
+        [
+          0.9,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.9,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.91,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.92,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.93,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.94,
+          0.9,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.88,
+          7,
+          0.75
+        ],
+        [
+          0.95,
+          0.89,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.74,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.75,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.76,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.77,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.78,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.79,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.8,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.81,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.82,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.83,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.84,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.85,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.86,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.87,
+          7,
+          0.75
+        ],
+        [
+          0.96,
+          0.88,
+          7,
+          0.75
+        ]
+      ],
+      "flips": [
+        [
+          0.9,
+          0.78
+        ],
+        [
+          0.9,
+          0.79
+        ],
+        [
+          0.9,
+          0.8
+        ],
+        [
+          0.9,
+          0.81
+        ],
+        [
+          0.9,
+          0.82
+        ],
+        [
+          0.9,
+          0.83
+        ],
+        [
+          0.9,
+          0.84
+        ],
+        [
+          0.9,
+          0.85
+        ],
+        [
+          0.9,
+          0.86
+        ],
+        [
+          0.9,
+          0.87
+        ],
+        [
+          0.9,
+          0.88
+        ],
+        [
+          0.91,
+          0.74
+        ],
+        [
+          0.91,
+          0.75
+        ],
+        [
+          0.91,
+          0.76
+        ],
+        [
+          0.91,
+          0.77
+        ],
+        [
+          0.91,
+          0.78
+        ],
+        [
+          0.91,
+          0.79
+        ],
+        [
+          0.91,
+          0.8
+        ],
+        [
+          0.91,
+          0.81
+        ],
+        [
+          0.91,
+          0.82
+        ],
+        [
+          0.91,
+          0.83
+        ],
+        [
+          0.91,
+          0.84
+        ],
+        [
+          0.91,
+          0.85
+        ],
+        [
+          0.91,
+          0.86
+        ],
+        [
+          0.91,
+          0.87
+        ],
+        [
+          0.91,
+          0.88
+        ],
+        [
+          0.91,
+          0.89
+        ],
+        [
+          0.91,
+          0.9
+        ]
+      ]
+    }
+  },
+  "acquisition": {
+    "rule": "P1 判决翻转(静态FAIL→校准PASS)裕度最高；P2 校准后 robust Top-1；P3 距现有真机证据最远；均排除已测设计",
+    "picks": [
+      {
+        "rank": 1,
+        "reason": "判决翻转：静态 FAIL → 校准 PASS 中裕度最高，一次真机即可证实/证伪校准的新结论",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7173269944329761,
+        "bemf_v": 134.00662019981166,
+        "imax_a": 13.814252023313506,
+        "torque_nm": 25.0,
+        "eta": 0.9535735030824734,
+        "b_tooth_t": 1.1231712495980564,
+        "b_yoke_t": 1.1853275484638324,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.021349,
+        "verdict": "PASS",
+        "static_verdict": "FAIL",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 0.33657280044590615,
+          "name": "E20_skew075",
+          "design": [
+            0.96,
+            0.82,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8300 --pole-arc 0.83 --cps 7 --imax 13.8143 --skew 0.75 --case e31_t091_a083_c07_s75 --run",
+        "command_tail": "--post"
+      },
+      {
+        "rank": 2,
+        "reason": "校准后 robust Top-1（裕度 0.1118）",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7342089113059326,
+        "bemf_v": 137.1831927423777,
+        "imax_a": 13.494373379318443,
+        "torque_nm": 25.0,
+        "eta": 0.9540493646170616,
+        "b_tooth_t": 1.1497567314116943,
+        "b_yoke_t": 1.1827394569242504,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.111792,
+        "verdict": "PASS",
+        "static_verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 0.1250000000000001,
+          "name": "E20_skew075",
+          "design": [
+            0.96,
+            0.82,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.83 --cps 7 --imax 13.4944 --skew 0.75 --case e31_t096_a083_c07_s75 --run",
+        "command_tail": "--post"
+      },
+      {
+        "rank": 3,
+        "reason": "距现有真机证据最远（覆盖度最大）",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7156596329390035,
+        "bemf_v": 127.64894409082042,
+        "imax_a": 14.502283880355087,
+        "torque_nm": 25.0,
+        "eta": 0.9508340222393608,
+        "b_tooth_t": 1.1230593555382862,
+        "b_yoke_t": 1.1322953162299718,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.012417,
+        "verdict": "PASS",
+        "static_verdict": "FAIL",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 1.0476909133900125,
+          "name": "E20_skew075",
+          "design": [
+            0.96,
+            0.82,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8300 --pole-arc 0.74 --cps 7 --imax 14.5023 --skew 0.75 --case e31_t091_a074_c07_s75 --run",
+        "command_tail": "--post"
+      }
+    ]
+  },
+  "before_after": {
+    "note": "同一 h/λ 下，仅切换语料是否含 E27；'pre' 是 E27 之前闭环会给出的答案",
+    "pre_e27": {
+      "n_corpus": 5,
+      "n_feasible": 106,
+      "t_values": [
+        0.9,
+        0.91,
+        0.92,
+        0.93,
+        0.94,
+        0.95,
+        0.96
+      ],
+      "top1": {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7341162177755454,
+        "bemf_v": 137.1464272190468,
+        "imax_a": 13.497990882955783,
+        "eta": 0.954039591198481,
+        "min_margin": 0.111296
+      },
+      "loo_max_pct": {
+        "bg": 0.6816781960798046,
+        "bemf": 0.9526832117017214,
+        "b_tooth": 1.5560379810559688,
+        "b_yoke": 0.843408282662117
+      },
+      "static_loo_max_pct": {
+        "bg": 0.9195096557031324,
+        "bemf": 1.5668674301386298,
+        "b_tooth": 1.804790748972196,
+        "b_yoke": 0.7386827770976212
+      }
+    },
+    "with_e27": {
+      "n_corpus": 6,
+      "n_feasible": 110,
+      "t_values": [
+        0.9,
+        0.91,
+        0.92,
+        0.93,
+        0.94,
+        0.95,
+        0.96
+      ],
+      "top1": {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7342089113059326,
+        "bemf_v": 137.1831927423777,
+        "imax_a": 13.494373379318443,
+        "eta": 0.9540493646170616,
+        "min_margin": 0.111792
+      },
+      "loo_max_pct": {
+        "bg": 0.6869486841285966,
+        "bemf": 0.8177765064404041,
+        "b_tooth": 1.564165978199017,
+        "b_yoke": 1.3287444410489235
+      },
+      "static_loo_max_pct": {
+        "bg": 0.9195096557031324,
+        "bemf": 1.5668674301386298,
+        "b_tooth": 1.804790748972196,
+        "b_yoke": 1.8001209461132706
+      }
+    },
+    "pre_e27_bandwidth_selected": 0.7,
+    "e27_out_of_sample": {
+      "bg": {
+        "predicted": 0.7336908080462079,
+        "measured": 0.73441479071,
+        "calibrated_err_pct": -0.09857953202334624,
+        "static_err_pct": -0.7700201399436835
+      },
+      "bemf": {
+        "predicted": 139.64681472136627,
+        "measured": 139.9164593737569,
+        "calibrated_err_pct": -0.19271832177395476,
+        "static_err_pct": -1.317389470341812
+      },
+      "b_tooth": {
+        "predicted": 1.1484373194511626,
+        "measured": 1.1498255413,
+        "calibrated_err_pct": -0.12073325900100462,
+        "static_err_pct": -0.7045598237615747
+      },
+      "b_yoke": {
+        "predicted": 1.1993002569109843,
+        "measured": 1.2154504877,
+        "calibrated_err_pct": -1.3287444410489235,
+        "static_err_pct": -1.8001209461132706
+      }
+    }
+  },
+  "verdict": "PASS",
+  "boundaries": [
+    "P1/P2 选点当前均未跑 401 点真机：校准预测仍不是 FEA 结论",
+    "残差层只修系统偏差；h 由 6 个点 LOO 规则选，存在数据窥探风险",
+    "只用空载磁路证据；转矩由校准 BEMF→Kt 派生，P_pm/P_stray 未建模",
+    "声明误差带 GUARD_* 未放宽；校准 LOO 误差只作报告",
+    "E18 槽型轴证据按 E19 声明不进入 Bg/BEMF 残差",
+    "η 仍为上界估计，不是验收值"
+  ]
+}
