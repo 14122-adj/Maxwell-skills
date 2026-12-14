@@ -1870,3 +1870,27 @@ A 方案（commit `7d08355`）改定子槽 Bs1 1.5→1.0 / Hs2 13.5→16.5 / yok
 | 边界 | η 不在本轮验证范围：负载模板只导出 flux/torque，未导出 P_cu/P_fe，P_pm/P_stray 仍未建模；按 E26 损耗模型粗估 η≈95.50%（E21 同口径≈95.42%），仅为**估计**不是 FEA 结论。Bg 为 t=0.02s 末时刻气隙弧峰快照；三片逐点平均为 3 切片近似、非连续斜槽真解。判据未改、失败留档、冻结资产零改动 | `e27_finalize.py` docstring；`e27_top1_validation_2026-12-14.json::note` |
 | 护栏 | `tests/test_e27_validate_top1.py` **4 passed**（几何单变量/路径/内核带内）；ruff 全过；E26 的 26 项与新 4 项均绿 | 当日命令输出 |
 
+---
+
+## 2026-12-15 E31 — 闭环自校准设计智能体（并行突破，非日更 P0）
+
+> 编号说明：E28 证据索引由并发会话在建；E29/E30 为待登记候选；本项占 E31。
+> **不改 E26 静态内核默认、不改判据、不放宽 `GUARD_*` 声明误差带、零 AEDT**。
+> 代码 `kernel_calibration.py` + `closed_loop.py`，文档 `docs/CLOSED_LOOP.md`。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 动机 | E27 后能力仍是**开环**：新真机证据要人工改系数/重跑脚本；下一 FEA 靠人挑；且 E27 记录把"模型新点 vs 实测旧点"混比成"内核低估 arc 灵敏度" | `docs/CLOSED_LOOP.md` §1/§7 |
+| 自校准层 | 高斯残差记忆 + 先验收缩：`pred_cal = pred_static·exp(α·Σw·ln(meas/static))`，`w=exp(−d²/2h²)`，`α=Σw/(Σw+λ)`，λ=0.25；距离尺度 t/0.16、arc/0.08、skew/0.75、cps/2；语料 6 个空载 401 点（baseline/E15/E16/E17/E20/E27），E18 槽型轴按 E19 排除；h=0.7 由 LOO 规则 `min_h max_q(LOO_max_q/声明带_q)` 选出（候选 0.5–1.0） | `kernel_calibration.py`；`e31_closed_loop_2026-12-15.json::calibration` |
+| LOO 结果 | 四量 LOO 最大误差静态→校准：Bg **0.920→0.687%**、BEMF **1.567→0.818%**、B_tooth **1.805→1.564%**、B_yoke **1.800→1.329%**，全在未放宽的声明带（0.944%/1.602%/2%/2%）内；E20/E27 校准 LOO：Bg −0.308%/−0.099%、BEMF −0.539%/−0.193% | 同上 `calibration.loo` |
+| E27 事前 OOS | 用**不含 E27** 的 5 点语料（该语料自选 h 也是 0.7）预测 E27 真机：**Bg −0.099% / BEMF −0.193% / B_tooth −0.121% / B_yoke −1.329%**；静态 −0.770%/−1.317%/−0.705%/−1.800% | 同上 `before_after.e27_out_of_sample` |
+| 重新反解 | 与 E26 同网格 3264/同机械前置/同判据/同排序：可行 **85→110**（`n_validated=110`）；判决翻转 **28 点**（t=0.90 arc 0.78–0.88；t=0.91 arc 0.74–0.90）；robust Top-1 `t=0.96/arc=0.83/cps7/skew0.75`（Bg 0.7342 T、BEMF 137.18 V、Imax 13.494 A、η 0.9540、margin **0.1118**；E26 Top-1 为 arc=0.87、margin 0.083）；全部为**预筛值** | 同上 `design` |
+| 真机复现 | E21：in-sample Bg −0.181%/BEMF −0.317%/Imax +0.111%/T −1.006%；LOO −0.308%/−0.539%/+0.334%/−1.226%，全 PASS。E27：in-sample −0.055%/−0.108%/−0.101%/−0.569%；LOO −0.099%/−0.193%/−0.017%/−0.653%，全 PASS（阈值 Bg<1%、BEMF<2%、Imax<2.5%、T<3%、齿槽上界成立） | 同上 `design.recovery` |
+| 主动选点 | P1 **判决翻转** `t=0.91/arc=0.83/cps7/skew0.75`（校准 Bg 0.7173/BEMF 134.01/Imax 13.814/margin 0.0213，静态 FAIL→校准 PASS）；P2 校准 Top-1 `t=0.96/arc=0.83`（margin 0.1118）；P3 覆盖点 `t=0.91/arc=0.74`（距现有证据最远）；命令 `spm_skew_slices.py ... --case e31_* --run` 已写入 JSON；**三组均未跑真机（待执行）** | 同上 `acquisition`；`closed_loop.py --plan 3` |
+| 闭环入库 | `kernel_calibration.ingest_evidence()/--ingest`（或 `closed_loop.py --ingest`）把新空载证据写入 `e31_calibration_store.json`，`load_corpus()` 自动并入并重算残差/可行域/Top-1/选点；缺字段、非 A 方案槽型直接拒绝；重复设计不重复计权 | `tests/test_e31_closed_loop.py`；`kernel_calibration.py` |
+| 复核更正 | E27 段"模型修正项：内核低估 arc 灵敏度（预测 +0.821% vs 真机 +2.167%）"为混比——静态内核自身 0.82→0.87 的 BEMF 变化 = **+2.426%**（高估斜率 0.26 pt），+0.821% = 预测新点 138.073 / 实测旧点 136.948 − 1；需修的是系统水平偏差（E31 残差层），E27 既有 JSON/原文不删不改，以 `docs/CLOSED_LOOP.md` §7 为准 | `docs/CLOSED_LOOP.md` §7 |
+| 边界 | P1/P2/P3 未跑真机，110 个可行设计只是校准预筛结论；校准层只修系统偏差、只用空载磁路证据；转矩由校准 BEMF→Kt 派生；P_pm/P_stray 未建模、η 仍上界；h 由 6 点 LOO 选存在数据窥探风险；声明带未放宽；槽型/斜槽其他取值不校准 | `docs/CLOSED_LOOP.md` §10 |
+| 护栏 | `tests/test_e31_closed_loop.py` **17 passed**（空语料等价静态内核、可行集与 design_spec 等价、LOO 改善、E27 OOS、决策翻转、选点确定性、ingest roundtrip、声明带未动）；全量 **841 passed/3 skipped**；ruff 全过；guard `FROZEN-ASSETS-OK` | 当日命令输出 |
+| 产出 | 证据 JSON `e31_closed_loop_2026-12-15.json`、图 `figures/2026-12-15/e31_closed_loop.png`（dpi180）、文档 `docs/CLOSED_LOOP.md`；commit `cd9d019`（未 push） | 当日 git |
+| 下一步 | 跑 P1 真机 3 片 ×401 点空载（判决翻转）→ `--ingest` 进闭环；P2 验证校准 Top-1；E28/E29/E30 由既有候选推进 | `e31_closed_loop_2026-12-15.json::acquisition.picks` |
+
