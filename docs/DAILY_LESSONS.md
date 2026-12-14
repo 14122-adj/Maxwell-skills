@@ -468,3 +468,28 @@
 - 门禁：pytest **758 passed / 3 skipped**（752→758，+6）、ruff `All checks passed!`、guard `FROZEN-ASSETS-OK`、`HEAD==origin/main`。
 - 直落 BACKLOG §0 数字：E21 用 1 组解析反推 + 3 次 401 点（1 个设计轴）闭合负载电流口径，有效 case 率保持（反推命中 +0.9% 量级），人工介入 0 次。至此 t=0.96 黄金点的空载磁路（E16–E20）与负载转矩（E21）全部真机 PASS，25 N·m 目标在 0.75 斜槽口径下确认。
 - 口径边界：T_avg 25.2261 是 3 片负载斜槽平均值（非单片、非冻结 25 N·m 基线口径）；M4 起动、OD120 版仍按各自历史口径；η 94.9265% 仍是上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）。CI 仍红（1 job：windows py3.10），不得宣称"全部完成"——工程项完成，CI 待修。
+
+---
+
+## 2026-12-14（续）— E22 预筛链接入 + CI 第二根因确证
+
+### 问题
+- 当日唯一 `NEXT_P0`=E22（任务书写的 E20/`a81040b` 已过时，按"只认 BACKLOG 状态列"纪律以实测为准）。开工 HEAD==origin/main==`b28caac`（CI 方案D），工作树有 E21 全套未提交产出——昨日会话 commit 前中断，先固化 E21（commit `ff5e01e`，核验三片 tq_load.csv 各 402 行、独立复算 T_avg 25.2261 四项 PASS）。
+- CI run `49208367396`（head `b28caac`，方案 D 后）16 job 仅 1 红：`Test (windows-latest · py3.10)`（job `151382000037`），日志 API 403。任务书要求 CI failure 必须列 job 名并排查，不许静默收工。
+
+### 根因
+- **CI 红 job 与负零漂移无关，是第二个独立 bug**：隔离 py3.10 全量复现 `2 failed, 756 passed, 3 skipped`，失败在 `tests/test_motorcad_bridge_mock.py::test_mock_matches_old_sizing_script[8,10]`，报 `Fatal Python error: _Py_HashRandomization_Init: failed to get random numbers to initialize Python`。
+- 真因：该测试第 90 行把子进程 `env` 清空成 `{"PYTHONIOENCODING":"utf-8","PATH":""}`。Windows CPython 3.10 缺 `SYSTEMROOT` 无法读系统熵源；3.11/3.12/3.13 有回退路径（同测试 2 passed）。判别证据：失败分布仅 windows+py3.10（负零问题是三平台 py3.10 + 两平台 py3.11），且受控实验补 `SYSTEMROOT` 后 py3.10 子进程 rc=0、老脚本正常输出。方案 D 的 fsum 修的是负零漂移，与此无关。
+
+### 突破
+- **E22 DONE（纯解析零 AEDT）**：新增根目录 `e22_prescreen.py`（非冻结，单一真源复用 E19 的 K/ratio + `ipm_m2_check` 判据）。`prescreen(tpm,cps,arc)` 给 Bg/BEMF 先验与 verdict（WORTH_FEA/SKIP_FEA，明确"非 FEA 结论"）。三点误差复现 Bg 0.530%/BEMF 0.439%、E17 hold-out ratio 0.653%/BEMF 1.567% 全 <判据；旧 K 高估 3.965% 把 Bg 出窗组合误判进窗已证。`sweep_motor.py`/`auto_design.py` 加 `--magnetic-prescreen`（默认关→既有测试与 6 组 build SHA 逐位不变），12 组合端到端 10 个出窗组合 MAG_SKIPPED 不送 FEA、2 个 GENERATED。护栏 `tests/test_e22_prescreen.py` 11 passed（文件名无下划线拼写错误以实际为准）。证据 `e22_prescreen_chain_2026-12-14.json`、`e22_sweep_demo_2026-12-14.{json,csv}`、图 `figures/2026-12-14/e22_prescreen_chain.png`（dpi180 三面板，中文无缺字）。
+- **CI 第二根因修复已落（本地验证）**：`tests/test_motorcad_bridge_mock.py` 加 `_subprocess_env()`（os.name=='nt' 补 SYSTEMROOT/WINDIR），py3.10 定向 2 failed→2 passed、py3.13 无回归，py3.10 全量复现确认中。不改判据、不碰冻结资产、不弱化 mock-vs-老脚本对拍。**CI 仍红未推**：本地生效≠GitHub 转绿，须 push 后用 API 核验 head_sha/status/conclusion 才能写"CI 已绿"。
+- 门禁：pytest **795 passed/3 skipped**（758 + 并发 E26 的 26 + 本轮 E22 的 11）、ruff 全绿、guard FROZEN-ASSETS-OK（冻结资产零改动）。**py3.10 隔离全量 795 passed/3 skipped、0 failed**（修前 756 passed/2 failed）——CI 唯一红 job 的根因在本地完全根治，待 push 后 GitHub CI 核验。
+
+### 对 skill 的影响
+- E22 把 E19 解析精度（Bg<1%）转成"送 FEA 前的闸门"，直接落 §0 有效 case 率（12 组合挡 10 个无效 FEA）与减少人工介入。诚实口径：预筛 verdict 是解析先验、非 FEA 结论，PASS 仅表示值得送 401 点。
+- 反自演纪律进护栏：系数单一真源（从 E19 导入，不硬编码第二份 K）、判据引用 ipm_m2_check（不复制 0.70/0.90 数字）、默认关保 6 组 build SHA 逐位不变、槽型轴解耦（bg 只吃 t）。
+- **新工具链坑入账**：被测代码用 `subprocess.run(env={...})` 最小化环境，Windows 必须保留 SYSTEMROOT，否则 CPython 3.10 触发 hash 随机化初始化 Fatal error（症状是解释器崩溃而非断言失败，且只在 windows+3.10 出现）。排查方法：隔离 py3.10 全量复现 + 逐 job 分布对比 + 受控实验补变量。
+- CI 核验纪律执行：失败 job 名=`Test (windows-latest · py3.10)` 已列、已排查到测试 env 根因、下一步=push 后核验。**工程项完成，CI 待推后核验**——不宣称"全部完成"。
+- 队列：E21/E22 DONE，§8 全结论化；按 §4 提 E23（预筛接入 run_motor --check-only）/E24（黄金点反校准）/E25（Imax 接入 auto_design）三候选，E23 置 NEXT_P0。η 94.9265% 仍为上界口径未变。
+

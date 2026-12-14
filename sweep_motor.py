@@ -69,12 +69,21 @@ def parse_list(text: str, typ):
 
 def sweep(tpm_list, cps_list, arc_list, prefix, do_run=False,
           stop="0.02s", dt="0.00005s", imax=13.856,
-          bs2_list=None, hs2_list=None):
+          bs2_list=None, hs2_list=None, magnetic_prescreen=False):
     """笛卡尔积扫参；每组合独立 try/except，失败不中断。
 
     tpm/cps/arc 为主扫描轴；bs2/hs2 可选几何校验轴，用于让解析预筛的
     REJECTED 路径可测（主三轴不改定子槽型，8 项几何校验恒 PASS）。
+
+    magnetic_prescreen（E22，默认 False）：几何校验通过后再过 E19 重标定
+    的 Bg/BEMF 磁路窗解析预筛，窗外组合标 MAG_SKIPPED 不生成脚本不送 FEA，
+    减少无效 401 点。默认关闭 → 既有测试与 6 组 build SHA 逐位不变；
+    开启时解析先验只筛选不填 FEA，真值仍须 401 点 CSV 重算。
     """
+    prescreen = None
+    if magnetic_prescreen:
+        from e22_prescreen import prescreen as _prescreen
+        prescreen = _prescreen  # 取函数引用，逐组合调用（非调用一次）
     bs2_list = bs2_list or [None]
     hs2_list = hs2_list or [None]
     combos = list(itertools.product(tpm_list, cps_list, arc_list, bs2_list, hs2_list))
@@ -116,6 +125,22 @@ def sweep(tpm_list, cps_list, arc_list, prefix, do_run=False,
                 rows.append(row)
                 continue
 
+            # E22：磁路窗解析预筛（可选，默认关闭）。放在几何 PASS 之后、
+            # generate() 之前：窗外组合不生成脚本、不送 FEA，减少无效 case。
+            if prescreen is not None:
+                mg = prescreen(tpm=tpm, cps=cps, arc=arc)
+                row["magnetic_prescreen"] = {k: mg[k] for k in
+                                             ("bg_pred", "bemf_pred", "feasible",
+                                              "verdict")}
+                if not mg["feasible"]:
+                    row["status"] = "MAG_SKIPPED"
+                    row["failures"] = [("Bg 出窗" if not mg["bg_pass"] else "BEMF 出窗")]
+                    print("[%d/%d] %s MAG_SKIPPED: Bg=%.6f BEMF=%.4f" %
+                          (i + 1, len(combos), case, mg["bg_pred"],
+                           mg["bemf_pred"]))
+                    rows.append(row)
+                    continue
+
             ev = run_motor.generate(cfg, v, geom)
             row["script"] = ev["outputs"]["script"]
             row["aedt"] = ev["outputs"]["aedt"]
@@ -152,10 +177,12 @@ def summarize(rows):
         status_counts=counts,
         accepted=accepted,
         rejected=counts.get("REJECTED", 0),
+        magnetic_skipped=counts.get("MAG_SKIPPED", 0),
         errors=counts.get("GEN_ERROR", 0) + counts.get("SOLVE_FAIL", 0),
         effective_case_rate=round(accepted / n, 4) if n else 0.0,
         target_effective_case_rate=0.70,
-        note="effective_case_rate = 通过几何前置的组合 / 总组合；"
+        note="effective_case_rate = 通过几何前置(及启用的磁路预筛)的组合 / 总组合；"
+             "MAG_SKIPPED 为 E22 Bg/BEMF 解析预筛拒绝、不算 accepted；"
              "本指标衡量解析预筛是否减少无效 FEA（BACKLOG §0）。",
     )
 
@@ -198,6 +225,9 @@ def main(argv=None):
     ap.add_argument("--stop", default="0.02s")
     ap.add_argument("--dt", default="0.00005s")
     ap.add_argument("--imax", type=float, default=13.856)
+    ap.add_argument("--magnetic-prescreen", action="store_true",
+                    help="E22：几何 PASS 后再过 E19 Bg/BEMF 磁路窗预筛，"
+                         "窗外组合标 MAG_SKIPPED 不送 FEA（默认关，既有行为不变）")
     ap.add_argument("--json", default=os.path.join(RESULTS, "sweep_summary.json"))
     ap.add_argument("--csv", default=os.path.join(RESULTS, "sweep_summary.csv"))
     args = ap.parse_args(argv)
@@ -208,7 +238,8 @@ def main(argv=None):
     rows = sweep(tpm, cps, arc, args.case_prefix, do_run=args.run,
                  stop=args.stop, dt=args.dt, imax=args.imax,
                  bs2_list=parse_list(args.bs2, float) if args.bs2 else None,
-                 hs2_list=parse_list(args.hs2, float) if args.hs2 else None)
+                 hs2_list=parse_list(args.hs2, float) if args.hs2 else None,
+                 magnetic_prescreen=args.magnetic_prescreen)
     payload = write_outputs(rows, args.json, args.csv)
     s = payload["summary"]
     print("=" * 74)

@@ -1,0 +1,117 @@
+{
+  "case": "E22_prescreen_chain",
+  "date": "2026-12-14",
+  "stage": "E19 重标定系数接入解析预筛链（纯解析，零 AEDT）",
+  "entry": "e22_prescreen.py",
+  "depends_on": "e19_bg_model_recalib.py（单一真源）+ ipm_m2_check.py（判据未改）",
+  "chain_verification": {
+    "coefficients": {
+      "k_new": 1.0318851127244033,
+      "k_old": 1.0671455045432807,
+      "r90": 223.35643492848072,
+      "r74": 206.66220076804416
+    },
+    "calibration": [
+      {
+        "t": 0.65,
+        "arc": 0.9,
+        "cps": 8,
+        "src": "m2_noload_spm_A_t065c8_fields.json (source=embedded)",
+        "bg_real": 0.6039674101973321,
+        "bg_old_err_pct": 3.9654518157496765,
+        "bg_new_err_pct": 0.5302477587182164,
+        "bemf_real": 135.02278196738624,
+        "bemf_pred": 135.61531182123272,
+        "bemf_err_pct": 0.43883694678250595
+      },
+      {
+        "t": 0.81,
+        "arc": 0.9,
+        "cps": 8,
+        "src": "g4_bg_t081_check_2026-12-08.json",
+        "bg_real": 0.6785243132393357,
+        "bg_old_err_pct": 3.172051070403503,
+        "bg_new_err_pct": -0.23693761015755044,
+        "bemf_real": 151.41484128763523,
+        "bemf_pred": 151.1936861022359,
+        "bemf_err_pct": -0.14605912043933467
+      },
+      {
+        "t": 0.96,
+        "arc": 0.74,
+        "cps": 8,
+        "src": "g4_bg_dual_t096a074_check_2026-12-09.json",
+        "bg_real": 0.7313299075336496,
+        "bg_old_err_pct": 3.2512625391996064,
+        "bg_new_err_pct": -0.16034342964538206,
+        "bemf_real": 151.13824817839426,
+        "bemf_pred": 150.89590792775908,
+        "bemf_err_pct": -0.16034342964538206
+      }
+    ],
+    "hold_out": {
+      "t": 0.96,
+      "arc": 0.82,
+      "cps": 7,
+      "src": "e17_t096a082c7_check_2026-12-10.json",
+      "ratio_real": 216.42335344635094,
+      "ratio_model": 215.00931784826244,
+      "ratio_err_pct": -0.6533655336040334,
+      "bemf_real": 139.5534059809195,
+      "bemf_pred": 137.36678911495534,
+      "bemf_err_pct": -1.5668674301386298
+    },
+    "accuracy": {
+      "bg_max_abs_err_old_pct": 3.9654518157496765,
+      "bg_max_abs_err_new_pct": 0.5302477587182164,
+      "bemf_max_abs_err_pct": 0.43883694678250595,
+      "hold_out_ratio_abs_err_pct": 0.6533655336040334,
+      "hold_out_bemf_abs_err_pct": 1.5668674301386298,
+      "bg_target_pct": 1.0,
+      "arc_target_pct": 2.0
+    },
+    "verdict": "PASS"
+  },
+  "integration": {
+    "golden": {
+      "tpm": 0.96,
+      "cps": 7,
+      "arc": 0.82,
+      "bg_pred": 0.7301572680778877,
+      "bemf_pred": 137.36678911495534,
+      "bg_window": [
+        0.7,
+        0.9
+      ],
+      "bemf_window": [
+        118.0,
+        145.0
+      ],
+      "bg_pass": true,
+      "bemf_pass": true,
+      "feasible": true,
+      "verdict": "WORTH_FEA",
+      "source": "e19_bg_model_recalib (K_ls + ratio), 判据引用 ipm_m2_check",
+      "caveat": "解析先验，非 FEA 结论；送 FEA 后须用 401 点 CSV 独立重算"
+    },
+    "old_calibration_bias": {
+      "k_old_over_k_new": 1.0341708504019234,
+      "t": 0.65,
+      "bg_old_pred": 0.6279174468315385,
+      "bg_new_pred": 0.6071699338532919,
+      "bg_real": 0.6039674101973321,
+      "note": "旧 K=1.067146 高估，会把 Bg 出窗组合误判进窗 → 无效 FEA；新 K=1.031885 误差 0.530%，正确预报出窗"
+    },
+    "golden_worth_fea": true,
+    "stale_rejected": true
+  },
+  "design": {
+    "sweep_hook": "sweep_motor.py --magnetic-prescreen（默认关，SHA 不变）",
+    "auto_hook": "auto_design.py --magnetic-prescreen（默认关，SHA 不变）",
+    "default_behavior_unchanged": true,
+    "frozen_assets_touched": false,
+    "criteria_changed": false
+  },
+  "verdict": "PASS",
+  "note": "解析先验只筛选、不填 FEA；feasible=True 仅表示值得送 401 点，真值须 CSV 重算。槽型轴解耦（E18 证伪铁磁阻代理），bg 只吃 t。"
+}

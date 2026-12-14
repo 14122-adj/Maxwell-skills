@@ -1,0 +1,13 @@
+index,case,tpm,cps,arc,status,checks_pass,failures,script,aedt,error
+0,e22demo_t030_c07_a082,0.3,7,0.82,MAG_SKIPPED,8,Bg 出窗,,,
+1,e22demo_t030_c07_a090,0.3,7,0.9,MAG_SKIPPED,8,Bg 出窗,,,
+2,e22demo_t030_c08_a082,0.3,8,0.82,MAG_SKIPPED,8,Bg 出窗,,,
+3,e22demo_t030_c08_a090,0.3,8,0.9,MAG_SKIPPED,8,Bg 出窗,,,
+4,e22demo_t065_c07_a082,0.65,7,0.82,MAG_SKIPPED,8,Bg 出窗,,,
+5,e22demo_t065_c07_a090,0.65,7,0.9,MAG_SKIPPED,8,Bg 出窗,,,
+6,e22demo_t065_c08_a082,0.65,8,0.82,MAG_SKIPPED,8,Bg 出窗,,,
+7,e22demo_t065_c08_a090,0.65,8,0.9,MAG_SKIPPED,8,Bg 出窗,,,
+8,e22demo_t096_c07_a082,0.96,7,0.82,GENERATED,8,,D:/ANSYS_Run/spm_param_e22demo_t096_c07_a082_build.py,D:/ANSYS_Run/SPM_8p48s_M1_e22demo_t096_c07_a082.aedt,
+9,e22demo_t096_c07_a090,0.96,7,0.9,GENERATED,8,,D:/ANSYS_Run/spm_param_e22demo_t096_c07_a090_build.py,D:/ANSYS_Run/SPM_8p48s_M1_e22demo_t096_c07_a090.aedt,
+10,e22demo_t096_c08_a082,0.96,8,0.82,MAG_SKIPPED,8,BEMF 出窗,,,
+11,e22demo_t096_c08_a090,0.96,8,0.9,MAG_SKIPPED,8,BEMF 出窗,,,

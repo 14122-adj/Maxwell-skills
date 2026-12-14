@@ -112,8 +112,19 @@ def local_slope(pts, key="pm_t"):
     return None
 
 
+def analytic_prescreen(tpm, cps, arc):
+    """E22：用 E19 重标定系数对候选点做 Bg/BEMF 磁路窗预筛（解析先验）。
+
+    默认不参与收敛（load_evidence 已是真机 FEA）；供调用方在把候选送进
+    401 点之前判断"是否值得 FEA"，避免无效 case。真值仍须 CSV 重算。
+    """
+    from e22_prescreen import prescreen as _prescreen
+    return _prescreen(tpm=tpm, cps=cps, arc=arc)
+
+
 def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
-             tol=TOL_T, pp_limit=PP_LIMIT, max_iter=MAX_ITER):
+             tol=TOL_T, pp_limit=PP_LIMIT, max_iter=MAX_ITER,
+             magnetic_prescreen=False):
     """自动闭环：从起点出发，沿响应面选点，命中目标即停。
 
     每步记录：当前猜测、最近已验证点、是否在外推区、判据、下一步动作。
@@ -122,6 +133,11 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
     if not pts:
         return dict(status="BLOCKED", reason="无同口径 FEA 证据，拒绝编造响应面",
                     steps=[], evidence_pool=[])
+
+    # E22：解析磁路预筛只作记录，不替换真机响应面、不改收敛判据；默认关闭。
+    prescreen_hook = dict(enabled=magnetic_prescreen,
+                          source="e22_prescreen (E19 K_ls + ratio)",
+                          note="解析先验仅供送 FEA 前筛选，不填 FEA 真值")
 
     slope = local_slope(pts, "pm_t")
     steps = []
@@ -145,6 +161,10 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             ),
             status="CONVERGED" if hit else "SEARCHING",
         )
+        if magnetic_prescreen:
+            mg = analytic_prescreen(tpm, cps, arc)
+            step["magnetic_prescreen"] = {
+                k: mg[k] for k in ("bg_pred", "bemf_pred", "verdict")}
         steps.append(step)
         if hit:
             converged = nearest_pt
@@ -175,6 +195,7 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             dT_dpm_t=round(slope, 6) if slope else None,
             n_points=len(pts),
             extrapolation_policy="超已验证包络时回退最近已验证点，不把外推当收敛依据",
+            magnetic_prescreen_hook=prescreen_hook,
         ),
         steps=steps,
         evidence_pool=pts,
@@ -190,11 +211,15 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=TOL_T)
     ap.add_argument("--pp-limit", type=float, default=PP_LIMIT)
     ap.add_argument("--max-iter", type=int, default=MAX_ITER)
+    ap.add_argument("--magnetic-prescreen", action="store_true",
+                    help="E22：记录每步候选的 E19 Bg/BEMF 解析预筛（默认关，"
+                         "不改收敛判据；解析先验不填 FEA 真值）")
     ap.add_argument("--json", default=os.path.join(RESULTS, "auto_design_b5.json"))
     args = ap.parse_args(argv)
 
     res = converge(args.start_tpm, args.cps, args.arc, args.target,
-                   args.tol, args.pp_limit, args.max_iter)
+                   args.tol, args.pp_limit, args.max_iter,
+                   magnetic_prescreen=args.magnetic_prescreen)
     res["entry"] = "auto_design.py"
     res["date"] = "2026-12-04"
     os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)

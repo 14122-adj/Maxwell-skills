@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -74,6 +75,22 @@ def test_case_id_stable():
 #  解析式与老脚本一致（这是"Mock 不是编造"的证据）
 # ────────────────────────────────────────────────────────────────────
 
+def _subprocess_env():
+    """最小可复现子进程环境：保留编码隔离 + 空 PATH，Windows 补 SYSTEMROOT。
+
+    Windows CPython 3.10 在 env 被清空到只剩 PATH="" 时无法读取系统熵源，
+    报 _Py_HashRandomization_Init: failed to get random numbers（3.11+ 有
+    回退路径，故 CI 仅 windows py3.10 红）。补 SYSTEMROOT 即可，不影响
+    mock-vs-老脚本对拍判据。
+    """
+    env = {"PYTHONIOENCODING": "utf-8", "PATH": ""}
+    if os.name == "nt":
+        system_root = os.environ.get("SYSTEMROOT") or os.environ.get("WINDIR")
+        if system_root:
+            env["SYSTEMROOT"] = system_root
+    return env
+
+
 @pytest.mark.parametrize("cps", [8, 10])
 def test_mock_matches_old_sizing_script(cps):
     """MockBackend 的电流与 BEMF 必须与 spm_sizing_calc.py 输出一致。
@@ -87,7 +104,7 @@ def test_mock_matches_old_sizing_script(cps):
         [sys.executable, str(SIZING_SCRIPT), "--cps", str(cps)],
         cwd=str(SIZING_SCRIPT.parent),
         capture_output=True, text=True, encoding="utf-8", errors="replace",
-        env={"PYTHONIOENCODING": "utf-8", "PATH": ""},
+        env=_subprocess_env(),
     )
     assert proc.returncode == 0, proc.stderr[-800:]
 
