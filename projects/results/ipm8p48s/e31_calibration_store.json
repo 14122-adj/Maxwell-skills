@@ -1,0 +1,22 @@
+{
+  "case": "e31_calibration_store",
+  "date": "2026-12-15",
+  "note": "E31 自校准内核的新证据 store（--ingest 追加；不改既有证据 JSON）",
+  "points": [
+    {
+      "name": "E20_t096a082c7_skew075",
+      "source": "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json",
+      "t_pm": 0.91,
+      "pole_arc": 0.83,
+      "cps": 7,
+      "skew_slot": 0.75,
+      "measured": {
+        "bg": 0.71897746811,
+        "bemf": 134.31242763583305,
+        "b_tooth": 1.1210374235,
+        "b_yoke": 1.1704514954
+      },
+      "skew_from_default": false
+    }
+  ]
+}
