@@ -1,0 +1,496 @@
+{
+  "case": "E29_correlation_pareto",
+  "date": "2026-12-15",
+  "stage": "多目标相关性矩阵 + Bg/BEMF/齿槽三目标 Pareto（纯解析零 AEDT）",
+  "correlation": {
+    "n_core_points": 6,
+    "excluded_points": [
+      "E18_hs1485"
+    ],
+    "cells": [
+      {
+        "param": "t_pm",
+        "param_label": "t_pm",
+        "param_unit": "mm",
+        "target": "Bg",
+        "target_key": "bg_t",
+        "target_unit": "T",
+        "target_direction": "max",
+        "r": 0.99804,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "t_pm",
+        "param_label": "t_pm",
+        "param_unit": "mm",
+        "target": "BEMF",
+        "target_key": "bemf_v",
+        "target_unit": "V_rms",
+        "target_direction": "max",
+        "r": 0.195625,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "t_pm",
+        "param_label": "t_pm",
+        "param_unit": "mm",
+        "target": "齿槽",
+        "target_key": "cogging_nm",
+        "target_unit": "N·m",
+        "target_direction": "min",
+        "r": -0.343909,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "t_pm",
+        "param_label": "t_pm",
+        "param_unit": "mm",
+        "target": "B_yoke",
+        "target_key": "b_yoke_t",
+        "target_unit": "T",
+        "target_direction": "min",
+        "r": 0.045531,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "pole_arc",
+        "param_label": "pole_arc",
+        "param_unit": "-",
+        "target": "Bg",
+        "target_key": "bg_t",
+        "target_unit": "T",
+        "target_direction": "max",
+        "r": -0.644826,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "pole_arc",
+        "param_label": "pole_arc",
+        "param_unit": "-",
+        "target": "BEMF",
+        "target_key": "bemf_v",
+        "target_unit": "V_rms",
+        "target_direction": "max",
+        "r": -0.31083,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "pole_arc",
+        "param_label": "pole_arc",
+        "param_unit": "-",
+        "target": "齿槽",
+        "target_key": "cogging_nm",
+        "target_unit": "N·m",
+        "target_direction": "min",
+        "r": -0.177841,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "pole_arc",
+        "param_label": "pole_arc",
+        "param_unit": "-",
+        "target": "B_yoke",
+        "target_key": "b_yoke_t",
+        "target_unit": "T",
+        "target_direction": "min",
+        "r": 0.688477,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "cps",
+        "param_label": "cps",
+        "param_unit": "根/槽",
+        "target": "Bg",
+        "target_key": "bg_t",
+        "target_unit": "T",
+        "target_direction": "max",
+        "r": -0.656677,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "cps",
+        "param_label": "cps",
+        "param_unit": "根/槽",
+        "target": "BEMF",
+        "target_key": "bemf_v",
+        "target_unit": "V_rms",
+        "target_direction": "max",
+        "r": 0.539838,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "cps",
+        "param_label": "cps",
+        "param_unit": "根/槽",
+        "target": "齿槽",
+        "target_key": "cogging_nm",
+        "target_unit": "N·m",
+        "target_direction": "min",
+        "r": 0.762477,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "cps",
+        "param_label": "cps",
+        "param_unit": "根/槽",
+        "target": "B_yoke",
+        "target_key": "b_yoke_t",
+        "target_unit": "T",
+        "target_direction": "min",
+        "r": -0.373666,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "skew_slot",
+        "param_label": "skew_slot",
+        "param_unit": "槽距",
+        "target": "Bg",
+        "target_key": "bg_t",
+        "target_unit": "T",
+        "target_direction": "max",
+        "r": 0.454889,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "skew_slot",
+        "param_label": "skew_slot",
+        "param_unit": "槽距",
+        "target": "BEMF",
+        "target_key": "bemf_v",
+        "target_unit": "V_rms",
+        "target_direction": "max",
+        "r": -0.422176,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "skew_slot",
+        "param_label": "skew_slot",
+        "param_unit": "槽距",
+        "target": "齿槽",
+        "target_key": "cogging_nm",
+        "target_unit": "N·m",
+        "target_direction": "min",
+        "r": -0.973208,
+        "n": 6,
+        "defined": true
+      },
+      {
+        "param": "skew_slot",
+        "param_label": "skew_slot",
+        "param_unit": "槽距",
+        "target": "B_yoke",
+        "target_key": "b_yoke_t",
+        "target_unit": "T",
+        "target_direction": "min",
+        "r": 0.395939,
+        "n": 6,
+        "defined": true
+      }
+    ],
+    "t_avg_cells": [
+      {
+        "param": "t_pm",
+        "param_label": "t_pm",
+        "param_unit": "mm",
+        "target": "T_avg",
+        "target_key": "t_avg_nm",
+        "target_unit": "N·m",
+        "target_direction": "窗内 22.5–27.5",
+        "r": 0.957416,
+        "n": 3,
+        "defined": true
+      },
+      {
+        "param": "pole_arc",
+        "param_label": "pole_arc",
+        "param_unit": "-",
+        "target": "T_avg",
+        "target_key": "t_avg_nm",
+        "target_unit": "N·m",
+        "target_direction": "窗内 22.5–27.5",
+        "r": -0.769593,
+        "n": 3,
+        "defined": true
+      },
+      {
+        "param": "cps",
+        "param_label": "cps",
+        "param_unit": "根/槽",
+        "target": "T_avg",
+        "target_key": "t_avg_nm",
+        "target_unit": "N·m",
+        "target_direction": "窗内 22.5–27.5",
+        "r": -0.999777,
+        "n": 3,
+        "defined": true
+      },
+      {
+        "param": "skew_slot",
+        "param_label": "skew_slot",
+        "param_unit": "槽距",
+        "target": "T_avg",
+        "target_key": "t_avg_nm",
+        "target_unit": "N·m",
+        "target_direction": "窗内 22.5–27.5",
+        "r": null,
+        "n": 3,
+        "defined": false
+      }
+    ],
+    "n_load_points": 3,
+    "small_sample_note": "n≤7（T_avg n=3），Pearson r 仅用于敏感度排序与符号，不得当定量系数外推；E18 铁磁阻代理 357× 证伪是硬护栏。"
+  },
+  "e18_guardrail": {
+    "axis": "Hs2 槽深 −10%（16.5→14.85 mm）",
+    "analytic_second_order_bound_pct": 8.9027,
+    "measured_bg_delta_pct": 0.0249,
+    "overestimate_x": 357.54,
+    "first_order_carter_pct": 0.0,
+    "prescreen_source": "projects\\results\\ipm8p48s\\e18_slot_axis_prescreen_2026-12-11.json",
+    "check_source": "projects\\results\\ipm8p48s\\e18_hs1485_check_2026-12-11.json",
+    "verdict": "ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION",
+    "guardrail": "二阶铁磁阻上界只可排序、不可定量外推：预测 +8.9027% vs 真机 +0.0249% 高估 357.5×。Bg 由气隙磁路主导，槽型轴近似解耦；相关性矩阵的 r 仅表符号/排序，不得换算成『参数 +1% ⇒ Bg +x%』的定量结论。"
+  },
+  "pareto": {
+    "objectives": [
+      "Bg↑",
+      "BEMF↓",
+      "齿槽↓"
+    ],
+    "n_points": 7,
+    "n_front": 5,
+    "front": [
+      {
+        "name": "E18_hs1485",
+        "bg_t": 0.7371165868290945,
+        "bemf_v": 139.6039339431339,
+        "cogging_nm": 1.6678361253548681,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.0
+        },
+        "source": "projects\\results\\ipm8p48s\\e18_hs1485_check_2026-12-11.json",
+        "slot_axis_variant": true,
+        "dominated": false
+      },
+      {
+        "name": "E17_t096a082c7",
+        "bg_t": 0.7369334422353472,
+        "bemf_v": 139.5534059809195,
+        "cogging_nm": 1.6638714905473861,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.0
+        },
+        "source": "projects\\results\\ipm8p48s\\e17_t096a082c7_check_2026-12-10.json",
+        "slot_axis_variant": false,
+        "dominated": false
+      },
+      {
+        "name": "E20_skew075",
+        "bg_t": 0.73552285256,
+        "bemf_v": 136.9481897542156,
+        "cogging_nm": 0.5283595635,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "source": "projects\\results\\ipm8p48s\\e20_cogging_skew_2026-12-13.json",
+        "slot_axis_variant": false,
+        "dominated": false
+      },
+      {
+        "name": "E27_top1_noload",
+        "bg_t": 0.73441479071,
+        "bemf_v": 139.9164593737569,
+        "cogging_nm": 0.46950414389,
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.87,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "source": "projects\\results\\ipm8p48s\\e27_top1_noload_2026-12-14.json",
+        "slot_axis_variant": false,
+        "dominated": false
+      },
+      {
+        "name": "baseline_t065c8",
+        "bg_t": 0.6039674101973321,
+        "bemf_v": 135.02278196738624,
+        "cogging_nm": 1.610940575360368,
+        "design": {
+          "t_pm": 0.65,
+          "pole_arc": 0.9,
+          "cps": 8,
+          "skew_slot": 0.0
+        },
+        "source": "projects\\results\\ipm8p48s\\m2_noload_spm_A_t065c8_fields.json",
+        "slot_axis_variant": false,
+        "dominated": false
+      }
+    ],
+    "dominated": [
+      {
+        "name": "E15_t081",
+        "bg_t": 0.6785243132393357,
+        "bemf_v": 151.41484128763523,
+        "cogging_nm": 1.8963250215120881
+      },
+      {
+        "name": "E16_t096a074",
+        "bg_t": 0.7313299075336496,
+        "bemf_v": 151.13824817839426,
+        "cogging_nm": 2.0484828876644903
+      }
+    ],
+    "judge_windows": {
+      "bg": [
+        0.7,
+        0.9
+      ],
+      "bemf": [
+        118.0,
+        145.0
+      ],
+      "cogging_max": 1.25
+    }
+  },
+  "tradeoff": {
+    "headline": "Bg 提高的齿槽代价（真机差分，非解析外推）",
+    "e16_to_e17": {
+      "design_change": "t=0.96 不变；极弧 0.74→0.82 + cps 8→7（双变量，非单变量）",
+      "d_bg_t": 0.005604,
+      "d_bg_pct": 0.7662,
+      "d_cogging_nm": -0.384611,
+      "d_bemf_v": -11.584842,
+      "cogging_cost_nm_per_1pct_bg": -0.501965,
+      "source": [
+        "projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json::no_load"
+      ]
+    },
+    "skew_lever": {
+      "design_change": "t=0.96/arc=0.82/cps=7 不变；斜槽 0→0.75（单变量）",
+      "d_bg_t": -0.001411,
+      "d_bg_pct": -0.1914,
+      "d_cogging_nm": -1.135512,
+      "d_cogging_pct": -68.2452,
+      "d_bemf_v": -2.605216,
+      "d_bemf_pct": -1.8668,
+      "reading": "斜槽用 ≈0.19% 的 Bg 与 1.9% 的 BEMF 换 68.2% 齿槽下降——齿槽冲突主要靠 skew 解决，不是靠牺牲 Bg。"
+    },
+    "load_scope": {
+      "note": "T_avg 只在 3 个负载点有真机（均≈25 N·m），不与空载 5 目标混列；负载设计目标为恒转矩，T_avg 相关无物理自由度意义，仅登记.",
+      "n": 3
+    }
+  },
+  "reuse_e26": {
+    "kernel_backtest": {
+      "n_no_load": 6,
+      "n_load": 3,
+      "accuracy": {
+        "bg_max_abs_err_pct": 0.9441272758688224,
+        "bemf_max_abs_err_pct": 1.6024941167416151,
+        "torque_max_abs_err_pct": 2.2469202700703295,
+        "b_tooth_max_abs_err_pct": 1.804790748972196,
+        "b_yoke_max_abs_err_pct_excl_slot_axis": 0.7386827770976212,
+        "b_yoke_e18_slot_axis_pct": 4.493758074385612,
+        "cogging_bound_violations": [],
+        "n_no_load": 6,
+        "n_load": 3
+      },
+      "verdict": "PASS",
+      "source": "projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json"
+    },
+    "feasible": {
+      "n": 85,
+      "distinct_cogging_bound": [
+        0.650492259
+      ],
+      "distinct_cps": [
+        7
+      ],
+      "distinct_skew": [
+        0.75
+      ],
+      "source": "projects/results/ipm8p48s/e26_inverse_design_2026-12-14.json"
+    },
+    "e26_pareto": {
+      "objectives": [
+        "η↑",
+        "Imax↓",
+        "齿槽上界↓",
+        "min_margin↑"
+      ],
+      "n": 7
+    },
+    "complement_note": "E26 四目标 Pareto（η↑/Imax↓/齿槽上界↓/裕度↑）回答『选哪个』，E29 三目标 Pareto（Bg↑/BEMF↓/齿槽↓）回答『目标之间怎么换』。E26 的 85 可行域 cps=7/skew=0.75 固定、齿槽上界恒 0.650492 N·m，无法表达齿槽维度；E29 用 7 个真机点补上，二者互补不冲突、排序不改。"
+  },
+  "judge_windows": {
+    "bg": [
+      0.7,
+      0.9
+    ],
+    "bemf": [
+      118.0,
+      145.0
+    ],
+    "cogging_max": 1.25,
+    "bg_model_error_pct": 0.9440000000000001,
+    "bemf_model_error_pct": 1.6019999999999999
+  },
+  "checks": [
+    {
+      "name": "真机点数 ≥7（含 E27）",
+      "value": 7,
+      "limit": 7,
+      "status": "PASS"
+    },
+    {
+      "name": "相关性矩阵全部来自真机 JSON",
+      "value": 16,
+      "limit": 16,
+      "status": "PASS"
+    },
+    {
+      "name": "E18 代理证伪高估 ≥100×",
+      "value": 357.54,
+      "limit": 100,
+      "status": "PASS"
+    },
+    {
+      "name": "三目标 Pareto 前沿非空",
+      "value": 5,
+      "limit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "E26 复用不重算（9 组回测 + 85 可行域）",
+      "value": "9+85",
+      "limit": "9+85",
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "note": "全部数值来自既有 401 点证据 JSON，未跑新 AEDT、未用解析值填 FEA、未改判据；E26 回测与 85 可行域只读复用。Pearson r 小样本只作符号/排序，E18 357× 证伪禁止解析代理定量外推。判据常量引用 motor_kernel→ipm_m2_check 单一真源。"
+}

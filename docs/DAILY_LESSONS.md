@@ -518,3 +518,29 @@
 - **CI 核验纪律执行**：head `3013d7b4` 的 run jobs 0 failure，两个 CI bug 已根治；本地 HEAD 领先 origin 3 个 E31 提交（并发会话合法产出），本日 push 后须再核验新 run 的 head_sha 与本地一致、conclusion 与 jobs。
 - 队列：E23/E24 DONE，E25（`NEXT_P0`，Imax 接入 auto_design）12-16 接棒，状态列唯一；E32（P1 真机验证）标注"E23/E24/E25 后"，按序在 E25 之后。η 94.9265% 仍为上界口径未变；25 N·m 冻结基线未动。
 
+
+
+---
+
+## 2026-12-15（副线工具线）— E29 多目标相关性矩阵 + 三目标 Pareto
+
+### 问题
+- 双线机制（§8.1）下本线唯一 `TOOL_NEXT`=E29，与主线 13:30 错峰。开工 HEAD=`d845629`（11:45 提交，距当前 17:17 >1h，主线未在跑，本线可写）。BACKLOG §0 四项能力指标中"有效 case 率"已由 E28 填成实测，E29 承接"相关性/Pareto 缺失"这块。
+- 两个具体缺口：① E17 实证「Bg 0.7369 + BEMF 139.55 双 PASS、齿槽 1.6639 FAIL」是多目标冲突，E26 只有响应面与四目标 Pareto（η/Imax/齿槽上界/裕度），没有"哪个参数驱动哪个目标"的相关性；② E18 铁磁阻代理预测 +8.9027% 被真机 +0.0249% 证伪（357×），一直只写在诊断 JSON 里，没沉淀成"解析代理不可定量外推"的通用护栏。
+
+### 根因
+- E26 的 85 个可行域点 cps=7/skew=0.75 全固定，齿槽上界恒为 0.650492 N·m —— 该维度在可行域内无变化，做不出 Bg/齿槽权衡；必须换用 7 个跨设计的真机空载点（齿槽 0.4695–2.0485 N·m）才能承载三目标 Pareto。
+- 相关性若用解析代理而非真机 401 点数据，会重蹈 E18 覆辙（代理高估 357×）；故全部 Pearson r 只从证据 JSON 实读、n≤6 只标符号不定量。
+
+### 突破
+- **E29 DONE（纯解析零 AEDT）**：新增根目录 `e29_pareto.py`（非冻结）+ `tests/test_e29_pareto.py`（11 passed）。7 空载真机点（E15/E16/E17/E18/E20/baseline 从 E26 回测 JSON，E27 从 `e27_top1_validation` JSON 实读）+ 3 负载点；Pearson **t_pm↔Bg +0.998 / skew↔齿槽 −0.973 / cps↔齿槽 +0.762 / pole_arc↔B_yoke +0.688**（n=6），T_avg 单独用 3 负载点（skew 恒定 → r=None 不编造）。
+- **E18 护栏固化**：从 `e18_slot_axis_prescreen` + `e18_hs1485_check` 实读，代理 +8.9027% vs 实测 +0.0249% = **357.5×**，写入 JSON 的 `guardrail` 字段 + verdict=`ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION`，明确 r 只表符号/排序、不得换算成"参数 +1% ⇒ Bg +x%"。
+- **三目标 Pareto 前沿 5/7**（Bg↑/BEMF↓/齿槽↓）：E18/E17/E20/E27/baseline 为非支配集，E15/E16 被支配（独立 O(n²) 验算）。关键量化结论：**要 Bg 更高就须付齿槽代价**（E16→E17 双变量，Bg +0.77% 伴随齿槽 −18.8%，标"非单变量仅历史对照"）；**斜槽 0→0.75 单变量用 0.19% Bg / 1.87% BEMF 换 68.25% 齿槽下降**（E17→E20 真机差分）——E17 的齿槽 FAIL 主要靠 skew 解决，不是靠牺牲 Bg，这正是缺失的量化权衡。
+- **与 E26 互补不冲突**：只读复用 9 组回测 + 85 可行域，不重算；E26 四目标 Pareto 保留（排序不改），E29 三目标补"目标之间怎么换"。
+- 门禁：ruff `All checks passed!`、E29 测试 11 passed、JSON `verdict=PASS`（5 项判据全 PASS）。证据 `projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json`，图 `figures/2026-12-15/e29_correlation_pareto.png`（dpi180 三面板、单位齐全）。
+
+### 对 skill 的影响
+- E29 把 E17 遗留的"多目标冲突只有定性描述"变成可查询的相关性矩阵 + 三目标 Pareto，落 BACKLOG §0 的"参数化覆盖"与"有效 case 率"：预筛阶段能回答"调哪个参数、要付多少齿槽代价"，减少盲目送 FEA 与人工判断。
+- 反自演纪律进护栏：r 只从真机 JSON 实读（独立重算逐格对拍）、小样本标注 n≤6、E18 357× 硬护栏禁定量外推、T_avg 与空载五目标分表不混口径、判据引用 `motor_kernel→ipm_m2_check` 单一真源、源码零 AEDT/冻结资产调用（测试逐项断言）。
+- 双线边界实证：本线只写 `docs/`、根目录 `*_pareto.py`、`e29_*.json`、`figures/2026-12-15/`；未碰主线三个入口脚本 / `scripts/**` / 判据 / `.github/**`，未改 `NEXT_P0`（仍 E25）。
+- 队列：E29 DONE，`TOOL_NEXT` 状态列唯一 = E30（`docs/MULTIPHYSICS_INTERFACES.md` 三链接口定义，仅文档）。η 94.9265% 仍为上界口径、25 N·m 冻结基线未动。
