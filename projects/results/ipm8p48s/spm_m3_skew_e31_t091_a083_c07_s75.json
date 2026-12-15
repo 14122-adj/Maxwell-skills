@@ -1,0 +1,72 @@
+{
+  "case": "e31_t091_a083_c07_s75",
+  "topology": "SPM_8p48s_surface_pm_parallel_mag",
+  "skew_slot": 0.75,
+  "rotor_init_deg_mech": [
+    -2.8125,
+    0.0,
+    2.8125
+  ],
+  "gamma_elec_deg": 22.5,
+  "core_od": 89.83,
+  "pole_arc": 0.83,
+  "pm_t": 0.9100000000000037,
+  "cps": 7,
+  "turns_per_phase": 112,
+  "imax": 13.8143,
+  "phi_rel_deg": 0.0,
+  "slices": [
+    {
+      "idx": 0,
+      "angle_deg": -2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_e31_t091_a083_c07_s75_s0",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_e31_t091_a083_c07_s75_s0.aedt"
+    },
+    {
+      "idx": 1,
+      "angle_deg": 0.0,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_e31_t091_a083_c07_s75_s1",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_e31_t091_a083_c07_s75_s1.aedt"
+    },
+    {
+      "idx": 2,
+      "angle_deg": 2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m3_e31_t091_a083_c07_s75_s2",
+      "aedt": "D:/ANSYS_Run/SPM_8p48s_M3_e31_t091_a083_c07_s75_s2.aedt"
+    }
+  ],
+  "method": "3-slice FEA, phase-compensated pointwise average",
+  "torque": {
+    "t_avg_nm": 25.22,
+    "pp_nm": 0.8486,
+    "pp_pct": 3.3649,
+    "main_harmonic_order": 12,
+    "main_harmonic_nm": 0.1772,
+    "main_harmonic_pct": 0.7025,
+    "jump_max_nm": 0.3453,
+    "jump_max_pct": 1.3691,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 25.22,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.3649,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.7025,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.3691,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  }
+}

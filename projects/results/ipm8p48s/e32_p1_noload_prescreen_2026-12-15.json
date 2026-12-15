@@ -1,0 +1,58 @@
+{
+  "case": "E20_cogging_skew_prescreen",
+  "date": "2026-12-13",
+  "purpose": "E17 黄金点 t=0.96/arc=0.82/cps=7 上只加斜槽 0.75 单变量，压齿槽峰峰 1.6639→≤1.25 N·m，Bg/BEMF 双判据维持 PASS",
+  "frozen": {
+    "t_pm": 0.91,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "core_od": 89.83,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "airgap": 0.675,
+    "stack_mm": 160.0,
+    "note": "唯一新增变量轴=斜槽角 0.75 槽距；其余几何继承 E17 黄金点"
+  },
+  "skew": {
+    "slot": 0.75,
+    "n_slices": 3,
+    "angles_mech_deg": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "gamma_mech_deg": 5.625,
+    "gamma_elec_deg": 22.5,
+    "method": "同一时刻逐点平均（空载无电流，无相位补偿项）"
+  },
+  "analytic": {
+    "k_cog_h12": 0.300105,
+    "k_bemf_h1": 0.993587,
+    "cog_pred_nm": 0.4993,
+    "bemf_pred_v": 138.6584,
+    "cog_limit_nm": 1.25,
+    "cog_ok": true,
+    "bemf_ok": true,
+    "bg_pred_T": 0.736933,
+    "note": "k_h=sin(h·γ/2)/(h·γ/2)，γ=22.5° 电角；h=12 齿槽主次、h=1 BEMF 基波。Bg 由极下磁通主导、空间平均预计维持 0.736933 T，assumption=待验证（真机 gap_mag.csv 为准）。"
+  },
+  "e17_reference": {
+    "bg_T": 0.736933,
+    "bemf_v": 139.5534,
+    "cogging_nm": 1.6639,
+    "source": "e17_t096a082c7_check_2026-12-10.json"
+  },
+  "phase_note": "空载无施加电流，负载斜槽模板的 '电流相位补偿 Δ_elec=Δ_mech×4' 不适用：片 j 在时刻 t 的转子位置天然差 Δ_j（电角 Δ_j×4），齿槽/磁链/BEMF/场探针都是转子位置函数，逐点平均即斜槽空间平均。assumption=待验证，真机平均 CSV 为准。",
+  "criteria": {
+    "Bg_range": [
+      0.7,
+      0.9
+    ],
+    "BEMF_range": [
+      118.0,
+      145.0
+    ],
+    "cogging_max_nm": 1.25,
+    "source": "ipm_m2_check.py（未改）"
+  },
+  "honesty": "解析只筛选，不填 FEA 结论；Bg/BEMF/齿槽由三片平均后 CSV 独立重算。失败留档、判据不改。t=0.96 负载电流重算标 assumption，不进本轮 FEA。"
+}

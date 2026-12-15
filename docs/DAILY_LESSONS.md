@@ -544,3 +544,28 @@
 - 反自演纪律进护栏：r 只从真机 JSON 实读（独立重算逐格对拍）、小样本标注 n≤6、E18 357× 硬护栏禁定量外推、T_avg 与空载五目标分表不混口径、判据引用 `motor_kernel→ipm_m2_check` 单一真源、源码零 AEDT/冻结资产调用（测试逐项断言）。
 - 双线边界实证：本线只写 `docs/`、根目录 `*_pareto.py`、`e29_*.json`、`figures/2026-12-15/`；未碰主线三个入口脚本 / `scripts/**` / 判据 / `.github/**`，未改 `NEXT_P0`（仍 E25）。
 - 队列：E29 DONE，`TOOL_NEXT` 状态列唯一 = E30（`docs/MULTIPHYSICS_INTERFACES.md` 三链接口定义，仅文档）。η 94.9265% 仍为上界口径、25 N·m 冻结基线未动。
+
+## 2026-12-15（追加）— E32 P1 插队：负载/空载路径混淆的纠正
+
+### 问题
+E31 闭环首次真机检验（P1 t=0.91/arc=0.83）按 `closed_loop.py --plan 3` 给出的命令跑了
+`spm_skew_slices.py --run`，56 分钟、三片全 rc=0、T_avg 25.22 N·m 四项转矩判据全 PASS。
+但预注册判别线是**空载 Bg ≥ 0.713342 T**，而该脚本只导 flux/tq、无 gap 场 → **拿不到 Bg，无法判别**。
+
+### 根因
+`closed_loop.py --plan` 给的命令只写了建模参数与 `--run`，没区分空载/负载链路；
+它给出的 Bg=0.7173 是**空载点预测**。项目里两条链路的产物不同：
+- `spm_skew_slices.py --run` = 负载，导 flux_a/b/c + tq_load（无 gap）
+- `e20_cogging_skew_diagnose.py` = 空载，导 gap_mag/bx/by + tooth_mag + yoke_mag + tq_noload + flux_*
+
+### 突破
+不改冻结脚本：复制 E20 为空载专用 `e32_p1_noload.py`，只改 4 处常量
+（T_TRIAL 0.96→0.91、ARC_TRIAL 0.82→0.83、CASE、产物名），其余逻辑零改。
+`--prescreen` 齿槽 0.4993 N·m IN / BEMF 138.6584 V IN；`--gen` 三片 gap 181 点编译 OK。
+
+### 对 skill 的影响
+- **判据驱动的执行路径必须显式标注工况**：以后任何"判别线 = Bg"的任务，
+  命令行模板必须指向空载脚本，不能只给参数。已写进账本 I（E32 段）。
+- 负载侧 56 分钟结果保留为 P1 转矩性能独立证据，不删；但它**不参与** E31 闭环判别。
+- 这是"跑完才发现拿不到判据"的返工，代价约 56 分钟 AEDT 预算；下次开工前先核对
+  "判据字段 ⊂ 脚本导出字段"。
