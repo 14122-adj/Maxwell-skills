@@ -494,3 +494,27 @@
 - CI 核验纪律执行：失败 job 名=`Test (windows-latest · py3.10)` 已列、已排查到测试 env 根因、下一步=push 后核验。**工程项完成，CI 待推后核验**——不宣称"全部完成"。
 - 队列：E21/E22 DONE，§8 全结论化；按 §4 提 E23（预筛接入 run_motor --check-only）/E24（黄金点反校准）/E25（Imax 接入 auto_design）三候选，E23 置 NEXT_P0。η 94.9265% 仍为上界口径未变。
 
+---
+
+## 2026-12-15 — E23 预筛接入 run_motor --check-only 前置 + E24 黄金点反校准
+
+### 问题
+- 开工实测三处与任务书不符：HEAD=`4c16855`（任务书写 `a81040b`，本地领先 origin/main 3 个 E31 提交未 push）、唯一 `NEXT_P0`=**E23**（任务书写 E20，已 DONE）、CI 最近 run `49249911059`（head `3013d7b4`）顶层 `cancelled`。按"只认状态列 + 实测优先"纪律以仓库实际为准。
+- CI 纪律核验：查 `/actions/runs/49249911059/jobs`，16 job = 12 success + 4 cancelled（windows py3.10/3.11、ubuntu py3.11、macos py3.10，`cancel-in-progress` 并发取消）+ 1 skipped（smoke）+ **0 failure**。12-14 两个 CI bug（负零 fsum + hash 随机化 SYSTEMROOT）已根治，cancelled 非代码失败——CI 不再是 blocker。
+
+### 根因
+- E23 需求根因：E22 的 Bg/BEMF 解析预筛只在 `sweep_motor.py`/`auto_design.py` 可选开关里，单次建模入口 `run_motor.py` 仍只有 8 项几何校验，单 case 会在 401 点前放行出窗设计（白烧 17–30 min）。需要在生成脚本前加一道解析闸门。
+- E24 需求根因：E22 用 E19 模型预测黄金点 Bg 0.730157 / BEMF 137.3668，与 E20 斜槽真机 0.735523 / 136.9482 有偏差，缺"真机反校保守余量"，边缘组合可能被误拒。
+
+### 突破
+- **E23 DONE（纯解析零 AEDT）**：`run_motor.py` 加独立 `--magnetic-prescreen`（刻意不进 SPECS——SPECS 是"34 项参数"护栏单一真源，加入会破坏计数契约），几何 PASS 后作第 9 项闸门；出窗 rc=2 在 `generate()`/401 点前被拒。四类行为实测 rc 全对：默认 baseline=0、出窗(t=0.30)=2、黄金点(t=0.96/cps7/arc0.82)=0、几何 FAIL(Rs=2.2) 优先=2。默认关时 6 组 build SHA 逐位不变、证据无 prescreen 字段、SPECS=34；判据单一真源 `e22_prescreen→ipm_m2_check` 未改。护栏 `tests/test_e23_run_prescreen.py` 9 passed。证据 `projects/results/ipm8p48s/e23_run_prescreen_2026-12-15.json`、图 `figures/2026-12-15/e23_run_prescreen_gate.png`（dpi180 三面板）。
+- **E24 DONE（纯解析零 AEDT）**：新增根目录 `e24_prescreen_recalib.py`（非冻结），从证据 JSON 实读 6 个真机点（E15/E16 单片 + E17 hold-out + E20/E27 斜槽三片），pred/meas 偏差 **Bg max 0.920% <1%、BEMF max 1.567% <2%**，无斜槽/斜槽两口径分开统计（斜槽 BEMF 降 k1≈0.9936、Bg 降≈0.19%）。建议保守余量 Bg 下限 0.700→0.693224 T / BEMF 上限 145→145.78 V（取真机点最大观测偏差，**assumption=待验证**，不写回判据）；84 组合扫描 40 严格拒绝、加余量救回 8 个边缘组合（仅证减少误拒，非真机 PASS）。判据引用 ipm_m2_check 未改、零 FEA、冻结资产零改动。护栏 `tests/test_e24_prescreen_recalib.py` 6 passed。证据 `e24_prescreen_recalib_2026-12-15.json`、图 `figures/2026-12-15/e24_prescreen_recalib.png`（dpi180）。
+- 门禁：pytest / ruff / guard 见下方 push 前核验；两脚本纯解析、未跑 AEDT、未以旧图冒充建模图。
+
+### 对 skill 的影响
+- E23 把 E22 的"可选预筛"升级为单 case 入口的强制前置闸门（可关），直接落 BACKLOG §0 的"有效 case 率 ≥70%"与"减少人工介入"——出窗设计在 401 点前被拒，不再白烧机时。
+- 反自演纪律进护栏：磁路闸门不进 SPECS（保 34 项契约）、默认关保 6 组 build SHA 逐位不变、判据单一真源不复制数字、几何校验优先于磁路闸门。
+- E24 诚实口径：真机值全部实读证据 JSON、不用解析值填 FEA；建议余量明确标 assumption 待验证、不写回判据；斜槽/无斜槽两口径不混用（E19 标定用单片、E20/E27 是斜槽三片平均的必然要求）。
+- **CI 核验纪律执行**：head `3013d7b4` 的 run jobs 0 failure，两个 CI bug 已根治；本地 HEAD 领先 origin 3 个 E31 提交（并发会话合法产出），本日 push 后须再核验新 run 的 head_sha 与本地一致、conclusion 与 jobs。
+- 队列：E23/E24 DONE，E25（`NEXT_P0`，Imax 接入 auto_design）12-16 接棒，状态列唯一；E32（P1 真机验证）标注"E23/E24/E25 后"，按序在 E25 之后。η 94.9265% 仍为上界口径未变；25 N·m 冻结基线未动。
+

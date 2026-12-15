@@ -1,0 +1,225 @@
+{
+  "case": "E24_prescreen_recalib",
+  "date": "2026-12-15",
+  "stage": "E22 预筛阈值黄金点反校准（真实 401 点证据，纯解析零 AEDT）",
+  "entry": "e24_prescreen_recalib.py",
+  "depends_on": "e22_prescreen.py（单一真源）→ e19_bg_model_recalib / ipm_m2_check",
+  "calibration": {
+    "points": [
+      {
+        "case": "fit_m2",
+        "role": "fit",
+        "skew": false,
+        "t": 0.65,
+        "arc": 0.9,
+        "cps": 8,
+        "source": "m2_noload_spm_A_t065c8_fields.json (source=embedded)",
+        "bg_meas": 0.6039674101973321,
+        "bg_pred": 0.6071699338532919,
+        "bg_err_pct": 0.5302477587182164,
+        "bemf_meas": 135.02278196738624,
+        "bemf_pred": 135.61531182123272,
+        "bemf_err_pct": 0.43883694678250595
+      },
+      {
+        "case": "fit_g4",
+        "role": "fit",
+        "skew": false,
+        "t": 0.81,
+        "arc": 0.9,
+        "cps": 8,
+        "source": "g4_bg_t081_check_2026-12-08.json",
+        "bg_meas": 0.6785243132393357,
+        "bg_pred": 0.6769166339472085,
+        "bg_err_pct": -0.23693761015755044,
+        "bemf_meas": 151.41484128763523,
+        "bemf_pred": 151.1936861022359,
+        "bemf_err_pct": -0.14605912043933467
+      },
+      {
+        "case": "fit_g4",
+        "role": "fit",
+        "skew": false,
+        "t": 0.96,
+        "arc": 0.74,
+        "cps": 8,
+        "source": "g4_bg_dual_t096a074_check_2026-12-09.json",
+        "bg_meas": 0.7313299075336496,
+        "bg_pred": 0.7301572680778877,
+        "bg_err_pct": -0.16034342964538206,
+        "bemf_meas": 151.13824817839426,
+        "bemf_pred": 150.89590792775908,
+        "bemf_err_pct": -0.16034342964538206
+      },
+      {
+        "case": "E17_holdout",
+        "role": "hold_out",
+        "skew": false,
+        "t": 0.96,
+        "arc": 0.82,
+        "cps": 7,
+        "source": "e17_t096a082c7_check_2026-12-10.json",
+        "bg_meas": 0.7369334422353472,
+        "bg_pred": 0.7301572680778877,
+        "bg_err_pct": -0.9195096557031324,
+        "bemf_meas": 139.5534059809195,
+        "bemf_pred": 137.36678911495534,
+        "bemf_err_pct": -1.5668674301386298
+      },
+      {
+        "case": "E20_skew",
+        "role": "validation",
+        "skew": true,
+        "t": 0.96,
+        "arc": 0.82,
+        "cps": 7,
+        "source": "e20_cogging_skew_2026-12-13.json::flux_density.gap.b_max / bemf.phase_rms_mean",
+        "bg_meas": 0.73552285256,
+        "bg_pred": 0.7301572680778877,
+        "bg_err_pct": -0.729492559400069,
+        "bemf_meas": 136.9481897542156,
+        "bemf_pred": 137.36678911495534,
+        "bemf_err_pct": 0.3056625731899132
+      },
+      {
+        "case": "E27_skew",
+        "role": "validation",
+        "skew": true,
+        "t": 0.96,
+        "arc": 0.87,
+        "cps": 7,
+        "source": "e27_top1_noload_2026-12-14.json::flux_density.gap.b_max / bemf.phase_rms_mean",
+        "bg_meas": 0.73441479071,
+        "bg_pred": 0.7301572680778877,
+        "bg_err_pct": -0.5797163518447612,
+        "bemf_meas": 139.9164593737569,
+        "bemf_pred": 140.6998326638092,
+        "bemf_err_pct": 0.5598864447817986
+      }
+    ],
+    "no_skew": {
+      "n": 4,
+      "bg_bias_pct": -0.19663573419696212,
+      "bg_max_abs_pct": 0.9195096557031324,
+      "bemf_bias_pct": -0.35860825836021015,
+      "bemf_max_abs_pct": 1.5668674301386298
+    },
+    "skew": {
+      "n": 2,
+      "bg_bias_pct": -0.6546044556224151,
+      "bg_max_abs_pct": 0.729492559400069,
+      "bemf_bias_pct": 0.4327745089858559,
+      "bemf_max_abs_pct": 0.5598864447817986
+    },
+    "all": {
+      "n": 6,
+      "bg_bias_pct": -0.3492919746721131,
+      "bg_max_abs_pct": 0.9195096557031324,
+      "bemf_bias_pct": -0.09481400257818813,
+      "bemf_max_abs_pct": 1.5668674301386298
+    }
+  },
+  "margin": {
+    "bg_lower_margin_t": 0.006776174157459458,
+    "bemf_upper_margin_v": 0.7833732900522818,
+    "suggested_bg_floor": 0.6932238258425405,
+    "suggested_bemf_ceiling": 145.78337329005228,
+    "default_criteria_unchanged": {
+      "bg": [
+        0.7,
+        0.9
+      ],
+      "bemf": [
+        118.0,
+        145.0
+      ]
+    },
+    "assumption": "待验证：余量取已验证点最大观测偏差，非统计置信界；未按 t/arc 分层，样本 6 点（含 2 斜槽）。不写回判据、不改 e22/e19 默认行为，需周检裁定后才可启用。"
+  },
+  "edge_cases": {
+    "grid_total": 84,
+    "strict_accept": 36,
+    "strict_reject": 40,
+    "rescued_by_margin": 8,
+    "rescued_samples": [
+      {
+        "t": 0.86,
+        "arc": 0.74,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 125.8202
+      },
+      {
+        "t": 0.86,
+        "arc": 0.74,
+        "cps": 8,
+        "bg": 0.695795,
+        "bemf": 143.7945
+      },
+      {
+        "t": 0.86,
+        "arc": 0.78,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 128.3611
+      },
+      {
+        "t": 0.86,
+        "arc": 0.82,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 130.9021
+      },
+      {
+        "t": 0.86,
+        "arc": 0.83,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 131.5373
+      },
+      {
+        "t": 0.86,
+        "arc": 0.87,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 134.0783
+      },
+      {
+        "t": 0.86,
+        "arc": 0.9,
+        "cps": 7,
+        "bg": 0.695795,
+        "bemf": 135.984
+      },
+      {
+        "t": 0.88,
+        "arc": 0.74,
+        "cps": 8,
+        "bg": 0.703013,
+        "bemf": 145.2863
+      }
+    ],
+    "note": "rescued = 严格判据出窗、加建议余量后进窗的边缘组合；仅证明余量能减少误拒，不代表这些组合真机一定 PASS（须 401 点验证）。"
+  },
+  "golden": {
+    "t": 0.96,
+    "arc": 0.82,
+    "cps": 7,
+    "pred_bg": 0.7301572680778877,
+    "pred_bemf": 137.36678911495534,
+    "e20_meas_bg": 0.73552285256,
+    "e20_meas_bemf": 136.9481897542156,
+    "e17_meas_bg": 0.7369334422353472,
+    "e17_meas_bemf": 139.5534059809195,
+    "source": "E20 e20_cogging_skew_2026-12-13.json / E17 e17_t096a082c7_check_2026-12-10.json"
+  },
+  "invariants": {
+    "criteria_changed": false,
+    "frozen_assets_touched": false,
+    "e22_e19_default_behavior_unchanged": true,
+    "fea_cases_run": 0,
+    "skew_and_noskew_reported_separately": true
+  },
+  "verdict": "PASS",
+  "note": "真机值全部从证据 JSON 实读；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照，E20/E27 为斜槽三片平均、E15/E16/E17 为无斜槽单片，两类口径分开统计。建议余量是 assumption=待验证，不写回判据；任何启用需周检单独裁定。"
+}

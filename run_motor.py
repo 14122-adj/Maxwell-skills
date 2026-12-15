@@ -317,8 +317,13 @@ def _script_points(text: str):
     return [(round(float(a), 6), round(float(b), 6)) for a, b in pts]
 
 
-def generate(cfg, v: dict, geom: dict) -> dict:
-    """生成建模脚本 + CPython 语法自检，写证据 JSON。"""
+def generate(cfg, v: dict, geom: dict, prescreen: dict | None = None) -> dict:
+    """生成建模脚本 + CPython 语法自检，写证据 JSON。
+
+    E23（2026-12-15）：``prescreen`` 为可选的 E22 磁路窗解析预筛结果，仅在
+    调用方显式传入时写入证据 JSON；不传时返回结构与逐字内容与旧版完全一致，
+    故 6 组 build SHA 与既有测试不受影响。
+    """
     case = v["case"]
     aedt = "%s/SPM_8p48s_M1_%s.aedt" % (RUN_DIR, case)
     script = "%s/spm_param_%s_build.py" % (RUN_DIR, case)
@@ -337,7 +342,7 @@ def generate(cfg, v: dict, geom: dict) -> dict:
     expect_pts = [(round(x, 6), round(y, 6))
                   for x, y in slot_profile.pear_key_points(ipm_geom.slot_only(cfg))]
     pts_match = script_pts is not None and script_pts == expect_pts
-    return {
+    evidence = {
         "case": case,
         "topology": "SPM_8p48s",
         "entry": "run_motor.py",
@@ -370,6 +375,36 @@ def generate(cfg, v: dict, geom: dict) -> dict:
         "outputs": dict(script=script, aedt=aedt, log=log),
         "status": "PASS",
     }
+    if prescreen is not None:
+        # E23：磁路窗解析预筛作为先验写在证据里，明确非 FEA 结论。
+        evidence["magnetic_prescreen"] = dict(
+            enabled=True,
+            verdict=prescreen.get("verdict"),
+            feasible=prescreen.get("feasible"),
+            bg_pred=prescreen.get("bg_pred"),
+            bemf_pred=prescreen.get("bemf_pred"),
+            bg_window=prescreen.get("bg_window"),
+            bemf_window=prescreen.get("bemf_window"),
+            source=prescreen.get("source"),
+            caveat=prescreen.get("caveat"),
+        )
+    return evidence
+
+
+# E23（2026-12-15）：把 E22 的 Bg/BEMF 解析预筛接成单次建模入口的前置闸门。
+# 判据单一真源 e22_prescreen.prescreen（其内部引用 e19 / ipm_m2_check），
+# 本函数不复制任何判据数字、不改冻结资产、默认关闭时逐字保持旧行为。
+def magnetic_window_prescreen(v: dict) -> dict | None:
+    """按 CLI 值做磁路窗解析预筛；开关关闭返回 None（不引入任何行为变化）。
+
+    入参取自 run_motor 的 6 组 v（连字符键），映射到 e22 的 tpm/cps/arc。
+    verdict 仅为解析先验：feasible=False 表示出窗，应在 401 点 FEA 前拒绝，
+    避免白烧一次 17–30 min 的无效 case；真值仍须 CSV 独立重算。
+    """
+    if not v.get("magnetic_prescreen", False):
+        return None
+    from e22_prescreen import prescreen as _prescreen  # 延迟导入：默认关时零依赖
+    return _prescreen(tpm=v["tpm"], cps=v["cps"], arc=v["pole-arc"])
 
 
 # E14（2026-12-07）：solve 模板的一次求解导出集合。
@@ -667,6 +702,13 @@ def build_parser() -> argparse.ArgumentParser:
             else:
                 gp.add_argument(flag, dest=name.replace("-", "_"), type=spec.typ,
                                 default=spec.default, help="%s (%s)" % (spec.help, spec.unit))
+    # E23：磁路窗解析预筛闸门。刻意不进 SPECS——SPECS 是「34 项参数」护栏的
+    # 单一真源，加入会破坏 test_six_groups_cover_all_params 的计数契约；
+    # 该开关是校验前置，不是几何/工况参数，故作为独立 flag 挂在 validate 组。
+    ap.add_argument_group("validate").add_argument(
+        "--magnetic-prescreen", dest="magnetic_prescreen", action="store_true",
+        help="E23：几何校验通过后再过 E19 Bg/BEMF 解析磁路窗预筛，"
+             "出窗组合在 401 点 FEA 前被拒（默认关，既有行为逐字不变）")
     return ap
 
 
@@ -676,6 +718,8 @@ def main(argv=None) -> int:
     # argparse 把 "--stator-id" 的 dest 存成 "stator_id"；统一回连字符 key，
     # 使 SPECS / build_config / validate_geometry / generate 全部共用一套命名。
     v = {name: getattr(ns, name.replace("-", "_")) for name in SPECS}
+    # E23：独立 flag，不进 SPECS（保持 34 项参数契约与各组逐字不变）
+    v["magnetic_prescreen"] = bool(getattr(ns, "magnetic_prescreen", False))
 
     problems = _range_check(v)
     if problems:
@@ -690,11 +734,30 @@ def main(argv=None) -> int:
     if geom["status"] != "PASS":
         return 2
 
+    # E23：磁路窗解析预筛作为第 9 项前置闸门（可选，默认关）。
+    # 出窗组合在生成脚本 / 401 点 FEA 前被拒，避免白烧一次无效 case；
+    # 开关关闭时 prescreen=None，generate 证据结构逐字不变。
+    prescreen = magnetic_window_prescreen(v)
+    if prescreen is not None:
+        if not v["quiet"]:
+            print("磁路窗预筛：Bg=%.6f (%s) BEMF=%.4f (%s) → %s" %
+                  (prescreen["bg_pred"],
+                   "IN" if prescreen["bg_pass"] else "OUT",
+                   prescreen["bemf_pred"],
+                   "IN" if prescreen["bemf_pass"] else "OUT",
+                   prescreen["verdict"]))
+        if not prescreen["feasible"]:
+            bad = [k for k, ok in (("Bg", prescreen["bg_pass"]),
+                                   ("BEMF", prescreen["bemf_pass"])) if not ok]
+            print("拒绝建模：磁路窗预筛出窗（%s），解析先验非 FEA 结论；"
+                  "判据引用 ipm_m2_check 未改" % ", ".join(bad))
+            return 2
+
     if v["check-only"]:
         print("check-only：校验通过，未生成脚本")
         return 0
 
-    evidence = generate(cfg, v, geom)
+    evidence = generate(cfg, v, geom, prescreen=prescreen)
     if not evidence["derive_expect"]["consistent"]:
         print("[警告] 脚本槽面积与校验面积不一致，见证据 derive_expect")
     json_path = v["json"] or os.path.join(RESULTS, "param_%s.json" % v["case"])

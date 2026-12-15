@@ -1,0 +1,116 @@
+{
+  "case": "E23_run_prescreen_gate",
+  "date": "2026-12-15",
+  "stage": "磁路窗预筛接入 run_motor.py --check-only 前置（纯解析，零 AEDT）",
+  "entry": "run_motor.py --magnetic-prescreen",
+  "depends_on": "e22_prescreen.py（单一真源）→ e19_bg_model_recalib + ipm_m2_check",
+  "gate_cases": [
+    {
+      "case": "default_baseline",
+      "tpm": 0.65,
+      "cps": 8,
+      "arc": 0.9,
+      "switch": false,
+      "check_only_rc": 0,
+      "expect_rc": 0,
+      "meaning": "默认关，逐字保持旧行为",
+      "rc_ok": true
+    },
+    {
+      "case": "gate_reject_out",
+      "tpm": 0.3,
+      "cps": 7,
+      "arc": 0.82,
+      "switch": true,
+      "check_only_rc": 2,
+      "expect_rc": 2,
+      "meaning": "出窗在生成脚本/401点前被拒",
+      "rc_ok": true,
+      "bg_pred": 0.37746280703375945,
+      "bemf_pred": 71.01326807174158,
+      "verdict": "SKIP_FEA"
+    },
+    {
+      "case": "gate_allow_golden",
+      "tpm": 0.96,
+      "cps": 7,
+      "arc": 0.82,
+      "switch": true,
+      "check_only_rc": 0,
+      "expect_rc": 0,
+      "meaning": "进窗放行",
+      "rc_ok": true,
+      "bg_pred": 0.7301572680778877,
+      "bemf_pred": 137.36678911495534,
+      "verdict": "WORTH_FEA"
+    },
+    {
+      "case": "geometry_first",
+      "tpm": 0.96,
+      "cps": 7,
+      "arc": 0.82,
+      "switch": true,
+      "check_only_rc": 2,
+      "expect_rc": 2,
+      "meaning": "几何校验优先，磁路闸门不抢先",
+      "rc_ok": true
+    }
+  ],
+  "build_sha": {
+    "baseline": {
+      "sha": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
+      "match": true,
+      "has_prescreen_field": false
+    },
+    "stator": {
+      "sha": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
+      "match": true,
+      "has_prescreen_field": false
+    },
+    "slot": {
+      "sha": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
+      "match": true,
+      "has_prescreen_field": false
+    },
+    "winding": {
+      "sha": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
+      "match": true,
+      "has_prescreen_field": false
+    },
+    "rotor": {
+      "sha": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
+      "match": true,
+      "has_prescreen_field": false
+    },
+    "execute": {
+      "sha": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+      "match": true,
+      "has_prescreen_field": false
+    }
+  },
+  "single_source": {
+    "k": 1.0318851127244033,
+    "k_old": 1.0671455045432807,
+    "r90": 223.35643492848072,
+    "r74": 206.66220076804416,
+    "e19_chain_verdict": "PASS"
+  },
+  "invariants": {
+    "specs_count": 34,
+    "specs_count_expected": 34,
+    "magnetic_flag_in_specs": false,
+    "default_behavior_unchanged": true,
+    "frozen_assets_touched": false,
+    "criteria_changed": false,
+    "bg_range": [
+      0.7,
+      0.9
+    ],
+    "bemf_range": [
+      118.0,
+      145.0
+    ]
+  },
+  "verdict": "PASS",
+  "note": "闸门 verdict 是解析先验、非 FEA 结论；feasible=False 仅表示出窗、在 401 点前拒绝以省无效 case。真值仍须 401 点 CSV 独立重算。默认关时 SPECS 34 项与 6 组 build SHA 逐字不变。"
+}
