@@ -1,0 +1,1254 @@
+{
+  "case": "E28_evidence_ledger",
+  "date": "2026-12-15",
+  "stage": "证据台账 + §0 有效 case 率首测 + 预筛-真机一致性审计（纯解析零 AEDT）",
+  "rate_definition": {
+    "denominator": "语料中判定为 fea_case 且抽出几何(t, arc, cps)的真机 FEA 结果数",
+    "numerator": "其中真机判据 verdict=PASS 的数量（失败留档，不删除、不改判）",
+    "prescreened_denominator": "上述集合中，E22 解析预筛判 feasible=True（值得送 FEA）的数量",
+    "prescreened_numerator": "其中真机判据 verdict=PASS 的数量",
+    "note": "「预筛后」= 先过 E22 解析磁路窗再送 401 点 FEA 的口径，对应 BACKLOG §0「有效 case 率 ≥70%（解析预筛后）」。分母只算真跑过的 FEA case，不含解析预筛产出、建模检查、汇总 JSON。"
+  },
+  "corpus": {
+    "n_json": 175,
+    "by_kind": {
+      "meta": 105,
+      "fea_no_geometry": 27,
+      "build_check": 12,
+      "aggregate": 7,
+      "fea_case": 20,
+      "analytic": 4
+    },
+    "n_fea_case": 19,
+    "n_fea_without_geometry": 27,
+    "n_duplicate_designs": 8,
+    "n_cross_family_same_design": 2,
+    "n_supersession_candidates": 6,
+    "duplicates": {
+      "cross_family": [
+        {
+          "fingerprint": "6e44f17d0d18494b",
+          "design": {
+            "pm_t": 0.96,
+            "pole_arc": 0.82,
+            "cps": 7.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+            "projects/results/ipm8p48s/spm_m3_skew_e21_t096a082c7_i13546.json"
+          ],
+          "cases": [
+            "E20_t096a082c7_skew075",
+            "e21_t096a082c7_i13546"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "magnetic",
+            "torque"
+          ],
+          "kind": "cross_family_same_design"
+        },
+        {
+          "fingerprint": "fce2ade28acfa263",
+          "design": {
+            "pm_t": 0.96,
+            "pole_arc": 0.87,
+            "cps": 7.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/e27_top1_noload_2026-12-14.json",
+            "projects/results/ipm8p48s/spm_m3_skew_e27_top1_load.json"
+          ],
+          "cases": [
+            "E27_top1_t096a087c07_skew075_noload",
+            "e27_top1_load"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "magnetic",
+            "torque"
+          ],
+          "kind": "cross_family_same_design"
+        }
+      ],
+      "supersession_candidates": [
+        {
+          "fingerprint": "33ec55ecf6dd73ae",
+          "design": {
+            "pm_t": 0.96,
+            "pole_arc": 0.82,
+            "cps": 7.0,
+            "skew_slot": 0.0
+          },
+          "paths": [
+            "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json",
+            "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json"
+          ],
+          "cases": [
+            "E17_t096a082c7",
+            "E18_hs1485"
+          ],
+          "epochs": [
+            "A方案",
+            "A方案-槽深变体"
+          ],
+          "families": [
+            "magnetic"
+          ],
+          "family": "magnetic",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        },
+        {
+          "fingerprint": "380bfaefde955538",
+          "design": {
+            "pm_t": 0.65,
+            "pole_arc": 0.9,
+            "cps": 8.0,
+            "skew_slot": 0.0
+          },
+          "paths": [
+            "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+            "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json"
+          ],
+          "cases": [
+            "spm_m2_noload_A_t065c8_fields",
+            "spm_t065c8_noload_field_probe"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "magnetic"
+          ],
+          "family": "magnetic",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        },
+        {
+          "fingerprint": "51e2fa74e685b5b8",
+          "design": {
+            "pm_t": 0.6500000000000057,
+            "pole_arc": 0.9,
+            "cps": 8.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json",
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json"
+          ],
+          "cases": [
+            "spm_t065c8_skew075",
+            "spm_t065c8_skew075_ascheme"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "torque"
+          ],
+          "family": "torque",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        },
+        {
+          "fingerprint": "130361eb5510f54a",
+          "design": {
+            "pm_t": 0.6500000000000057,
+            "pole_arc": 0.9,
+            "cps": 10.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json",
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075_ascheme.json"
+          ],
+          "cases": [
+            "spm_t065cps10_skew075",
+            "spm_t065cps10_skew075_ascheme"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "torque"
+          ],
+          "family": "torque",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        },
+        {
+          "fingerprint": "f91cc15325c6a0e1",
+          "design": {
+            "pm_t": 0.9000000000000057,
+            "pole_arc": 0.9,
+            "cps": 10.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json",
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075_ascheme.json"
+          ],
+          "cases": [
+            "spm_t090cps10_skew075",
+            "spm_t090cps10_skew075_ascheme"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "torque"
+          ],
+          "family": "torque",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        },
+        {
+          "fingerprint": "78d8c1917596b5e0",
+          "design": {
+            "pm_t": 0.9000000000000057,
+            "pole_arc": 0.9,
+            "cps": 8.0,
+            "skew_slot": 0.75
+          },
+          "paths": [
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json",
+            "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075_ascheme.json"
+          ],
+          "cases": [
+            "spm_t090cps8_skew075",
+            "spm_t090cps8_skew075_ascheme"
+          ],
+          "epochs": [
+            "A方案",
+            "未标注"
+          ],
+          "families": [
+            "torque"
+          ],
+          "family": "torque",
+          "kind": "same_family_mixed_geometry_epoch",
+          "needs_supersession_ruling": true
+        }
+      ]
+    }
+  },
+  "valid_case_rate": {
+    "all": 0.6842105263157895,
+    "determinate": 0.6842105263157895,
+    "n_fea_cases": 19,
+    "current_epoch": 0.5833333333333334,
+    "n_current_epoch": 12,
+    "magnetic_family_rate": 0.25,
+    "torque_family_rate": 1.0,
+    "n_magnetic_family": 8,
+    "n_torque_family": 11,
+    "n_other_family": 0,
+    "n_fea_without_geometry": 27,
+    "prescreened": 0.5,
+    "prescreened_skew_aware": 0.5,
+    "n_verdict_pass": 13,
+    "n_verdict_fail": 6,
+    "n_verdict_unknown": 0
+  },
+  "prescreen_audit": {
+    "confusion_current": {
+      "pass_pass": 2,
+      "pass_fail": 2,
+      "skip_pass": 0,
+      "skip_fail": 4
+    },
+    "confusion_skew_aware": {
+      "pass_pass": 2,
+      "pass_fail": 2,
+      "skip_pass": 0,
+      "skip_fail": 4
+    },
+    "blocked_correctly": 4,
+    "blocked_wrongly": 0,
+    "missed": 2,
+    "reject_precision": 1.0,
+    "recall_of_failures": 0.6666666666666666,
+    "net_fea_saved": 4,
+    "allowed_fea": 4
+  },
+  "funnel": {
+    "magnetic": {
+      "n_fea_cases": 8,
+      "geometrically_admissible": 8,
+      "magnetically_admissible": 4,
+      "fea_verdict_pass": 2,
+      "stage_drop_geometry": 0,
+      "stage_drop_magnetic": 4,
+      "stage_drop_fea": 2,
+      "magnetic_gate_applicable": true
+    },
+    "torque": {
+      "n_fea_cases": 11,
+      "geometrically_admissible": 11,
+      "magnetically_admissible": 11,
+      "fea_verdict_pass": 11,
+      "stage_drop_geometry": 0,
+      "stage_drop_magnetic": 0,
+      "stage_drop_fea": 0,
+      "magnetic_gate_applicable": false
+    },
+    "n_fea_cases": 19
+  },
+  "auto_calibration": {
+    "n_no_load": 8,
+    "n_load": 11,
+    "bg_max_abs_err_pct": 0.9441272758688224,
+    "bemf_max_abs_err_pct": 1.6024941167416151,
+    "torque_max_abs_err_pct": 2.2469202700703184,
+    "e26_reference": {
+      "bg_max_abs_err_pct": 0.944,
+      "bemf_max_abs_err_pct": 1.602,
+      "torque_max_abs_err_pct": 2.247,
+      "n_no_load": 6,
+      "n_load": 3
+    },
+    "delta_vs_e26": {
+      "bg": 0.9441272758688224,
+      "bemf": 1.6024941167416151,
+      "torque": 2.2469202700703184
+    },
+    "per_case": [
+      {
+        "path": "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json",
+        "case": "E17_t096a082c7",
+        "date": "2026-12-10",
+        "bg_err_pct": -0.9195096557031324,
+        "bemf_err_pct": -1.5668674301386298
+      },
+      {
+        "path": "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json",
+        "case": "E18_hs1485",
+        "date": "2026-12-11",
+        "bg_err_pct": -0.9441272758688224,
+        "bemf_err_pct": -1.6024941167416151
+      },
+      {
+        "path": "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+        "case": "E20_t096a082c7_skew075",
+        "date": "2026-12-13",
+        "bg_err_pct": -0.9195096557031213,
+        "bemf_err_pct": -1.5668674301386187
+      },
+      {
+        "path": "projects/results/ipm8p48s/e27_top1_noload_2026-12-14.json",
+        "case": "E27_top1_t096a087c07_skew075_noload",
+        "date": "2026-12-14",
+        "bg_err_pct": -0.7700201399436835,
+        "bemf_err_pct": -1.317389470341812
+      },
+      {
+        "path": "projects/results/ipm8p48s/g4_bg_dual_t096a074_check_2026-12-09.json",
+        "case": "E16_g4_bg_dual_t096a074",
+        "date": "2026-12-09",
+        "bg_err_pct": -0.16034342964538206,
+        "bemf_err_pct": -0.16034342964538206
+      },
+      {
+        "path": "projects/results/ipm8p48s/g4_bg_t081_check_2026-12-08.json",
+        "case": "E15_g4_bg_t081",
+        "date": "2026-12-08",
+        "bg_err_pct": -0.23693761015755044,
+        "bemf_err_pct": -0.14605912043933467
+      },
+      {
+        "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+        "case": "spm_m2_noload_A_t065c8_fields",
+        "date": "2026-11-30",
+        "bg_err_pct": 0.5302477587182164,
+        "bemf_err_pct": 0.43883694678250595
+      },
+      {
+        "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+        "case": "spm_t065c8_noload_field_probe",
+        "date": null,
+        "bg_err_pct": 0.5070166256801345,
+        "bemf_err_pct": 0.36522442453441606
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_e21_t096a082c7_i13546.json",
+        "case": "e21_t096a082c7_i13546",
+        "date": null,
+        "torque_err_pct": -2.2469202700703184
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_e27_top1_load.json",
+        "case": "e27_top1_load",
+        "date": null,
+        "torque_err_pct": -1.7726478980170768
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t045_cps10_skew075_ascheme.json",
+        "case": "spm_t045_cps10_skew075_ascheme",
+        "date": null,
+        "torque_err_pct": 1.2296093098323357
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json",
+        "case": "spm_t065c8_skew075",
+        "date": null,
+        "torque_err_pct": -0.1946542949366914
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+        "case": "spm_t065c8_skew075_ascheme",
+        "date": null,
+        "torque_err_pct": -0.09741526581251714
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json",
+        "case": "spm_t065cps10_skew075",
+        "date": null,
+        "torque_err_pct": -0.19465581260156295
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075_ascheme.json",
+        "case": "spm_t065cps10_skew075_ascheme",
+        "date": null,
+        "torque_err_pct": -0.09701600814233657
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json",
+        "case": "spm_t090cps10_skew075",
+        "date": null,
+        "torque_err_pct": -1.0717868198053648
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075_ascheme.json",
+        "case": "spm_t090cps10_skew075_ascheme",
+        "date": null,
+        "torque_err_pct": -0.9905707126694474
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json",
+        "case": "spm_t090cps8_skew075",
+        "date": null,
+        "torque_err_pct": -1.0719332523474678
+      },
+      {
+        "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075_ascheme.json",
+        "case": "spm_t090cps8_skew075_ascheme",
+        "date": null,
+        "torque_err_pct": -0.9903318775212444
+      }
+    ],
+    "note": "自动校准集按 JSON 结构挑出，不手写文件名；口径与 kernel_backtest.py 一致（误差=预测/真机−1）。E26 回测集为手写 6 空载 + 3 负载，E27 的 1 空载 + 1 负载不在其中。"
+  },
+  "rows": [
+    {
+      "path": "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json",
+      "case": "E17_t096a082c7",
+      "date": "2026-12-10",
+      "verdict": "FAIL",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "33ec55ecf6dd73ae",
+      "design": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 137.36678911495534,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 137.36678911495534,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": 0.7369334422353472,
+        "bemf_v": 139.5534059809195,
+        "cogging_nm": 1.6638714905473861,
+        "b_tooth_t": 1.1519070064697734,
+        "b_yoke_t": 1.1774655850308722,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json",
+      "case": "E18_hs1485",
+      "date": "2026-12-11",
+      "verdict": "FAIL",
+      "geometry_epoch": "A方案-槽深变体",
+      "criteria_family": "magnetic",
+      "fingerprint": "33ec55ecf6dd73ae",
+      "design": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 137.36678911495534,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 137.36678911495534,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": 0.7371165868290945,
+        "bemf_v": 139.6039339431339,
+        "cogging_nm": 1.6678361253548681,
+        "b_tooth_t": 1.1521375821908606,
+        "b_yoke_t": 1.118504943344071,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+      "case": "E20_t096a082c7_skew075",
+      "date": "2026-12-13",
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "6e44f17d0d18494b",
+      "design": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 137.36678911495534,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7287596489108078,
+        "bemf_pred": 134.80239317279236,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": 0.73552285256,
+        "bemf_v": 136.9481897542156,
+        "cogging_nm": 0.5283595635,
+        "b_tooth_t": 1.1523200264,
+        "b_yoke_t": 1.1734286514,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/e27_top1_noload_2026-12-14.json",
+      "case": "E27_top1_t096a087c07_skew075_noload",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "fce2ade28acfa263",
+      "design": {
+        "pm_t": 0.96,
+        "pole_arc": 0.87,
+        "cps": 7.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 140.6998326638092,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7287596489108078,
+        "bemf_pred": 138.07321467069195,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": 0.73441479071,
+        "bemf_v": 139.9164593737569,
+        "cogging_nm": 0.46950414389,
+        "b_tooth_t": 1.1498255413,
+        "b_yoke_t": 1.2154504877,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_dual_t096a074_check_2026-12-09.json",
+      "case": "E16_g4_bg_dual_t096a074",
+      "date": "2026-12-09",
+      "verdict": "FAIL",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "609298ca5a573924",
+      "design": {
+        "pm_t": 0.96,
+        "pole_arc": 0.74,
+        "cps": 8.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 150.89590792775908,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7301572680778877,
+        "bemf_pred": 150.89590792775908,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": 0.7313299075336496,
+        "bemf_v": 151.13824817839426,
+        "cogging_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1548884144996963,
+        "b_yoke_t": 1.1282942286946487,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_t081_check_2026-12-08.json",
+      "case": "E15_g4_bg_t081",
+      "date": "2026-12-08",
+      "verdict": "FAIL",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "1abe8db6870649e4",
+      "design": {
+        "pm_t": 0.81,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.6769166339472085,
+        "bemf_pred": 151.1936861022359,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6769166339472085,
+        "bemf_pred": 151.1936861022359,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": 0.6785243132393357,
+        "bemf_v": 151.41484128763523,
+        "cogging_nm": 1.8963250215120881,
+        "b_tooth_t": 1.0558640460800897,
+        "b_yoke_t": 1.2127767789933432,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+      "case": "spm_m2_noload_A_t065c8_fields",
+      "date": "2026-11-30",
+      "verdict": "FAIL",
+      "geometry_epoch": "A方案",
+      "criteria_family": "magnetic",
+      "fingerprint": "380bfaefde955538",
+      "design": {
+        "pm_t": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532919,
+        "bemf_pred": 135.61531182123272,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6071699338532919,
+        "bemf_pred": 135.61531182123272,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": 0.6039674101973321,
+        "bemf_v": 135.02278196738624,
+        "cogging_nm": 1.610940575360368,
+        "b_tooth_t": 0.9343702046421218,
+        "b_yoke_t": 1.1571747614880725,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+      "case": "spm_t065c8_noload_field_probe",
+      "date": null,
+      "verdict": "FAIL",
+      "geometry_epoch": "未标注",
+      "criteria_family": "magnetic",
+      "fingerprint": "380bfaefde955538",
+      "design": {
+        "pm_t": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.0
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532919,
+        "bemf_pred": 135.61531182123272,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6071699338532919,
+        "bemf_pred": 135.61531182123272,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": 0.6041070108712753,
+        "bemf_v": 135.1218139537995,
+        "cogging_nm": 1.625391049303699,
+        "b_tooth_t": 0.9407165160386702,
+        "b_yoke_t": 1.120386066781175,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_e21_t096a082c7_i13546.json",
+      "case": "e21_t096a082c7_i13546",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "6e44f17d0d18494b",
+      "design": {
+        "pm_t": 0.9600000000000009,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.730157268077888,
+        "bemf_pred": 137.3667891149554,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7287596489108081,
+        "bemf_pred": 134.80239317279242,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8274,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.2261,
+        "pp_pct": 3.2801,
+        "imax_a": 13.545548
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_e27_top1_load.json",
+      "case": "e27_top1_load",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "fce2ade28acfa263",
+      "design": {
+        "pm_t": 0.9600000000000009,
+        "pole_arc": 0.87,
+        "cps": 7.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.730157268077888,
+        "bemf_pred": 140.69983266380925,
+        "feasible": true
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7287596489108081,
+        "bemf_pred": 138.073214670692,
+        "feasible": true
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7009,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1686,
+        "pp_pct": 2.7849,
+        "imax_a": 13.258539274399043
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t045_cps10_skew075_ascheme.json",
+      "case": "spm_t045_cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "torque",
+      "fingerprint": "bb6f0072eb9e6f76",
+      "design": {
+        "pm_t": 0.45000000000000284,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.4929004616120468,
+        "bemf_pred": 137.61561235033656,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.49195698386727954,
+        "bemf_pred": 135.04657131674182,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8971,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 24.9632,
+        "pp_pct": 3.5938,
+        "imax_a": 13.856
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json",
+      "case": "spm_t065c8_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "51e2fa74e685b5b8",
+      "design": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532947,
+        "bemf_pred": 135.61531182123335,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6060077289772657,
+        "bemf_pred": 133.08361287441946,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8128,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1711,
+        "pp_pct": 3.2292,
+        "imax_a": 13.978
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "case": "spm_t065c8_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "torque",
+      "fingerprint": "51e2fa74e685b5b8",
+      "design": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532947,
+        "bemf_pred": 135.61531182123335,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6060077289772657,
+        "bemf_pred": 133.08361287441946,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8114,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1466,
+        "pp_pct": 3.2266,
+        "imax_a": 13.978
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json",
+      "case": "spm_t065cps10_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "130361eb5510f54a",
+      "design": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532947,
+        "bemf_pred": 169.5191397765417,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6060077289772657,
+        "bemf_pred": 166.35451609302433,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8128,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1702,
+        "pp_pct": 3.2292,
+        "imax_a": 11.182
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075_ascheme.json",
+      "case": "spm_t065cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "torque",
+      "fingerprint": "130361eb5510f54a",
+      "design": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.6071699338532947,
+        "bemf_pred": 169.5191397765417,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.6060077289772657,
+        "bemf_pred": 166.35451609302433,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8114,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1456,
+        "pp_pct": 3.227,
+        "imax_a": 11.182
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json",
+      "case": "spm_t090cps10_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "f91cc15325c6a0e1",
+      "design": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7100524132313394,
+        "bemf_pred": 198.24346953964547,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7086932774591571,
+        "bemf_pred": 194.54261322551596,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7943,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.4789,
+        "pp_pct": 3.1175,
+        "imax_a": 9.594
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075_ascheme.json",
+      "case": "spm_t090cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "torque",
+      "fingerprint": "f91cc15325c6a0e1",
+      "design": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7100524132313394,
+        "bemf_pred": 198.24346953964547,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7086932774591571,
+        "bemf_pred": 194.54261322551596,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7938,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.458,
+        "pp_pct": 3.1181,
+        "imax_a": 9.594
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json",
+      "case": "spm_t090cps8_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "未标注",
+      "criteria_family": "torque",
+      "fingerprint": "78d8c1917596b5e0",
+      "design": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7100524132313394,
+        "bemf_pred": 158.59477563171637,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7086932774591571,
+        "bemf_pred": 155.63409058041276,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7943,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.48,
+        "pp_pct": 3.1175,
+        "imax_a": 11.993
+      }
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075_ascheme.json",
+      "case": "spm_t090cps8_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "geometry_epoch": "A方案",
+      "criteria_family": "torque",
+      "fingerprint": "78d8c1917596b5e0",
+      "design": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "skew_slot": 0.75
+      },
+      "prescreen": {
+        "bg_pred": 0.7100524132313394,
+        "bemf_pred": 158.59477563171637,
+        "feasible": false
+      },
+      "prescreen_skew_aware": {
+        "bg_pred": 0.7086932774591571,
+        "bemf_pred": 155.63409058041276,
+        "feasible": false
+      },
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7938,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.459,
+        "pp_pct": 3.1179,
+        "imax_a": 11.993
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "语料全部可读",
+      "value": 175,
+      "limit": 175,
+      "status": "PASS"
+    },
+    {
+      "name": "FEA case 可抽几何",
+      "value": 19,
+      "limit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "有效 case 率有定义（分母>0）",
+      "value": 0.6842105263157895,
+      "limit": ">0",
+      "status": "PASS"
+    },
+    {
+      "name": "预筛混淆矩阵自洽",
+      "value": 8,
+      "limit": 8,
+      "status": "PASS"
+    },
+    {
+      "name": "自动校准集含 E27 证据",
+      "value": 2,
+      "limit": 1,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "note": "只读既有证据 JSON，未跑 AEDT、未改任何既有 JSON、未改判据、未动冻结资产。预筛重放按 E22 现行口径；斜槽修正版仅作对照提案，是否改 E22 本体由 E24 裁定。",
+  "fea_plan_information_gain": {
+    "ok": true,
+    "n_candidates": 85,
+    "n_measured_designs": 19,
+    "p_outside_band": 0.125,
+    "plan": [
+      {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.88,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "binding_check": "BEMF ∈ 118–145 V",
+        "decision_boundary_weight": 3,
+        "dist_to_nearest_measured": 0.06250000000000006,
+        "info_gain": 3.1875,
+        "predicted": {
+          "bg_t": 0.7287596489108078,
+          "bemf_v": 138.72737897027187,
+          "imax_a": 13.34416636408412,
+          "min_margin": 0.075803,
+          "eta": 0.9548926541146734
+        },
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.88 --cps 7 --imax 13.3442 --skew 0.75 --case e26_t096_a088_c07_s75 --run"
+      },
+      {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.89,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "binding_check": "BEMF ∈ 118–145 V",
+        "decision_boundary_weight": 3,
+        "dist_to_nearest_measured": 0.1250000000000001,
+        "info_gain": 3.375,
+        "predicted": {
+          "bg_t": 0.7287596489108078,
+          "bemf_v": 139.3815432698518,
+          "imax_a": 13.281537718725112,
+          "min_margin": 0.046635,
+          "eta": 0.9551351334591912
+        },
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.89 --cps 7 --imax 13.2815 --skew 0.75 --case e26_t096_a089_c07_s75 --run"
+      },
+      {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.9,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "binding_check": "BEMF ∈ 118–145 V",
+        "decision_boundary_weight": 3,
+        "dist_to_nearest_measured": 0.18750000000000017,
+        "info_gain": 3.562500000000001,
+        "predicted": {
+          "bg_t": 0.7287596489108078,
+          "bemf_v": 140.0357075694317,
+          "imax_a": 13.219494201611402,
+          "min_margin": 0.017467,
+          "eta": 0.9553743431921161
+        },
+        "fea_command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.90 --cps 7 --imax 13.2195 --skew 0.75 --case e26_t096_a090_c07_s75 --run"
+      }
+    ],
+    "farthest_point_baseline": [
+      {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.87,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.082599
+      },
+      {
+        "design": {
+          "t_pm": 0.92,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.01181
+      },
+      {
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.8,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.082599
+      }
+    ],
+    "differs_from_farthest": true,
+    "note": "信息增益 = 决策边界权重 × (1 + 离最近实测设计的归一距离)；权重=同绑定约束且归一距离<0.25 的候选数；实测设计来自台账里已跑过的 FEA case。贪心选取时再乘多样性因子，避免选出一串几乎相同的点。对照组是 E26 的几何最远点采样。"
+  }
+}

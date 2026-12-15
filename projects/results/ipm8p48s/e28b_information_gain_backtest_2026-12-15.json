@@ -1,0 +1,345 @@
+{
+  "case": "E28b_information_gain_backtest",
+  "date": "2026-12-15",
+  "stage": "信息增益选点的留一回溯验证（纯解析零 AEDT；不改判据、不改 design_ledger.py）",
+  "method": "把某极弧的全部证据整组移出语料 → 重跑 design_ledger.information_gain_plan（走模块自身代码路径，未复制打分逻辑）→ 读被留出设计在新排序里的真实名次。命中 = 留出设计的 (t, arc, cps, skew) 出现在新排序前 N。",
+  "metric": "hit_top3 / hit_top10：留出证据后，方法会不会重新选中那个洞",
+  "control": {
+    "variant": "control_full_corpus",
+    "description": "不留出任何证据（对照）",
+    "n_candidates": 85,
+    "top5_designs": [
+      [
+        0.96,
+        0.88,
+        7,
+        0.75
+      ],
+      [
+        0.96,
+        0.89,
+        7,
+        0.75
+      ],
+      [
+        0.96,
+        0.9,
+        7,
+        0.75
+      ],
+      [
+        0.95,
+        0.9,
+        7,
+        0.75
+      ],
+      [
+        0.94,
+        0.9,
+        7,
+        0.75
+      ]
+    ]
+  },
+  "results": [
+    {
+      "variant": "loo_drop_arc_0.87",
+      "description": "留出 E27 top1（t=0.96/arc=0.87/cps=7/skew=0.75）",
+      "removed_arc": 0.87,
+      "anchor_target": [
+        0.96,
+        0.87,
+        7,
+        0.75
+      ],
+      "anchor_is_candidate": true,
+      "anchor_rank": 16,
+      "n_candidates": 85,
+      "dist4d_anchor": 0.3125,
+      "dist4d_above": 0.375,
+      "dist4d_below": 0.25,
+      "dist4d_note": "design_ledger._design_dist：四维归一距离 Δt/0.31, Δarc/0.16, Δcps/2, Δskew/0.75",
+      "top5": [
+        {
+          "rank": 1,
+          "design": [
+            0.96,
+            0.88,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.375,
+          "info_gain": 4.125
+        },
+        {
+          "rank": 2,
+          "design": [
+            0.96,
+            0.89,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.4375,
+          "info_gain": 4.3125
+        },
+        {
+          "rank": 3,
+          "design": [
+            0.96,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.5,
+          "info_gain": 4.5
+        },
+        {
+          "rank": 4,
+          "design": [
+            0.95,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.501,
+          "info_gain": 4.5031
+        },
+        {
+          "rank": 5,
+          "design": [
+            0.94,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 15,
+          "dist_to_measured": 0.5041,
+          "info_gain": 22.5622
+        }
+      ]
+    },
+    {
+      "variant": "loo_drop_arc_0.82",
+      "description": "留出 E17+E20+E21（t=0.96/arc=0.82/cps=7/skew=0.75）",
+      "removed_arc": 0.82,
+      "anchor_target": [
+        0.96,
+        0.82,
+        7,
+        0.75
+      ],
+      "anchor_is_candidate": true,
+      "anchor_rank": 41,
+      "n_candidates": 85,
+      "dist4d_anchor": 0.3125,
+      "dist4d_above": 0.25,
+      "dist4d_below": 0.375,
+      "dist4d_note": "design_ledger._design_dist：四维归一距离 Δt/0.31, Δarc/0.16, Δcps/2, Δskew/0.75",
+      "top5": [
+        {
+          "rank": 1,
+          "design": [
+            0.96,
+            0.88,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.0625,
+          "info_gain": 3.1875
+        },
+        {
+          "rank": 2,
+          "design": [
+            0.96,
+            0.89,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.125,
+          "info_gain": 3.375
+        },
+        {
+          "rank": 3,
+          "design": [
+            0.96,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.1875,
+          "info_gain": 3.5625
+        },
+        {
+          "rank": 4,
+          "design": [
+            0.95,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.1903,
+          "info_gain": 3.5708
+        },
+        {
+          "rank": 5,
+          "design": [
+            0.94,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 15,
+          "dist_to_measured": 0.1983,
+          "info_gain": 17.9743
+        }
+      ]
+    },
+    {
+      "variant": "loo_drop_arc_0.74",
+      "description": "留出 E16（t=0.96/arc=0.74/cps=8/skew=0）",
+      "removed_arc": 0.74,
+      "anchor_target": [
+        0.96,
+        0.74,
+        8,
+        0.0
+      ],
+      "anchor_is_candidate": false,
+      "anchor_rank": null,
+      "n_candidates": 85,
+      "dist4d_anchor": 0.7071,
+      "dist4d_above": 0.6644,
+      "dist4d_below": 0.7526,
+      "dist4d_note": "design_ledger._design_dist：四维归一距离 Δt/0.31, Δarc/0.16, Δcps/2, Δskew/0.75",
+      "top5": [
+        {
+          "rank": 1,
+          "design": [
+            0.96,
+            0.88,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.0625,
+          "info_gain": 3.1875
+        },
+        {
+          "rank": 2,
+          "design": [
+            0.96,
+            0.89,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.125,
+          "info_gain": 3.375
+        },
+        {
+          "rank": 3,
+          "design": [
+            0.96,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.1875,
+          "info_gain": 3.5625
+        },
+        {
+          "rank": 4,
+          "design": [
+            0.95,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 3,
+          "dist_to_measured": 0.1903,
+          "info_gain": 3.5708
+        },
+        {
+          "rank": 5,
+          "design": [
+            0.94,
+            0.9,
+            7,
+            0.75
+          ],
+          "weight": 15,
+          "dist_to_measured": 0.1983,
+          "info_gain": 17.9743
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n_variants": 3,
+    "anchor_still_candidate": 2,
+    "hit_top3": 0,
+    "hit_top10": 0,
+    "verdict": "FAIL",
+    "root_cause_known": true
+  },
+  "verdict": "FAIL",
+  "diagnosis": "失败机制（已用数据定位，非推测）：距离项取『到最近实测设计的四维归一距离』。在已有实测点的密集轴上，**跨过空洞的那一侧反而离另一侧的实测点更远**。例：留出 arc=0.87 后，锚点 (0.96,0.87,7,0.75) 到最近实测 (0.96,0.82,7,0.75) 的四维距离 0.3125，而上档 (0.96,0.88,7,0.75) 到同一实测点的距离是 0.375（更大）→ 上档信息增益更高 → 仍排第一。因此该指标系统性奖励『越过后沿再外推一格』，而不是『补上刚被挖开的洞』；留出 arc=0.82 时同理（锚点排名 41/85）。留出 arc=0.74 变体无意义：skew=0 的设计静态即 FAIL（齿槽上界 2.0485 N·m > 1.25），根本不在可行候选集里。修法方向（本轮未实施，按边界不改 design_ledger.py）：把最近邻距离换成**夹逼距离**（到两侧最近实测点的较小者，并对落在实测凸包之外的候选单列惩罚），或直接用『洞宽』= 相邻实测点间距；改后须重跑本回测，hit_top3 达标前该选点方法不具推荐资格。",
+  "note": "纯解析，未跑 AEDT、未改判据、未改 design_ledger.py、未改原 E28 报告与索引。本文件是**证伪 + 根因定位**材料：初版判定 FAIL 仍成立（现实现确实不具选点能力），但根因已定位为贪心符号错误，修法见 root_cause.fix 与 docs/E28_RESIDUAL_PATCH_GUIDE.md 的 P0-1。",
+  "root_cause": {
+    "finding": "design_ledger.information_gain_plan() 贪心循环的符号错误（已用实测定位，非推测）",
+    "code_location": "design_ledger.py :: information_gain_plan() 贪心 while 循环内的 _key()",
+    "mechanism": "_key 返回 -(info_gain * (1 + div))，而 max(remaining, key=_key) 取的是最大 key ⇒ max 选中的其实是信息增益**最小**的候选。贪心因此从最没信息量的点开始，再被多样性因子打散成大致按增益递增的顺序。",
+    "proof": "三轮实测 pick1 == argmin(info_gain) 全为 True：control_full / loo_drop_arc_0.87 / loo_drop_arc_0.82",
+    "evidence_loo_0_87": {
+      "plan_pos_1": {
+        "arc": 0.88,
+        "t": 0.96,
+        "weight": 3,
+        "dist": 0.375,
+        "gain": 4.125
+      },
+      "plan_pos_85": {
+        "arc": 0.77,
+        "t": 0.92,
+        "weight": 34,
+        "dist": 0.3381,
+        "gain": 45.4951
+      }
+    },
+    "fix": "去掉 _key 返回值的负号（1 个字符），或把 max(remaining, key=_key) 改为 min(...)。二选一，勿同时改。",
+    "expected_after_fix": {
+      "control_full_top5_arcs": [
+        0.77,
+        0.85,
+        0.77,
+        0.81,
+        0.79
+      ],
+      "loo_drop_arc_0_87_top5_arcs": [
+        0.77,
+        0.87,
+        0.82,
+        0.77,
+        0.79
+      ],
+      "loo_drop_arc_0_82_top5_arcs": [
+        0.77,
+        0.78,
+        0.8,
+        0.77,
+        0.78
+      ],
+      "note": "control 的 5 个点全部落在未验证极弧区间（0.74–0.82、0.82–0.87）内；loo_drop_arc_0.87 命中 arc=0.87；loo_drop_arc_0.82 有响应（0.80 紧邻 0.82）；loo_drop_arc_0.74 变体天然无意义（skew=0 静态即 FAIL，不在可行候选集）"
+    },
+    "correction_of_earlier_diagnosis": "本文件初版把病根归给『距离项的结构性偏好（跨过空洞的一侧离另一侧实测点更远）』——**该解释已被推翻**。正确病根是上述符号错误，不需要重造距离度量。§4.1 与 docs/E28_RESIDUAL_PATCH_GUIDE.md 已同步更正。"
+  }
+}

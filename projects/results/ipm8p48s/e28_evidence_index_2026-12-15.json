@@ -1,0 +1,2985 @@
+{
+  "case": "E28_evidence_index",
+  "date": "2026-12-15",
+  "n": 175,
+  "records": [
+    {
+      "path": "projects/results/e8e6/e14_regression_2026-12-07.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "e14_regression_2026-12-07",
+      "date": "2026-12-07",
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/e8e6/e6_fea.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E6 150°C 三相短路退磁 FEA（真机 Maxwell 2D）",
+      "date": null,
+      "verdict": "PASS_MIN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/e8e6/e8_fea.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "e8_coreloss_t65c8",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": null,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 24.97382,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "e8_post_b1_pad1248",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": null,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 24.75645,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/fea/e1_mesh_summary.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "E1",
+      "date": "2026-11-18",
+      "verdict": "PASS_BASELINE_CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/e2_timestep_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E2",
+      "date": "2026-11-18",
+      "verdict": "PASS_TIMESTEP_CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/g4_flux_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "G4-B Bg/B_tooth/B_yoke FEA 复核（401 点空载，84 匝无斜槽）",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/m7_load_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "load (template path, gen_maxwell_model --case load)",
+      "date": "2026-11-15",
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/m8_pear_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "M8",
+      "date": "2026-11-14",
+      "verdict": "G6 主体通过（空载）：齿槽 0.8801 N·M = 3.52%，达 ≤1.25 N·M / ≤5% 目标；负载 T_AVG 待 M7",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/n84_skew_summary.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "G7 skew multislice (2D equivalent)",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/p12_turns84_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "P12 turns 80→84 (cps 40→42) on skewed design point",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/skew_scan_summary.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "G7 skew multislice (2D equivalent)",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/skew_slice_check.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "G7 skew — real-FEA 3-slice verification",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/template_vs_manual.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "G4",
+      "date": null,
+      "verdict": "EQUIVALENT",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea/template_vs_manual_m8_pear.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "M8",
+      "date": null,
+      "verdict": "DIFFERS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/fea_results.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "fea_results",
+      "date": null,
+      "verdict": "OK",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/auto_design_b5.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "auto_design_b5",
+      "date": "2026-12-04",
+      "verdict": "CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/auto_design_b5_cps10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "auto_design_b5_cps10",
+      "date": "2026-12-04",
+      "verdict": "CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/auto_design_b5_fail.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "auto_design_b5_fail",
+      "date": "2026-12-04",
+      "verdict": "NOT_CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/auto_design_b5_start045.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "auto_design_b5_start045",
+      "date": "2026-12-04",
+      "verdict": "CONVERGED",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/b1_pad1248_run.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "b1_pad1248",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e17_bemf_cps_prescreen_2026-12-10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E17_bemf_cps_prescreen",
+      "date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e17_cps_prescreen_2026-12-09.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E17_cps_prescreen",
+      "date": "2026-12-09",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e17_t096a082c7_check_2026-12-10.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E17_t096a082c7",
+      "date": "2026-12-10",
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.0,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "33ec55ecf6dd73ae",
+      "measured": {
+        "bg_t": 0.7369334422353472,
+        "bemf_v": 139.5534059809195,
+        "cogging_nm": 1.6638714905473861,
+        "b_tooth_t": 1.1519070064697734,
+        "b_yoke_t": 1.1774655850308722,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T (G4, 未改)",
+        "BEMF RMS ∈ 118–145 V (未改)",
+        "齿槽峰峰 ≤ 5% (1.25 N·m)",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E18_hs1485",
+      "date": "2026-12-11",
+      "verdict": "FAIL",
+      "n_checks": 6,
+      "geometry": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "A方案-槽深变体",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "33ec55ecf6dd73ae",
+      "measured": {
+        "bg_t": 0.7371165868290945,
+        "bemf_v": 139.6039339431339,
+        "cogging_nm": 1.6678361253548681,
+        "b_tooth_t": 1.1521375821908606,
+        "b_yoke_t": 1.118504943344071,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T (E18, 未改)",
+        "BEMF RMS ∈ 118–145 V (未改)",
+        "B_tooth ≤ 1.65 T (未改)",
+        "B_yoke ≤ 1.45 T (E18 验收口径)",
+        "B_yoke ≤ 1.50 T (脚本常量, 未改)",
+        "齿槽峰峰 ≤ 5% (1.25 N·m)"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e18_slot_axis_prescreen_2026-12-11.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E18_slot_axis_prescreen",
+      "date": "2026-12-11",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e19_bg_model_recalib_2026-12-12.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E19_bg_model_recalib",
+      "date": "2026-12-12",
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E20_t096a082c7_skew075",
+      "date": "2026-12-13",
+      "verdict": "PASS",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.96,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.75,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "6e44f17d0d18494b",
+      "measured": {
+        "bg_t": 0.73552285256,
+        "bemf_v": 136.9481897542156,
+        "cogging_nm": 0.5283595635,
+        "b_tooth_t": 1.1523200264,
+        "b_yoke_t": 1.1734286514,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T (未改)",
+        "BEMF RMS ∈ 118–145 V (未改)",
+        "齿槽峰峰 ≤ 1.25 N·m (5%)",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e20_cogging_skew_prescreen_2026-12-13.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E20_cogging_skew_prescreen",
+      "date": "2026-12-13",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e21_load_current_prescreen_2026-12-14.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E21_load_current_prescreen",
+      "date": "2026-12-14",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e21_load_current_rediagnose_2026-12-14.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "E21_load_current_rediagnose",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 4,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.75,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8274,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.2261,
+        "pp_pct": 3.2801,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e22_prescreen_chain_2026-12-14.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E22_prescreen_chain",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e22_sweep_demo_2026-12-14.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "e22_sweep_demo_2026-12-14",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e26_inverse_design_2026-12-14.json",
+      "kind": "analytic",
+      "readable": true,
+      "case": "E26_inverse_design",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 4
+    },
+    {
+      "path": "projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json",
+      "kind": "analytic",
+      "readable": true,
+      "case": "E26_kernel_backtest",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 6
+    },
+    {
+      "path": "projects/results/ipm8p48s/e27_top1_noload_2026-12-14.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E27_top1_t096a087c07_skew075_noload",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.96,
+        "pole_arc": 0.87,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.75,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "fce2ade28acfa263",
+      "measured": {
+        "bg_t": 0.73441479071,
+        "bemf_v": 139.9164593737569,
+        "cogging_nm": 0.46950414389,
+        "b_tooth_t": 1.1498255413,
+        "b_yoke_t": 1.2154504877,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T",
+        "BEMF ∈ 118–145 V",
+        "齿槽峰峰 ≤ 1.25 N·m",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.45 T（E18 严口径）"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e27_top1_prescreen_2026-12-14.json",
+      "kind": "analytic",
+      "readable": true,
+      "case": "E27_top1_prescreen",
+      "date": "2026-12-14",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/e27_top1_validation_2026-12-14.json",
+      "kind": "analytic",
+      "readable": true,
+      "case": "E27_top1_validation",
+      "date": "2026-12-14",
+      "verdict": "PASS",
+      "n_checks": 12
+    },
+    {
+      "path": "projects/results/ipm8p48s/e31_closed_loop_2026-12-15.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E31_closed_loop",
+      "date": "2026-12-15",
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_dual_prescreen_2026-12-09.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E16_g4_bg_dual_prescreen",
+      "date": "2026-12-09",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_dual_t096a074_check_2026-12-09.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E16_g4_bg_dual_t096a074",
+      "date": "2026-12-09",
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.96,
+        "pole_arc": 0.74,
+        "cps": 8.0,
+        "core_od": 89.73,
+        "skew_slot": 0.0,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "609298ca5a573924",
+      "measured": {
+        "bg_t": 0.7313299075336496,
+        "bemf_v": 151.13824817839426,
+        "cogging_nm": 2.0484828876644903,
+        "b_tooth_t": 1.1548884144996963,
+        "b_yoke_t": 1.1282942286946487,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T (G4, 未改)",
+        "BEMF RMS ∈ 118–145 V (未改)",
+        "齿槽峰峰 ≤ 5% (1.25 N·m)",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_prescreen_2026-12-08.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "E15_g4_bg_prescreen",
+      "date": "2026-12-08",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/g4_bg_t081_check_2026-12-08.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "E15_g4_bg_t081",
+      "date": "2026-12-08",
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.81,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 90.03,
+        "skew_slot": 0.0,
+        "slot_marker": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "1abe8db6870649e4",
+      "measured": {
+        "bg_t": 0.6785243132393357,
+        "bemf_v": 151.41484128763523,
+        "cogging_nm": 1.8963250215120881,
+        "b_tooth_t": 1.0558640460800897,
+        "b_yoke_t": 1.2127767789933432,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T (G4, 未改)",
+        "齿槽峰峰 ≤ 5%% (1.25 N·m)",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T",
+        "相 BEMF RMS ∈ 118–145 V"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/g7_tolerance_bom.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "g7_tolerance_bom",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/i1_slot.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "i1_slot",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 8
+    },
+    {
+      "path": "projects/results/ipm8p48s/i2_coil_layers.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "i2_coil_layers",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/i2_winding.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "i2_winding",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 8
+    },
+    {
+      "path": "projects/results/ipm8p48s/i4_rotor.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "i4_rotor",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 7
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_build_check.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_build_check",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 17
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_build_check_airgap.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_build_check_airgap",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 17
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_build_check_bs10.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_build_check_bs10",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 17
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_build_check_cps10.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_build_check_cps10",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 17
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_spm_build_check.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_spm_build_check",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 18
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_spm_g02_build_check.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_spm_g02_build_check",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 18
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_spm_g03_build_check.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_spm_g03_build_check",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 18
+    },
+    {
+      "path": "projects/results/ipm8p48s/m1_spm_od120_build_check.json",
+      "kind": "build_check",
+      "readable": true,
+      "case": "m1_spm_od120_build_check",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 18
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 16 块单层 V / 无斜槽）——【旧版真机结果存档：sheets=132、PM=32 仍是旧双层 V 工程；11-22 两次修订后作废，BEMF 2.88 V / 齿槽 195 N·m 不得引用为当前性能】",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.029628740854832507,
+        "bemf_v": 2.8848494204408888,
+        "cogging_nm": 0.0001951607345997978,
+        "b_tooth_t": 0.04054214135923253,
+        "b_yoke_t": 0.028104954972852238,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_apex33.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.18231803701022964,
+        "bemf_v": 7.3844033830309925,
+        "cogging_nm": 0.00248713440448953,
+        "b_tooth_t": 0.08194929894977719,
+        "b_yoke_t": 0.02835059795247284,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_bhfix.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.6620606037889961,
+        "bemf_v": 63.87214910356291,
+        "cogging_nm": 3.4728741699207504,
+        "b_tooth_t": 0.9221208306066828,
+        "b_yoke_t": 0.8118555645656838,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_bs10.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.6188791520033037,
+        "bemf_v": 133.73642129791816,
+        "cogging_nm": 1.1301687366139688,
+        "b_tooth_t": 0.9476673121910237,
+        "b_yoke_t": 0.8727075242084595,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_cps10.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.6620606037889961,
+        "bemf_v": 127.74399043461769,
+        "cogging_nm": 3.47285221476682,
+        "b_tooth_t": 0.9221203330214139,
+        "b_yoke_t": 0.8118545064734385,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_rect.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.06304354756534858,
+        "bemf_v": 4.255241047058289,
+        "cogging_nm": 4.64431234821078e-05,
+        "b_tooth_t": 0.04677577090850545,
+        "b_yoke_t": 0.01671416403323584,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_singleV.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 0.06230802816957688,
+        "bemf_v": 4.288460215038449,
+        "cogging_nm": 4.75217086418605e-05,
+        "b_tooth_t": 0.04679708570166154,
+        "b_yoke_t": 0.016682218451277354,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_m2_noload_A_t065c8_fields",
+      "date": "2026-11-30",
+      "verdict": "FAIL",
+      "n_checks": 8,
+      "geometry": {
+        "pm_t": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 90.35,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "380bfaefde955538",
+      "measured": {
+        "bg_t": 0.6039674101973321,
+        "bemf_v": 135.02278196738624,
+        "cogging_nm": 1.610940575360368,
+        "b_tooth_t": 0.9343702046421218,
+        "b_yoke_t": 1.1571747614880725,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "B_yoke ≤ 1.45 T (P0 task gate)",
+        "B_yoke ≤ 1.50 T (G4 script gate)",
+        "B_tooth ≤ 1.65 T",
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 THD ≤ 10%",
+        "Bg ∈ 0.70–0.90 T (G4已知遗留)",
+        "齿槽峰峰 pp_pct ≤ 5 (%)",
+        "齿槽峰峰 pp_nm ≤ 1.25 (N·m)"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_g03.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 7,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": 1.0114031144407878,
+        "bemf_v": 273.4005485656912,
+        "cogging_nm": 1.176417131184757,
+        "b_tooth_t": 1.5890049568757516,
+        "b_yoke_t": 1.2824214284544873,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": false,
+      "check_names": [
+        "相 BEMF RMS ∈ 118–145 V",
+        "线 BEMF THD ≤ 10%",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "三相不平衡 ≤ 2%",
+        "Bg ∈ 0.70–0.90 T",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t065c8_noload",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_bemf.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t065c8_noload",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t065c8_noload_field_probe",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": 0.65,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 90.35,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "380bfaefde955538",
+      "measured": {
+        "bg_t": 0.6041070108712753,
+        "bemf_v": 135.1218139537995,
+        "cogging_nm": 1.625391049303699,
+        "b_tooth_t": 0.9407165160386702,
+        "b_yoke_t": 1.120386066781175,
+        "t_avg_nm": null,
+        "pp_pct": null,
+        "imax_a": null
+      },
+      "has_geometry": true,
+      "check_names": [
+        "Bg ∈ 0.70–0.90 T",
+        "齿槽峰峰值 ≤ 5% (1.25 N·m)",
+        "B_tooth ≤ 1.65 T",
+        "B_yoke ≤ 1.50 T",
+        "相 BEMF RMS ∈ 118–145 V（交叉校验）"
+      ],
+      "criteria_family": "magnetic"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_airgap.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "airgap",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_bs10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "bs10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.042946,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 1.563486,
+        "pp_pct": 2.7468,
+        "imax_a": 15.688
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_airgap.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 3.614897,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.806799,
+        "pp_pct": 14.0075,
+        "imax_a": 13.856103476923076
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_bs10.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 3.804755,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 27.030629,
+        "pp_pct": 14.0757,
+        "imax_a": 14.5019
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_cps10.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 5.129872,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.736715,
+        "pp_pct": 19.9321,
+        "imax_a": 14.5019
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_cps10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "cps10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_floor_e118.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "floor_e118",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_phi90.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "phi90",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_skew_skew075.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8957,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 27.0085,
+        "pp_pct": 3.3163,
+        "imax_a": 14.5019
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_skew_skew_bs10.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "skew_bs10",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.888,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 27.0286,
+        "pp_pct": 3.2855,
+        "imax_a": 14.5019
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t065c8_skew075_start",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirp.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirp",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirp2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirp2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirp2_05s.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirp2_05s",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirtest.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirtest",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_cltest.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "cltest",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_soft.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "soft",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_start.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "start",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_chirp.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirp",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_chirp2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "chirp2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_spm_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_spm_t045_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t045_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_spm_t065c8_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t065c8_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_start.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "start",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_summary_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m1_airgap.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m1_airgap",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m1_bhfix.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m1_bhfix",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m1_bs10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m1_bs10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m1_cps10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m1_cps10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m1_spm.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m1_spm",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m2_A_t065c8.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m2_A_t065c8",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m2_bhfix.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m2_bhfix",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m2_bs10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m2_bs10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m2_cps10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m2_cps10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m2_spm_g03.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m2_spm_g03",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_airgap.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_airgap",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_ascheme_s0.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_ascheme_s0",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_ascheme_s1.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_ascheme_s1",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_ascheme_s2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_ascheme_s2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_bs10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_bs10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_cps10.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_cps10",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_floor_e118.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_floor_e118",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_phi90.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_phi90",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew075_s0.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew075_s0",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew075_s1.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew075_s1",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew075_s2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew075_s2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew_bs10_s0.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew_bs10_s0",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew_bs10_s1.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew_bs10_s1",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m3_skew_bs10_s2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m3_skew_bs10_s2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_m4_chirp2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "m4_chirp2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_b1_pad1248_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "b1_pad1248",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_baseline.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "baseline",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_legal_bs30.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "legal_bs30",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_reject_report.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "param_reject_report",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/slot_hs_edge_v4.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "slot_hs_edge_v4",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/slot_hs_fine_tune_v3.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "slot_hs_fine_tune_v3",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/slot_hs_sweep.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "slot_hs_sweep",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/slot_hs_sweep_v2.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "slot_hs_sweep_v2",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm3d_A_status.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm3d_A_1of8_sector",
+      "date": "2026-12-03",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "od120_t052_cps8_i13978",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t045a90.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t045a90",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t045a92.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t045a92",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t050.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t050",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t050a80.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t050a80",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t050a90.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t050a90",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t065.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t065",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t065c8.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t065c8",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t065r.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t065r",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t130.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t130",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t238.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t238",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_load_t238_g03.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "t238_g03",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_od120_t052_cps8_i13978_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.356811,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.013391,
+        "pp_pct": 9.4222,
+        "imax_a": 13.978
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_e21_t096a082c7_i13546.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "e21_t096a082c7_i13546",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9600000000000009,
+        "pole_arc": 0.82,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "6e44f17d0d18494b",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8274,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.2261,
+        "pp_pct": 3.2801,
+        "imax_a": 13.545548
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_e27_top1_load.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "e27_top1_load",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9600000000000009,
+        "pole_arc": 0.87,
+        "cps": 7.0,
+        "core_od": 89.73,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "fce2ade28acfa263",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7009,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1686,
+        "pp_pct": 2.7849,
+        "imax_a": 13.258539274399043
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t045_cps10_skew075_ascheme.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t045_cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.45000000000000284,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "core_od": 90.75,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": true
+      },
+      "fingerprint": "bb6f0072eb9e6f76",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8971,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 24.9632,
+        "pp_pct": 3.5938,
+        "imax_a": 13.856
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t045_skew075.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t045_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.45000000000000284,
+        "pole_arc": 0.9,
+        "cps": null,
+        "core_od": 90.75,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "b1bbb37ccf417927",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.9006,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.0004,
+        "pp_pct": 3.6022,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t065c8_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 90.35,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "51e2fa74e685b5b8",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8128,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1711,
+        "pp_pct": 3.2292,
+        "imax_a": 13.978
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065c8_skew075_ascheme.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t065c8_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 90.35,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": true
+      },
+      "fingerprint": "51e2fa74e685b5b8",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8114,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1466,
+        "pp_pct": 3.2266,
+        "imax_a": 13.978
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t065cps10_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "core_od": 90.35,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "130361eb5510f54a",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8128,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1702,
+        "pp_pct": 3.2292,
+        "imax_a": 11.182
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t065cps10_skew075_ascheme.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t065cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.6500000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "core_od": 90.35,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": true
+      },
+      "fingerprint": "130361eb5510f54a",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.8114,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.1456,
+        "pp_pct": 3.227,
+        "imax_a": 11.182
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t090cps10_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "core_od": 89.85,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "f91cc15325c6a0e1",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7943,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.4789,
+        "pp_pct": 3.1175,
+        "imax_a": 9.594
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps10_skew075_ascheme.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t090cps10_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 10.0,
+        "core_od": 89.85,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": true
+      },
+      "fingerprint": "f91cc15325c6a0e1",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7938,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.458,
+        "pp_pct": 3.1181,
+        "imax_a": 9.594
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t090cps8_skew075",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 89.85,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": "78d8c1917596b5e0",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7943,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.48,
+        "pp_pct": 3.1175,
+        "imax_a": 11.993
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_skew_spm_t090cps8_skew075_ascheme.json",
+      "kind": "fea_case",
+      "readable": true,
+      "case": "spm_t090cps8_skew075_ascheme",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 0,
+      "geometry": {
+        "pm_t": 0.9000000000000057,
+        "pole_arc": 0.9,
+        "cps": 8.0,
+        "core_od": 89.85,
+        "skew_slot": 0.75,
+        "slot_marker": null,
+        "geometry_epoch": "A方案",
+        "geometry_epoch_inferred": true
+      },
+      "fingerprint": "78d8c1917596b5e0",
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 0.7938,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.459,
+        "pp_pct": 3.1179,
+        "imax_a": 11.993
+      },
+      "has_geometry": true,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5",
+        "pp ≤ 10% T_avg",
+        "主谐波 ≤ 5% T_avg",
+        "跳变 ≤ 15% T_avg"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t045a90_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.532502,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 24.999089,
+        "pp_pct": 10.1304,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t045a92_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.725956,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.100721,
+        "pp_pct": 10.8601,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.887848,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 26.336273,
+        "pp_pct": 10.9653,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050a80_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 3.839887,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.811394,
+        "pp_pct": 14.8767,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050a90_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.659807,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 26.696794,
+        "pp_pct": 9.963,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t065c8_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "PASS",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 2.500115,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 25.171116,
+        "pp_pct": 9.9325,
+        "imax_a": 13.978
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t065r_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 3.164822,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 30.643249,
+        "pp_pct": 10.328,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t130_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 3.828259,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 42.024644,
+        "pp_pct": 9.1096,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t238_check.json",
+      "kind": "fea_no_geometry",
+      "readable": true,
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "date": null,
+      "verdict": "FAIL",
+      "n_checks": 5,
+      "geometry": {
+        "pm_t": null,
+        "pole_arc": null,
+        "cps": null,
+        "core_od": null,
+        "skew_slot": 0.0,
+        "slot_marker": null,
+        "geometry_epoch": "未标注",
+        "geometry_epoch_inferred": false
+      },
+      "fingerprint": null,
+      "measured": {
+        "bg_t": null,
+        "bemf_v": null,
+        "cogging_nm": 4.289575,
+        "b_tooth_t": null,
+        "b_yoke_t": null,
+        "t_avg_nm": 50.28211,
+        "pp_pct": 8.531,
+        "imax_a": 13.856
+      },
+      "has_geometry": false,
+      "check_names": [
+        "T_avg ∈ 22.5–27.5 N·m",
+        "峰峰值 ≤ 10% T_avg",
+        "主谐波幅值 ≤ 5% T_avg",
+        "单点跳变 ≤ 15% T_avg",
+        "负载 excitation.current_A > 0（真施加电流）"
+      ],
+      "criteria_family": "torque"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m4_start_spm_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m4_start_spm_t045_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t045_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m4_start_spm_t065c8_steady.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "spm_t065c8_steady",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/sweep_b4demo.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "sweep_b4demo",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/sweep_b4mix.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "sweep_b4mix",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/sweep_b4x.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "sweep_b4x",
+      "date": "2026-12-04",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/ipm8p48s/weekly_audit_2026-12-05.json",
+      "kind": "aggregate",
+      "readable": true,
+      "case": "weekly_audit_2026-12-05",
+      "date": "2026-12-05",
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/nvh_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "S8",
+      "date": null,
+      "verdict": "PASS — 2–8 阶定量避振裕度 ≥2458%（最小 4 阶：200 HZ VS 5116 HZ），主导力波 8 阶 119.8 KPA@200 HZ 对应模态 22.0 KHZ（110× 裕度）",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/sensitivity_stack_turns.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "S9",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/sensitivity_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "S9",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/sim_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "sim_summary",
+      "date": null,
+      "verdict": "UNKNOWN",
+      "n_checks": 0
+    },
+    {
+      "path": "projects/results/thermal_summary.json",
+      "kind": "meta",
+      "readable": true,
+      "case": "S7",
+      "date": null,
+      "verdict": "PASS — 强迫风冷下绕组热点 89.5°C ≤155°C、磁钢 76.1°C ≤120°C",
+      "n_checks": 0
+    }
+  ]
+}
