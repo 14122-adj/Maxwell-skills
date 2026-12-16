@@ -569,3 +569,42 @@ E31 闭环首次真机检验（P1 t=0.91/arc=0.83）按 `closed_loop.py --plan 3
 - 负载侧 56 分钟结果保留为 P1 转矩性能独立证据，不删；但它**不参与** E31 闭环判别。
 - 这是"跑完才发现拿不到判据"的返工，代价约 56 分钟 AEDT 预算；下次开工前先核对
   "判据字段 ⊂ 脚本导出字段"。
+
+## 2026-12-16 — E25 Imax-BEMF 目标预测接入（纯解析零 AEDT）
+
+### 问题
+auto_design 的 T_avg=25 收敛目标只查已验证 FEA 响应面，不含 E21 的 Imax-BEMF
+反推（E21 实测 BEMF 136.948190 V → Imax 13.545548 A）。对 t≠0.96 候选无法在
+送 401 点前预判所需电流幅值，造成电流口径返工。
+
+### 根因
+Imax 与几何通过 BEMF 耦合（Kt 随 Bg/极弧/匝数变），而响应面只存 T_avg/pp，
+把电流口径信息丢了。E21 的反推公式与插值表都在冻结的 `ipm_m3_load.py` 里，
+不能被改写；此前没有任何非冻结入口调用它做预判。
+
+### 突破
+根目录 `auto_design.py` 加可选钩子 `imax_prediction()`：BEMF 两个来源——
+证据 JSON 实读的 401 点空载 BEMF（E21 口径复现）/ `e22_prescreen.predict`
+解析预测（无真机候选，标 assumption=待验证）；Imax 一律调用冻结的
+`imax_from_bemf` 反推非手选，`imax_formula` 仅交叉校验。默认关，6 组 build SHA
+逐字不变；开关开每步与收敛设计带 `imax_prediction` 字段。
+实测口径逐位复现 E21：BEMF 136.948190 V → **13.545548 A（err 0.000000%）**，
+公式交叉校验 13.517530 A（差 0.2073%）；3 个 t≠0.96 候选预判 Imax
+13.7450/13.4406/14.3583 A，全落插值表有效域 12.767–15.688 A、clamped=false。
+证据 `projects/results/ipm8p48s/e25_imax_target_2026-12-16.json`，
+图 `figures/2026-12-16/e25_imax_target.png`（dpi180 双面板）。
+
+### 对 skill 的影响
+- 新增诚实性护栏：BEMF 出插值表 [118,145] V 时标 `clamped=true` 并给出
+  公式直算值对照（解析 BEMF 117.265 V 场景插值表 15.688 A vs 公式 15.786 A，
+  差 0.62%），不静默把钳位值当有效反推。测试逐项断言非手选（monkeypatch 冻结函数
+  返回哨兵值验证返回值确实来自函数）。
+- 冻结边界实证：`ipm_m3_load.py` 仅调用不改、`--freeze` 未执行、guard 白名单零改动；
+  6 组 SHA 与 `tests/test_run_motor.py::LOCKED_BUILD_SHA` 逐位一致；判据单一真源
+  `ipm_m2_check` 未改。`tests/test_e25_imax_target.py` 9 passed。
+- 双线边界：主线只改 `auto_design.py` + 根目录 `e25_imax_target.py` + 测试/证据/图；
+  未碰 `scripts/**`、副线 `docs/` 新文档、判据与 `.github/**`。
+- 队列：E25 DONE；按 §8/§4 提 E33（预判 Imax 接入 auto_design 目标函数本体，
+  使收敛沿电流轴自动选点）/E34（P2 Top-1 t=0.96/arc=0.83 真机）/E35（E30 接口定义
+  副线）三候选，E33 置 NEXT_P0（12-17 接棒）。η 94.9265% 仍上界口径，
+  25 N·m 冻结基线未动。

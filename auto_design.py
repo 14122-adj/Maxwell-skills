@@ -122,9 +122,58 @@ def analytic_prescreen(tpm, cps, arc):
     return _prescreen(tpm=tpm, cps=cps, arc=arc)
 
 
+def imax_prediction(tpm, cps, arc, bemf_v=None):
+    """E25：按 E21 口径反推"目标 T_avg 所需 Imax"，Imax 由函数反推非手选。
+
+    参数
+    ----
+    bemf_v : None = 用 e22_prescreen.predict 的解析 BEMF（对无真机的 t≠0.96
+        候选只能预判，标 assumption=待验证，真机须 401 点 CSV 重算）；
+        传入数值 = 从既有证据 JSON 实读的 401 点空载 BEMF（E21 口径复现）。
+
+    口径约束
+    --------
+    - Imax 一律调用冻结模块 `ipm_m3_load.imax_from_bemf`（契约 §7.3 插值表），
+      不手选、不改判据；`imax_formula` 仅作交叉校验。
+    - 本函数只预判电流幅值，不改 auto_design 的收敛判据（T_avg/pp 仍取真机
+      响应面），也不把解析值写进 FEA 真值。
+
+    返回
+    ----
+    dict: bemf_v / imax_a / imax_formula_a / method / source / assumption
+    """
+    if bemf_v is None:
+        from e22_prescreen import predict as _predict
+        bemf_v = float(_predict(tpm=tpm, arc=arc, cps=cps)["bemf"])
+        source = "e22_prescreen.predict (E19 K_ls + ratio, analytic)"
+        assumption = ("待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值"
+                      "须由真机负载 CSV 重算确认后才转结论")
+    else:
+        bemf_v = float(bemf_v)
+        source = "measured BEMF from 401pt evidence JSON (E21 口径)"
+        assumption = ("BEMF 真机实读；Imax 仍须 401 点负载 CSV 确认（E21 纪律："
+                      "解析反推不自动转结论）")
+
+    ipm_dir = os.path.join(_HERE, "projects", "IPM_8p48s")
+    if ipm_dir not in sys.path:
+        sys.path.insert(0, ipm_dir)
+    from ipm_m3_load import imax_from_bemf, imax_formula, _IMAX_TABLE  # noqa: E402
+    lo, hi = _IMAX_TABLE[0][0], _IMAX_TABLE[-1][0]
+    return dict(
+        bemf_v=round(bemf_v, 6),
+        imax_a=round(imax_from_bemf(bemf_v), 6),
+        imax_formula_a=round(imax_formula(bemf_v), 6),
+        clamped=(bemf_v < lo or bemf_v > hi),
+        clamp_range_v=[lo, hi],
+        method="ipm_m3_load.imax_from_bemf (frozen, E21)",
+        source=source,
+        assumption=assumption,
+    )
+
+
 def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
              tol=TOL_T, pp_limit=PP_LIMIT, max_iter=MAX_ITER,
-             magnetic_prescreen=False):
+             magnetic_prescreen=False, imax_predict=False):
     """自动闭环：从起点出发，沿响应面选点，命中目标即停。
 
     每步记录：当前猜测、最近已验证点、是否在外推区、判据、下一步动作。
@@ -138,6 +187,11 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
     prescreen_hook = dict(enabled=magnetic_prescreen,
                           source="e22_prescreen (E19 K_ls + ratio)",
                           note="解析先验仅供送 FEA 前筛选，不填 FEA 真值")
+
+    # E25：Imax-BEMF 反推预判（默认关，不触碰收敛判据与真机响应面）。
+    imax_hook = dict(enabled=imax_predict,
+                     source="ipm_m3_load.imax_from_bemf (frozen, E21)",
+                     note="解析/实测 BEMF 反推 Imax 只作电流口径预判，不填 FEA 真值")
 
     slope = local_slope(pts, "pm_t")
     steps = []
@@ -165,9 +219,18 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             mg = analytic_prescreen(tpm, cps, arc)
             step["magnetic_prescreen"] = {
                 k: mg[k] for k in ("bg_pred", "bemf_pred", "verdict")}
+        if imax_predict:
+            step["imax_prediction"] = imax_prediction(tpm, cps, arc)
         steps.append(step)
         if hit:
             converged = nearest_pt
+            if imax_predict:
+                # 收敛设计用最近已验证点的同口径（真机若自带 bemf 则优先实测）
+                vb = nearest_pt.get("bemf_v")
+                converged = dict(nearest_pt)
+                converged["imax_prediction"] = imax_prediction(
+                    converged["pm_t"], converged["cps"], converged["pole_arc"],
+                    bemf_v=vb)
             break
 
         # 沿 dT/dpm_t 线性外推下一步；外推超包络则回退到最近已验证点继续
@@ -196,6 +259,7 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             n_points=len(pts),
             extrapolation_policy="超已验证包络时回退最近已验证点，不把外推当收敛依据",
             magnetic_prescreen_hook=prescreen_hook,
+            imax_prediction_hook=imax_hook,
         ),
         steps=steps,
         evidence_pool=pts,
@@ -214,12 +278,16 @@ def main(argv=None):
     ap.add_argument("--magnetic-prescreen", action="store_true",
                     help="E22：记录每步候选的 E19 Bg/BEMF 解析预筛（默认关，"
                          "不改收敛判据；解析先验不填 FEA 真值）")
+    ap.add_argument("--imax-predict", action="store_true",
+                    help="E25：记录每步候选按 E21 口径反推的目标 Imax（默认关，"
+                         "不改收敛判据；Imax 由 imax_from_bemf 函数反推非手选）")
     ap.add_argument("--json", default=os.path.join(RESULTS, "auto_design_b5.json"))
     args = ap.parse_args(argv)
 
     res = converge(args.start_tpm, args.cps, args.arc, args.target,
                    args.tol, args.pp_limit, args.max_iter,
-                   magnetic_prescreen=args.magnetic_prescreen)
+                   magnetic_prescreen=args.magnetic_prescreen,
+                   imax_predict=args.imax_predict)
     res["entry"] = "auto_design.py"
     res["date"] = "2026-12-04"
     os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)

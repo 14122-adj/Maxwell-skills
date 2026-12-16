@@ -1,0 +1,140 @@
+{
+  "case": "E25_imax_target",
+  "date": "2026-12-16",
+  "purpose": "E21 负载电流口径接入 auto_design 目标预测：Imax 由 ipm_m3_load.imax_from_bemf 函数反推非手选",
+  "e21_reproduction": {
+    "bemf_source": "e20_cogging_skew_2026-12-13.json",
+    "bemf_v": 136.9481897542156,
+    "imax_a": 13.545548,
+    "imax_ref_a": 13.545548,
+    "imax_formula_a": 13.51753,
+    "formula_ref_a": 13.51753,
+    "err_pct": 0.0,
+    "formula_err_pct": 0.0,
+    "interp_vs_formula_pct": 0.207272,
+    "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+    "clamp_range_v": [
+      118.0,
+      145.0
+    ],
+    "clamped": false,
+    "verdict": "PASS",
+    "note": "E20 实测 BEMF 136.948190 V → imax_from_bemf 13.545548 A，逐位复现 E21；公式交叉校验 13.517530 A（差 0.2073%）。"
+  },
+  "candidate_predictions": [
+    {
+      "bemf_v": 134.885677,
+      "imax_a": 13.744977,
+      "imax_formula_a": 13.724224,
+      "clamped": false,
+      "clamp_range_v": [
+        118.0,
+        145.0
+      ],
+      "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+      "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+      "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+      "case": "P1_t091_a083",
+      "pm_t": 0.91,
+      "cps": 7,
+      "pole_arc": 0.83,
+      "magnetic_verdict": "WORTH_FEA",
+      "bg_pred": 0.713507,
+      "bemf_pred_analytic": 134.885677
+    },
+    {
+      "bemf_v": 138.033398,
+      "imax_a": 13.440617,
+      "imax_formula_a": 13.411256,
+      "clamped": false,
+      "clamp_range_v": [
+        118.0,
+        145.0
+      ],
+      "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+      "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+      "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+      "case": "P2_t096_a083",
+      "pm_t": 0.96,
+      "cps": 7,
+      "pole_arc": 0.83,
+      "magnetic_verdict": "WORTH_FEA",
+      "bg_pred": 0.730157,
+      "bemf_pred_analytic": 138.033398
+    },
+    {
+      "bemf_v": 129.023011,
+      "imax_a": 14.358273,
+      "imax_formula_a": 14.347838,
+      "clamped": false,
+      "clamp_range_v": [
+        118.0,
+        145.0
+      ],
+      "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+      "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+      "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+      "case": "P3_t091_a074",
+      "pm_t": 0.91,
+      "cps": 7,
+      "pole_arc": 0.74,
+      "magnetic_verdict": "WORTH_FEA",
+      "bg_pred": 0.713507,
+      "bemf_pred_analytic": 129.023011
+    }
+  ],
+  "six_group_sha": {
+    "baseline": {
+      "locked": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
+      "actual": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
+      "match": true
+    },
+    "stator": {
+      "locked": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
+      "actual": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
+      "match": true
+    },
+    "slot": {
+      "locked": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
+      "actual": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
+      "match": true
+    },
+    "winding": {
+      "locked": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
+      "actual": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
+      "match": true
+    },
+    "rotor": {
+      "locked": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
+      "actual": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
+      "match": true
+    },
+    "execute": {
+      "locked": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+      "actual": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+      "match": true
+    }
+  },
+  "convergence_hooks": {
+    "off_status": "CONVERGED",
+    "off_hook_enabled": false,
+    "off_steps_clean": true,
+    "off_converged_clean": true,
+    "on_status": "CONVERGED",
+    "on_hook_enabled": true,
+    "on_steps_with_field": 1,
+    "on_n_steps": 1,
+    "verdict": "PASS",
+    "note": "默认关：6 组 SHA 与既有 8 项校验证据逐字不变；本字段属新增可选钩子。"
+  },
+  "frozen_assets": {
+    "ipm_m3_load": "仅调用 imax_from_bemf/imax_formula/_IMAX_TABLE，零改动",
+    "auto_design": "根目录非冻结文件，加可选钩子，默认关逐字不变",
+    "guard": "未 --freeze，白名单零改动"
+  },
+  "criteria": {
+    "source": "ipm_m2_check + ipm_skew_slices（未改）",
+    "note": "本轮不改判据、不删数据、不用解析值填 FEA"
+  },
+  "verdict": "PASS"
+}
