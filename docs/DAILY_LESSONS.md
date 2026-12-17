@@ -673,3 +673,26 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
   ruff 全过、guard FROZEN-ASSETS-OK。
 - 队列：E33 DONE；下一可自主候选 E34（P2 Top-1 t=0.96/arc=0.83 真机 401 点）置 NEXT_P0
   12-18 接棒。η 94.9265% 仍上界口径，25 N·m 冻结基线未动。
+
+---
+
+## 2026-12-17（副线工具线 E36）
+
+### 问题
+- E30 `docs/MULTIPHYSICS_INTERFACES.md` 把三链接口写成文本表格（A 七级 / B 五级 / C 四级），字段、单位、口径、可用性靠人读，无法自动校验证据 JSON 是否按契约填写；G5"用哪份损耗"、G6"力波单时刻还是时变"两类口径分叉反复口头确认。
+- 开工先跑 `tasklist | grep -i ansysedt` = NO_AEDT_PROCESS，主线未跑；仓库 HEAD=`e8a3cd0`（主线 E33 12-17），唯一 `TOOL_NEXT`=E36，与任务书一致。
+
+### 根因
+- 接口定义停在人类可读层，缺机器可读索引：字段路径写进 Markdown 表格，证据文件换了字段名（A5 excitation 在 `m3_load_check.json` 而非真机文件）或笔误（A7 写 `feasible.n`、真值 `grid.n_feasible`=85）不会被任何测试发现。
+- 401 时域点与 181 空间点混用风险：A4 `evidence` 字段罗列 gap/tooth/yoke/tq CSV，若不显式区分，`gap_mag.csv`（182 行=181 空间点）会被误当 401 行时域证据。
+
+### 突破
+- 新增 `projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json`：16 级 stage，每级七列（stage_id / 上游产物模式 / 下游消费 / 必需字段[带单位] / 状态 OK|MISSING|BLOCKED / 证据路径 / 口径契约），所有值 python 实读磁盘逐字核验。根目录新增 `interface_contract_checker.py`（只读、零依赖、零 AEDT），输出 PASS/MISSING/STALE 三态表。
+- **实跑 16 级 PASS=16 / MISSING=0 / STALE=0**；热口径硬校验 `THERMAL_INPUT_TRUE_MACHINE_ONLY` PASS（真机 P_cu 157.0004 + P_fe 50.8380 W，401 点 `e8e6/e8_post_b1_pad1248.json::losses_w`；S4/LPTN 256.52 W 仅 `thermal_summary.json::loss_total_W` 解析基线，禁冒充 FEA）；文档 9 锚点全命中。证据：图 `projects/results/figures/2026-12-17/e36_interface_contract_matrix.png`（dpi180、微软雅黑、带单位）。
+- 三态判定单测 21 passed（`tests/test_e36_interface_contract.py`）：缺字段→MISSING、值漂移→STALE、单位标注错标（cogging.unit mNewtonMeter 误标 NewtonMeter）→STALE、401 行不符→STALE、缺口正确点名（B3/B4/B5/C3）→PASS、缺口被偷补→STALE、热口径漂移（P_cu 改 256.52）→STALE、LPTN 标记被改成 FEA→STALE、只读 SHA 前后一致。
+
+### 对 skill 的影响
+- 契约索引把 E30 的"链 A 7/7 全通、链 B/C BLOCKED 对齐 B8 NEED-DECISION / B7 BLOCKED"固化成可执行门禁：B3 时变力波、C3 温度场 FEA 的缺口若被解析值偷补，校验器立即 STALE 报警，不靠人盯。
+- 401 点/181 点两个采样维度显式分列（`external_csv_401`=tq_noload.csv 402 行、`external_csv_spatial`=gap_mag.csv 182 行），杜绝"空间采样冒充时域证据"。
+- 全量门禁：pytest 886+21=907 passed / 3 skipped（基线 886）、ruff 0.17.6 全过、guard FROZEN-ASSETS-OK；零 AEDT、判据未改、冻结资产零改动、未 --freeze、他线遗留（skew_slice_check.json、3 个 .miora、2 个 PATCH_GUIDE）一律未碰。
+- 队列：E36 DONE；按 §4 自提 E37（把 E28 `fea_no_geometry` 27 条断链固化进契约校验，服务 §0 有效 case 率）置唯一 `TOOL_NEXT`，12-18 接棒；主线 `NEXT_P0`=E34 未动。

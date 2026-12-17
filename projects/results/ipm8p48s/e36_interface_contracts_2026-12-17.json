@@ -1,0 +1,347 @@
+{
+  "case": "E36 三链接口机器可读契约索引",
+  "stage": "E36",
+  "date": "2026-12-17",
+  "source_doc": "docs/MULTIPHYSICS_INTERFACES.md",
+  "generated_by": "副线工具线 automation 193e85f7；纯解析零 AEDT；值逐字实读磁盘证据 JSON",
+  "schema_note": "status 为 E30 文档声明的可用性(OK|MISSING|BLOCKED)；校验器 verdict 为 PASS|MISSING|STALE。downstream_consumer 记录 E30 点名的下游级/用途描述，非脚本存在性断言。required_fields[].unit 为契约声明单位；带 unit_path 者校验证据 JSON 内显式单位标注。",
+  "doc_consistency": {
+    "source_doc": "docs/MULTIPHYSICS_INTERFACES.md",
+    "required_anchors": [
+      "157.0004",
+      "50.8380",
+      "256.52",
+      "357.5",
+      "7 / 7",
+      "BLOCKED",
+      "NEED-DECISION",
+      "mNewtonMeter",
+      "A_peak"
+    ]
+  },
+  "hard_checks": [
+    {
+      "id": "THERMAL_INPUT_TRUE_MACHINE_ONLY",
+      "rule": "热 FEA 输入必须用真机 P_cu=157.0004 W + P_fe=50.8380 W（401 点），禁 S4/LPTN 解析 256.52 W 冒充 FEA",
+      "true_machine_source": {
+        "json": "projects/results/e8e6/e8_post_b1_pad1248.json",
+        "fields": [
+          {"path": "losses_w.P_cu", "expected": 157.0004, "unit": "W", "tol": 0.01},
+          {"path": "losses_w.P_fe", "expected": 50.8380, "unit": "W", "tol": 0.01}
+        ]
+      },
+      "forbidden_as_fea": {
+        "json": "projects/results/thermal_summary.json",
+        "value_field": "loss_total_W",
+        "expected": 256.52,
+        "method_field": "method",
+        "method_must_contain": "LPTN",
+        "reason": "7-node LPTN + S4 解析基线(8p12s 冻结)，不是 FEA，不得作为热 FEA 输入"
+      },
+      "consumer_stage_id": "C2",
+      "status": "OK"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "A1",
+      "chain": "A",
+      "title": "定子槽几何",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/i1_slot*.json",
+      "downstream_consumer": ["A2 建模输入", "G5 热-电输入"],
+      "evidence_json": "projects/results/ipm8p48s/i1_slot.json",
+      "status": "OK",
+      "required_fields": [
+        {"path": "config.stator_od", "expected": 150.0, "unit": "mm"},
+        {"path": "config.stator_id", "expected": 93.0, "unit": "mm"},
+        {"path": "config.slots", "expected": 48, "unit": "槽"},
+        {"path": "config.stack", "expected": 160.0, "unit": "mm"},
+        {"path": "dims.Bs0", "expected": 2.2, "unit": "mm"},
+        {"path": "dims.Hs2", "expected": 12.5, "unit": "mm"},
+        {"path": "radii.x0", "expected": 46.3, "unit": "mm"},
+        {"path": "radii.h_yoke", "expected": 16.0, "unit": "mm"},
+        {"path": "thermal.J", "expected": 6.0, "unit": "A/mm2"},
+        {"path": "thermal.a_cu_req_mm2", "expected": 20.777, "unit": "mm2"},
+        {"path": "thermal.P_cu_at_J", "expected": 145.2602, "unit": "W", "tol": 0.01}
+      ]
+    },
+    {
+      "stage_id": "A2",
+      "chain": "A",
+      "title": "转子几何",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/i4_rotor*.json",
+      "downstream_consumer": ["A2 建模", "链 B 的二维转子源"],
+      "evidence_json": "projects/results/ipm8p48s/i4_rotor.json",
+      "status": "OK",
+      "required_fields": [
+        {"path": "rotor_od", "expected": 91.65, "unit": "mm"},
+        {"path": "poles", "expected": 8, "unit": "极"},
+        {"path": "pm_thickness", "expected": 2.8, "unit": "mm"},
+        {"path": "magnets", "expected": 32, "unit": "块"},
+        {"path": "magnet_area_total", "expected": 963.2, "unit": "mm2"},
+        {"path": "rotor_area", "expected": 5890.268, "unit": "mm2"},
+        {"path": "checks", "unit": "列表(7 项几何判据)"}
+      ]
+    },
+    {
+      "stage_id": "A3",
+      "chain": "A",
+      "title": "绕组",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/i2_winding*.json",
+      "downstream_consumer": ["A2 激励", "A4 BEMF 口径"],
+      "evidence_json": "projects/results/ipm8p48s/i2_winding.json",
+      "status": "OK",
+      "required_fields": [
+        {"path": "summary.q", "expected": 2.0, "unit": "无量纲"},
+        {"path": "summary.pitch", "expected": 5, "unit": "槽"},
+        {"path": "summary.slots_per_pole", "expected": 6.0, "unit": "槽/极"},
+        {"path": "summary.alpha_e_deg", "expected": 30.0, "unit": "deg"},
+        {"path": "summary.kw.1", "expected": 0.933013, "unit": "无量纲"},
+        {"path": "summary.phase_angle_deg.A", "unit": "deg"},
+        {"path": "summary.phase_angle_deg.B", "unit": "deg"},
+        {"path": "summary.phase_angle_deg.C", "unit": "deg"}
+      ]
+    },
+    {
+      "stage_id": "A4",
+      "chain": "A",
+      "title": "空载电磁(401 点)",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/m2_noload_*.json",
+      "downstream_consumer": ["A6 判据", "A5 工具线"],
+      "evidence_json": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+      "status": "OK",
+      "note": "本 case status=FAIL 仅因 Bg 出窗；字段可用，契约状态 OK。",
+      "required_fields": [
+        {"path": "flux_density.gap.b_max", "expected": 0.603967, "unit": "T", "tol": 0.001},
+        {"path": "flux_density.yoke.b_max", "expected": 1.157175, "unit": "T", "tol": 0.001},
+        {"path": "flux_density.tooth.b_max", "expected": 0.934370, "unit": "T", "tol": 0.001},
+        {"path": "bemf.phase_rms_mean", "expected": 135.0228, "unit": "V(rms)", "tol": 0.01},
+        {"path": "cogging.pp_nm", "expected": 1.610941, "unit": "N·m", "tol": 0.001, "unit_path": "cogging.unit", "unit_expect": "mNewtonMeter", "scale_path": "cogging.scale", "scale_expect": 0.001},
+        {"path": "geometry.pm_t", "expected": 0.65, "unit": "mm"},
+        {"path": "geometry.pole_arc", "expected": 0.9, "unit": "无量纲"},
+        {"path": "geometry.cps", "expected": 8, "unit": "匝/线圈"},
+        {"path": "geometry.airgap", "expected": 0.675, "unit": "mm"},
+        {"path": "evidence", "unit": "CSV 路径模式"}
+      ],
+      "external_csv_401": {
+        "path": "D:/ANSYS_Run/csv_spm_m2_A_t065c8/tq_noload.csv",
+        "data_rows": 401,
+        "note": "401 点是时域转矩采样(tq_noload.csv 402 行含表头)；gap_mag.csv 182 行=181 点空间采样，不可混用。CI 不可达记 external_unavailable 不判 MISSING"
+      },
+      "external_csv_spatial": {
+        "path": "D:/ANSYS_Run/csv_spm_m2_A_t065c8/gap_mag.csv",
+        "data_rows": 181,
+        "note": "单时刻 t=0.02s 气隙 181 点空间分布（B3 力波缺口根因），与 401 时域点区分"
+      }
+    },
+    {
+      "stage_id": "A5",
+      "chain": "A",
+      "title": "负载电磁(401 点)",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/spm_m3_skew_e21_*_i13546.json",
+      "downstream_consumer": ["A6 判据", "E29 负载相关登记"],
+      "evidence_json": "projects/results/ipm8p48s/spm_m3_skew_e21_t096a082c7_i13546.json",
+      "additional_evidence_json": ["projects/results/ipm8p48s/m3_load_check.json"],
+      "status": "OK",
+      "note": "E30 原表把 excitation.* 列在真机行；实测真机文件无该字段，excitation 在 m3_load_check.json。契约按磁盘真值分别绑定。E21 四项转矩判据 PASS。",
+      "required_fields": [
+        {"path": "torque.t_avg_nm", "expected": 25.2261, "unit": "N·m", "tol": 0.01},
+        {"path": "torque.pp_pct", "expected": 3.2801, "unit": "%", "tol": 0.01},
+        {"path": "torque.main_harmonic_order", "expected": 12, "unit": "阶次"},
+        {"path": "excitation.current_A", "expected": 15.688, "unit": "A(peak)", "tol": 0.001, "file": "projects/results/ipm8p48s/m3_load_check.json"},
+        {"path": "excitation.current_unit", "expected": "A_peak", "unit": "枚举", "file": "projects/results/ipm8p48s/m3_load_check.json"},
+        {"path": "excitation.phase_deg", "expected": 90.0, "unit": "deg", "file": "projects/results/ipm8p48s/m3_load_check.json"},
+        {"path": "excitation.frequency_hz", "expected": 100.0, "unit": "Hz", "file": "projects/results/ipm8p48s/m3_load_check.json"}
+      ]
+    },
+    {
+      "stage_id": "A6",
+      "chain": "A",
+      "title": "损耗/效率(链 C 真机热输入源)",
+      "upstream_artifact_glob": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "downstream_consumer": ["链 C 的热输入(真机口径)", "A7"],
+      "evidence_json": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "status": "OK",
+      "row_count_field": "torque.n_points",
+      "expected_rows": 401,
+      "external_csv_401": {
+        "path": "D:/ANSYS_Run/csv_e8_post_b1_pad1248/tq_load.csv",
+        "data_rows": 401,
+        "note": "本机实测 402 行含表头=401 数据行；CI 不可达时记 external_unavailable"
+      },
+      "required_fields": [
+        {"path": "losses_w.P_cu", "expected": 157.0004, "unit": "W", "tol": 0.01},
+        {"path": "losses_w.P_fe", "expected": 50.8380, "unit": "W", "tol": 0.01},
+        {"path": "p_fe_split_w.P_fe_stator", "expected": 50.73001, "unit": "W", "tol": 0.01},
+        {"path": "p_fe_split_w.P_fe_rotor", "expected": 0.10799, "unit": "W", "tol": 0.01},
+        {"path": "eta_pct", "expected": 94.9265, "unit": "%", "tol": 0.01},
+        {"path": "torque.t_avg_nm", "expected": 24.75645, "unit": "N·m", "tol": 0.01},
+        {"path": "torque.y_unit_header", "expected": "NewtonMeter", "unit": "枚举"},
+        {"path": "torque.n_points", "expected": 401, "unit": "点"},
+        {"path": "pre_fix_reference.eta_pct", "expected": 94.8581, "unit": "%", "tol": 0.01},
+        {"path": "csv_files", "unit": "CSV 路径字典(6 份)"}
+      ]
+    },
+    {
+      "stage_id": "A7",
+      "chain": "A",
+      "title": "解析内核/工具(E26+E29)",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/e26_*.json;e29_*.json",
+      "downstream_consumer": ["设计自动化排序与权衡"],
+      "evidence_json": "projects/results/ipm8p48s/e26_kernel_backtest_2026-12-14.json",
+      "additional_evidence_json": [
+        "projects/results/ipm8p48s/e26_inverse_design_2026-12-14.json",
+        "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"
+      ],
+      "status": "OK",
+      "note": "E30 原表写 feasible.n=85，实测真值路径为 grid.n_feasible=85；契约按磁盘真值落。E18 357.5× 护栏在 e29::e18_guardrail。",
+      "required_fields": [
+        {"path": "accuracy.bg_max_abs_err_pct", "expected": 0.944127, "unit": "%", "tol": 0.01},
+        {"path": "accuracy.bemf_max_abs_err_pct", "expected": 1.602494, "unit": "%", "tol": 0.01},
+        {"path": "accuracy.torque_max_abs_err_pct", "expected": 2.246920, "unit": "%", "tol": 0.01},
+        {"path": "grid.n_feasible", "expected": 85, "unit": "组", "file": "projects/results/ipm8p48s/e26_inverse_design_2026-12-14.json"},
+        {"path": "correlation.cells", "unit": "列表(相关系数, 带 param_unit/target_unit)", "file": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"},
+        {"path": "pareto.front", "unit": "列表(Pareto 前沿)", "file": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"},
+        {"path": "tradeoff.skew_lever", "unit": "字典(斜槽权衡)", "file": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"},
+        {"path": "e18_guardrail", "unit": "字典(357.5× 解析代理护栏)", "file": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"}
+      ]
+    },
+    {
+      "stage_id": "B1",
+      "chain": "B",
+      "title": "二维转子(链 B 源)",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/i4_rotor*.json",
+      "downstream_consumer": ["三维转子几何"],
+      "evidence_json": "projects/results/ipm8p48s/i4_rotor.json",
+      "status": "OK",
+      "required_fields": [
+        {"path": "rotor_od", "expected": 91.65, "unit": "mm"},
+        {"path": "poles", "expected": 8, "unit": "极"},
+        {"path": "pm_thickness", "expected": 2.8, "unit": "mm"},
+        {"path": "magnets", "expected": 32, "unit": "块"}
+      ]
+    },
+    {
+      "stage_id": "B2",
+      "chain": "B",
+      "title": "三维转子几何",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/spm3d_A_status.json",
+      "downstream_consumer": ["电磁力波(未建)"],
+      "evidence_json": "projects/results/ipm8p48s/spm3d_A_status.json",
+      "status": "BLOCKED",
+      "note": "部分：几何已建、ValidateDesign PASS；但 build.winding=NOT ASSIGNED、mesh.cells=null，无可解激励与网格。缺口与 E30 一致，不包装成 TODO。",
+      "required_fields": [
+        {"path": "geometry.sector_deg", "expected": 45.0, "unit": "deg"},
+        {"path": "geometry.reduction", "expected": "1/8", "unit": "枚举"},
+        {"path": "geometry.stack_length_mm", "expected": 160.0, "unit": "mm"},
+        {"path": "geometry.pm_t_mm", "expected": 0.65, "unit": "mm"},
+        {"path": "geometry.core_od_mm", "expected": 90.35, "unit": "mm"},
+        {"path": "build.solids", "expected": 20, "unit": "实体"},
+        {"path": "build.validate", "expected": "PASS", "unit": "枚举", "match": "prefix"},
+        {"path": "build.winding", "expected": "NOT ASSIGNED", "unit": "枚举", "match": "prefix"},
+        {"path": "mesh.cells", "expected": null, "unit": "null(未生成)"}
+      ]
+    },
+    {
+      "stage_id": "B3",
+      "chain": "B",
+      "title": "时变气隙力波",
+      "upstream_artifact_glob": null,
+      "downstream_consumer": ["结构模态/应力(未建)"],
+      "evidence_json": null,
+      "status": "MISSING",
+      "note": "现有 gap_*.csv 是 t=0.02s 单时刻 181 点空间分布，无时间/频率维度。缺时变气隙场 FEA；B8 NEED-DECISION。",
+      "required_fields": []
+    },
+    {
+      "stage_id": "B4",
+      "chain": "B",
+      "title": "结构模态/应力 FEA",
+      "upstream_artifact_glob": null,
+      "downstream_consumer": ["强度判据(未建)"],
+      "evidence_json": null,
+      "status": "MISSING",
+      "note": "projects/25Nm_PMSM/nvh_analysis.py 为 8p12s 解析薄环模型，不满足'力波与 FEA 一致'；缺结构模态/应力 FEA。",
+      "required_fields": []
+    },
+    {
+      "stage_id": "B5",
+      "chain": "B",
+      "title": "强度判据",
+      "upstream_artifact_glob": null,
+      "downstream_consumer": [],
+      "evidence_json": null,
+      "status": "MISSING",
+      "note": "依赖 B4；目标单位：安全系数(无量纲)、σ_max ≤ 许用(MPa)。不得用解析薄环结果替代 FEA 判据。",
+      "required_fields": []
+    },
+    {
+      "stage_id": "C1",
+      "chain": "C",
+      "title": "三维几何(链 C 源)",
+      "upstream_artifact_glob": "projects/results/ipm8p48s/spm3d_A_status.json",
+      "downstream_consumer": ["损耗输入口径 -> 温度场 FEA(未建)"],
+      "evidence_json": "projects/results/ipm8p48s/spm3d_A_status.json",
+      "status": "BLOCKED",
+      "note": "同 B2：几何源存在但无激励、无网格，不可解。",
+      "required_fields": [
+        {"path": "geometry.sector_deg", "expected": 45.0, "unit": "deg"},
+        {"path": "geometry.stack_length_mm", "expected": 160.0, "unit": "mm"}
+      ]
+    },
+    {
+      "stage_id": "C2",
+      "chain": "C",
+      "title": "损耗输入(口径分叉点)",
+      "upstream_artifact_glob": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "downstream_consumer": ["温度场 FEA(硬校验：仅真机口径)"],
+      "evidence_json": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "status": "OK",
+      "note": "真机口径 P_cu 157.0004 + P_fe 50.8380 W(401 点)为唯一合法热 FEA 输入；thermal_summary.json 的 256.52 W 是 7-node LPTN/S4 解析基线，禁冒充 FEA。硬校验项见 hard_checks[THERMAL_INPUT_TRUE_MACHINE_ONLY]。",
+      "caliber_contract": {
+        "thermal_fea_input": "machine_401pt",
+        "true_machine_fields": ["losses_w.P_cu", "losses_w.P_fe"],
+        "forbidden_as_fea": {
+          "json": "projects/results/thermal_summary.json",
+          "value_field": "loss_total_W",
+          "value_w": 256.52,
+          "reason": "S4/LPTN 解析基线，不得作为 FEA 结果"
+        }
+      },
+      "required_fields": [
+        {"path": "losses_w.P_cu", "expected": 157.0004, "unit": "W", "tol": 0.01},
+        {"path": "losses_w.P_fe", "expected": 50.8380, "unit": "W", "tol": 0.01},
+        {"path": "eta_pct", "expected": 94.9265, "unit": "%", "tol": 0.01}
+      ]
+    },
+    {
+      "stage_id": "C3",
+      "chain": "C",
+      "title": "温度场 FEA",
+      "upstream_artifact_glob": null,
+      "downstream_consumer": ["热特性判据(未建)"],
+      "evidence_json": null,
+      "status": "MISSING",
+      "note": "B7 BLOCKED：AEDT 21.1 Maxwell 2D 无独立 Thermal 求解器；3 轮探针 InsertDesign 静默回退 Magnetostatic。证据 D:/ANSYS_Run/thermal_probe{,2,3}.log(未入库 TEMP)。目标单位：°C / K/W / W/m²K。",
+      "required_fields": []
+    },
+    {
+      "stage_id": "C4",
+      "chain": "C",
+      "title": "热特性判据(仅解析基线)",
+      "upstream_artifact_glob": "projects/results/thermal_summary.json",
+      "downstream_consumer": [],
+      "evidence_json": "projects/results/thermal_summary.json",
+      "status": "BLOCKED",
+      "note": "解析 PASS、FEA BLOCKED：89.47 °C 热点 / 76.06 °C 磁钢只有 LPTN 结论；B7 要求来源标 FEA，不得把 89.47 °C 当 FEA 结论。",
+      "required_fields": [
+        {"path": "scenarios.forced_air_pm4seg.hotspot_C", "expected": 89.47, "unit": "degC", "tol": 0.01},
+        {"path": "scenarios.forced_air_pm4seg.nodes_C.MAGNET", "expected": 76.06, "unit": "degC", "tol": 0.01},
+        {"path": "scenarios.forced_air_pm4seg.checks.winding_hotspot_le_155C", "expected": true, "unit": "bool"},
+        {"path": "scenarios.forced_air_pm4seg.checks.magnet_le_120C", "expected": true, "unit": "bool"},
+        {"path": "method", "expected": "7-node LPTN", "unit": "枚举", "match": "prefix"},
+        {"path": "cooling_requirement", "unit": "文本(h≥30 W/m²K)"}
+      ]
+    }
+  ]
+}
