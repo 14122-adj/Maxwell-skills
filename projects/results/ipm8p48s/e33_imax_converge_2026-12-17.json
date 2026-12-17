@@ -1,0 +1,241 @@
+{
+  "case": "E33_imax_converge",
+  "date": "2026-12-17",
+  "purpose": "把 E25 反推 Imax 纳入 auto_design 候选生成（电流轴），判据仍取真机响应面，默认关逐字不变",
+  "target_imax_objective": {
+    "source": "e20_cogging_skew_2026-12-13.json",
+    "bemf_v": 136.9481897542156,
+    "target_imax_a": 13.545548,
+    "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+    "err_pct": 0.0,
+    "verdict": "PASS",
+    "note": "目标电流由 E21 口径函数反推（13.545548 A），不是手选常数"
+  },
+  "current_axis_pool": {
+    "target_imax_a": 13.545548,
+    "n": 6,
+    "candidates": [
+      {
+        "bemf_v": 136.695661,
+        "imax_a": 13.569966,
+        "imax_formula_a": 13.542502,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.66_c8_a0.90",
+        "pm_t": 0.66,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "bg_pred": 0.612007,
+        "bemf_pred": 136.695661,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 0.180266
+      },
+      {
+        "bemf_v": 137.615612,
+        "imax_a": 13.481013,
+        "imax_formula_a": 13.451971,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.45_c10_a0.90",
+        "pm_t": 0.45,
+        "cps": 10,
+        "pole_arc": 0.9,
+        "bg_pred": 0.4929,
+        "bemf_pred": 137.615612,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 0.47643
+      },
+      {
+        "bemf_v": 137.76034,
+        "imax_a": 13.467019,
+        "imax_formula_a": 13.437839,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.67_c8_a0.90",
+        "pm_t": 0.67,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "bg_pred": 0.616774,
+        "bemf_pred": 137.76034,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 0.57974
+      },
+      {
+        "bemf_v": 135.615312,
+        "imax_a": 13.674427,
+        "imax_formula_a": 13.650385,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.65_c8_a0.90",
+        "pm_t": 0.65,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "bg_pred": 0.60717,
+        "bemf_pred": 135.615312,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 0.951449
+      },
+      {
+        "bemf_v": 138.809685,
+        "imax_a": 13.365556,
+        "imax_formula_a": 13.336254,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.68_c8_a0.90",
+        "pm_t": 0.68,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "bg_pred": 0.621472,
+        "bemf_pred": 138.809685,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 1.328791
+      },
+      {
+        "bemf_v": 134.518942,
+        "imax_a": 13.780438,
+        "imax_formula_a": 13.76164,
+        "clamped": false,
+        "clamp_range_v": [
+          118.0,
+          145.0
+        ],
+        "method": "ipm_m3_load.imax_from_bemf (frozen, E21)",
+        "source": "e22_prescreen.predict (E19 K_ls + ratio, analytic)",
+        "assumption": "待验证：解析 BEMF 未经该候选 401 点真机；Imax 预判值须由真机负载 CSV 重算确认后才转结论",
+        "case": "e33_t0.64_c8_a0.90",
+        "pm_t": 0.64,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "bg_pred": 0.602261,
+        "bemf_pred": 134.518942,
+        "magnetic_verdict": "SKIP_FEA",
+        "imax_err_pct": 1.734075
+      }
+    ],
+    "all_from_frozen_function": true,
+    "all_unclamped": true,
+    "assumption": "待验证：候选 BEMF 用 e22 解析预测（E19 K+ratio），t≠0.96 点的 Imax 须 401 点负载真机 CSV 确认后才转结论",
+    "note": "候选排序键 = |Imax - 目标|，magnetic_verdict 仅记录不改判据"
+  },
+  "convergence_impact": {
+    "default_off": {
+      "status": "CONVERGED",
+      "converged": {
+        "case": "spm_t065c8_skew075_ascheme",
+        "pm_t": 0.65,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "t_avg": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "steps_clean": true,
+      "hook_off": true,
+      "n_steps": 1
+    },
+    "off_default_clean": true,
+    "axis_on": {
+      "status": "CONVERGED",
+      "converged": {
+        "case": "spm_t065c8_skew075_ascheme",
+        "pm_t": 0.65,
+        "cps": 8,
+        "pole_arc": 0.9,
+        "t_avg": 25.1466,
+        "pp_pct": 3.2266
+      },
+      "steps_with_field": true,
+      "hook_on": true,
+      "n_steps": 1
+    },
+    "same_converged_design": true,
+    "narrow_band": {
+      "off_status": "NOT_CONVERGED",
+      "off_steps": 12,
+      "on_status": "NOT_CONVERGED",
+      "on_steps": 3,
+      "axis_changed_landing": true,
+      "current_axis_changes_landing": true,
+      "on_landings": [
+        0.66,
+        0.66,
+        0.66
+      ],
+      "note": "窄容差下默认关 12 步振荡 NOT_CONVERGED，开启后电流轴锁定 t_pm=0.66（Imax 最接近目标），判据不变、落点被电流轴改变"
+    },
+    "verdict": "PASS",
+    "criteria_note": "hit 判定仍只依赖真机 T_avg/pp；Imax 只作候选生成，非新判据"
+  },
+  "six_group_sha": {
+    "baseline": {
+      "locked": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
+      "actual": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
+      "match": true
+    },
+    "stator": {
+      "locked": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
+      "actual": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
+      "match": true
+    },
+    "slot": {
+      "locked": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
+      "actual": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
+      "match": true
+    },
+    "winding": {
+      "locked": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
+      "actual": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
+      "match": true
+    },
+    "rotor": {
+      "locked": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
+      "actual": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
+      "match": true
+    },
+    "execute": {
+      "locked": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+      "actual": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+      "match": true
+    }
+  },
+  "frozen_assets": {
+    "ipm_m3_load": "仅调用 imax_from_bemf/imax_formula，零改动",
+    "auto_design": "根目录非冻结文件，新增可选 current_axis 分支，默认关逐字不变",
+    "guard": "未 --freeze，白名单零改动",
+    "criteria": "hit 判定仍取 ipm_m2_check 真机响应面 T_avg/pp，未改"
+  },
+  "assumptions": [
+    "assumption=待验证：t≠0.96 候选 Imax 用 e22 解析 BEMF 反推，须 401 点负载真机 CSV 确认（E21 纪律）",
+    "assumption=待验证：电流轴落点只作候选生成信号，不把解析 Imax 当转矩判据"
+  ],
+  "verdict": "PASS"
+}

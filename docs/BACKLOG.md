@@ -146,7 +146,7 @@
 
 | 线 | automation | 时间 | P0 锚点 | 负责范围 |
 |---|---|---|---|---|
-| 主线 | `74244a4a` Maxwell Skill 每日迭代 | 每日 13:30 | `NEXT_P0`（当前 E33） | `run_motor.py` / `sweep_motor.py` / `auto_design.py` / `scripts/**` / 401 点 FEA |
+| 主线 | `74244a4a` Maxwell Skill 每日迭代 | 每日 13:30 | `NEXT_P0`（当前 E34） | `run_motor.py` / `sweep_motor.py` / `auto_design.py` / `scripts/**` / 401 点 FEA |
 | 副线 | `193e85f7` Maxwell 工具线每日迭代 | 每日 19:00 | **`TOOL_NEXT`**（当前 E36；E30 12-16 DONE） | `docs/` 新文档、根目录新增工具脚本、`e2{8,9,0}_*.json`、相关性/Pareto/接口定义 |
 
 **两线边界**：`TOOL_NEXT` 与 `NEXT_P0` 互不覆盖；副线绝不碰 `scripts/**`（guard 冻结）、主线三个入口脚本、判据与 `.github/**`。
@@ -166,8 +166,8 @@ E28 由 12-15 并行 agent 产出（工作树未提交），**副线不重复做
 **优先级：先 P1 后 arc 组**。E31 的闭环若能真机证实判决翻转，方法论成立；arc 组即使 PASS 只是外推边界。两者共用 3片×401点流程，P1 经验可复用。
 
 | E32 | **P1 真机验证 + 闭环 ingest**（E31 的下一步，主线候选，P1 优先于 arc 组）：t=0.91/arc=0.83/cps=7/skew=0.75 三片×401点空载；若判决翻转（静态 FAIL→校准 PASS）被真机证实，用 `closed_loop.ingest()` 入库并重算 LOO | `DONE`（12-15，P1 插队完成） | 三片×401点全导出；`closed_loop` 判决翻转前后对照；**不改判据/声明带/冻结资产**；失败留档不删。先跑 P1，arc 0.88–0.90 组排其后。预注册判别线：真机 Bg ≥ 0.713342 T 判校准成立 / < 0.713342 T 判证伪。**原始窗通过不算判别成功**（`docs/CLOSED_LOOP.md` §6）  **实测**：Bg 0.718977 T ≥ 0.713342 ⇒ **校准成立**；BEMF 134.31/齿槽 0.4595/B_tooth 1.121/B_yoke 1.1705 全 PASS；ingest 后可行域 110→113、E27 OOS −0.10%→−0.02%；证据 `e32_p1_noload_check_2026-12-15.json`。 |
-| E33 | **Imax 预判接入 auto_design 收敛本体**：E25 已能用函数反推目标 Imax，但只挂在可选钩子上，收敛仍沿 t_pm 单轴。把电流轴纳入候选生成——对 t≠0.96 候选按 E25 预判 Imax 作电流口径选点依据（不动响应面判据、默认关保 6 组 SHA） | `NEXT_P0`（12-17 接棒，E25 DONE） | 复用 `e25_imax_target.imax_prediction`/`ipm_m3_load.imax_from_bemf`；Imax 由函数反推非手选；默认关逐字不变、6 组 build SHA 不变、判据未改、冻结资产零改动 |
-| E34 | **P2 Top-1 真机 401 点**：E31 robust Top-1 `t=0.96/arc=0.83/cps=7/skew=0.75`，相对 E27（arc 0.87）单变量降极弧；三片空载 + 负载，判别 margin 是否 ≥0.1118 | `TODO`（E33 后候选） | 三片×401点全导出、Bg/BEMF/齿槽/B_tooth/B_yoke 五项判据、T_avg 四项判据；失败留档不删、判据不改 |
+| E33 | **Imax 预判接入 auto_design 收敛本体**：E25 已能用函数反推目标 Imax，但只挂在可选钩子上，收敛仍沿 t_pm 单轴。把电流轴纳入候选生成——对 t≠0.96 候选按 E25 预判 Imax 作电流口径选点依据（不动响应面判据、默认关保 6 组 SHA） | `DONE`（12-17） | `auto_design.py` 加 `e21_target_imax()`（E20 实测 BEMF 136.948190 V → 冻结 `imax_from_bemf` 反推 **13.545548 A** 非手选）+ `current_axis_candidates()`（证据池 (cps,arc)×t_pm 网格，6 候选全函数反推/未钳位，magnetic_verdict 仅记录）；`converge(..., current_axis=False)` 默认关逐字不变、开启每步含 `current_axis` 字段且下一步落点取 Imax 最接近目标者。**落点实证**：窄容差 25.4±0.05 默认关 12 步 NOT_CONVERGED → 开启后锁定 t_pm=0.66（Imax 13.5700 A, err 0.180%）3 步 STALLED；正常目标 off/on 均 CONVERGED 到同一冻结点 spm_t065c8（T=25.1466/pp=3.2266%），判据未受影响、hit 仍只依赖真机 T_avg/pp。6 组 SHA 逐字一致、冻结资产零改动、未 `--freeze`、判据未改、零 AEDT。`tests/test_e33_imax_converge.py` 10 passed；证据 `e33_imax_converge_2026-12-17.json` + 图 dpi180 |
+| E34 | **P2 Top-1 真机 401 点**：E31 robust Top-1 `t=0.96/arc=0.83/cps=7/skew=0.75`，相对 E27（arc 0.87）单变量降极弧；三片空载 + 负载，判别 margin 是否 ≥0.1118 | `NEXT_P0`（12-18 接棒，E33 DONE） | 三片×401点全导出、Bg/BEMF/齿槽/B_tooth/B_yoke 五项判据、T_avg 四项判据；失败留档不删、判据不改 |
 | E35 | **多学科三链接口定义文档**：`docs/MULTIPHYSICS_INTERFACES.md`，三条链（几何→电磁→性能 / 2D 转子→3D 转子→应力 / 3D 几何→温度→热）上下游产物、单位、来源 JSON 字段、可用性；与 B7/B8 状态一致 | `DONE`（12-16 合并入 E30；二者产物同为 `docs/MULTIPHYSICS_INTERFACES.md`，不重复造任务、不占主线 NEXT_P0） | 仅文档、不改代码/判据；每条链有真实证据路径或明确 BLOCKED 原因 |
 | E36 | **三链接口契约索引 + 一致性校验器**：把 E30 的 `MULTIPHYSICS_INTERFACES.md` 字段/单位/口径契约落成机器可读索引（根目录新增 `*_index.py`，非冻结），自动校验现有证据 JSON 是否按契约字段填写、是否触发"解析冒充 FEA""旧损耗口径混用"两类护栏，输出覆盖度/违例数（服务 §0 参数化覆盖 + 人工介入指标） | `TOOL_NEXT`（副线工具线 12-16 接棒；E30 DONE，§8 工具线队列取空按协议第 7 条提候选） | 纯解析零 AEDT、不改代码判据、不碰主线资产；索引字段须逐项对应 E30 已核验的 JSON 路径；与 E28 证据台账、E29 Pareto 互补不重复；校验器只读、不修改任何既有 JSON |
 

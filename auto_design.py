@@ -171,9 +171,73 @@ def imax_prediction(tpm, cps, arc, bemf_v=None):
     )
 
 
+def e21_target_imax():
+    """E21 目标 Imax：从 E20 401 点证据 JSON 实读 BEMF，经冻结函数反推（非手选）。
+
+    目标电流不硬编码；来源缺失时抛错，不静默构造目标。
+    """
+    path = os.path.join(RESULTS, "e20_cogging_skew_2026-12-13.json")
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    bemf = float(d["bemf"]["phase_rms_mean"])
+    pred = imax_prediction(0.96, 7, 0.82, bemf_v=bemf)
+    pred["bemf_source"] = os.path.relpath(path, _HERE)
+    return pred
+
+
+def current_axis_candidates(target_imax=None, pts=None, step_t=0.01, top_n=6):
+    """E33：把电流轴纳入候选生成——按 E25 预判 Imax 选 t_pm 候选。
+
+    口径
+    ----
+    - 目标 Imax 默认取 `e21_target_imax()`（E20 实测 BEMF → 冻结
+      `imax_from_bemf` 反推，13.545548 A），不是手选常数。
+    - 候选 = 证据池的 (cps, arc) 组合 × t_pm 网格（步长 step_t，域内）；
+      每个候选 Imax 一律调 `imax_prediction()`（冻结函数反推），BEMF 用
+      e22 解析预测，标 assumption=待验证，不把解析值填进 FEA 真值。
+    - Imax 出插值表有效域（clamped）的候选剔除；磁路 verdict 仅记录，
+      不在此处改判据（WORTH_FEA/SKIP_FEA 由 e22 单一真源给出）。
+    - 返回按 |Imax - target| 升序的前 top_n 项；不修改任何 FEA 响应面值。
+    """
+    if pts is None:
+        pts = load_evidence()
+    if not pts:
+        return []
+    if target_imax is None:
+        target_imax = float(e21_target_imax()["imax_a"])
+
+    cps_values = sorted({p["cps"] for p in pts})
+    arc_values = sorted({p["pole_arc"] for p in pts})
+    lo = min(p["pm_t"] for p in pts)
+    hi = max(p["pm_t"] for p in pts)
+    n_steps = int(round((hi - lo) / step_t))
+    grid = [round(lo + i * step_t, 4) for i in range(n_steps + 1)]
+
+    out = []
+    for cps in cps_values:
+        for arc in arc_values:
+            for tpm in grid:
+                mg = analytic_prescreen(tpm, cps, arc)
+                p = imax_prediction(tpm, cps, arc)
+                if p["clamped"]:
+                    continue
+                p.update(
+                    case="e33_t%.2f_c%d_a%.2f" % (tpm, cps, arc),
+                    pm_t=tpm, cps=cps, pole_arc=arc,
+                    bg_pred=round(float(mg["bg_pred"]), 6),
+                    bemf_pred=round(float(mg["bemf_pred"]), 6),
+                    magnetic_verdict=mg["verdict"],
+                    imax_err_pct=round(abs(p["imax_a"] / target_imax - 1) * 100, 6),
+                )
+                out.append(p)
+    out.sort(key=lambda x: (x["imax_err_pct"], x["pm_t"]))
+    return out[:top_n]
+
+
 def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
              tol=TOL_T, pp_limit=PP_LIMIT, max_iter=MAX_ITER,
-             magnetic_prescreen=False, imax_predict=False):
+             magnetic_prescreen=False, imax_predict=False,
+             current_axis=False):
     """自动闭环：从起点出发，沿响应面选点，命中目标即停。
 
     每步记录：当前猜测、最近已验证点、是否在外推区、判据、下一步动作。
@@ -192,6 +256,15 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
     imax_hook = dict(enabled=imax_predict,
                      source="ipm_m3_load.imax_from_bemf (frozen, E21)",
                      note="解析/实测 BEMF 反推 Imax 只作电流口径预判，不填 FEA 真值")
+
+    # E33：电流轴候选生成（默认关）。目标 Imax 由 E21 口径函数反推非手选，
+    # 参与"下一步候选 t_pm"选择，但不改判据、不改真机响应面。
+    ca_hook = dict(enabled=current_axis,
+                   source="e21_target_imax + e25.imax_prediction (E33)",
+                   note="Imax 一律由冻结 imax_from_bemf 反推；解析 BEMF 预判"
+                        "标 assumption=待验证不填 FEA 真值；判据仍取真机 T_avg/pp")
+    ca_target = float(e21_target_imax()["imax_a"]) if current_axis else None
+    ca_pool = current_axis_candidates(pts=pts) if current_axis else []
 
     slope = local_slope(pts, "pm_t")
     steps = []
@@ -221,6 +294,19 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
                 k: mg[k] for k in ("bg_pred", "bemf_pred", "verdict")}
         if imax_predict:
             step["imax_prediction"] = imax_prediction(tpm, cps, arc)
+        if current_axis:
+            near = min(ca_pool, key=lambda c: (abs(c["pm_t"] - tpm),
+                                               c["imax_err_pct"])) if ca_pool else None
+            step["current_axis"] = dict(
+                target_imax_a=ca_target,
+                n_candidates=len(ca_pool),
+                nearest_candidate=(None if near is None else dict(
+                    case=near["case"], pm_t=near["pm_t"], cps=near["cps"],
+                    pole_arc=near["pole_arc"], imax_a=near["imax_a"],
+                    imax_err_pct=near["imax_err_pct"], clamped=near["clamped"],
+                    magnetic_verdict=near["magnetic_verdict"])),
+                note="电流轴候选（E33）：只作候选生成依据，判据仍取真机 T_avg/pp",
+            )
         steps.append(step)
         if hit:
             converged = nearest_pt
@@ -243,6 +329,21 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             tpm_next = nearest_pt["pm_t"]
         else:
             step["action"] = "沿斜率 %.4f N·m/mm 外推到 %.4f mm" % (slope, tpm_next)
+
+        # E33：电流轴纳入候选生成——用 E25 反推 Imax 最接近目标的候选作下一步
+        # 落点（仍须在已验证包络内）；默认关不走此分支，既有逐字行为不变。
+        if current_axis and ca_pool:
+            pick = min(ca_pool, key=lambda c: (c["imax_err_pct"],
+                                               abs(c["pm_t"] - tpm_next)))
+            if within_domain(pick["pm_t"], cps, arc, pts):
+                step["current_axis"]["next_guess_tpm"] = pick["pm_t"]
+                step["current_axis"]["chosen_case"] = pick["case"]
+                step["action"] += ("；电流轴候选落点 t_pm=%.4f (Imax %.4f A)" %
+                                   (pick["pm_t"], pick["imax_a"]))
+                tpm_next = pick["pm_t"]
+            else:
+                step["current_axis"]["next_guess_tpm"] = None
+                step["action"] += "；电流轴候选出包络，保留斜率外推"
         tpm = round(tpm_next, 4)
 
         # 停滞检测：连续两步猜测相同且未收敛 → 标记（响应面无法进一步收敛）
@@ -260,6 +361,7 @@ def converge(start_tpm=0.50, cps=8, arc=0.90, target=TARGET_T,
             extrapolation_policy="超已验证包络时回退最近已验证点，不把外推当收敛依据",
             magnetic_prescreen_hook=prescreen_hook,
             imax_prediction_hook=imax_hook,
+            current_axis_hook=ca_hook,
         ),
         steps=steps,
         evidence_pool=pts,
@@ -281,13 +383,17 @@ def main(argv=None):
     ap.add_argument("--imax-predict", action="store_true",
                     help="E25：记录每步候选按 E21 口径反推的目标 Imax（默认关，"
                          "不改收敛判据；Imax 由 imax_from_bemf 函数反推非手选）")
+    ap.add_argument("--current-axis", action="store_true",
+                    help="E33：把 E25 反推 Imax 纳入候选生成（默认关，"
+                         "不改收敛判据；Imax 由 imax_from_bemf 函数反推非手选）")
     ap.add_argument("--json", default=os.path.join(RESULTS, "auto_design_b5.json"))
     args = ap.parse_args(argv)
 
     res = converge(args.start_tpm, args.cps, args.arc, args.target,
                    args.tol, args.pp_limit, args.max_iter,
                    magnetic_prescreen=args.magnetic_prescreen,
-                   imax_predict=args.imax_predict)
+                   imax_predict=args.imax_predict,
+                   current_axis=args.current_axis)
     res["entry"] = "auto_design.py"
     res["date"] = "2026-12-04"
     os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)

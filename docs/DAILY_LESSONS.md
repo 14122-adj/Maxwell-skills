@@ -638,3 +638,38 @@ B7/B8 的 BLOCKED 状态只记了"缺求解器"，没记"缺哪个上游字段�
 - 队列：E30 DONE、E35 合并入 E30（内容重复）；按 §8 协议第 7 条队列取空须提候选，
   提 E36（把三链接口落成机器可读契约索引 + 一致性校验器，服务参数化覆盖/人工介入指标）
   置副线 `TOOL_NEXT`，全表唯一；主线 `NEXT_P0`=E33 未动。
+
+## 2026-12-17 — E33 Imax 预判接入 auto_design 收敛本体（电流轴候选生成，零 AEDT）
+
+### 问题
+E25 已能把 E21 反推的 Imax（13.545548 A）作为可选钩子记录到每步，但 `auto_design.converge()`
+的搜索仍只沿 t_pm 单轴外推。对 t≠0.96 候选，"目标转矩需要多大电流"这个口径没参与选点，
+可能把搜索引向电流不可达的 t_pm；同时 E25 钩子默认关时虽逐字不变，电流轴本身没进收敛本体。
+
+### 根因
+B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/cps/极弧的映射，
+没有 Imax 维度。E25 的反推函数挂在 `imax_predict` 可选钩子上，只写 `step["imax_prediction"]`
+不参与 `nearest()`/`within_domain()`/下一步落点选择，所以收敛路径与电流口径解耦。
+
+### 突破
+`auto_design.py` 新增 `e21_target_imax()`（E20 实测 BEMF 136.948190 V → 冻结 `imax_from_bemf`
+反推 13.545548 A，非手选）+ `current_axis_candidates()`（证据池 (cps,arc) × t_pm 网格，
+每个候选 Imax 均由 E25 函数反推，clamped 出表剔除、magnetic_verdict 仅记录不改判据）。
+`converge(..., current_axis=False)` 默认关逐字不变；开启时每步加 `current_axis` 字段，
+并让下一步落点取"Imax 最接近目标且在已验证包络内"的候选。证据：窄容差 25.4±0.05 场景
+默认关 12 步振荡 NOT_CONVERGED，开启后电流轴锁定 t_pm=0.66（Imax 13.5700 A，err 0.180%）
+3 步 STALLED——落点被电流轴真实改变；正常目标 25±0.5 下 off/on 均 CONVERGED 到同一冻结
+设计（spm_t065c8, t=0.65, T=25.1466, pp=3.2266%），判据未受影响。
+证据 `projects/results/ipm8p48s/e33_imax_converge_2026-12-17.json`，图
+`projects/results/figures/2026-12-17/e33_imax_converge.png`（dpi180 双面板）。
+
+### 对 skill 的影响
+- 电流轴作为候选生成的第二信号进入收敛本体，但不作新判据：hit 仍只依赖真机 T_avg/pp，
+  解析 Imax 标 assumption=待验证、不填 FEA 真值；判据单一真源 `ipm_m2_check` 未改。
+- 默认关逐字不变实证：`off` 分支每步无 `current_axis` 字段、hook.enabled=false，
+  off/on 收敛设计逐字相同；6 组 build SHA 与 `tests/test_run_motor.py::LOCKED_BUILD_SHA`
+  全一致；冻结资产零改动、未 `--freeze`。`tests/test_e33_imax_converge.py` 10 passed。
+- 全量门禁：pytest 886 passed / 3 skipped（876→886，+10，`--basetemp` 避 safe-delete）、
+  ruff 全过、guard FROZEN-ASSETS-OK。
+- 队列：E33 DONE；下一可自主候选 E34（P2 Top-1 t=0.96/arc=0.83 真机 401 点）置 NEXT_P0
+  12-18 接棒。η 94.9265% 仍上界口径，25 N·m 冻结基线未动。
