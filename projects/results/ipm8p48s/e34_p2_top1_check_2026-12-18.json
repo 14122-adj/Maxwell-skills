@@ -1,0 +1,195 @@
+{
+  "case": "E34_t096a083c7_skew075",
+  "date": "2026-12-18",
+  "e34_core_objective": {
+    "definition": "Bg ∈ 0.70–0.90 AND BEMF ∈ 118–145 AND 齿槽 ≤1.25 N·m（BACKLOG §8 E34 五项判据，未改）",
+    "bg_pass": true,
+    "bemf_pass": true,
+    "cogging_pass": true,
+    "verdict": "PASS",
+    "note": "全项 verdict=PASS 由 5 项共同决定；E34 核心=磁路五项维持 （Bg/BEMF/齿槽/B_tooth/B_yoke）。判据未改、失败留档。"
+  },
+  "e34_discrimination": {
+    "rule": "真机 Bg ∈ E31 校准预测带 [0.727278, 0.741140] T ⇒ CONFIRMED（Top-1 margin≥0.1118 独立确认）；∈ guarded [0.706608, 0.891504] 但带外 ⇒ PARTIAL；guarded 外 ⇒ REFUTED。BEMF/B_tooth/B_yoke/齿槽仅护栏。",
+    "bg_measured_T": 0.737171,
+    "band": [
+      0.727278,
+      0.74114
+    ],
+    "guarded": [
+      0.706608,
+      0.891504
+    ],
+    "min_margin_target": 0.111792,
+    "in_band": true,
+    "in_guard": true,
+    "verdict": "CONFIRMED",
+    "note": "判别线来源 e31_closed_loop_2026-12-15.json calibrated_top10[0]；guarded=motor_kernel.GUARD_BG 未放宽。assumption=待验证（单点判别）。"
+  },
+  "stage": "E31 校准 robust Top-1 t=0.96/arc=0.83/cps=7 上斜槽 0.75（3 片机械角 [-2.8125, 0.0, 2.8125]），逐片 401 点空载 FEA + 场探针，三片 CSV 同一时刻逐点平均后独立重算",
+  "geometry": {
+    "core_od": 89.73,
+    "pm_t": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "airgap": 0.675,
+    "stator_od": 150.0,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "delta_vs_e27": "相对 E27(arc=0.87) 单变量降极弧至 0.83；相对 E20(arc=0.82) 升极弧",
+    "note": "t/cps/槽型/气隙/叠厚/电流全冻结，继承 E20/E27 模板"
+  },
+  "skew": {
+    "slot": 0.75,
+    "n_slices": 3,
+    "angles_mech_deg": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "gamma_elec_deg": 22.5,
+    "method": "3-slice FEA, same-time pointwise average (no-load)"
+  },
+  "slices": [
+    {
+      "idx": 0,
+      "angle_deg": -2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_s0",
+      "aedt_m1": "D:/ANSYS_Run/SPM_8p48s_M1_e34_t096a083c7_skew075_s0.aedt",
+      "aedt_m2": "D:/ANSYS_Run/SPM_8p48s_M2_e34_t096a083c7_skew075_s0.aedt"
+    },
+    {
+      "idx": 1,
+      "angle_deg": 0.0,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_s1",
+      "aedt_m1": "D:/ANSYS_Run/SPM_8p48s_M1_e34_t096a083c7_skew075_s1.aedt",
+      "aedt_m2": "D:/ANSYS_Run/SPM_8p48s_M2_e34_t096a083c7_skew075_s1.aedt"
+    },
+    {
+      "idx": 2,
+      "angle_deg": 2.8125,
+      "csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_s2",
+      "aedt_m1": "D:/ANSYS_Run/SPM_8p48s_M1_e34_t096a083c7_skew075_s2.aedt",
+      "aedt_m2": "D:/ANSYS_Run/SPM_8p48s_M2_e34_t096a083c7_skew075_s2.aedt"
+    }
+  ],
+  "avg_csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "csv_rows": {
+    "flux_a.csv": 401,
+    "flux_b.csv": 401,
+    "flux_c.csv": 401,
+    "tq_noload.csv": 401,
+    "gap_mag.csv": 181,
+    "gap_bx.csv": 181,
+    "gap_by.csv": 181,
+    "tooth_mag.csv": 46,
+    "yoke_mag.csv": 91
+  },
+  "probe": {
+    "points": 181,
+    "t_last_s": "0.02s",
+    "r_mm": 46.3025
+  },
+  "flux_density": {
+    "gap": {
+      "n_points": 181,
+      "b_max": 0.73717077523,
+      "angle_at_peak_deg": 0.8749999999874916,
+      "r_at_peak_mm": 46.30250000037395,
+      "b_min": 0.027380749251,
+      "Br_max": 0.7341940400404117,
+      "Br_max_angle_deg": 0.8749999999874916,
+      "Bt_max": 0.17870094376435364,
+      "Bt_max_angle_deg": 15.499999999464807,
+      "Br_at_pole_axis": 0.48583723856,
+      "Br_mean_one_slot_pitch": 0.6611670054133013,
+      "verdict": "PASS"
+    },
+    "tooth": {
+      "n_points": 46,
+      "b_max": 1.150697838,
+      "r_at_peak_mm": 53.48888888899422,
+      "r_span_mm": [
+        47.99999999954493,
+        61.0000000004417
+      ],
+      "verdict": "PASS"
+    },
+    "yoke": {
+      "n_points": 91,
+      "b_max": 1.1831531177,
+      "angle_at_peak_deg": 22.25000000041025,
+      "r_mm": 64.00000000005323,
+      "verdict": "PASS"
+    }
+  },
+  "bemf": {
+    "phase_rms_mean": 137.61519375449498,
+    "line_thd_max": 0.865093311185628,
+    "imbalance_pct": 0.0001804304822725356
+  },
+  "cogging": {
+    "unit": "mNewtonMeter",
+    "scale": 0.001,
+    "pp_nm": 0.47415645442,
+    "pct": 1.89662581768,
+    "max_nm": 0.23745617659,
+    "min_nm": -0.23670027783,
+    "window_samples": 201
+  },
+  "comparison": {
+    "top1_bemf_v": 137.1832,
+    "top1_bg_T": 0.734209,
+    "top1_cogging_bound_nm": 0.650492,
+    "bemf_vs_top1_pct": 0.315,
+    "bg_vs_top1_pct": 0.403,
+    "cogging_vs_top1_bound_pct": -27.108,
+    "source": "e31_closed_loop_2026-12-15.json calibrated_top10[0]（校准预测，非真机）"
+  },
+  "checks": [
+    {
+      "name": "Bg ∈ 0.70–0.90 T (未改)",
+      "value": 0.73717077523,
+      "limit": [
+        0.7,
+        0.9
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "BEMF RMS ∈ 118–145 V (未改)",
+      "value": 137.61519375449498,
+      "limit": [
+        118.0,
+        145.0
+      ],
+      "op": "in",
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽峰峰 ≤ 1.25 N·m (5%)",
+      "value": 0.47415645442,
+      "limit": 1.25,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_tooth ≤ 1.65 T",
+      "value": 1.150697838,
+      "limit": 1.65,
+      "op": "<=",
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke ≤ 1.50 T",
+      "value": 1.1831531177,
+      "limit": 1.5,
+      "op": "<=",
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "phase_note": "空载无施加电流，无电流相位补偿项；各片转子位置天然差 Δ_j，齿槽/磁链/BEMF/探针为转子位置函数，逐点平均即斜槽空间平均。assumption=待验证，真机平均 CSV 为准。",
+  "note": "判据未改、失败留档；Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照。三片逐点平均为 3 切片近似（连续斜槽上限口径），非连续斜槽真解。25 N·m 冻结基线不与此空载口径直接比较；t=0.96 负载电流重算（assumption）不进本轮 FEA。",
+  "evidence": "D:/ANSYS_Run/{gap_mag,gap_bx,gap_by,tooth_mag,yoke_mag,tq_noload,flux_*}.csv ×3片 -> D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg/"
+}

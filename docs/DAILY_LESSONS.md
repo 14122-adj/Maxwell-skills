@@ -696,3 +696,24 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 401 点/181 点两个采样维度显式分列（`external_csv_401`=tq_noload.csv 402 行、`external_csv_spatial`=gap_mag.csv 182 行），杜绝"空间采样冒充时域证据"。
 - 全量门禁：pytest 886+21=907 passed / 3 skipped（基线 886）、ruff 0.17.6 全过、guard FROZEN-ASSETS-OK；零 AEDT、判据未改、冻结资产零改动、未 --freeze、他线遗留（skew_slice_check.json、3 个 .miora、2 个 PATCH_GUIDE）一律未碰。
 - 队列：E36 DONE；按 §4 自提 E37（把 E28 `fea_no_geometry` 27 条断链固化进契约校验，服务 §0 有效 case 率）置唯一 `TOOL_NEXT`，12-18 接棒；主线 `NEXT_P0`=E34 未动。
+
+---
+
+## 2026-12-18 — E34 P2 Top-1 真机 401 点（Bg 判别 CONFIRMED）
+
+### 问题
+- E31 闭环校准后 robust Top-1 从 arc=0.87 移到 arc=0.83（t=0.96/cps=7/skew=0.75），校准预测 Bg 0.734209 T、BEMF 137.1832 V、min_margin=0.111792（全库最高）。E32 只验证了 P1 判决翻转点（t=0.91），Top-1 本身从未上真机——校准把最优点搬到这里，若真机 Bg 掉出预测带，闭环的选点结论就站不住。
+- 开工实测 HEAD=origin=5ce9440（含副线 E36 提交），状态列唯一 NEXT_P0=E34（任务书写的 P0=E20/HEAD a81040b 已过时，按实测执行）。AEDT 单实例空闲（仅 license 守护）。
+
+### 根因
+- 判据字段必须 ⊂ 脚本导出字段（E32 教训）：Bg/BEMF/齿槽/B_tooth/B_yoke 要 gap_mag.csv，而 closed_loop --plan 默认命令是负载 spm_skew_slices.py（只导 flux/tq、无 gap）——判据要 Bg 必须走空载脚本。E34 复制 e32_p1_noload.py（P1 的 t=0.91）改 T_TRIAL=0.96 单变量，原脚本不动。
+- 判别口径与判据口径分离：原始窗 Bg∈[0.70,0.90] PASS 不算校准判别成功（CLOSED_LOOP §6）。预注册三态——真机 Bg∈E31 校准带 [0.727278,0.741140]→CONFIRMED；∈guarded [0.706608,0.891504] 但带外→PARTIAL；带外→REFUTED。
+
+### 突破
+- 三片 M1 全 VALIDATE_OK（36.0/38.4/40.4s，PM 面积 28.357 mm² 与 E17 t=0.96 同口径），M2 全 ANALYZE_OK（1082.1/1041.0/1010.7s），flux/tq 各 401 行、gap 181/tooth 46/yoke 91 空间点全导出。三片 CSV 逐点平均后独立重算：Bg 0.737171 T PASS（∈预测带 → e34_discrimination.verdict=CONFIRMED，Top-1 margin≥0.1118 独立确认）；BEMF 137.6152 V / 齿槽 0.4742 N·m / B_tooth 1.1507 / B_yoke 1.1832 全 PASS，五项全绿。相对校准预测 Bg +0.403% / BEMF +0.315% / 齿槽 −27.108%（预测为上界，真机更优）。证据 projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json，图 figures/2026-12-18/e34_p2_top1_noload_401pt.png（dpi180）+ e34_p2_top1_geometry.png（ExportModelImageToFile 4 参数，2D 横截面 48 槽+8 极+标尺）。
+- 判别纯函数 bg_discrimination() 可单测锁定三态；护栏测试 8 passed（设计点冻结/单变量几何/三态/边界闭区间/判据未改/预测锚点可溯源）。预筛 JSON e34_p2_top1_prescreen_2026-12-18.json（BEMF 136.30 V / 齿槽 0.1952 N·m 落窗）。
+
+### 对 skill 的影响
+- 闭环选点从"方法论验证"（E32 P1）走到"最优设计真机确认"（E34 Top-1）：校准带内命中说明残差记忆对 t=0.96/arc=0.83 的外推可信；判别仍标 assumption=待验证（单点），原始判据与声明带 GUARD_BG 逐字未改。
+- E34 验收原文含负载 T_avg 四项，本轮只做空载五项（Bg 判别是核心），按"不凑数"原则转 E38 下轮补齐，不冒充完成。双线表锚点 + 队列状态同步：E34 DONE，§4 自提 E38（负载四项，NEXT_P0 12-19）/E39（E34 ingest 回闭环）/E40（判别三态入契约校验），状态列唯一 E38。
+- 全量门禁：pytest 915 passed / 3 skipped（907→915，+8）、ruff 全绿、guard FROZEN-ASSETS-OK。只 add E34 KEEP 产物；CRLF 项 skew_slice_check.json、4 个并发未跟踪文档（.miora/PATCH_GUIDE）未碰。CI：run 49992440049（head 5ce9440 一致）conclusion=cancelled，16 job=6 success+9 cancelled+1 skipped、0 failure（历史红 job windows py3.10=cancelled 流程性取消），无失败 job 需排查。η 94.9265% 仍上界，25 N·m 冻结基线未动。
