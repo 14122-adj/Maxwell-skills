@@ -1,0 +1,472 @@
+{
+  "case": "E37_geometry_linkage_contract",
+  "stage": "E37",
+  "date": "2026-12-18",
+  "generated_by": "副线工具线 automation 193e85f7；纯解析零 AEDT；27 条断链逐字实读 E28 台账 + 磁盘几何字段",
+  "source_ledger": {
+    "index": "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json",
+    "book": "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json",
+    "extended_contract": "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json",
+    "checker": "interface_contract_checker.py::check_geometry_linkage"
+  },
+  "rule": "凡 E28 台账 kind=fea_no_geometry 的证据（严格几何四元组 pm_t/pole_arc/cps/core_od 未 4/4），geometry_linkage 一律标 MISSING，独立于 E36 字段级 stage verdict。",
+  "geometry_criterion": {
+    "strict_dims": [
+      "pm_t",
+      "pole_arc",
+      "cps",
+      "core_od"
+    ],
+    "strict_paths": {
+      "pm_t": [
+        "geometry.pm_t",
+        "pm_t"
+      ],
+      "pole_arc": [
+        "geometry.pole_arc",
+        "pole_arc"
+      ],
+      "cps": [
+        "geometry.cps",
+        "cps"
+      ],
+      "core_od": [
+        "geometry.core_od",
+        "core_od"
+      ]
+    },
+    "variant_paths_not_counted": [
+      "geometry.pm_t_mm",
+      "geometry.core_od_mm",
+      "geometry.t_pm"
+    ],
+    "min_dims_for_has_geometry": 4,
+    "derivation": "反推 E28 index 175 条：(4维,True)=19、(3维,False)=2、(0维,False)=26；缺任一维即 has_geometry=false。"
+  },
+  "verdict": "PASS",
+  "issues": [],
+  "anchors": {
+    "index_fea_no_geometry": 27,
+    "book_by_kind": 27,
+    "book_n_fea_without_geometry": 27,
+    "book_valid_case_rate": 27
+  },
+  "counts": {
+    "n_broken": 27,
+    "PASS": 0,
+    "MISSING": 27,
+    "STRICT_4_OF_4": 0,
+    "PARTIAL_STRICT": 1,
+    "VARIANT_NAMING_ONLY": 2,
+    "NO_GEOMETRY_FIELD": 24
+  },
+  "broken_chains": [
+    {
+      "path": "projects/results/e8e6/e8_fea.json",
+      "case": "e8_coreloss_t65c8",
+      "verdict_e28": "UNKNOWN",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {
+        "geometry.pm_t_mm": 0.65,
+        "geometry.core_od_mm": 90.35
+      },
+      "grade": "VARIANT_NAMING_ONLY",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "case": "e8_post_b1_pad1248",
+      "verdict_e28": "UNKNOWN",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {
+        "geometry.pm_t_mm": 0.65,
+        "geometry.core_od_mm": 90.35000000000001
+      },
+      "grade": "VARIANT_NAMING_ONLY",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e21_load_current_rediagnose_2026-12-14.json",
+      "case": "E21_load_current_rediagnose",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [
+        "core_od",
+        "cps",
+        "pole_arc"
+      ],
+      "variant_fields": {
+        "geometry.t_pm": 0.96
+      },
+      "grade": "PARTIAL_STRICT_3_OF_4",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload.json",
+      "case": "M2' 401 点空载（8p48s / 16 块单层 V / 无斜槽）——【旧版真机结果存档：sheets=132、PM=32 仍是旧双层 V 工程；11-22 两次修订后作废，BEMF 2.88 V / 齿槽 195 N·m 不得引用为当前性能】",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_apex33.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_bhfix.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_bs10.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_cps10.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_rect.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_singleV.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m2_noload_spm_g03.json",
+      "case": "M2' 401 点空载（8p48s / 双层绕组 / 16 块单层 V / 无斜槽）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "magnetic",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_airgap.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_bs10.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_load_check_cps10.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_skew_skew075.json",
+      "case": "skew075",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m3_skew_skew_bs10.json",
+      "case": "skew_bs10",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_od120_t052_cps8_i13978_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t045a90_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t045a92_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050a80_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t050a90_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t065c8_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "PASS",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t065r_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t130_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    },
+    {
+      "path": "projects/results/ipm8p48s/spm_m3_t238_check.json",
+      "case": "M3' 401 点负载（I18 电流 + I19 平直）",
+      "verdict_e28": "FAIL",
+      "criteria_family": "torque",
+      "strict_dims": [],
+      "variant_fields": {},
+      "grade": "NO_GEOMETRY_FIELD",
+      "has_strict_geometry": false,
+      "geometry_linkage": "MISSING"
+    }
+  ],
+  "section0_impact": {
+    "n_corpus_json": 175,
+    "n_broken": 27,
+    "broken_share_pct": 15.4286,
+    "n_fea_cases": 19,
+    "valid_case_rate_all": 0.6842105263157895,
+    "valid_case_rate_prescreened": 0.5,
+    "n_verdict_pass": 6,
+    "n_verdict_fail": 19,
+    "n_verdict_unknown": 2,
+    "rate_if_misadmitted": 0.413043,
+    "note": "27 条无几何上游证据，不计入 §0 有效 case 率分母；若误并入会把 13/19=68.42% 稀释为 19/46=41.30%"
+  },
+  "e36_cross_link": {
+    "note": "E36 字段级 stage 判 PASS 的证据中有 4 条落在 E28 的 27 条断链中（A5 excitation / A6+C2+HARD 真机损耗）；字段齐全 ≠ 有几何上游，两维度必须分列，不得互相顶替。",
+    "cross": [
+      {
+        "stage_id": "A5",
+        "level_verdict": "PASS",
+        "geometry_linkage": "MISSING",
+        "evidence": [
+          "projects/results/ipm8p48s/m3_load_check.json"
+        ]
+      },
+      {
+        "stage_id": "A6",
+        "level_verdict": "PASS",
+        "geometry_linkage": "MISSING",
+        "evidence": [
+          "projects/results/e8e6/e8_post_b1_pad1248.json"
+        ]
+      },
+      {
+        "stage_id": "C2",
+        "level_verdict": "PASS",
+        "geometry_linkage": "MISSING",
+        "evidence": [
+          "projects/results/e8e6/e8_post_b1_pad1248.json"
+        ]
+      },
+      {
+        "stage_id": "HARD:THERMAL_INPUT_TRUE_MACHINE_ONLY",
+        "level_verdict": "PASS",
+        "geometry_linkage": "MISSING",
+        "evidence": [
+          "projects/results/e8e6/e8_post_b1_pad1248.json"
+        ]
+      }
+    ],
+    "consumed_broken_paths": [
+      "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "projects/results/ipm8p48s/m3_load_check.json"
+    ]
+  },
+  "hard_checks": [
+    {
+      "id": "GEOMETRY_LINKAGE_ALL_27_MISSING",
+      "verdict": "PASS",
+      "rule": "27 条断链 geometry_linkage 全 MISSING；若有任一条被补成 4/4 全齐几何则 STALE（冒充几何上游）。"
+    },
+    {
+      "id": "E28_ANCHORS_THREE_WAY_CONSISTENT",
+      "verdict": "PASS",
+      "rule": "E28 index 条数 / by_kind / n_fea_without_geometry / valid_case_rate 四处均为 27。"
+    },
+    {
+      "id": "THERMAL_HARD_CHECK_UNAFFECTED",
+      "verdict": "PASS",
+      "rule": "E37 几何链维度不改变 E36 热口径硬校验（157.0004+50.8380 W 真机 / 256.52 W 仅 LPTN）。"
+    }
+  ],
+  "checks": [
+    {
+      "name": "E28 断链 27 条逐字对账",
+      "value": 27,
+      "limit": 27,
+      "status": "PASS"
+    },
+    {
+      "name": "几何链全 MISSING",
+      "value": 27,
+      "limit": 27,
+      "status": "PASS"
+    },
+    {
+      "name": "无 4/4 全齐偷补",
+      "value": 0,
+      "limit": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "E36 16 级字段级判定不受影响",
+      "value": 16,
+      "limit": 16,
+      "status": "PASS"
+    }
+  ],
+  "note": "纯解析零 AEDT；只读既有证据 JSON，未改任何 E28/E36 台账、未改判据、未动冻结资产、未 --freeze。分档中的'命名变体'pm_t_mm/core_od_mm/t_pm 如实记录但不计入严格几何——E28 现行口径下它们仍属断链。"
+}

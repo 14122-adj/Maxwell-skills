@@ -14,6 +14,10 @@
 4. **热输入口径硬校验** —— THERMAL_INPUT_TRUE_MACHINE_ONLY：C2 真机损耗
    157.0004 + 50.8380 W 必须匹配；256.52 W 只能以 LPTN 解析基线身份存在于
    thermal_summary.json，禁冒充 FEA 输入。
+5. **E37 几何链维度** —— GEOMETRY_LINKAGE：从 E28 台账实读 27 条 fea_no_geometry
+   断链，独立于字段级 PASS 判 geometry_linkage=MISSING；防止"A5/A6/C2 字段齐
+   即 PASS"掩盖"证据无几何上游"的链路断裂。断链分档（严格四元组/命名变体/
+   无字段）与 §0 有效 case 率影响一并输出。
 
 三态输出
 --------
@@ -48,6 +52,22 @@ if str(_HERE) not in sys.path:
 
 DEFAULT_CONTRACT_DIR = _HERE / "projects" / "results" / "ipm8p48s"
 CONTRACT_GLOB = "e36_interface_contracts_*.json"
+# E37：E28 台账三处锚点（12-15 首测，冻结值；改动须显式自提新候选）
+LEDGER_INDEX = "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json"
+LEDGER_BOOK = "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json"
+EXPECTED_BROKEN_N = 27
+# E28 抽取器严格几何白名单：四元组 pm_t/pole_arc/cps/core_od 必须 4/4 全齐才算有几何。
+# 反推自 E28 index 175 条：(4 维, True)=19、(3 维, False)=2、(0 维, False)=26。
+# 3/4 不算（e21_rediagnose / spm_t045_skew075 实证），命名变体 pm_t_mm/t_pm 也不算。
+STRICT_GEOM_DIMS = ("pm_t", "pole_arc", "cps", "core_od")
+STRICT_GEOM_PATHS = {
+    "pm_t": ("geometry.pm_t", "pm_t"),
+    "pole_arc": ("geometry.pole_arc", "pole_arc"),
+    "cps": ("geometry.cps", "cps"),
+    "core_od": ("geometry.core_od", "core_od"),
+}
+VARIANT_GEOM_PATHS = ("geometry.pm_t_mm", "geometry.core_od_mm", "geometry.t_pm")
+MIN_STRICT_GEOM_DIMS = 4  # E28 实测阈值：4/4 全齐，缺任一维即 has_geometry=false
 
 PASS = "PASS"
 MISSING = "MISSING"
@@ -307,6 +327,150 @@ def check_hard_checks(contract: dict, root: Path) -> list[dict]:
     return out
 
 
+def strict_geom_dims(obj: object) -> set[str]:
+    """按 E28 严格白名单返回命中的几何维度（pm_t/pole_arc/cps/core_od）。"""
+    hit: set[str] = set()
+    if not isinstance(obj, dict):
+        return hit
+    for dim in STRICT_GEOM_DIMS:
+        for path in STRICT_GEOM_PATHS[dim]:
+            found, val = dig(obj, path)
+            if found and val is not None:
+                hit.add(dim)
+                break
+    return hit
+
+
+def variant_geom_fields(obj: object) -> dict[str, object]:
+    """命名变体字段（pm_t_mm/core_od_mm/t_pm）——不算严格几何，但需如实分档。"""
+    out: dict[str, object] = {}
+    if not isinstance(obj, dict):
+        return out
+    for path in VARIANT_GEOM_PATHS:
+        found, val = dig(obj, path)
+        if found and val is not None:
+            out[path] = val
+    return out
+
+
+def check_geometry_linkage(root: Path = _HERE) -> dict:
+    """E37 维度：从 E28 台账实读 27 条 fea_no_geometry，核几何链断链。
+
+    与 E36 字段级 stage 判定独立：A5/A6/C2 可因字段齐全判 PASS，但其证据
+    若属 E28 的 27 条断链（几何四元组未 4/4），几何链维度仍判 MISSING。
+
+    三态：
+    * PASS    —— 27 条全部几何链断（严格四元组 <4/4），缺口正确点名；
+    * MISSING —— 台账锚点数与 index 实读的 fea_no_geometry 条数不符；
+    * STALE   —— 某条被补成 4/4 全齐（冒充有几何上游）或磁盘文件丢失。
+    """
+    idx_path = root / LEDGER_INDEX
+    book_path = root / LEDGER_BOOK
+    if not idx_path.is_file() or not book_path.is_file():
+        return {
+            "verdict": MISSING,
+            "issues": [f"E28 台账文件缺失: {LEDGER_INDEX} / {LEDGER_BOOK}"],
+            "broken": [], "counts": {}, "section0": {},
+        }
+    idx = json.loads(idx_path.read_text(encoding="utf-8-sig"))
+    book = json.loads(book_path.read_text(encoding="utf-8-sig"))
+
+    records = idx.get("records", [])
+    broken_rows = [r for r in records if r.get("kind") == "fea_no_geometry"]
+    issues: list[str] = []
+    verdict = PASS
+
+    # 锚点逐字对账：E28 index 条数 / ledger 三处声明 / 任务书 27
+    anchors = {
+        "index_fea_no_geometry": len(broken_rows),
+        "book_by_kind": book.get("corpus", {}).get("by_kind", {}).get("fea_no_geometry"),
+        "book_n_fea_without_geometry": book.get("corpus", {}).get("n_fea_without_geometry"),
+        "book_valid_case_rate": book.get("valid_case_rate", {}).get("n_fea_without_geometry"),
+    }
+    for k, v in anchors.items():
+        if v != EXPECTED_BROKEN_N:
+            issues.append(f"E28 锚点漂移 {k}={v!r} != {EXPECTED_BROKEN_N}")
+            verdict = MISSING
+
+    broken: list[dict] = []
+    for r in broken_rows:
+        rel = r.get("path", "")
+        obj = _load_json(root, rel)
+        dims = sorted(strict_geom_dims(obj)) if obj is not None else []
+        variants = variant_geom_fields(obj) if obj is not None else {}
+        # E28 判据：严格四元组 4/4 才算有几何；<4 即断链。
+        has_strict_geometry = len(dims) >= MIN_STRICT_GEOM_DIMS
+        if obj is None:
+            issues.append(f"断链证据磁盘丢失: {rel}")
+            verdict = STALE
+        elif has_strict_geometry:
+            issues.append(f"断链被偷补成 4/4 全齐几何（冒充几何上游）: {rel} dims={dims}")
+            verdict = STALE
+        if r.get("has_geometry") is not False:
+            issues.append(f"E28 标 has_geometry 非 false: {rel}={r.get('has_geometry')!r}")
+            verdict = STALE
+        if r.get("fingerprint") is not None:
+            issues.append(f"断链意外带 fingerprint: {rel}")
+            verdict = STALE
+        # 分档：严格几何维数 + 命名变体（如实标注，不掩盖）
+        if len(dims) >= MIN_STRICT_GEOM_DIMS:
+            grade = "STRICT_4_OF_4"
+        elif dims:
+            grade = "PARTIAL_STRICT_%d_OF_4" % len(dims)
+        elif variants:
+            grade = "VARIANT_NAMING_ONLY"
+        else:
+            grade = "NO_GEOMETRY_FIELD"
+        broken.append({
+            "path": rel,
+            "case": r.get("case"),
+            "verdict_e28": r.get("verdict"),
+            "criteria_family": r.get("criteria_family"),
+            "strict_dims": dims,
+            "variant_fields": variants,
+            "grade": grade,
+            "has_strict_geometry": has_strict_geometry,
+            "geometry_linkage": MISSING if not has_strict_geometry else PASS,
+        })
+
+    counts = {
+        "n_broken": len(broken),
+        "PASS": sum(1 for b in broken if b["geometry_linkage"] == PASS),
+        "MISSING": sum(1 for b in broken if b["geometry_linkage"] == MISSING),
+        "STRICT_4_OF_4": sum(1 for b in broken if b["grade"] == "STRICT_4_OF_4"),
+        "PARTIAL_STRICT": sum(1 for b in broken if b["grade"].startswith("PARTIAL_STRICT")),
+        "VARIANT_NAMING_ONLY": sum(1 for b in broken if b["grade"] == "VARIANT_NAMING_ONLY"),
+        "NO_GEOMETRY_FIELD": sum(1 for b in broken if b["grade"] == "NO_GEOMETRY_FIELD"),
+    }
+    vr = book.get("valid_case_rate", {})
+    corpus_n = book.get("corpus", {}).get("n_json", 0)
+    section0 = {
+        "n_corpus_json": corpus_n,
+        "n_broken": EXPECTED_BROKEN_N,
+        "broken_share_pct": round(100.0 * EXPECTED_BROKEN_N / corpus_n, 4) if corpus_n else None,
+        "n_fea_cases": vr.get("n_fea_cases"),
+        "valid_case_rate_all": vr.get("all"),
+        "valid_case_rate_prescreened": vr.get("prescreened"),
+        "n_verdict_pass": sum(1 for b in broken if b["verdict_e28"] == PASS),
+        "n_verdict_fail": sum(1 for b in broken if b["verdict_e28"] == "FAIL"),
+        "n_verdict_unknown": sum(1 for b in broken if b["verdict_e28"] == "UNKNOWN"),
+        "rate_if_misadmitted": round(
+            (vr.get("n_verdict_pass", 0) + sum(1 for b in broken if b["verdict_e28"] == PASS))
+            / (vr.get("n_fea_cases", 0) + EXPECTED_BROKEN_N), 6
+        ) if vr.get("n_fea_cases") else None,
+        "note": "27 条无几何上游证据，不计入 §0 有效 case 率分母；"
+                "若误并入会把 13/19=68.42% 稀释为 19/46=41.30%",
+    }
+    return {
+        "verdict": verdict,
+        "issues": issues,
+        "anchors": anchors,
+        "broken": broken,
+        "counts": counts,
+        "section0": section0,
+    }
+
+
 def check_doc_anchors(contract: dict, root: Path) -> dict:
     """核对契约引用的 E30 文档锚点仍逐字存在，防文档与契约脱节。"""
     dc = contract.get("doc_consistency", {})
@@ -326,6 +490,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     rows = [check_stage(s, root) for s in contract.get("stages", [])]
     hard = check_hard_checks(contract, root)
     doc = check_doc_anchors(contract, root)
+    geom = check_geometry_linkage(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -338,6 +503,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         overall = STALE
     if doc["verdict"] != PASS:
         overall = STALE
+    # E37 几何链维度独立承载，不污染 E36 16 级 counts；异常时提升 overall。
+    if geom["verdict"] != PASS:
+        overall = STALE if geom["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -345,6 +513,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "stages": rows,
         "hard_checks": hard,
         "doc_anchors": doc,
+        "geometry_linkage": geom,
     }
 
 
@@ -368,6 +537,26 @@ def format_table(report: dict) -> str:
         f"\n合计 {len(report['stages'])} 级：PASS={c[PASS]} MISSING={c[MISSING]} "
         f"STALE={c[STALE]}；overall={report['overall']}"
     )
+    geom = report.get("geometry_linkage")
+    if geom:
+        gc = geom["counts"]
+        lines.append("-" * 78)
+        lines.append(
+            f"E37 几何链维度: {geom['verdict']} — 断链 {gc.get('n_broken')} 条 "
+            f"(几何链 MISSING={gc.get('MISSING')})"
+        )
+        lines.append(
+            f"  分档: 4/4全齐={gc.get('STRICT_4_OF_4')} 部分严格={gc.get('PARTIAL_STRICT')} "
+            f"命名变体={gc.get('VARIANT_NAMING_ONLY')} 无字段={gc.get('NO_GEOMETRY_FIELD')}"
+        )
+        s0 = geom.get("section0", {})
+        lines.append(
+            f"  §0: 语料占比 {s0.get('broken_share_pct')}%, "
+            f"有效 case 率 {s0.get('valid_case_rate_all')} "
+            f"(误并入降为 {s0.get('rate_if_misadmitted')})"
+        )
+        for issue in geom["issues"]:
+            lines.append(f"  ! {issue}")
     return "\n".join(lines)
 
 

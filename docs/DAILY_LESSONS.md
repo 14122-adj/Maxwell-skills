@@ -717,3 +717,29 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 闭环选点从"方法论验证"（E32 P1）走到"最优设计真机确认"（E34 Top-1）：校准带内命中说明残差记忆对 t=0.96/arc=0.83 的外推可信；判别仍标 assumption=待验证（单点），原始判据与声明带 GUARD_BG 逐字未改。
 - E34 验收原文含负载 T_avg 四项，本轮只做空载五项（Bg 判别是核心），按"不凑数"原则转 E38 下轮补齐，不冒充完成。双线表锚点 + 队列状态同步：E34 DONE，§4 自提 E38（负载四项，NEXT_P0 12-19）/E39（E34 ingest 回闭环）/E40（判别三态入契约校验），状态列唯一 E38。
 - 全量门禁：pytest 915 passed / 3 skipped（907→915，+8）、ruff 全绿、guard FROZEN-ASSETS-OK。只 add E34 KEEP 产物；CRLF 项 skew_slice_check.json、4 个并发未跟踪文档（.miora/PATCH_GUIDE）未碰。CI：run 49992440049（head 5ce9440 一致）conclusion=cancelled，16 job=6 success+9 cancelled+1 skipped、0 failure（历史红 job windows py3.10=cancelled 流程性取消），无失败 job 需排查。η 94.9265% 仍上界，25 N·m 冻结基线未动。
+
+
+
+---
+
+## 2026-12-18（副线工具线 E37）
+
+### 问题
+- E28 台账首测已点名 `corpus.by_kind.fea_no_geometry=27` 条"有 FEA 结果、无几何参数"的证据，但这 27 条只在台账里计数，E36 契约校验器看不见——按 E36 字段级判定，A5 励磁、A6 损耗、C2 热输入、热口径硬校验 4 条证据因字段齐全判 PASS，掩盖了它们同时属于 E28 的 27 条断链（无几何上游）。字段级 PASS 与几何链断裂是两个维度，混判会虚增 §0 有效 case 率。
+- 开工 `tasklist | grep -i ansysedt` = NO_AEDT_PROCESS，主线未跑。任务书写"当前 TOOL_NEXT=E36"已过时（E36 于 12-17 commit 5ce9440 DONE）；仓库实际 HEAD=c6bf82d（主线 E34），状态列唯一 TOOL_NEXT=E37，按仓库实测执行。
+
+### 根因
+- E28 的 `has_geometry` 判定是严格四元组口径（pm_t/pole_arc/cps/core_od 必须 4/4 全齐）。反推 E28 index 175 条：(4维,True)=19、(3维,False)=2、(0维,False)=26——缺任一维即断链。若误用 3/4 阈值，e21_rediagnose（3/4 + t_pm 变体）与两条 e8 证据（pm_t_mm/core_od_mm 变体）会被误判为"有几何"，27 条对账立刻破功。
+- 契约校验器原只核对 required_fields 字段存在性与值，字段齐就 PASS；没有"几何上游是否存在"的独立维度，导致"解析值/无几何 FEA 结果冒充完整链路"无法被发现。
+
+### 突破
+- 新增 `projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json`：27 条断链逐字实读 E28 index + ledger，四元组 4/4 判 `geometry_linkage=MISSING`；分档 4/4 全齐=0 / 部分严格(3/4)=1 / 命名变体=2 / 无几何字段=24；verdict PASS=6 / FAIL=19 / UNKNOWN=2；E28 四处锚点（index 条数、by_kind、n_fea_without_geometry、valid_case_rate）全 27 逐字对账。
+- 扩展根目录 `interface_contract_checker.py` 加 `check_geometry_linkage()`（只读、零依赖、零 AEDT），输出 PASS/MISSING/STALE 三态：缺口正确点名→PASS、台账锚点漂移→MISSING、断链被偷补成 4/4 全齐→STALE。E36 16 级字段级判定不污染（仍全 PASS），E37 维度独立承载。
+- §0 量化：27 条占 175 语料的 15.4286%；有效 case 率正确口径 13/19=68.42%，若把 27 条（含 6 条 verdict=PASS）误并入分母则稀释为 19/46=41.30%（−27.12 百分点）。证据 `projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json`，图 `projects/results/figures/2026-12-18/e37_geometry_linkage.png`（dpi180，微软雅黑，三面板带单位）。
+- 三态护栏测试 18 passed（`tests/test_e37_geometry_linkage.py`）：4/4 阈值、27 条逐字、分档、E36 交叉引用 4 条（A5/A6/C2/HARD 同时字段 PASS + 几何链 MISSING）、锚点漂移→MISSING、4/4 偷补→STALE、只读 SHA 前后一致。
+
+### 对 skill 的影响
+- 几何链维度把"字段齐 ≠ 链路完整"固化成可执行门禁：E36 的 A5/A6/C2 字段级 PASS 不再被当成"有几何上游"的证明；4 条交叉证据（m3_load_check.json、e8_post_b1_pad1248.json）显式双维度标注，任何一条被补成 4/4 全齐几何即 STALE 报警。
+- 命名变体（pm_t_mm/core_od_mm/t_pm）如实分档但不计入严格几何——E28 现行口径下仍属断链；要"救回"须自提新候选改判据，不得在校验器里静默放宽。E28 三项锚点与 E37 新判据均零改动、零 AEDT、冻结资产零改动、未 --freeze。
+- 全量门禁：pytest 925 passed / 3 skipped（907→925，+18，`--basetemp` 避 safe-delete）、ruff 全过、guard FROZEN-ASSETS-OK。只 add 本线 KEEP 产物；他线遗留（skew_slice_check.json CRLF、4 个 .miora、2 个 PATCH_GUIDE）一律未碰。
+- 队列：E37 DONE；按 §4 自提下一工具线候选（E40 判别三态接入契约校验器，纯解析零 AEDT）置唯一 TOOL_NEXT，12-19 接棒；主线 NEXT_P0=E38 未动。
