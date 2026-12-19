@@ -743,3 +743,27 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 命名变体（pm_t_mm/core_od_mm/t_pm）如实分档但不计入严格几何——E28 现行口径下仍属断链；要"救回"须自提新候选改判据，不得在校验器里静默放宽。E28 三项锚点与 E37 新判据均零改动、零 AEDT、冻结资产零改动、未 --freeze。
 - 全量门禁：pytest 925 passed / 3 skipped（907→925，+18，`--basetemp` 避 safe-delete）、ruff 全过、guard FROZEN-ASSETS-OK。只 add 本线 KEEP 产物；他线遗留（skew_slice_check.json CRLF、4 个 .miora、2 个 PATCH_GUIDE）一律未碰。
 - 队列：E37 DONE；按 §4 自提下一工具线候选（E40 判别三态接入契约校验器，纯解析零 AEDT）置唯一 TOOL_NEXT，12-19 接棒；主线 NEXT_P0=E38 未动。
+
+---
+
+## 2026-12-19（11:30 触发，15:51 续跑）— E38 解析预筛前置（真机顺延，零 AEDT）
+
+### 问题
+- 状态列唯一 NEXT_P0=E38（Top-1 负载 T_avg 四项 401 点），任务书写的 P0=E34/HEAD `e8a3cd0` 已过时——E34 于 12-18 commit c6bf82d DONE；开工实测 HEAD=origin=`e80f132`（含副线 E37），按实测执行。
+- 当日续跑开工 15:51，距 16:30 收工仅 39 min；E21 三片负载 401 点历史耗时 74 min（BUILD 38.9/36.1s + 3×SOLVE ~26 min）。窗口不足跑完整真机，硬跑会留下孤儿锁 + 半截 CSV，违反"不许 5 点凑数"。
+- CI 开工核验：run `50240987014`（head `e80f132` 逐位一致）conclusion=cancelled，16 job = 8 success + 7 cancelled + 1 skipped、**0 failure**（历史红 job windows py3.10=cancelled 流程性取消，非 failure）；无失败 job 需排查。
+
+### 根因
+- 判据字段必须 ⊂ 脚本导出字段（E32 教训）：E38 四项判据 T_avg/峰峰/主谐波/跳变全部来自 `tq_load.csv`（负载脚本导出），**不需要 gap_mag**——与 E34 空载 Bg 判据必须走空载脚本相反。开工先核对通过（`field_subset_check.ok=true`）。
+- E34 验收原文负载四项本轮（12-18）只做空载五项，按"不凑数"转 E38；今日窗口同样不足，按协议第 5/6 条 + 12-09 17:11 先例（跑不了真机就做解析预筛锁定求明日），做零 AEDT 前置，不冒充完成。
+- 测试首跑 4 fail + 1 error：① `json.load(open())` 未关闭触发 ResourceWarning 被本仓 pytest 升级为失败；② BEMF 断言写 round(6) 但报告存全精度 137.61519375449498；③ E20 是空载诊断（keys 无 `torque`），`t_avg_nm` 返回 None 被当数值比较。三处均修正，非物理问题。
+
+### 突破
+- 新增根目录 `e38_top1_load_prescreen.py`（非冻结）+ `tests/test_e38_top1_load_prescreen.py`（10 passed）：从 E34 真机 JSON 实读 BEMF `bemf.phase_rms_mean`=137.61519375 V（不用 E31 校准预测 137.1832，差 +0.315%），经冻结 `ipm_m3_load.imax_from_bemf` 反推 **Imax 13.481054 A**（非手选；`imax_formula` 交叉校验 13.452012，差 0.2159%）；三片相位 φ_abs=[78.75,90,101.25]°（Δ_elec=Δ_mech×4）；四项判据引用 `ipm_skew_slices.check_wave` 真源未改；对照基线 E21 25.2261 / E27 25.1686 N·m（E20 空载无值，诚实留 None）。
+- 证据 `projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json`（`status=PRESCREEN_ONLY`，无 t_avg/verdict 假结论）+ 图 `projects/results/figures/2026-12-19/e38_top1_load_prescreen.png`（dpi180 双面板，Imax 反推 + 对照基线）。预注册明日真机口径：复制 `e21_load_current_rediagnose.py` 改设计点常量（t=0.96/arc=0.83/cps=7/core_od=89.73/Imax=13.481053/skew 0.75/三片相位），不动原脚本。
+- 护栏测试 10 项钉死：设计点冻结/真机 BEMF 溯源/非 CONFIRMED 拒绝预筛/Imax 非手选/相位补偿/判据未改+字段子集/基线实读/PRESCREEN_ONLY 零 FEA/落盘一致/护栏函数不误报。
+
+### 对 skill 的影响
+- E34→E38 的负载四项补齐采用"解析预筛前置 + 真机顺延"两段式：Imax 锁定与判据预注册在窗口内确定完成，真机不因赶时间降质。BACKLOG E38 保持唯一 `NEXT_P0`（真机未做不置 DONE），验收口径栏标注 12-19 前置完成/真机顺延 12-20。
+- 诚实口径：本轮零 AEDT、零 FEA、判据未改、冻结资产零改动、未 --freeze；`status=PRESCREEN_ONLY` 明确无 FEA 结论。E38 最终 T_avg 四项必须由明日 3 片 ×401 点负载真机 CSV 独立重算确认后才转结论。
+- 门禁全量复核结果见当日回复；η 94.9265% 仍上界，25 N·m 冻结基线未动。

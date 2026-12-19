@@ -1,0 +1,95 @@
+{
+  "case": "E38_top1_load_prescreen",
+  "date": "2026-12-19",
+  "purpose": "E34 验收原文负载 T_avg 四项（NEXT_P0=E38）解析预筛前置：按 E34 真机 BEMF 反推 Imax、预注册四项判据、配置三片相位；当日窗口不足真机（39 min vs 74 min），真机转下一工作日",
+  "status": "PRESCREEN_ONLY",
+  "frozen": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "core_od": 89.73,
+    "slot": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+    "airgap": 0.675,
+    "stack_mm": 160.0,
+    "skew_slot": 0.75,
+    "note": "几何相对 E34 逐位不动；唯一新增变量轴=负载电流"
+  },
+  "inputs": {
+    "bemf_v": 137.61519375449498,
+    "e31_pred_bemf_v": 137.1832,
+    "bemf_vs_pred_pct": 0.3149,
+    "baselines": {
+      "E21": 25.2261,
+      "E27": 25.1686,
+      "E20": null
+    }
+  },
+  "imax": {
+    "imax_interp_a": 13.481054,
+    "imax_formula_a": 13.452012,
+    "interp_vs_formula_pct": 0.2159,
+    "bemf_source_v": 137.615194,
+    "method": "ipm_m3_load.imax_from_bemf（冻结，契约 §7.3 插值表，非手选）",
+    "cross_check": "ipm_m3_load.imax_formula 解析直算（仅交叉校验，不采纳）",
+    "old_baseline_a": 13.856,
+    "old_baseline_note": "旧 Imax 属 t=0.65 冻结基线；Top-1 t=0.96 Bg 抬升使 Kt 变，不复用"
+  },
+  "phase": {
+    "base_abs_deg": 90.0,
+    "per_slice_abs_deg": [
+      78.75,
+      90.0,
+      101.25
+    ],
+    "angles_mech_deg": [
+      -2.8125,
+      0.0,
+      2.8125
+    ],
+    "delta_elec_deg": [
+      -11.25,
+      0.0,
+      11.25
+    ],
+    "sign": -1,
+    "frequency_hz": 100.0,
+    "note": "负载斜槽：每片电流相位补 Δ_elec=Δ_mech×4；与空载逐点平均口径正交"
+  },
+  "criteria": {
+    "t_avg_range": [
+      22.5,
+      27.5
+    ],
+    "pp_max_pct": 10.0,
+    "harmonic_max_pct": 5.0,
+    "jump_max_pct": 15.0,
+    "check_names": [
+      "T_avg ∈ 22.5–27.5",
+      "pp ≤ 10% T_avg",
+      "主谐波 ≤ 5% T_avg",
+      "跳变 ≤ 15% T_avg"
+    ],
+    "source": "ipm_skew_slices.check_wave（引用 ipm_m3_check，未改）",
+    "field_subset_check": {
+      "required": [
+        "t_avg",
+        "pp_pct",
+        "main_harmonic_pct",
+        "jump_max_pct"
+      ],
+      "produced_by": "tq_load.csv（401 行，负载脚本导出）",
+      "ok": true,
+      "note": "E32 教训：判据字段必须 ⊂ 脚本导出字段；负载四项全在 tq，无需 gap"
+    }
+  },
+  "comparison_baselines": {
+    "values_nm": {
+      "E21": 25.2261,
+      "E27": 25.1686,
+      "E20": null
+    },
+    "note": "E38 真机 T_avg 应与 E21/E27/E20（25.15–25.23）同量级；E34 空载相对 E31 预测 BEMF +0.315%，Imax 随之微降"
+  },
+  "honesty": "解析只筛选 + 预注册，不填 FEA 结论；T_avg 四项必须由下一工作日 3 片 ×401 点负载真机 CSV 独立重算确认后才转结论。失败留档、判据不改、冻结资产零改动。当日零 AEDT、零 FEA。",
+  "next_step": "真机：复制 e21_load_current_rediagnose.py 改设计点常量 (t=0.96/arc=0.83/cps=7/core_od=89.73/Imax=13.481053/skew 0.75 三片相位 [78.75,90,101.25]°)，不动原脚本；三片 401 点 ANALYZE_OK 后逐点平均 + check_wave 独立重算四项判据"
+}
