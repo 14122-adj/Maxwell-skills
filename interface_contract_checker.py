@@ -18,6 +18,10 @@
    断链，独立于字段级 PASS 判 geometry_linkage=MISSING；防止"A5/A6/C2 字段齐
    即 PASS"掩盖"证据无几何上游"的链路断裂。断链分档（严格四元组/命名变体/
    无字段）与 §0 有效 case 率影响一并输出。
+6. **E40 判别三态维度** —— BG_DISCRIMINATION：把 E34 ``e34_discrimination`` 三态
+   （CONFIRMED/PARTIAL/REFUTED）与 E32 判决线（Bg ≥ 0.713342 T）纳入机器可读
+   校验。核心护栏：仅因 Bg ∈ [0.70,0.90] 原始窗 PASS 不得声称"校准判别成功"；
+   必须过 E32 判决线或落 E34 校准带。三态重算、判据快照、文档锚点逐字对账。
 
 三态输出
 --------
@@ -72,6 +76,24 @@ MIN_STRICT_GEOM_DIMS = 4  # E28 实测阈值：4/4 全齐，缺任一维即 has_
 PASS = "PASS"
 MISSING = "MISSING"
 STALE = "STALE"
+
+# E40：判别三态锚点（冻结值；改动须显式自提新候选）。来源均已 python 实读磁盘核对：
+# - E32 判决线 0.713342 T = GUARD_BG[0]/(1−BG_REL_ERR) = 0.706608/0.99056
+#   （docs/CLOSED_LOOP.md §6 第 158 行逐字；motor_kernel.GUARD_BG/BG_REL_ERR 未改）
+# - E34 三态带 BG_BAND=(0.727278,0.741140) / BG_GUARD=(0.706608,0.891504) /
+#   MIN_MARGIN_TARGET=0.111792（e34_p2_top1_noload.py 模块常量）
+# - E34 实测 e34_discrimination.bg_measured_T=0.737171, verdict=CONFIRMED
+# - E32 实测 flux_density.gap.b_max=0.71897746811（e32_p1_noload_check_2026-12-15.json）
+E40_DECISION_LINE_T = 0.713342
+E40_RAW_BG_RANGE = (0.7, 0.9)
+E40_BG_BAND = (0.727278, 0.741140)
+E40_BG_GUARD = (0.706608, 0.891504)
+E40_MIN_MARGIN_TARGET = 0.111792
+E40_E32_JSON = "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json"
+E40_E34_JSON = "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
+E40_CLOSED_LOOP_DOC = "docs/CLOSED_LOOP.md"
+E40_DECISION_ANCHOR = "唯一判别线是真机 **Bg ≥ 0.713342 T**"
+E40_RAW_WINDOW_ANCHOR = "原始窗 0.70–0.90 通过**不算**判别成功"
 
 
 def latest_contract(contract_dir: Path = DEFAULT_CONTRACT_DIR) -> Path:
@@ -471,6 +493,167 @@ def check_geometry_linkage(root: Path = _HERE) -> dict:
     }
 
 
+def e40_reclassify(bg_meas: float,
+                   band: tuple[float, float] = E40_BG_BAND,
+                   guard: tuple[float, float] = E40_BG_GUARD) -> dict:
+    """E34 三态重算（与 e34_p2_top1_noload.bg_discrimination 同口径，纯函数）。
+
+    band 内 ⇒ CONFIRMED；guarded 内但带外 ⇒ PARTIAL；guarded 外 ⇒ REFUTED。
+    """
+    in_band = band[0] <= bg_meas <= band[1]
+    in_guard = guard[0] <= bg_meas <= guard[1]
+    verdict = "CONFIRMED" if in_band else ("PARTIAL" if in_guard else "REFUTED")
+    return dict(in_band=in_band, in_guard=in_guard, verdict=verdict)
+
+
+def e32_decision(bg_meas: float,
+                 line: float = E40_DECISION_LINE_T,
+                 raw: tuple[float, float] = E40_RAW_BG_RANGE) -> dict:
+    """E32 判决线（docs/CLOSED_LOOP.md §6）：过线才算校准成立。
+
+    "原始窗 0.70–0.90 通过不算判别成功" —— 若 Bg 在原始窗内却 < 判决线，
+    标 raw_window_only=True，供 check_bg_discrimination 判 STALE（冒充护栏）。
+    """
+    if bg_meas >= line:
+        return dict(verdict="CONFIRMED", raw_window_only=False,
+                    note="过判决线 %.6f T，校准成立" % line)
+    in_raw = raw[0] <= bg_meas <= raw[1]
+    if in_raw:
+        return dict(verdict="RAW_WINDOW_ONLY", raw_window_only=True,
+                    note="仅原始窗 [%.2f,%.2f] 通过，未过判决线 %.6f T，不得冒充校准判别成功"
+                         % (raw[0], raw[1], line))
+    return dict(verdict="REFUTED", raw_window_only=False,
+                note="原始窗外且未过判决线，校准证伪")
+
+
+def check_bg_discrimination(root: Path = _HERE) -> dict:
+    """E40 维度：E34 判别三态 + E32 判决线机器可读校验（只读、零依赖、零 AEDT）。
+
+    与 E36 字段级 stage 判定、E37 几何链维度独立承载；异常时提升 overall。
+
+    三态：
+    * PASS    —— E34 三态自洽（声明=重算）、E32 过判决线、文档锚点逐字存在、
+                 判决线来源（GUARD_BG[0]/(1−BG_REL_ERR)）自洽；
+    * MISSING —— 证据 JSON / 判别字段 / 文档缺失；
+    * STALE   —— 三态被篡改（verdict 与 Bg 重算不符）、判别常量漂移、
+                 Bg 与 gap b_max 对不上、或"原始窗通过冒充校准判别成功"。
+    """
+    issues: list[str] = []
+    verdict = PASS
+    e34_path = root / E40_E34_JSON
+    e32_path = root / E40_E32_JSON
+    doc_path = root / E40_CLOSED_LOOP_DOC
+    for p, label in ((e34_path, "E34"), (e32_path, "E32"), (doc_path, "CLOSED_LOOP")):
+        if not p.is_file():
+            issues.append(f"{label} 证据缺失: {p}")
+            verdict = MISSING
+    if verdict == MISSING:
+        return {"verdict": verdict, "issues": issues, "e34": {}, "e32": {},
+                "doc_anchors": {}, "line_source": {}, "hard_checks": []}
+
+    e34 = _load_json(root, E40_E34_JSON)
+    e32 = _load_json(root, E40_E32_JSON)
+    doc_text = doc_path.read_text(encoding="utf-8-sig")
+
+    # 文档锚点逐字（E30/E31 口径）
+    anchors = (E40_DECISION_ANCHOR, E40_RAW_WINDOW_ANCHOR)
+    doc_missing = [a for a in anchors if a not in doc_text]
+    doc_anchors = {"verdict": PASS if not doc_missing else MISSING,
+                   "missing": doc_missing, "anchors": list(anchors)}
+    if doc_missing:
+        issues.append(f"CLOSED_LOOP §6 判别口径锚点缺失: {doc_missing}")
+        verdict = STALE
+
+    # 判决线来源自洽：GUARD_BG[0]/(1−BG_REL_ERR)（常量冻结，不 import 主线脚本）
+    line_recalc = round(E40_BG_GUARD[0] / (1 - 0.00944), 6)
+    line_source = {"guard_bg0": E40_BG_GUARD[0], "bg_rel_err": 0.00944,
+                   "line_recalc_T": line_recalc, "line_contract_T": E40_DECISION_LINE_T}
+    if abs(line_recalc - E40_DECISION_LINE_T) > 1e-9:
+        issues.append(f"判决线来源漂移: recalc={line_recalc} != {E40_DECISION_LINE_T}")
+        verdict = STALE
+
+    # E34 三态块
+    d = e34.get("e34_discrimination") if isinstance(e34, dict) else None
+    e34_rep: dict = {}
+    if not d:
+        issues.append("E34 e34_discrimination 块缺失")
+        verdict = MISSING
+    else:
+        for key, exp in (("band", list(E40_BG_BAND)), ("guarded", list(E40_BG_GUARD)),
+                         ("min_margin_target", E40_MIN_MARGIN_TARGET)):
+            got = d.get(key)
+            ok = (abs(got - exp) < 1e-9) if isinstance(exp, float) else (
+                isinstance(got, list) and len(got) == 2
+                and all(abs(a - b) < 1e-9 for a, b in zip(got, exp)))
+            if not ok:
+                issues.append(f"E34 判别常量漂移 {key}={got!r} != {exp!r}")
+                verdict = STALE
+        bg = d.get("bg_measured_T")
+        if bg is None:
+            issues.append("E34 bg_measured_T 缺失")
+            verdict = MISSING
+        else:
+            rc = e40_reclassify(bg)
+            e34_rep = {"bg_measured_T": bg, "recalc": rc,
+                       "declared_verdict": d.get("verdict"),
+                       "declared_in_band": d.get("in_band"),
+                       "declared_in_guard": d.get("in_guard")}
+            if rc["verdict"] != d.get("verdict"):
+                issues.append(f"E34 三态冒充: 声明={d.get('verdict')!r} "
+                              f"重算={rc['verdict']!r} (Bg={bg})")
+                verdict = STALE
+            if rc["in_band"] != d.get("in_band") or rc["in_guard"] != d.get("in_guard"):
+                issues.append(f"E34 in_band/in_guard 与重算不符: "
+                              f"声明=({d.get('in_band')},{d.get('in_guard')}) "
+                              f"重算=({rc['in_band']},{rc['in_guard']})")
+                verdict = STALE
+            gap_bg = e34.get("flux_density", {}).get("gap", {}).get("b_max")
+            if gap_bg is not None and abs(gap_bg - bg) > 1e-6:
+                issues.append(f"E34 判别 Bg 与 gap b_max 对不上: {bg} vs {gap_bg}")
+                verdict = STALE
+        # rule 文本含判别带关键数字
+        rule = str(d.get("rule", ""))
+        for tok in ("0.727278", "0.741140", "0.706608", "0.891504"):
+            if tok not in rule:
+                issues.append(f"E34 rule 缺判别带数字 {tok}")
+                verdict = STALE
+
+    # E32 判决线：核心护栏 —— 原始窗通过不得冒充校准判别成功
+    e32_bg = e32.get("flux_density", {}).get("gap", {}).get("b_max") if isinstance(e32, dict) else None
+    e32_rep: dict = {}
+    if e32_bg is None:
+        issues.append("E32 flux_density.gap.b_max 缺失")
+        verdict = MISSING
+    else:
+        dec = e32_decision(e32_bg)
+        e32_rep = {"bg_T": e32_bg, "decision": dec,
+                   "in_raw_window": E40_RAW_BG_RANGE[0] <= e32_bg <= E40_RAW_BG_RANGE[1]}
+        if dec["raw_window_only"]:
+            issues.append(f"E32 冒充护栏触发: Bg={e32_bg} 仅原始窗通过、未过判决线 "
+                          f"{E40_DECISION_LINE_T} T，不得声称校准判别成功")
+            verdict = STALE
+        # 原始判据 PASS 但判决线 REFUTED = 口径混用，点名
+        raw_pass = e32.get("checks", [{}])[0].get("status") == "PASS" if e32.get("checks") else False
+        if raw_pass and dec["verdict"] == "REFUTED":
+            issues.append(f"E32 口径混用: 原始窗 checks[0]=PASS 但判决线 REFUTED (Bg={e32_bg})")
+            verdict = STALE
+
+    hard_checks = [
+        {"id": "E34_THREE_STATE_SELFCONSISTENT",
+         "verdict": PASS if e34_rep and e34_rep["recalc"]["verdict"] == e34_rep["declared_verdict"] else STALE},
+        {"id": "E32_DECISION_LINE_NOT_RAW_WINDOW",
+         "verdict": PASS if e32_rep and not e32_rep["decision"]["raw_window_only"] else STALE},
+        {"id": "DOC_CLOSED_LOOP_SECTION6_ANCHOR", "verdict": doc_anchors["verdict"]},
+        {"id": "JUDGE_LINE_SOURCE_GUARD_BG",
+         "verdict": PASS if abs(line_recalc - E40_DECISION_LINE_T) < 1e-9 else STALE},
+    ]
+    return {
+        "verdict": verdict, "issues": issues, "e34": e34_rep, "e32": e32_rep,
+        "doc_anchors": doc_anchors, "line_source": line_source,
+        "hard_checks": hard_checks,
+    }
+
+
 def check_doc_anchors(contract: dict, root: Path) -> dict:
     """核对契约引用的 E30 文档锚点仍逐字存在，防文档与契约脱节。"""
     dc = contract.get("doc_consistency", {})
@@ -491,6 +674,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     hard = check_hard_checks(contract, root)
     doc = check_doc_anchors(contract, root)
     geom = check_geometry_linkage(root)
+    disc = check_bg_discrimination(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -506,6 +690,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E37 几何链维度独立承载，不污染 E36 16 级 counts；异常时提升 overall。
     if geom["verdict"] != PASS:
         overall = STALE if geom["verdict"] == STALE else MISSING
+    # E40 判别三态维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if disc["verdict"] != PASS:
+        overall = STALE if disc["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -514,6 +701,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "hard_checks": hard,
         "doc_anchors": doc,
         "geometry_linkage": geom,
+        "bg_discrimination": disc,
     }
 
 
@@ -556,6 +744,25 @@ def format_table(report: dict) -> str:
             f"(误并入降为 {s0.get('rate_if_misadmitted')})"
         )
         for issue in geom["issues"]:
+            lines.append(f"  ! {issue}")
+    disc = report.get("bg_discrimination")
+    if disc:
+        lines.append("-" * 78)
+        e34 = disc.get("e34", {})
+        e32 = disc.get("e32", {})
+        lines.append(
+            f"E40 判别三态维度: {disc['verdict']} — "
+            f"E34={e34.get('declared_verdict')}(Bg={e34.get('bg_measured_T')} T), "
+            f"E32={e32.get('decision', {}).get('verdict')}(Bg={e32.get('bg_T')} T)"
+        )
+        ls = disc.get("line_source", {})
+        lines.append(
+            f"  判决线 {ls.get('line_recalc_T')} T = GUARD_BG[0]/(1−BG_REL_ERR) "
+            f"= {ls.get('guard_bg0')}/(1−{ls.get('bg_rel_err')})"
+        )
+        for h in disc.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in disc["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

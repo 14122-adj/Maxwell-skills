@@ -767,3 +767,25 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - E34→E38 的负载四项补齐采用"解析预筛前置 + 真机顺延"两段式：Imax 锁定与判据预注册在窗口内确定完成，真机不因赶时间降质。BACKLOG E38 保持唯一 `NEXT_P0`（真机未做不置 DONE），验收口径栏标注 12-19 前置完成/真机顺延 12-20。
 - 诚实口径：本轮零 AEDT、零 FEA、判据未改、冻结资产零改动、未 --freeze；`status=PRESCREEN_ONLY` 明确无 FEA 结论。E38 最终 T_avg 四项必须由明日 3 片 ×401 点负载真机 CSV 独立重算确认后才转结论。
 - 门禁全量复核结果见当日回复；η 94.9265% 仍上界，25 N·m 冻结基线未动。
+
+---
+
+## 2026-12-19（副线工具线 E40）
+
+### 问题
+- E34 `e34_discrimination` 三态（CONFIRMED/PARTIAL/REFUTED）与 E32 判决线（Bg ≥ 0.713342 T）此前只写在证据 JSON 与 `docs/CLOSED_LOOP.md` §6，E36 契约校验器看不见——按 E36 字段级判定，E32/E34 证据 Bg 字段齐全即 PASS，无法发现"原始窗 Bg∈[0.70,0.90] PASS 冒充校准判别成功"的口径混用，也无法发现三态声明与实测 Bg 重算不符。
+- 开工 `tasklist | grep -i ansysedt` = NO_AEDT_PROCESS，主线未跑。任务书写"当前 TOOL_NEXT=E36"已过时（E36 12-17 DONE、E37 12-18 DONE）；仓库实际 HEAD=679dae6（主线 E38 解析预筛），状态列唯一 TOOL_NEXT=E40，按仓库实测执行。
+
+### 根因
+- 判别口径与判据口径是两件事：原始判据窗 Bg∈[0.70,0.90] PASS 只说明磁路量在声明带内，**不等于**校准判别成功。CLOSED_LOOP §6 预注册判决线 Bg ≥ 0.713342 T = GUARD_BG[0]/(1−BG_REL_ERR)=0.706608/0.99056（python 实读 motor_kernel 常量确认），夹在静态点估计 0.712141 与校准 0.717327 之间；低于该线即使原始窗 PASS 也判校准在 t=0.91 处高估。
+- 三态判定必须纯函数重算再比对声明，不能采信 JSON 里写死的 verdict——否则 verdict 被篡改（如 CONFIRMED 改成 REFUTED）时字段级校验仍 PASS。E34 三态口径：band[0.727278,0.741140] 闭区间 CONFIRMED、guarded[0.706608,0.891504] 内但带外 PARTIAL、guarded 外 REFUTED（python 实读 e34_p2_top1_noload.py 模块常量与 e31_closed_loop calibrated_top10[0] 交叉核对）。
+
+### 突破
+- 扩展根目录 `interface_contract_checker.py` 加 `check_bg_discrimination()` + 纯函数 `e40_reclassify()`/`e32_decision()`（只读、零依赖、零 AEDT，独立于 E36 字段级 16 级与 E37 几何链）。落 `projects/results/ipm8p48s/e40_bg_discrimination_2026-12-19.json`：判决线来源 0.713342 T 与 CLOSED_LOOP §6 两处锚点逐字命中；E34 三态实值 bg_measured_T=0.737171∈band⇒CONFIRMED、E32 实测 Bg=0.71897746811≥判决线⇒CONFIRMED；边界带闭区间 CONFIRMED/guard 内 PARTIAL/guard 外 REFUTED 全对齐。
+- **核心护栏落地**：Bg∈原始窗却<0.713342 判 RAW_WINDOW_ONLY→STALE（冒充校准判别成功）；原始 checks[0]=PASS 但判决线 REFUTED 判口径混用→STALE。三态护栏 `tests/test_e40_bg_discrimination.py` 24 passed（三态篡改/冒充/口径混用/文档锚点漂移/判决线常量放宽→STALE、证据缺失→MISSING、只读 SHA 一致）；E36 16 级仍全 PASS、E37 几何链 27 条不污染。图 `figures/2026-12-19/e40_bg_discrimination.png`（dpi180 三面板带单位）。
+- 证据路径：判决线公式与锚点 `projects/results/ipm8p48s/e40_bg_discrimination_2026-12-19.json` + `docs/CLOSED_LOOP.md` §6；E34 三态源 `projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json`；E32 判决源 `projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json`。
+
+### 对 skill 的影响
+- 判别三态维度把"原始窗 PASS ≠ 校准判别成功"固化成可执行门禁：E32/E34 的 Bg 字段级 PASS 不再被当成校准成立的证明，任何 verdict 篡改、判决线常量放宽、文档锚点漂移都触发 STALE；与 E36 字段级、E37 几何链三维度分列、互不顶替。
+- §0 量化继续服务"有效 case 率"口径：冒充校准判别成功会让有效 case 计数虚增（E37 已量化 27 条断链误并入稀释 68.42%→41.30%），E40 从判别侧补上第二道护栏；本轮纯解析零 AEDT、未改任何既有证据 JSON、未改判据、未 --freeze。
+- 队列：E40 DONE；按 §4 自提 E41（E29 Pareto 前沿接入 E30 链 A"设计→性能"级契约校验）置唯一 TOOL_NEXT，12-20 接棒；主线 NEXT_P0=E38 未动。全量门禁数字见当日回复。

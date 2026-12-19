@@ -1,0 +1,112 @@
+{
+  "stage": "E40",
+  "date": "2026-12-19",
+  "verdict": "PASS",
+  "purpose": "把 E34 e34_discrimination 三态(CONFIRMED/PARTIAL/REFUTED)与 E32 判决线纳入 E36 interface_contract_checker.py 机器可读校验;核心护栏:原始窗 Bg∈[0.70,0.90] PASS 不得冒充校准判别成功;纯解析零 AEDT、只读不改既有证据 JSON",
+  "source": {
+    "checker": "interface_contract_checker.py",
+    "e34_evidence": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+    "e32_evidence": "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json",
+    "closed_loop_doc": "docs/CLOSED_LOOP.md",
+    "contract": "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json"
+  },
+  "decision_line": {
+    "contract_T": 0.713342,
+    "source_formula": "GUARD_BG[0]/(1−BG_REL_ERR)",
+    "source_detail": {
+      "guard_bg0": 0.706608,
+      "bg_rel_err": 0.00944,
+      "line_recalc_T": 0.713342,
+      "line_contract_T": 0.713342
+    },
+    "doc_anchor": "唯一判别线是真机 **Bg ≥ 0.713342 T**",
+    "raw_window_anchor": "原始窗 0.70–0.90 通过**不算**判别成功",
+    "raw_bg_range": [
+      0.7,
+      0.9
+    ]
+  },
+  "e34_discrimination": {
+    "bg_measured_T": 0.737171,
+    "recalc": {
+      "in_band": true,
+      "in_guard": true,
+      "verdict": "CONFIRMED"
+    },
+    "declared_verdict": "CONFIRMED",
+    "declared_in_band": true,
+    "declared_in_guard": true
+  },
+  "e32_decision": {
+    "bg_T": 0.71897746811,
+    "decision": {
+      "verdict": "CONFIRMED",
+      "raw_window_only": false,
+      "note": "过判决线 0.713342 T，校准成立"
+    },
+    "in_raw_window": true
+  },
+  "e34_constants": {
+    "band": [
+      0.727278,
+      0.74114
+    ],
+    "guarded": [
+      0.706608,
+      0.891504
+    ],
+    "min_margin_target": 0.111792,
+    "note": "来源 e34_p2_top1_noload.py 模块常量, 与 e31_closed_loop calibrated_top10[0] 一致"
+  },
+  "boundary_cases": {
+    "e34_band_lo": "CONFIRMED",
+    "e34_band_hi": "CONFIRMED",
+    "e34_guard_lo": "PARTIAL",
+    "e34_guard_hi": "PARTIAL",
+    "e34_below_guard": "REFUTED",
+    "e34_above_guard": "REFUTED",
+    "raw_window_only": "RAW_WINDOW_ONLY",
+    "at_line": "CONFIRMED",
+    "below_raw": "REFUTED"
+  },
+  "doc_anchors": {
+    "verdict": "PASS",
+    "missing": [],
+    "anchors": [
+      "唯一判别线是真机 **Bg ≥ 0.713342 T**",
+      "原始窗 0.70–0.90 通过**不算**判别成功"
+    ]
+  },
+  "hard_checks": [
+    {
+      "id": "E34_THREE_STATE_SELFCONSISTENT",
+      "verdict": "PASS"
+    },
+    {
+      "id": "E32_DECISION_LINE_NOT_RAW_WINDOW",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOC_CLOSED_LOOP_SECTION6_ANCHOR",
+      "verdict": "PASS"
+    },
+    {
+      "id": "JUDGE_LINE_SOURCE_GUARD_BG",
+      "verdict": "PASS"
+    }
+  ],
+  "issues": [],
+  "integration": {
+    "e36_stage_counts": {
+      "PASS": 16,
+      "MISSING": 0,
+      "STALE": 0
+    },
+    "e37_geometry_linkage_verdict": "PASS",
+    "e37_broken_n": 27,
+    "e40_verdict": "PASS",
+    "overall": "PASS",
+    "note": "E40 维度独立承载, 不污染 E36 16 级 counts; E36 16/16 PASS 未变"
+  },
+  "honesty": "纯解析、零 AEDT、未改任何既有证据 JSON、未改判据、未 --freeze;Bg 值全部来自既有 E32/E34 真机证据实测, 无解析值冒充 FEA;E34 三态 verdict=CONFIRMED 为 E34 原证据声明, 本轮仅校验自洽不重跑真机"
+}
