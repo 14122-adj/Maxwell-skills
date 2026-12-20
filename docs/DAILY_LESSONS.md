@@ -789,3 +789,27 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 判别三态维度把"原始窗 PASS ≠ 校准判别成功"固化成可执行门禁：E32/E34 的 Bg 字段级 PASS 不再被当成校准成立的证明，任何 verdict 篡改、判决线常量放宽、文档锚点漂移都触发 STALE；与 E36 字段级、E37 几何链三维度分列、互不顶替。
 - §0 量化继续服务"有效 case 率"口径：冒充校准判别成功会让有效 case 计数虚增（E37 已量化 27 条断链误并入稀释 68.42%→41.30%），E40 从判别侧补上第二道护栏；本轮纯解析零 AEDT、未改任何既有证据 JSON、未改判据、未 --freeze。
 - 队列：E40 DONE；按 §4 自提 E41（E29 Pareto 前沿接入 E30 链 A"设计→性能"级契约校验）置唯一 TOOL_NEXT，12-20 接棒；主线 NEXT_P0=E38 未动。全量门禁数字见当日回复。
+
+---
+
+## 2026-12-20（主线 11:30 触发，15:43 续跑）— E39 E34 判别 ingest 回闭环（纯解析零 AEDT）
+
+### 问题
+- 开工实测：HEAD=origin=main=`1c7fe5f`（任务书 P0=E34/HEAD a81040b 已过时，状态列唯一 NEXT_P0=E38）；无 AEDT 进程、无孤儿锁。CI run `50465474183`（head `1c7fe5f` 一致）`conclusion=cancelled`，16 job=7 success+8 cancelled+1 skipped、**0 failure**，历史红 job `Test (windows-latest · py3.10)`=cancelled（流程性取消非 failure）。
+- 唯一 NEXT_P0=E38（Top-1 负载三片 401 点）。11:30 起算 5h，15:43 开工距收工仅 47min，而 E38 三片负载 401 点历史 74min（E21，12-14）——窗口不足，硬跑必留孤儿锁+半截 CSV。
+
+### 根因
+- 时间窗口是硬约束不是借口：E38 真机 74min，47min 塞不下；按红线"不许为凑 case 数降质量"，不做 5 点凑数也不半途中断求解。
+- 按协议第 2 条，P0 因窗口不足顺延不空转，取队列首个可自主 TODO=E39（纯解析零 AEDT），临时插队理由写进 BACKLOG E39 行 + e39 JSON `insertion_note`，E38 保持 NEXT_P0 不置 DONE。
+- 共享 `e31_calibration_store.json` 是 E31/E32 闭环活资产，可能与副线（14:00）并发写；E39 若直接 ingest 共享 store 会抢写、且改了判别语料口径。根因处置：只读复制共享 store 到 temp 目录，对 temp 做 ingest，前后语料都从 temp/默认 store 读，零改动共享资产。
+
+### 突破
+- 新增根目录 `e39_e34_ingest.py`（非冻结）+ `tests/test_e39_e34_ingest.py`（11 passed）。E34 判别三态取证据 JSON 原文 `CONFIRMED`、Bg 0.737171 ∈ band [0.727278,0.741140] T（margin≥0.1118），未重判、未改判据。
+- 前后对照实测（证据 `projects/results/ipm8p48s/e39_e34_ingest_2026-12-20.json`）：语料 **7→8**、h 按 LOO 规则 **0.8→0.7**、可行域 **113→113（+0）**、判决翻转 **33→34（+1）**、Top-1 **未迁移**（仍 t=0.96/arc=0.83/cps=7/skew=0.75，Bg 0.7345→0.7352、BEMF 137.21→137.34 V、Imax 13.492→13.479 A、η 0.9540→0.9541），margin **0.1133→0.1171**（Top-1 更稳健）；LOO 四量校准误差全在声明带内，声明带 `GUARD_*`/判据/冻结资产零改动，共享 store SHA `2644d9b5…` 前后逐位一致。
+- 语义：E34 是 E32 P1 之后的第二个 ingest 真机点。可行域不增（113→113）说明 E32 后 113 个可行点已覆盖 E34 邻域；判决翻转 +1 说明新增 1 个静态 FAIL→校准 PASS 点；Top-1 稳在 E34 设计点且 margin 提升 0.0038 ⇒ E31 闭环对第二个真机点仍自洽，无漂移。
+- 图 `projects/results/figures/2026-12-20/e39_e34_ingest_401pt.png`（dpi180 三面板：LOO 前后 vs 声明带 / 可行域+Top-1+E34 星号 / 静态内核误差），Microsoft YaHei 实测可用、无缺字。
+
+### 对 skill 的影响
+- 闭环 ingest 从"直接改共享 store"升级为"临时 store 前后对照 + 显式 `--commit-store` 开关"：默认零改动共享资产，判别口径留人工确认后决定。这是双线并发纪律在闭环层的落地，E32 当时的 ingest 是直写共享 store（无并发场景），本轮补齐并发安全。
+- 诚实口径：本轮零 AEDT、零 FEA、判据未改、冻结资产零改动、未 --freeze；判别三态取原文不重判；校准预测仍不是 FEA，可行域/Top-1 是校准后预筛结论。E38 的 Top-1 负载 T_avg 四项必须由三片 ×401 点负载真机 CSV 独立重算确认，本轮不替代、不冒充。
+- 队列：E39 DONE；E38 保持唯一 NEXT_P0（真机未做不置 DONE），明日 12-21 11:30 有完整 5h 窗口做 E38 真机。η 94.9265% 仍上界，25 N·m 冻结基线未动。门禁数字见当日回复。
