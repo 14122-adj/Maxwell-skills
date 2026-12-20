@@ -1,0 +1,173 @@
+{
+  "case": "E41",
+  "stage": "E41",
+  "date": "2026-12-20",
+  "verdict": "PASS",
+  "title": "E29 Pareto 前沿接入 E30 链 A 设计→性能级契约校验",
+  "generated_by": "interface_contract_checker.py::check_pareto_linkage (只读，零 AEDT)",
+  "source_doc": "docs/MULTIPHYSICS_INTERFACES.md",
+  "evidence_e29": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json",
+  "declared_band": {
+    "r_t_pm_bg": 0.99804,
+    "r_skew_slot_cogging": -0.973208,
+    "corr_tol": 0.0001,
+    "n_core_points": 6,
+    "pareto_n_points": 7,
+    "pareto_n_front": 5,
+    "e18_overestimate_x": 357.54,
+    "e18_min_overestimate_x": 100,
+    "e18_proxy_verdict": "ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION",
+    "source": "e29_correlation_pareto_2026-12-15.json (python 实读), docs/MULTIPHYSICS_INTERFACES.md 链 A / §0"
+  },
+  "correlation": {
+    "n_core_points": 6,
+    "t_pm_bg": {
+      "r": 0.99804,
+      "n": 6,
+      "param_unit": "mm",
+      "target_unit": "T",
+      "defined": true
+    },
+    "skew_slot_cogging": {
+      "r": -0.973208,
+      "n": 6,
+      "param_unit": "槽距",
+      "target_unit": "N·m",
+      "defined": true
+    },
+    "in_declared_band": {
+      "t_pm->Bg": true,
+      "skew_slot->齿槽": true
+    }
+  },
+  "pareto": {
+    "objectives": [
+      "Bg↑",
+      "BEMF↓",
+      "齿槽↓"
+    ],
+    "n_points": 7,
+    "n_front": 5,
+    "len_front": 5,
+    "len_dominated": 2,
+    "judge_windows": {
+      "bg": [
+        0.7,
+        0.9
+      ],
+      "bemf": [
+        118.0,
+        145.0
+      ],
+      "cogging_max": 1.25
+    },
+    "front_names": [
+      "E18_hs1485",
+      "E17_t096a082c7",
+      "E20_skew075",
+      "E27_top1_noload",
+      "baseline_t065c8"
+    ]
+  },
+  "e18_guardrail": {
+    "overestimate_x": 357.54,
+    "verdict": "ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION",
+    "analytic_bound_pct": 8.9027,
+    "measured_bg_delta_pct": 0.0249,
+    "guard_ok": true
+  },
+  "hard_checks": [
+    {
+      "id": "CHAIN_A_REACHABLE_NEEDS_PARETO",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CORRELATION_IN_DECLARED_BAND",
+      "verdict": "PASS"
+    },
+    {
+      "id": "E18_PROXY_NOT_QUANTITATIVE",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOC_MULTIPHYSICS_CHAIN_A_ANCHOR",
+      "verdict": "PASS"
+    }
+  ],
+  "doc_anchors": {
+    "verdict": "PASS",
+    "missing": [],
+    "anchors": [
+      "**可达**（Bg/BEMF/齿槽/B_yoke/T/η 均有 401 点真机）",
+      "解析代理只可排序、不可定量外推",
+      "357.5×"
+    ]
+  },
+  "boundary_cases": {
+    "corr_at_band": "IN_BAND",
+    "corr_sign_flip": "OUT_OF_BAND",
+    "proxy_at_floor": "GUARD_OK",
+    "proxy_below_floor": "GUARD_REJECTED",
+    "proxy_accepted_verdict": "GUARD_REJECTED"
+  },
+  "section0": {
+    "case_per_day": {
+      "value": 0,
+      "unit": "AEDT case/天",
+      "note": "纯解析零 AEDT；复用 E29 既有 7 个真机点不重算",
+      "evidence": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"
+    },
+    "parameterization_coverage": {
+      "chain_a_stages": "7/7",
+      "new_dimension": "PARETO_LINKAGE",
+      "hard_checks": 4,
+      "correlation_cells": 16,
+      "n_core_points": 6,
+      "evidence": "docs/MULTIPHYSICS_INTERFACES.md §4; e36_interface_contracts_2026-12-17.json A7"
+    },
+    "human_intervention": {
+      "before": "链 A '设计→性能'可达性靠人工逐字核对 E29 文档与证据",
+      "after": "4 个硬校验项机器判定（CHAIN_A_REACHABLE_NEEDS_PARETO / CORRELATION_IN_DECLARED_BAND / E18_PROXY_NOT_QUANTITATIVE / DOC_MULTIPHYSICS_CHAIN_A_ANCHOR）",
+      "evidence": "interface_contract_checker.py::check_pareto_linkage"
+    },
+    "valid_case_rate": {
+      "value": 0.6842105263157895,
+      "unit": "比例",
+      "note": "复用 E28 首测 13/19=68.42%（磁路族预筛后 50.0%）；本维度不重算、不改判据",
+      "evidence": "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json"
+    }
+  },
+  "checks": [
+    {
+      "name": "r(t_pm,Bg) 在声明带",
+      "value": 0.99804,
+      "limit": 0.99804,
+      "status": "PASS"
+    },
+    {
+      "name": "r(skew_slot,齿槽) 在声明带",
+      "value": -0.973208,
+      "limit": -0.973208,
+      "status": "PASS"
+    },
+    {
+      "name": "Pareto 前沿 5/7",
+      "value": "5/7",
+      "limit": "5/7",
+      "status": "PASS"
+    },
+    {
+      "name": "E18 代理证伪高估 >=100x",
+      "value": 357.54,
+      "limit": 100,
+      "status": "PASS"
+    },
+    {
+      "name": "E36/E37/E40 维度不污染",
+      "value": "16/27/4 PASS",
+      "limit": "16/27/4 PASS",
+      "status": "PASS"
+    }
+  ],
+  "note": "E41 纯解析、零 AEDT、零新依赖；只读不改任何既有证据 JSON、不改判据。链 A 声称可达须有 E29 Pareto 证据且在声明带内；E18 解析代理 357.54x 高估仅作排序/符号，verdict=ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION，禁冒充真机定量外推。E36 字段级 16 级 / E37 几何链 27 条 / E40 判别三态独立承载。"
+}

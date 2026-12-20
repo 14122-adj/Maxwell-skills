@@ -22,6 +22,11 @@
    （CONFIRMED/PARTIAL/REFUTED）与 E32 判决线（Bg ≥ 0.713342 T）纳入机器可读
    校验。核心护栏：仅因 Bg ∈ [0.70,0.90] 原始窗 PASS 不得声称"校准判别成功"；
    必须过 E32 判决线或落 E34 校准带。三态重算、判据快照、文档锚点逐字对账。
+7. **E41 Pareto 维度** —— PARETO_LINKAGE：把 E29 三目标 Pareto 前沿与相关性
+   接入链 A 末级"设计→性能"级校验。核心护栏：链 A 声称"可达"须有 E29 Pareto
+   证据且在声明带内（r(t_pm,Bg)=+0.998 / r(skew,齿槽)=−0.973，n=6；前沿 5/7）；
+   E18 代理 357.5× 高估 verdict 必须为
+   ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION，禁解析值冒充真机定量外推。
 
 三态输出
 --------
@@ -94,6 +99,27 @@ E40_E34_JSON = "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
 E40_CLOSED_LOOP_DOC = "docs/CLOSED_LOOP.md"
 E40_DECISION_ANCHOR = "唯一判别线是真机 **Bg ≥ 0.713342 T**"
 E40_RAW_WINDOW_ANCHOR = "原始窗 0.70–0.90 通过**不算**判别成功"
+
+# E41：E29 Pareto 锚点（冻结值；改动须显式自提新候选）。来源均已 python 实读磁盘核对：
+# - e29_correlation_pareto_2026-12-15.json::correlation.cells
+#   t_pm->Bg r=0.99804、skew_slot->齿槽 r=-0.973208（n=6，两者 defined=True）
+# - pareto.n_points=7 / n_front=5 / len(front)=5 / len(dominated)=2
+# - e18_guardrail.overestimate_x=357.54、verdict=ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION
+# - docs/MULTIPHYSICS_INTERFACES.md 链 A §4 "可达" + §0 "357.5×" 护栏
+E41_E29_JSON = "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"
+E41_E30_DOC = "docs/MULTIPHYSICS_INTERFACES.md"
+E41_R_TPM_BG = 0.99804
+E41_R_SKEW_COG = -0.973208
+E41_CORR_N = 6
+E41_CORR_TOL = 1e-4  # 声明带 +0.998/-0.973 的舍入余量；实值 0.99804/-0.973208
+E41_PARETO_N_POINTS = 7
+E41_PARETO_N_FRONT = 5
+E41_E18_OVERESTIMATE_X = 357.54
+E41_E18_MIN_OVERESTIMATE_X = 100  # E29 checks[2] limit：代理证伪高估须 ≥100×
+E41_PROXY_VERDICT = "ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION"
+E41_CHAIN_A_REACH_ANCHOR = "**可达**（Bg/BEMF/齿槽/B_yoke/T/η 均有 401 点真机）"
+E41_PROXY_ANCHOR = "解析代理只可排序、不可定量外推"
+E41_E18_ANCHOR = "357.5×"
 
 
 def latest_contract(contract_dir: Path = DEFAULT_CONTRACT_DIR) -> Path:
@@ -654,6 +680,197 @@ def check_bg_discrimination(root: Path = _HERE) -> dict:
     }
 
 
+def e41_corr_in_band(r: object, expected: float,
+                     tol: float = E41_CORR_TOL) -> bool:
+    """相关系数在 E29 声明带内（符号 + 量级；n≤7 的 r 只作排序/符号，不作定量系数）。"""
+    if isinstance(r, bool) or not isinstance(r, (int, float)):
+        return False
+    return abs(float(r) - expected) <= tol
+
+
+def e41_proxy_guard(overestimate_x: object, verdict: object) -> bool:
+    """E18 解析代理护栏：必须明确拒绝定量外推，且高估倍数 ≥100×（E29 checks[2]）。"""
+    if isinstance(overestimate_x, bool) or not isinstance(overestimate_x, (int, float)):
+        return False
+    return (verdict == E41_PROXY_VERDICT
+            and float(overestimate_x) >= E41_E18_MIN_OVERESTIMATE_X)
+
+
+def _e41_find_corr(cells: list, param: str, target: str) -> dict | None:
+    for c in cells:
+        if isinstance(c, dict) and c.get("param") == param and c.get("target") == target:
+            return c
+    return None
+
+
+def check_pareto_linkage(root: Path = _HERE) -> dict:
+    """E41 维度：E29 三目标 Pareto 与相关性接入链 A 末级"设计→性能"级校验。
+
+    与 E36 字段级 stage、E37 几何链、E40 判别三态独立承载；异常时提升 overall。
+
+    三态：
+    * PASS    —— 链 A 声称可达，E29 证据齐备，r(t_pm,Bg)/r(skew,齿槽) 在声明带
+                 （n=6）、Pareto 前沿 5/7、E18 护栏拒绝定量外推、文档锚点逐字命中；
+    * MISSING —— E29 证据/文档/关键块缺失（声称可达却无 Pareto 证据）；
+    * STALE   —— r 值漂移或符号翻转、n 漂移、前沿计数漂移、前沿点丢真机 source
+                 或指向解析文件、E18 护栏被放宽/改成可定量、文档锚点漂移。
+    """
+    issues: list[str] = []
+    verdict = PASS
+    e29_path = root / E41_E29_JSON
+    doc_path = root / E41_E30_DOC
+    for p, label in ((e29_path, "E29"), (doc_path, "MULTIPHYSICS_INTERFACES")):
+        if not p.is_file():
+            issues.append(f"{label} 证据缺失: {p}")
+            verdict = MISSING
+    if verdict == MISSING:
+        return {"verdict": verdict, "issues": issues, "correlation": {},
+                "pareto": {}, "e18_guardrail": {}, "doc_anchors": {},
+                "hard_checks": []}
+
+    e29 = _load_json(root, E41_E29_JSON)
+    doc_text = doc_path.read_text(encoding="utf-8-sig")
+
+    # 文档锚点逐字（E30 链 A "可达" + §0 357.5× 护栏）
+    anchors = (E41_CHAIN_A_REACH_ANCHOR, E41_PROXY_ANCHOR, E41_E18_ANCHOR)
+    doc_missing = [a for a in anchors if a not in doc_text]
+    doc_anchors = {"verdict": PASS if not doc_missing else MISSING,
+                   "missing": doc_missing, "anchors": list(anchors)}
+    if doc_missing:
+        issues.append(f"E30 链 A 口径锚点缺失: {doc_missing}")
+        verdict = STALE
+
+    if e29.get("verdict") != PASS:
+        issues.append(f"E29 verdict 非 PASS: {e29.get('verdict')!r}")
+        verdict = STALE
+
+    # 相关系数：t_pm->Bg 与 skew_slot->齿槽（真机点，n=6）
+    corr = e29.get("correlation")
+    corr_rep: dict = {}
+    if not isinstance(corr, dict):
+        issues.append("E29 correlation 块缺失")
+        verdict = MISSING
+        corr = {}
+    cells = corr.get("cells", [])
+    c_bg = _e41_find_corr(cells, "t_pm", "Bg")
+    c_cog = _e41_find_corr(cells, "skew_slot", "齿槽")
+    if c_bg is None or c_cog is None:
+        issues.append("E29 关键相关系数缺失 (t_pm->Bg / skew_slot->齿槽)")
+        verdict = MISSING
+    else:
+        band = {
+            "t_pm->Bg": e41_corr_in_band(c_bg.get("r"), E41_R_TPM_BG),
+            "skew_slot->齿槽": e41_corr_in_band(c_cog.get("r"), E41_R_SKEW_COG),
+        }
+        corr_rep = {
+            "n_core_points": corr.get("n_core_points"),
+            "t_pm_bg": {"r": c_bg.get("r"), "n": c_bg.get("n"),
+                        "param_unit": c_bg.get("param_unit"),
+                        "target_unit": c_bg.get("target_unit"),
+                        "defined": c_bg.get("defined")},
+            "skew_slot_cogging": {"r": c_cog.get("r"), "n": c_cog.get("n"),
+                                  "param_unit": c_cog.get("param_unit"),
+                                  "target_unit": c_cog.get("target_unit"),
+                                  "defined": c_cog.get("defined")},
+            "in_declared_band": band,
+        }
+        for name, c, exp in (("t_pm->Bg", c_bg, E41_R_TPM_BG),
+                             ("skew_slot->齿槽", c_cog, E41_R_SKEW_COG)):
+            if not band[name]:
+                issues.append(f"E29 相关系数据声明带漂移 {name}: r={c.get('r')!r} != {exp!r}")
+                verdict = STALE
+            if c.get("n") != E41_CORR_N or c.get("defined") is not True:
+                issues.append(f"E29 相关系数 n/defined 漂移 {name}: "
+                              f"n={c.get('n')!r} defined={c.get('defined')!r}")
+                verdict = STALE
+        if corr.get("n_core_points") != E41_CORR_N:
+            issues.append(f"E29 n_core_points 漂移: {corr.get('n_core_points')!r} != {E41_CORR_N}")
+            verdict = STALE
+
+    # Pareto 前沿：5/7，且每点须有真机 source（不得指向解析文件）
+    pa = e29.get("pareto")
+    pareto_rep: dict = {}
+    if not isinstance(pa, dict):
+        issues.append("E29 pareto 块缺失")
+        verdict = MISSING
+        pa = {}
+    front = pa.get("front", [])
+    pareto_rep = {
+        "objectives": pa.get("objectives"),
+        "n_points": pa.get("n_points"), "n_front": pa.get("n_front"),
+        "len_front": len(front), "len_dominated": len(pa.get("dominated", [])),
+        "judge_windows": pa.get("judge_windows"),
+        "front_names": [f.get("name") for f in front if isinstance(f, dict)],
+    }
+    for key, exp in (("n_points", E41_PARETO_N_POINTS), ("n_front", E41_PARETO_N_FRONT)):
+        if pa.get(key) != exp:
+            issues.append(f"E29 pareto.{key} 漂移: {pa.get(key)!r} != {exp!r}")
+            verdict = STALE
+    if len(front) != E41_PARETO_N_FRONT:
+        issues.append(f"E29 pareto.front 长度漂移: {len(front)} != {E41_PARETO_N_FRONT}")
+        verdict = STALE
+    if not front:
+        issues.append("链 A 声称可达但 Pareto 前沿为空（缺证据）")
+        verdict = MISSING
+    for f in front:
+        if not isinstance(f, dict):
+            issues.append("Pareto 前沿点非对象")
+            verdict = STALE
+            continue
+        src = str(f.get("source", ""))
+        name = f.get("name")
+        if not src.endswith(".json"):
+            issues.append(f"Pareto 前沿点缺真机 source: {name}")
+            verdict = STALE
+        elif "thermal_summary" in src or "analytic" in src.lower():
+            issues.append(f"Pareto 前沿点 source 指向解析文件（冒充真机）: {src}")
+            verdict = STALE
+
+    # E18 代理护栏：357.54× 高估，verdict 必须为拒绝定量外推
+    g = e29.get("e18_guardrail")
+    e18_rep: dict = {}
+    if not isinstance(g, dict):
+        issues.append("E29 e18_guardrail 块缺失")
+        verdict = MISSING
+    else:
+        guard_ok = e41_proxy_guard(g.get("overestimate_x"), g.get("verdict"))
+        e18_rep = {
+            "overestimate_x": g.get("overestimate_x"),
+            "verdict": g.get("verdict"),
+            "analytic_bound_pct": g.get("analytic_second_order_bound_pct"),
+            "measured_bg_delta_pct": g.get("measured_bg_delta_pct"),
+            "guard_ok": guard_ok,
+        }
+        if not guard_ok:
+            issues.append(
+                f"E18 解析代理护栏破坏: overestimate_x={g.get('overestimate_x')!r} "
+                f"verdict={g.get('verdict')!r}（须拒绝定量外推且 ≥"
+                f"{E41_E18_MIN_OVERESTIMATE_X}×）"
+            )
+            verdict = STALE
+        if g.get("overestimate_x") != E41_E18_OVERESTIMATE_X:
+            issues.append(f"E18 overestimate_x 冻结值漂移: "
+                          f"{g.get('overestimate_x')!r} != {E41_E18_OVERESTIMATE_X}")
+            verdict = STALE
+
+    hard_checks = [
+        {"id": "CHAIN_A_REACHABLE_NEEDS_PARETO",
+         "verdict": PASS if (isinstance(pa, dict) and front
+                             and e29.get("verdict") == PASS) else MISSING},
+        {"id": "CORRELATION_IN_DECLARED_BAND",
+         "verdict": PASS if (corr_rep and all(corr_rep["in_declared_band"].values()))
+                     else STALE},
+        {"id": "E18_PROXY_NOT_QUANTITATIVE",
+         "verdict": PASS if e18_rep and e18_rep["guard_ok"] else STALE},
+        {"id": "DOC_MULTIPHYSICS_CHAIN_A_ANCHOR", "verdict": doc_anchors["verdict"]},
+    ]
+    return {
+        "verdict": verdict, "issues": issues, "correlation": corr_rep,
+        "pareto": pareto_rep, "e18_guardrail": e18_rep,
+        "doc_anchors": doc_anchors, "hard_checks": hard_checks,
+    }
+
+
 def check_doc_anchors(contract: dict, root: Path) -> dict:
     """核对契约引用的 E30 文档锚点仍逐字存在，防文档与契约脱节。"""
     dc = contract.get("doc_consistency", {})
@@ -675,6 +892,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     doc = check_doc_anchors(contract, root)
     geom = check_geometry_linkage(root)
     disc = check_bg_discrimination(root)
+    pareto = check_pareto_linkage(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -693,6 +911,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E40 判别三态维度独立承载，不污染 E36 counts；异常时提升 overall。
     if disc["verdict"] != PASS:
         overall = STALE if disc["verdict"] == STALE else MISSING
+    # E41 Pareto 维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if pareto["verdict"] != PASS:
+        overall = STALE if pareto["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -702,6 +923,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "doc_anchors": doc,
         "geometry_linkage": geom,
         "bg_discrimination": disc,
+        "pareto_linkage": pareto,
     }
 
 
@@ -763,6 +985,27 @@ def format_table(report: dict) -> str:
         for h in disc.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in disc["issues"]:
+            lines.append(f"  ! {issue}")
+    par = report.get("pareto_linkage")
+    if par:
+        pc = par.get("correlation", {})
+        pp = par.get("pareto", {})
+        pg = par.get("e18_guardrail", {})
+        r_bg = pc.get("t_pm_bg", {}).get("r")
+        r_cog = pc.get("skew_slot_cogging", {}).get("r")
+        lines.append("-" * 78)
+        lines.append(
+            f"E41 Pareto 维度: {par['verdict']} — "
+            f"r(t_pm,Bg)={r_bg} / r(skew,齿槽)={r_cog} "
+            f"(n={pc.get('n_core_points')}), 前沿 {pp.get('n_front')}/{pp.get('n_points')}"
+        )
+        lines.append(
+            f"  E18 护栏 {pg.get('verdict')} 高估 {pg.get('overestimate_x')}x "
+            f"(解析 {pg.get('analytic_bound_pct')}% vs 真机 {pg.get('measured_bg_delta_pct')}%)"
+        )
+        for h in par.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in par["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

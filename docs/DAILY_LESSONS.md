@@ -813,3 +813,27 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 闭环 ingest 从"直接改共享 store"升级为"临时 store 前后对照 + 显式 `--commit-store` 开关"：默认零改动共享资产，判别口径留人工确认后决定。这是双线并发纪律在闭环层的落地，E32 当时的 ingest 是直写共享 store（无并发场景），本轮补齐并发安全。
 - 诚实口径：本轮零 AEDT、零 FEA、判据未改、冻结资产零改动、未 --freeze；判别三态取原文不重判；校准预测仍不是 FEA，可行域/Top-1 是校准后预筛结论。E38 的 Top-1 负载 T_avg 四项必须由三片 ×401 点负载真机 CSV 独立重算确认，本轮不替代、不冒充。
 - 队列：E39 DONE；E38 保持唯一 NEXT_P0（真机未做不置 DONE），明日 12-21 11:30 有完整 5h 窗口做 E38 真机。η 94.9265% 仍上界，25 N·m 冻结基线未动。门禁数字见当日回复。
+
+---
+
+## 2026-12-20（副线 14:00 触发）— E41 E29 Pareto 接入链 A 设计→性能级契约校验（纯解析零 AEDT）
+
+### 问题
+- 开工实测：自动化任务书锚点写"当前 TOOL_NEXT=E36"已过时（E36 12-17 DONE）；仓库实际 HEAD=`084bb10`（主线已推 E39），状态列唯一 `TOOL_NEXT`=E41。`tasklist | grep -i ansysedt`=`NO_AEDT_PROCESS`，主线未在求解，本线按硬边界可写。
+- E36 契约 A7 stage 对 `correlation.cells` / `pareto.front` / `tradeoff.skew_lever` / `e18_guardrail` 只做"字段存在性"检查：四个 required_fields 仅声明 unit 说明、无 expected 值，`_value_match()` 在 expected 缺失时直接返回 True ⇒ 字段在即 PASS。链 A 末级"设计→性能"声称可达，若 r 值漂移、符号翻转或解析代理冒充真机，现有校验发现不了。
+
+### 根因
+- "存在性 ≠ 正确性"是契约口径缺口：E36 阶段目标是字段/单位/口径映射，未覆盖 E29 数值带内判定。本次不修改 E36 的 16 级判定（避免污染），新增独立维度承载。
+- 任务书锚点是舍入值（+0.998 / −0.973 / 357.5×），证据实值是 `0.99804` / `−0.973208` / `357.54`。若按舍入值硬编码常量，1e-4 量级漂移会误判 STALE；处置为实值冻结 + `tol=1e-4`，纯函数重算再比对声明，不采信 JSON 写死的 verdict。
+
+### 突破
+- 扩展根目录 `interface_contract_checker.py` 加 `check_pareto_linkage()` + 纯函数 `e41_corr_in_band()` / `e41_proxy_guard()`（只读、零依赖、零 AEDT，独立于 E36 字段级 / E37 几何链 / E40 判别三态）；证据 `projects/results/ipm8p48s/e41_pareto_linkage_2026-12-20.json`。
+- python 实读磁盘逐字核验：r(t_pm,Bg)=**0.99804**、r(skew_slot,齿槽)=**−0.973208**（均 n=6、defined=True、target_unit T / N·m）；Pareto **5/7**（n_points=7、n_front=5、len(front)=5、dominated=2、objectives Bg↑/BEMF↓/齿槽↓）；E18 护栏 **357.54×**（解析二阶上界 8.9027% vs 真机 0.0249%，verdict=`ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION`）。四硬校验项全 PASS：CHAIN_A_REACHABLE_NEEDS_PARETO / CORRELATION_IN_DECLARED_BAND / E18_PROXY_NOT_QUANTITATIVE / DOC_MULTIPHYSICS_CHAIN_A_ANCHOR（E30 链 A "可达" + §0 "357.5×" 锚点逐字命中）。
+- `tests/test_e41_pareto_linkage.py` 24 passed：r 漂移 / 符号翻转 / 前沿计数漂移 / 前沿点 source 指向 `thermal_summary.json` 冒充真机 / E18 verdict 篡改或倍率放宽 / 文档锚点漂移 → STALE；证据或 correlation 块缺失、前沿为空 → MISSING；只读 SHA 前后一致。E36 16 级全 PASS、E37 几何链 27 条、E40 三态不污染，overall=PASS。
+- 图 `projects/results/figures/2026-12-20/e41_pareto_linkage.png`（dpi180 三面板：16 个相关系数 cell 突出两项关键 r / Pareto 前沿 Bg-齿槽散点带判据窗 / E18 解析 vs 真机对数轴 357.54×），Microsoft YaHei 带单位、无整屏截图。
+
+### 对 skill 的影响
+- 契约校验从"字段存在性"升级到"声明带内正确性"：链 A 末级可达性现在有机器判据，r 漂移、符号翻转、前沿计数漂移、解析冒充真机、文档锚点漂移均触发 STALE；与 E36/E37/E40 四维度分列、互不顶替。
+- §0 量化落点（证据 `e41_pareto_linkage_2026-12-20.json::section0`）：人工介入从"人工逐字核对 E29 与 E30"降为 4 个硬校验项机器判定；参数化覆盖维持链 A 7/7 级、新增 16 个相关系数 cell / 6 真机点；有效 case 率不重算（复用 E28 13/19=68.42%）；case/天=0 AEDT。
+- 诚实口径：本轮纯解析零 AEDT、零新依赖、未改任何既有证据 JSON、未改判据、未 --freeze；未碰主线资产（`scripts/**`、三个入口脚本、冻结白名单）——工作区他线遗留（`skew_slice_check.json`、4 个 `.miora`、2 个 PATCH_GUIDE）一律未 add。
+- 队列：E41 DONE；按 §4 自提 E42（E39 闭环 ingest 判别迁移接入契约校验器）置唯一 `TOOL_NEXT`，12-21 接棒；主线 `NEXT_P0`=E38 未动。全量门禁数字见当日回复。
