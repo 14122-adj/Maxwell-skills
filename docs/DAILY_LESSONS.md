@@ -837,3 +837,27 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化落点（证据 `e41_pareto_linkage_2026-12-20.json::section0`）：人工介入从"人工逐字核对 E29 与 E30"降为 4 个硬校验项机器判定；参数化覆盖维持链 A 7/7 级、新增 16 个相关系数 cell / 6 真机点；有效 case 率不重算（复用 E28 13/19=68.42%）；case/天=0 AEDT。
 - 诚实口径：本轮纯解析零 AEDT、零新依赖、未改任何既有证据 JSON、未改判据、未 --freeze；未碰主线资产（`scripts/**`、三个入口脚本、冻结白名单）——工作区他线遗留（`skew_slice_check.json`、4 个 `.miora`、2 个 PATCH_GUIDE）一律未 add。
 - 队列：E41 DONE；按 §4 自提 E42（E39 闭环 ingest 判别迁移接入契约校验器）置唯一 `TOOL_NEXT`，12-21 接棒；主线 `NEXT_P0`=E38 未动。全量门禁数字见当日回复。
+
+---
+
+## 2026-12-21（11:30 触发，14:33 续跑，~15:40 完成）— E38 P2 Top-1 负载四项真机全绿（已 push）
+
+### 问题
+- 开工实测推翻任务书锚点：任务书写 P0=E34/HEAD `a81040b` 已过时；仓库实际 HEAD==origin==main=`f7e643e`（含副线 E41），状态列唯一 `NEXT_P0`=E38（E34 12-18 DONE、负载四项转 E38、E38 12-19 零 AEDT 前置）。当前 14:33 距收工 16:30 约 117 min，E21 同类三片负载 401 点历史 74 min，窗口充足 ⇒ 做真机、不做解析顺延。
+- CI 开工核验：run `50598652971`（head `084bb10` 逐位一致）15 job = 5 success（mypy/ruff/build/macos py3.13+py3.12）+ 9 cancelled（含历史红 windows py3.10）+ 1 skipped + **0 failure**，流程性取消非失败；head `f7e643e` 开工时无对应 run。
+
+### 根因
+- E38 单变量口径：相对 E34 空载（t=0.96/arc=0.83/cps=7/skew=0.75，Bg 判别 CONFIRMED）唯一新增轴=负载电流。关键校验——E34（arc=0.83）与 E21（arc=0.82）build 脚本 grep 去 PM 坐标/CURRENTS/路径后 diff **0 行**，证明几何除磁钢外逐字一致，可直接用 E34 arc=0.83 磁钢坐标 + E21 负载电流链路，不手工改几何、不三重变量。
+- 三片相位与 E21 完全相同（机械角 ±2.8125°/0，φ_abs=[78.75,90,101.25]°，Δ_elec=Δ_mech×4），仅幅值 13.545548→13.481054（E34 实测 BEMF 137.61519375449498 V 经冻结 `ipm_m3_load.imax_from_bemf` 反推，非手选；公式 13.452011 仅交叉校验，差 0.2159%）。
+
+### 突破
+- 三片真机（AEDT 单实例串行，BUILD 30.3/≈36/≈36 s 全 VALIDATE_OK；SOLVE `ANALYZE_OK 1018.5/1047.5/1063.7 s`），每片 tq_load + flux_a/b/c 各 402 行（401 数据点），PM 面积 28.357 mm²（总 226.8564）/气隙环 98.2489/Band 6694.6598 逐位不变。
+- 三片 tq_load.csv 逐点平均独立重算（单位 `[NewtonMeter]`，scale=1，不读 JSON 自述）：**T_avg 25.2140 N·m（PASS 22.5–27.5）/ 峰峰 3.3428%（PASS ≤10%）/ 主谐波 0.6993%（PASS ≤5%）/ 跳变 1.3638%（PASS ≤15%），四项全 PASS**。对照 E21 25.2261（−0.048%）/ E27 25.1686（+0.18%）同量级，E34 验收原文负载四项独立闭环。rows=0 日志是带引号科学表头误判（历史已知），实际 402 行。
+- 新增根目录 `e38_top1_load_rediagnose.py`（KEEP）+ `tests/test_e38_top1_load_rediagnose.py`（9 项）。证据 `projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json`，图 `projects/results/figures/2026-12-21/e38_top1_load_401pt.png`（dpi180 双面板）+ `e38_top1_geometry.png`（`ExportModelImageToFile`，2D 横截面可见 48 槽/8 贴片/气隙环/轴孔，带 mm 标尺；非整屏截图）。
+- 门禁：pytest **1011 passed / 3 skipped**（978→1011，+33；含 E38 9 项与副线并发项），ruff 全过、guard 10 passed/FROZEN-ASSETS-OK。只 add KEEP；CRLF 项 `skew_slice_check.json` 与 4 `.miora`/2 PATCH_GUIDE 并发文档未碰；未碰 license/`100`/判据/冻结资产、未 --freeze、未 merge。
+
+### 对 skill 的影响
+- "解析预筛 → 真机"两段式在本线首次完整落地：12-19 因窗口不足只做零 AEDT 前置（status=PRESCREEN_ONLY 不冒充），12-21 有 117 min 窗口才跑三片真机，证据 JSON 由 CSV 独立重算、cross_check.available=False 诚实留空（未生成 spm_skew JSON 自述就不假造交叉核对）。
+- 构建复用范式固化：新设计点真机 = 已验证几何模板（E34 arc=0.83） + 已验证电流链路（E21），生成器做精确字符串替换（仅 CURRENTS 幅值/路径/工程名），开工前用 diff=0 证明单变量纯净，避免手工改写几何坐标引入隐性双变量。
+- 诚实口径：E38 负载四项与 E34 空载五项/Bg 判别口径正交、不混用；η 94.9265% 仍上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）；25 N·m 冻结基线未动。效率/铁耗不在本轮范围。
+- 队列：E38 DONE；按 §4 自提 E43（E38 负载四项接入 E36 契约，NEXT_P0 12-22 接棒）/E44（E38 负载点 ingest 回闭环）/E45（E34 空载+E38 负载合一证据链），状态列 NEXT_P0 唯一=E43、TOOL_NEXT 唯一=E42。
