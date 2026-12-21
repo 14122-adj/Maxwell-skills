@@ -1,0 +1,153 @@
+{
+  "case": "E42_E39_ingest_migration",
+  "stage": "E42",
+  "date": "2026-12-21",
+  "purpose": "把 E39 的 E34 真机点 ingest 前后对照固化为机器可读契约校验：独立重算 delta + 口径护栏",
+  "source_evidence": "projects/results/ipm8p48s/e39_e34_ingest_2026-12-20.json",
+  "source_doc": "docs/CLOSED_LOOP.md",
+  "source_doc_anchor": "§6 line 158 判别口径 + §8 line 210 ingest store 口径",
+  "shared_store": "projects/results/ipm8p48s/e31_calibration_store.json",
+  "migration": {
+    "n_corpus": {
+      "before": 7,
+      "after": 8
+    },
+    "h": {
+      "before": 0.8,
+      "after": 0.7
+    },
+    "calibrated_feasible": {
+      "before": 113,
+      "after": 113
+    },
+    "n_verdict_flip": {
+      "before": 33,
+      "after": 34
+    },
+    "top1_design": {
+      "before": [
+        0.96,
+        0.83,
+        7,
+        0.75
+      ],
+      "after": [
+        0.96,
+        0.83,
+        7,
+        0.75
+      ]
+    },
+    "top1_min_margin": {
+      "before": 0.113288,
+      "after": 0.117097
+    },
+    "e34_verdict": "CONFIRMED",
+    "store_sha256_disk": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428"
+  },
+  "recomputed_delta": {
+    "n_corpus": 1.0,
+    "h_changed": true,
+    "h_before": 0.8,
+    "h_after": 0.7,
+    "n_feasible": 0.0,
+    "n_flip": 1.0,
+    "top1_moved": false,
+    "margin_before": 0.113288,
+    "margin_after": 0.117097
+  },
+  "delta_declared": {
+    "n_corpus": 1,
+    "h_changed": true,
+    "h_before": 0.8,
+    "h_after": 0.7,
+    "n_feasible": 0,
+    "n_flip": 1,
+    "top1_moved": false,
+    "loo_calibrated": {
+      "bg": -0.05275703722378289,
+      "bemf": -0.06364909716540801,
+      "b_tooth": -0.030575459953885442,
+      "b_yoke": -0.1901348008311654
+    }
+  },
+  "delta_agrees": true,
+  "guards": {
+    "declared_bands": {
+      "bg": 0.00944,
+      "bemf": 0.01602,
+      "b_tooth": 0.02,
+      "b_yoke": 0.02
+    },
+    "guard_bg": [
+      0.7066079999999999,
+      0.891504
+    ],
+    "guard_bemf": [
+      119.89035999999999,
+      142.6771
+    ],
+    "bands_unchanged": true,
+    "shared_store_unchanged": true,
+    "temp_store_used": true,
+    "sha256_before": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "sha256_after": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "guard_ok": true
+  },
+  "doc_anchors": {
+    "verdict": "PASS",
+    "missing": [],
+    "anchors": [
+      "唯一判别线是真机 **Bg ≥ 0.713342 T**",
+      "原始窗 0.70–0.90 通过**不算**判别成功",
+      "`--ingest` 的 store 落在"
+    ],
+    "section6_anchors": [
+      "唯一判别线是真机 **Bg ≥ 0.713342 T**",
+      "原始窗 0.70–0.90 通过**不算**判别成功"
+    ]
+  },
+  "hard_checks": [
+    {
+      "id": "INGEST_DELTA_RECOMPUTED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "FEASIBLE_NOT_DRIFTED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "TOP1_NOT_MIGRATED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "MARGIN_IMPROVED_NOT_INVENTED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GUARDS_AND_STORE_UNCHANGED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DISCRIMINATION_NOT_REJUDGED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "LOO_WITHIN_DECLARED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOC_CLOSED_LOOP_SECTION6_ANCHOR",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "issues": [],
+  "boundaries": [
+    "delta 从 before/after 独立重算，不采信证据 delta 自述；不一致即 STALE",
+    "可行域 113→113(+0) 与判决翻转 33→34(+1) 分列，禁口头声称 ingest 扩可行域",
+    "Top-1 设计四元组 t_pm/pole_arc/cps/skew_slot 前后逐位一致，未迁移",
+    "声明带/判决线/共享 store SHA 三方一致；store 前后 + 磁盘实测零改动",
+    "E34 判别三态取证据原文 CONFIRMED，ingest 不重判、不改判据"
+  ]
+}

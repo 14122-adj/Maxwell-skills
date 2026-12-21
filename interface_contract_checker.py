@@ -27,6 +27,11 @@
    证据且在声明带内（r(t_pm,Bg)=+0.998 / r(skew,齿槽)=−0.973，n=6；前沿 5/7）；
    E18 代理 357.5× 高估 verdict 必须为
    ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION，禁解析值冒充真机定量外推。
+8. **E42 ingest 迁移维度** —— INGEST_MIGRATION：把 E39 的 E34 真机点 ingest
+   前后对照（语料 7→8、h 0.8→0.7、可行域 113→113、判决翻转 33→34、
+   Top-1 未迁移、margin 0.113288→0.117097）独立重算 delta 后与声明对账。
+   核心护栏：禁"ingest 后可行域漂移/Top-1 迁移"被口头声称，禁声明带/判决线
+   被放宽、禁共享 store 被写入（SHA 前后 + 磁盘三方一致）、禁 E34 判别被重判。
 
 三态输出
 --------
@@ -51,6 +56,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -120,6 +126,37 @@ E41_PROXY_VERDICT = "ANALYTIC_PROXY_REJECTED_FOR_QUANTIFICATION"
 E41_CHAIN_A_REACH_ANCHOR = "**可达**（Bg/BEMF/齿槽/B_yoke/T/η 均有 401 点真机）"
 E41_PROXY_ANCHOR = "解析代理只可排序、不可定量外推"
 E41_E18_ANCHOR = "357.5×"
+
+# E42：E39 ingest 迁移锚点（冻结值；改动须显式自提新候选）。来源均已 python 实读磁盘核对：
+# - e39_e34_ingest_2026-12-20.json::before/after/delta/guards（12-20 临时 store 前后对照）
+# - 语料 7→8、h 0.8→0.7、可行域 113→113(+0)、判决翻转 33→34(+1)、
+#   Top-1 设计四元组未迁移、top1.min_margin 0.113288→0.117097
+# - 声明带/判决线取 E39 guards 快照，与 motor_kernel.py 模块常量逐字对账
+# - 共享 store SHA 2644d9b5... 前后一致且等于磁盘实测（本轮零改动）
+# - docs/CLOSED_LOOP.md §6 判别口径锚点（第 158 行）ingest 前后不漂移
+E42_E39_JSON = "projects/results/ipm8p48s/e39_e34_ingest_2026-12-20.json"
+E42_STORE_JSON = "projects/results/ipm8p48s/e31_calibration_store.json"
+E42_CLOSED_LOOP_DOC = "docs/CLOSED_LOOP.md"
+E42_N_CORPUS_BEFORE = 7
+E42_N_CORPUS_AFTER = 8
+E42_H_BEFORE = 0.8
+E42_H_AFTER = 0.7
+E42_FEASIBLE_BEFORE = 113
+E42_FEASIBLE_AFTER = 113
+E42_FLIP_BEFORE = 33
+E42_FLIP_AFTER = 34
+E42_TOP1_DESIGN = (0.96, 0.83, 7, 0.75)
+E42_MARGIN_BEFORE = 0.113288
+E42_MARGIN_AFTER = 0.117097
+E42_STORE_SHA256 = "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428"
+E42_DECLARED_BANDS = {"bg": 0.00944, "bemf": 0.01602, "b_tooth": 0.02, "b_yoke": 0.02}
+E42_GUARD_BG = (0.706608, 0.891504)
+E42_GUARD_BEMF = (119.89036, 142.6771)
+E42_E34_VERDICT = "CONFIRMED"
+E42_DECISION_ANCHOR = "唯一判别线是真机 **Bg ≥ 0.713342 T**"
+E42_RAW_WINDOW_ANCHOR = "原始窗 0.70–0.90 通过**不算**判别成功"
+E42_STORE_ANCHOR = "`--ingest` 的 store 落在"
+E42_FLOAT_TOL = 1e-9
 
 
 def latest_contract(contract_dir: Path = DEFAULT_CONTRACT_DIR) -> Path:
@@ -871,6 +908,295 @@ def check_pareto_linkage(root: Path = _HERE) -> dict:
     }
 
 
+def _e42_num(v: object) -> float | None:
+    """数值归一化；bool 拒绝（Python bool 是 int 子类，防 True==1 混判）。"""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return float(v)
+
+
+def e42_design_tuple(design: object) -> tuple | None:
+    """design 归一化为 (t_pm, pole_arc, cps, skew_slot)；缺字段返回 None。"""
+    if not isinstance(design, dict):
+        return None
+    keys = ("t_pm", "pole_arc", "cps", "skew_slot")
+    if any(k not in design for k in keys):
+        return None
+    return tuple(design[k] for k in keys)
+
+
+def e42_top1_design(phase: object) -> tuple | None:
+    """取 phase.top1.design 四元组（E39 证据 design 嵌在 top1 层内）。"""
+    top = phase.get("top1") if isinstance(phase, dict) else None
+    return e42_design_tuple(top.get("design")) if isinstance(top, dict) else None
+
+
+def e42_recompute_delta(before: object, after: object) -> dict:
+    """从 before/after 独立重算迁移量，不读证据 delta（防 delta 被篡改）。"""
+    out: dict = {"n_corpus": None, "h_changed": None, "h_before": None,
+                 "h_after": None, "n_feasible": None, "n_flip": None,
+                 "top1_moved": None, "margin_before": None, "margin_after": None}
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        return out
+    bc, ac = _e42_num(before.get("n_corpus")), _e42_num(after.get("n_corpus"))
+    if bc is not None and ac is not None:
+        out["n_corpus"] = ac - bc
+    bh, ah = _e42_num(before.get("h")), _e42_num(after.get("h"))
+    if bh is not None and ah is not None:
+        out["h_before"], out["h_after"] = bh, ah
+        out["h_changed"] = bh != ah
+    bg = before.get("grid")
+    ag = after.get("grid")
+    if isinstance(bg, dict) and isinstance(ag, dict):
+        bf, af = _e42_num(bg.get("calibrated_feasible")), _e42_num(ag.get("calibrated_feasible"))
+        if bf is not None and af is not None:
+            out["n_feasible"] = af - bf
+        bflip, aflip = _e42_num(bg.get("n_verdict_flip")), _e42_num(ag.get("n_verdict_flip"))
+        if bflip is not None and aflip is not None:
+            out["n_flip"] = aflip - bflip
+    bt, at = e42_top1_design(before), e42_top1_design(after)
+    if bt is not None and at is not None:
+        out["top1_moved"] = bt != at
+    btop, atop = before.get("top1"), after.get("top1")
+    out["margin_before"] = _e42_num(btop.get("min_margin")) if isinstance(btop, dict) else None
+    out["margin_after"] = _e42_num(atop.get("min_margin")) if isinstance(atop, dict) else None
+    return out
+
+
+def e42_delta_agrees(recomputed: dict, declared: object) -> bool:
+    """重算 delta 与证据声明逐字段对账（数值 1e-9 容差）。"""
+    if not isinstance(declared, dict):
+        return False
+    for key in ("n_corpus", "h_changed", "h_before", "h_after",
+                "n_feasible", "n_flip", "top1_moved"):
+        a, b = recomputed.get(key), declared.get(key)
+        if isinstance(a, bool) or isinstance(b, bool):
+            if a is not b:
+                return False
+        elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            if abs(float(a) - float(b)) > E42_FLOAT_TOL:
+                return False
+        else:
+            return False
+    return True
+
+
+def e42_margin_ok(recomputed: dict) -> bool:
+    """margin 必须 0.113288→0.117097 且实际增加（更稳健），不接受凭空缩小。"""
+    mb, ma = recomputed.get("margin_before"), recomputed.get("margin_after")
+    if mb is None or ma is None:
+        return False
+    return (abs(mb - E42_MARGIN_BEFORE) <= E42_FLOAT_TOL
+            and abs(ma - E42_MARGIN_AFTER) <= E42_FLOAT_TOL and ma > mb)
+
+
+def e42_guard_snapshot_ok(guards: object, store_sha_disk: str) -> bool:
+    """声明带/判决线/共享 store 三方一致：证据前后快照 + 磁盘实测。"""
+    if not isinstance(guards, dict):
+        return False
+    bands = guards.get("declared_bands")
+    if not isinstance(bands, dict) or set(bands) != set(E42_DECLARED_BANDS):
+        return False
+    for k, exp in E42_DECLARED_BANDS.items():
+        v = _e42_num(bands.get(k))
+        if v is None or abs(v - exp) > E42_FLOAT_TOL:
+            return False
+    for key, exp in (("guard_bg", E42_GUARD_BG), ("guard_bemf", E42_GUARD_BEMF)):
+        val = guards.get(key)
+        if not isinstance(val, list) or len(val) != 2:
+            return False
+        for got, want in zip(val, exp):
+            v = _e42_num(got)
+            if v is None or abs(v - want) > E42_FLOAT_TOL:
+                return False
+    sha_b, sha_a = guards.get("shared_store_sha256_before"), guards.get("shared_store_sha256_after")
+    return (guards.get("bands_unchanged") is True
+            and guards.get("shared_store_unchanged") is True
+            and guards.get("temp_store_used") is True
+            and sha_b == sha_a == E42_STORE_SHA256 == store_sha_disk)
+
+
+def _e42_grid(obj: object, key: str) -> object:
+    g = obj.get("grid") if isinstance(obj, dict) else None
+    return g.get(key) if isinstance(g, dict) else None
+
+
+def check_ingest_migration(root: Path = _HERE) -> dict:
+    """E42 维度：E39 ingest 前后对照独立重算 + 口径护栏（只读，不改共享 store）。
+
+    与 E36 字段级 16 级、E37 几何链、E40 判别三态、E41 Pareto 独立承载；
+    异常时只提升 overall，不污染其他维度 counts。
+
+    三态：
+    * PASS    —— 重算 delta 与声明逐字段一致，语料/h/可行域/翻转/margin/Top-1
+                 冻结值命中，声明带与判决线未放宽，共享 store 三方 SHA 一致，
+                 E34 判别取原文未重判，CLOSED_LOOP §6 锚点逐字命中；
+    * MISSING —— E39 证据/CLOSED_LOOP 文档/共享 store 或 before/after/delta 块缺失；
+    * STALE   —— delta 被篡改、可行域漂移、Top-1 迁移、margin 漂移、guard 放宽、
+                 store SHA 变化、声明带/判决线锚点漂移、E34 判别被重判。
+    """
+    issues: list[str] = []
+    verdict = PASS
+    e39_path = root / E42_E39_JSON
+    doc_path = root / E42_CLOSED_LOOP_DOC
+    store_path = root / E42_STORE_JSON
+    for p, label in ((e39_path, "E39"), (doc_path, "CLOSED_LOOP"), (store_path, "STORE")):
+        if not p.is_file():
+            issues.append(f"{label} 证据缺失: {p}")
+            verdict = MISSING
+    if verdict == MISSING:
+        return {"verdict": verdict, "issues": issues, "migration": {},
+                "recomputed_delta": {}, "delta_agrees": False, "guards": {},
+                "doc_anchors": {}, "hard_checks": []}
+
+    e39 = _load_json(root, E42_E39_JSON)
+    if not isinstance(e39, dict):
+        return {"verdict": MISSING, "issues": ["E39 证据非 JSON 对象"],
+                "migration": {}, "recomputed_delta": {}, "delta_agrees": False,
+                "guards": {}, "doc_anchors": {}, "hard_checks": []}
+    before, after = e39.get("before"), e39.get("after")
+    declared_delta = e39.get("delta")
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        return {"verdict": MISSING, "issues": ["E39 before/after 块缺失"],
+                "migration": {}, "recomputed_delta": {}, "delta_agrees": False,
+                "guards": {}, "doc_anchors": {}, "hard_checks": []}
+    if not isinstance(declared_delta, dict):
+        return {"verdict": MISSING, "issues": ["E39 delta 块缺失"],
+                "migration": {}, "recomputed_delta": {}, "delta_agrees": False,
+                "guards": {}, "doc_anchors": {}, "hard_checks": []}
+
+    doc_text = doc_path.read_text(encoding="utf-8-sig")
+    store_sha_disk = hashlib.sha256(store_path.read_bytes()).hexdigest()
+    anchors = [E42_DECISION_ANCHOR, E42_RAW_WINDOW_ANCHOR, E42_STORE_ANCHOR]
+    doc_missing = [a for a in anchors if a not in doc_text]
+    doc_anchors = {"verdict": PASS if not doc_missing else MISSING,
+                   "missing": doc_missing, "anchors": anchors,
+                   "section6_anchors": [E42_DECISION_ANCHOR, E42_RAW_WINDOW_ANCHOR]}
+    if doc_missing:
+        issues.append(f"CLOSED_LOOP §6/ingest 口径锚点缺失: {doc_missing}")
+        verdict = STALE
+
+    if e39.get("verdict") != PASS:
+        issues.append(f"E39 verdict 非 PASS: {e39.get('verdict')!r}")
+        verdict = STALE
+
+    rec = e42_recompute_delta(before, after)
+    delta_ok = e42_delta_agrees(rec, declared_delta)
+    if not delta_ok:
+        issues.append(f"E39 delta 与 before/after 独立重算不一致: 重算={rec!r} 声明={declared_delta!r}")
+        verdict = STALE
+
+    # 冻结绝对值：语料/h/可行域/翻转（禁口头声称迁移）
+    abs_checks = (
+        ("before.n_corpus", before.get("n_corpus"), E42_N_CORPUS_BEFORE),
+        ("after.n_corpus", after.get("n_corpus"), E42_N_CORPUS_AFTER),
+        ("before.h", before.get("h"), E42_H_BEFORE),
+        ("after.h", after.get("h"), E42_H_AFTER),
+        ("before.grid.calibrated_feasible", _e42_grid(before, "calibrated_feasible"), E42_FEASIBLE_BEFORE),
+        ("after.grid.calibrated_feasible", _e42_grid(after, "calibrated_feasible"), E42_FEASIBLE_AFTER),
+        ("before.grid.n_verdict_flip", _e42_grid(before, "n_verdict_flip"), E42_FLIP_BEFORE),
+        ("after.grid.n_verdict_flip", _e42_grid(after, "n_verdict_flip"), E42_FLIP_AFTER),
+    )
+    for name, got, exp in abs_checks:
+        v = _e42_num(got)
+        if v is None or abs(v - exp) > E42_FLOAT_TOL:
+            issues.append(f"E39 {name} 冻结值漂移: {got!r} != {exp!r}")
+            verdict = STALE
+
+    feasible_ok = (rec["n_feasible"] == 0 and declared_delta.get("n_feasible") == 0
+                   and _e42_num(_e42_grid(after, "calibrated_feasible")) == E42_FEASIBLE_AFTER)
+    if not feasible_ok:
+        issues.append("E39 可行域漂移: ingest 后 calibrated_feasible 必须 113→113（+0）")
+        verdict = STALE
+
+    bt, at = e42_top1_design(before), e42_top1_design(after)
+    top1_ok = (bt == E42_TOP1_DESIGN and at == E42_TOP1_DESIGN
+               and rec["top1_moved"] is False and declared_delta.get("top1_moved") is False)
+    if not top1_ok:
+        issues.append(f"E39 Top-1 迁移或设计漂移: before={bt!r} after={at!r} "
+                      f"重算 moved={rec['top1_moved']!r} 声明={declared_delta.get('top1_moved')!r}")
+        verdict = STALE
+
+    margin_ok = e42_margin_ok(rec)
+    if not margin_ok:
+        issues.append(f"E39 margin 漂移: before={rec['margin_before']!r} "
+                      f"after={rec['margin_after']!r}（须 0.113288→0.117097 且增加）")
+        verdict = STALE
+
+    guards = e39.get("guards")
+    guard_ok = e42_guard_snapshot_ok(guards, store_sha_disk)
+    if not guard_ok:
+        issues.append("E39 声明带/判决线/共享 store 护栏破坏（快照放宽、SHA 前后不一致或磁盘被写）")
+        verdict = STALE
+
+    e34 = e39.get("e34")
+    disc = e34.get("discrimination") if isinstance(e34, dict) else None
+    disc_ok = (isinstance(disc, dict)
+               and disc.get("verdict") == E42_E34_VERDICT
+               and disc.get("in_band") is True
+               and disc.get("band") == [E40_BG_BAND[0], E40_BG_BAND[1]]
+               and disc.get("guarded") == [E40_BG_GUARD[0], E40_BG_GUARD[1]]
+               and disc.get("min_margin_target") == E40_MIN_MARGIN_TARGET)
+    if not disc_ok:
+        issues.append("E34 判别三态被 ingest 重判或带/判决线漂移（须取证据原文 CONFIRMED）")
+        verdict = STALE
+
+    loo_ok = all(
+        isinstance(v, dict) and v.get("within_declared") is True
+        for phase in (before, after)
+        for v in (phase.get("loo").values()
+                  if isinstance(phase.get("loo"), dict) else [])
+    )
+    loo_ok = loo_ok and all(isinstance(phase.get("loo"), dict) and phase["loo"] for phase in (before, after))
+    if not loo_ok:
+        issues.append("E39 ingest 后 LOO 误差越出声明带（或 loo 块缺失）")
+        verdict = STALE
+
+    fd_ok = all(isinstance(p.get("feasible_designs"), list)
+                and len(p["feasible_designs"]) == E42_FEASIBLE_AFTER for p in (before, after))
+    if not fd_ok:
+        issues.append("E39 before/after feasible_designs 非 113 条（可行域口径漂移）")
+        verdict = STALE
+
+    hard_checks = [
+        {"id": "INGEST_DELTA_RECOMPUTED", "verdict": PASS if delta_ok else STALE},
+        {"id": "FEASIBLE_NOT_DRIFTED", "verdict": PASS if feasible_ok else STALE},
+        {"id": "TOP1_NOT_MIGRATED", "verdict": PASS if top1_ok else STALE},
+        {"id": "MARGIN_IMPROVED_NOT_INVENTED", "verdict": PASS if margin_ok else STALE},
+        {"id": "GUARDS_AND_STORE_UNCHANGED", "verdict": PASS if guard_ok else STALE},
+        {"id": "DISCRIMINATION_NOT_REJUDGED", "verdict": PASS if disc_ok else STALE},
+        {"id": "LOO_WITHIN_DECLARED", "verdict": PASS if loo_ok and fd_ok else STALE},
+        {"id": "DOC_CLOSED_LOOP_SECTION6_ANCHOR", "verdict": doc_anchors["verdict"]},
+    ]
+    migration = {
+        "n_corpus": {"before": before.get("n_corpus"), "after": after.get("n_corpus")},
+        "h": {"before": before.get("h"), "after": after.get("h")},
+        "calibrated_feasible": {"before": _e42_grid(before, "calibrated_feasible"),
+                                "after": _e42_grid(after, "calibrated_feasible")},
+        "n_verdict_flip": {"before": _e42_grid(before, "n_verdict_flip"),
+                           "after": _e42_grid(after, "n_verdict_flip")},
+        "top1_design": {"before": list(bt) if bt else None, "after": list(at) if at else None},
+        "top1_min_margin": {"before": rec["margin_before"], "after": rec["margin_after"]},
+        "e34_verdict": disc.get("verdict") if isinstance(disc, dict) else None,
+        "store_sha256_disk": store_sha_disk,
+    }
+    guards_rep = {
+        "declared_bands": guards.get("declared_bands") if isinstance(guards, dict) else None,
+        "guard_bg": guards.get("guard_bg") if isinstance(guards, dict) else None,
+        "guard_bemf": guards.get("guard_bemf") if isinstance(guards, dict) else None,
+        "bands_unchanged": guards.get("bands_unchanged") if isinstance(guards, dict) else None,
+        "shared_store_unchanged": guards.get("shared_store_unchanged") if isinstance(guards, dict) else None,
+        "temp_store_used": guards.get("temp_store_used") if isinstance(guards, dict) else None,
+        "sha256_before": guards.get("shared_store_sha256_before") if isinstance(guards, dict) else None,
+        "sha256_after": guards.get("shared_store_sha256_after") if isinstance(guards, dict) else None,
+        "guard_ok": guard_ok,
+    }
+    return {"verdict": verdict, "issues": issues, "migration": migration,
+            "recomputed_delta": rec, "delta_agrees": delta_ok,
+            "guards": guards_rep, "doc_anchors": doc_anchors,
+            "hard_checks": hard_checks}
+
+
 def check_doc_anchors(contract: dict, root: Path) -> dict:
     """核对契约引用的 E30 文档锚点仍逐字存在，防文档与契约脱节。"""
     dc = contract.get("doc_consistency", {})
@@ -893,6 +1219,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     geom = check_geometry_linkage(root)
     disc = check_bg_discrimination(root)
     pareto = check_pareto_linkage(root)
+    ingest = check_ingest_migration(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -914,6 +1241,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E41 Pareto 维度独立承载，不污染 E36 counts；异常时提升 overall。
     if pareto["verdict"] != PASS:
         overall = STALE if pareto["verdict"] == STALE else MISSING
+    # E42 ingest 迁移维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if ingest["verdict"] != PASS:
+        overall = STALE if ingest["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -924,6 +1254,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "geometry_linkage": geom,
         "bg_discrimination": disc,
         "pareto_linkage": pareto,
+        "ingest_migration": ingest,
     }
 
 
@@ -1006,6 +1337,32 @@ def format_table(report: dict) -> str:
         for h in par.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in par["issues"]:
+            lines.append(f"  ! {issue}")
+    ing = report.get("ingest_migration")
+    if ing:
+        m = ing.get("migration", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E42 ingest 维度: {ing['verdict']} — "
+            f"语料 {m.get('n_corpus', {}).get('before')}→{m.get('n_corpus', {}).get('after')}, "
+            f"h {m.get('h', {}).get('before')}→{m.get('h', {}).get('after')}, "
+            f"可行域 {m.get('calibrated_feasible', {}).get('before')}→"
+            f"{m.get('calibrated_feasible', {}).get('after')}"
+        )
+        lines.append(
+            f"  翻转 {m.get('n_verdict_flip', {}).get('before')}→"
+            f"{m.get('n_verdict_flip', {}).get('after')}, "
+            f"Top-1 未迁移={ing.get('recomputed_delta', {}).get('top1_moved') is False}, "
+            f"margin {m.get('top1_min_margin', {}).get('before')}→"
+            f"{m.get('top1_min_margin', {}).get('after')}"
+        )
+        lines.append(
+            f"  共享 store SHA 前后一致 + 磁盘实测 {m.get('store_sha256_disk')} "
+            f"(guard_ok={ing.get('guards', {}).get('guard_ok')})"
+        )
+        for h in ing.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in ing["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

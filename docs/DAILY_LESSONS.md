@@ -861,3 +861,26 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 构建复用范式固化：新设计点真机 = 已验证几何模板（E34 arc=0.83） + 已验证电流链路（E21），生成器做精确字符串替换（仅 CURRENTS 幅值/路径/工程名），开工前用 diff=0 证明单变量纯净，避免手工改写几何坐标引入隐性双变量。
 - 诚实口径：E38 负载四项与 E34 空载五项/Bg 判别口径正交、不混用；η 94.9265% 仍上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）；25 N·m 冻结基线未动。效率/铁耗不在本轮范围。
 - 队列：E38 DONE；按 §4 自提 E43（E38 负载四项接入 E36 契约，NEXT_P0 12-22 接棒）/E44（E38 负载点 ingest 回闭环）/E45（E34 空载+E38 负载合一证据链），状态列 NEXT_P0 唯一=E43、TOOL_NEXT 唯一=E42。
+
+---
+
+## 2026-12-21（副线 14:00 触发）— E42 E39 ingest 迁移接入契约校验（纯解析零 AEDT）
+
+### 问题
+- 开工实测：`tasklist | grep -i ansysedt` = NO_AEDT_PROCESS；任务书锚点"当前 TOOL_NEXT=E36"已过时（E36 12-17 DONE），仓库实际 HEAD=`df74371`（主线 E38 12-21 真机已提交），状态列唯一 `TOOL_NEXT`=E42，按仓库实际状态执行。
+- E36 契约 A7 对 `delta` / `guards` 只做字段存在性检查，E39 的"语料 7→8、可行域 113→113、Top-1 未迁移、margin 0.1133→0.1171"全是证据自述：若 ingest 后可行域真漂移、Top-1 真迁移，或被口头声称"扩展了可行域"，现有校验发现不了。
+
+### 根因
+- 延续 E41 的"存在性 ≠ 正确性"缺口：声明值不等于重算值。E42 处置为 delta 从 before/after 独立重算再与声明逐字段对账（1e-9 容差），不采信 JSON 写死的 verdict。
+- 首跑暴露三处实现缺陷，均已定位并纠正：① Top-1 设计四元组嵌在 `top1.design` 而非 `top1` 层，直接取 top1 导致 `top1_moved=None`；② CLOSED_LOOP 文档锚点含反引号（`` `--ingest` 的 store 落在 ``），无反引号版本不命中；③ 证据 guard_bg[0]=0.7066079999999999 是浮点乘算结果，与常量 0.706608 需 1e-9 容差，测试端不能用 `==`。
+
+### 突破
+- 扩展根目录 `interface_contract_checker.py` 加 `check_ingest_migration()` + 纯函数 `e42_recompute_delta()` / `e42_delta_agrees()` / `e42_margin_ok()` / `e42_guard_snapshot_ok()`（只读、零依赖、零 AEDT，独立于 E36/E37/E40/E41）；证据 `projects/results/ipm8p48s/e42_ingest_migration_2026-12-21.json`（153 行 LF）+ 图 `figures/2026-12-21/e42_ingest_migration.png`（dpi180 三面板带单位）。
+- python 实读磁盘逐字核验：语料 **7→8(+1)**、h **0.8→0.7**、可行域 **113→113(+0)**、判决翻转 **33→34(+1)**、Top-1 四元组 t=0.96/arc=0.83/cps=7/skew=0.75 逐位未迁移、margin **0.113288→0.117097**（+0.003809）。8 项硬校验全 PASS；声明带快照与 `motor_kernel.py` 逐字对账；共享 store SHA `2644d9b5...` 证据前后 + 磁盘实测三方一致（零改动）；E34 判别取原文 CONFIRMED 未重判；CLOSED_LOOP §6 三锚点逐字命中。
+- `tests/test_e42_ingest_migration.py` 26 passed：delta 篡改 / 可行域漂移 / Top-1 迁移 / margin 漂移 / guard 放宽 / store 被写 / 判别重判 / 文档锚点漂移 → STALE；证据或 delta 块缺失 → MISSING；只读 SHA 一致。E36 16 级 / E37 27 条 / E40 三态 / E41 Pareto 不污染，overall=PASS。
+
+### 对 skill 的影响
+- 契约校验从"字段存在性"→"声明带内正确性"（E41）→"迁移可重算性"（E42）：ingest 后每一条迁移量都可由原始 before/after 复现，口头声称无法替代证据。
+- §0 量化落点：case/天=0 AEDT（纯解析）；参数化覆盖维持 E36 16 级、新增 8 项迁移硬校验；人工介入从人工逐字核对 E39 前后表降为机器判定；有效 case 率不重算（复用 E28 13/19=68.42%，分母口径未混用）。
+- 诚实口径：零 AEDT、零新依赖、未改任何既有证据 JSON、未改判据、未改共享 store、未 --freeze；未碰主线资产（`scripts/**`、三个入口脚本、冻结白名单）——工作区他线遗留（`skew_slice_check.json`、4 个 `.miora`、2 个 PATCH_GUIDE）一律未 add。
+- 队列：E42 DONE；按 §4 自提 E46（§0 四指标能力度量索引 + 契约校验）置唯一 `TOOL_NEXT`，12-22 接棒；主线 `NEXT_P0`=E43 未动。门禁：全量 pytest **1037 passed / 3 skipped**（1011+26，全新 basetemp 串行 364.33s）、ruff 全仓 All checks passed、guard 10 passed / FROZEN-ASSETS-OK。
