@@ -1,0 +1,138 @@
+{
+  "case": "E43_load_four_contract",
+  "stage": "E43",
+  "date": "2026-12-21",
+  "purpose": "E38 负载四项真机证据接入 E36 契约链 A 末级：T_avg/峰峰/主谐波/跳变 四项真机值 + 三片 401 行字段固化为机器可读校验，防解析预筛冒充真机、5 点凑数、字段缺失仍 PASS；纯解析零 AEDT、只读",
+  "source_evidence": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+  "source_prescreen": "projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json",
+  "source_doc": "docs/DAILY_LESSONS.md",
+  "evidence_sha256": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+  "four_values": {
+    "t_avg_nm": 25.214,
+    "pp_pct": 3.3428,
+    "main_harmonic_pct": 0.6993,
+    "jump_max_pct": 1.3638
+  },
+  "four_declared": {
+    "t_avg_nm": 25.214,
+    "pp_pct": 3.3428,
+    "main_harmonic_pct": 0.6993,
+    "jump_max_pct": 1.3638
+  },
+  "checks": {
+    "names": [
+      "T_avg ∈ 22.5–27.5",
+      "pp ≤ 10% T_avg",
+      "主谐波 ≤ 5% T_avg",
+      "跳变 ≤ 15% T_avg"
+    ],
+    "status": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "ok": true
+  },
+  "design_point": [
+    0.96,
+    0.83,
+    7,
+    0.75
+  ],
+  "imax_a": 13.481053957738446,
+  "csv_rows": [
+    401,
+    401,
+    401
+  ],
+  "criteria_window": {
+    "t_avg_range": [
+      22.5,
+      27.5
+    ],
+    "pp_max_pct": 10.0,
+    "harmonic_max_pct": 5.0,
+    "jump_max_pct": 15.0
+  },
+  "comparison_baselines_nm": {
+    "E21": 25.2261,
+    "E27": 25.1686,
+    "E20": null
+  },
+  "e34_core": {
+    "bg_T": 0.737171,
+    "bemf_v": 137.61519375449498,
+    "core_objective": "PASS",
+    "discrimination": "CONFIRMED",
+    "note": "E34 空载五项/Bg 判别与 E38 负载四项口径正交、不混用"
+  },
+  "doc_anchors": {
+    "verdict": "PASS",
+    "missing": [],
+    "anchors": [
+      "T_avg 25.2140 N·m",
+      "四项全 PASS"
+    ]
+  },
+  "hard_checks": [
+    {
+      "id": "FOUR_VALUES_VERBATIM",
+      "verdict": "PASS"
+    },
+    {
+      "id": "FOUR_IN_CRITERIA_WINDOW",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CHECKS_FIELD_SUBSET_PASS",
+      "verdict": "PASS"
+    },
+    {
+      "id": "NO_5PT_PADDING",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DESIGN_POINT_FROZEN",
+      "verdict": "PASS"
+    },
+    {
+      "id": "NO_PRESCREEN_AS_FEA",
+      "verdict": "PASS"
+    },
+    {
+      "id": "E34_NOLOAD_ORTHOGONAL",
+      "verdict": "PASS"
+    },
+    {
+      "id": "BASELINES_VERBATIM",
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOC_DAILY_1221_ANCHOR",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "issues": [],
+  "boundaries": {
+    "e36_stages": {
+      "PASS": 16,
+      "MISSING": 0,
+      "STALE": 0
+    },
+    "overall": "PASS",
+    "independent_dims": [
+      "geometry_linkage",
+      "bg_discrimination",
+      "pareto_linkage",
+      "ingest_migration",
+      "load_four"
+    ],
+    "note": "E43 独立于 E36 16 级/E37/E40/E41/E42，异常只提升 overall 不污染 counts；零 AEDT、零新依赖、只读、不改任何既有证据 JSON/判据/冻结资产"
+  },
+  "section0": {
+    "case_per_day": 0,
+    "note": "本轮纯解析零 AEDT；E43 落地使链 A 末级负载四项由人工核对升为 9 项机器判定，人工介入下降、参数化覆盖 +1 维度；有效 case 率沿用 E28 13/19=68.42% 不重算"
+  }
+}

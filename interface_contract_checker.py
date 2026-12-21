@@ -32,6 +32,11 @@
    Top-1 未迁移、margin 0.113288→0.117097）独立重算 delta 后与声明对账。
    核心护栏：禁"ingest 后可行域漂移/Top-1 迁移"被口头声称，禁声明带/判决线
    被放宽、禁共享 store 被写入（SHA 前后 + 磁盘三方一致）、禁 E34 判别被重判。
+9. **E43 负载四项维度** —— LOAD_FOUR：把 E38 的 Top-1 负载四项真机值
+   （T_avg 25.2140 / 峰峰 3.3428% / 主谐波 0.6993% / 跳变 1.3638%）与三片
+   401 行字段接入链 A 末级"设计→性能"级校验。核心护栏：禁解析预筛值
+   （E31 预测）冒充真机，禁 5 点凑数（csv_rows 必须 401×3），禁字段缺失仍 PASS；
+   E34 空载五项/Bg 判别与 E38 负载四项口径正交不混用。
 
 三态输出
 --------
@@ -157,6 +162,39 @@ E42_DECISION_ANCHOR = "唯一判别线是真机 **Bg ≥ 0.713342 T**"
 E42_RAW_WINDOW_ANCHOR = "原始窗 0.70–0.90 通过**不算**判别成功"
 E42_STORE_ANCHOR = "`--ingest` 的 store 落在"
 E42_FLOAT_TOL = 1e-9
+
+# E43：负载四项真机接入锚点（冻结值；改动须显式自提新候选）。来源 python 实读磁盘核对：
+# - E38 证据 e38_top1_load_rediagnose_2026-12-21.json：torque 四值/csv_rows/checks/
+#   geometry(t_pm/pole_arc/cps)+skew.slot/excitation.imax_a/e34Core；SHA a23906b8...
+# - E38 prescreen e38_top1_load_prescreen_2026-12-19.json::inputs.e31_pred_bemf_v
+#   =137.1832 V（E31 校准预测），真机 BEMF=137.61519375449498 V；防预测冒充真机。
+# - 判据真源 ipm_skew_slices.check_wave（E38 未改）：T_avg 22.5–27.5 / pp≤10 /
+#   主谐波≤5 / 跳变≤15，四项字段名实读 checks[].name 冻结。
+# - 文档锚点 docs/DAILY_LESSONS.md 12-21 段「T_avg 25.2140 N·m」+「四项全 PASS」。
+E43_E38_JSON = "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json"
+E43_PRESCREEN_JSON = "projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json"
+E43_DAILY_DOC = "docs/DAILY_LESSONS.md"
+E43_T_AVG = 25.214
+E43_PP_PCT = 3.3428
+E43_HARM_PCT = 0.6993
+E43_JUMP_PCT = 1.3638
+E43_FOUR_KEYS = ("t_avg_nm", "pp_pct", "main_harmonic_pct", "jump_max_pct")
+E43_FOUR_NAMES = ("T_avg ∈ 22.5–27.5", "pp ≤ 10% T_avg",
+                  "主谐波 ≤ 5% T_avg", "跳变 ≤ 15% T_avg")
+E43_CRITERIA = {"t_avg_range": (22.5, 27.5), "pp_max_pct": 10.0,
+                "harmonic_max_pct": 5.0, "jump_max_pct": 15.0}
+E43_CSV_ROWS = (401, 401, 401)
+E43_TOP1_DESIGN = (0.96, 0.83, 7, 0.75)  # t_pm/pole_arc/cps/skew_slot
+E43_IMAX_A = 13.481054
+E43_E34_BEMF_V = 137.61519375449498  # E34 真机（非 E31 预测 137.1832）
+E43_PRED_BEMF_V = 137.1832  # E31 校准预测，禁冒充真机填 FEA
+E43_E34_CORE = "PASS"
+E43_E34_DISC = "CONFIRMED"
+E43_E34_BG_T = 0.737171  # E34 真机 Bg（落 E40 带 [0.727278,0.741140] 内，非 band 下限）
+E43_BASELINES_NM = {"E21": 25.2261, "E27": 25.1686, "E20": None}
+E43_FLOAT_TOL = 1e-6
+E43_ANCHOR_T = "T_avg 25.2140 N·m"
+E43_ANCHOR_PASS = "四项全 PASS"
 
 
 def latest_contract(contract_dir: Path = DEFAULT_CONTRACT_DIR) -> Path:
@@ -1197,6 +1235,220 @@ def check_ingest_migration(root: Path = _HERE) -> dict:
             "hard_checks": hard_checks}
 
 
+def _e43_num(v: object) -> float | None:
+    """数值归一化；bool 拒绝（Python bool 是 int 子类，防 True==1 混判）。"""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return float(v)
+
+
+def e43_four_from_torque(torque: object) -> dict | None:
+    """从 evidence.torque 提取四项真机值；缺任一字段返回 None（防字段缺失仍 PASS）。"""
+    if not isinstance(torque, dict):
+        return None
+    if any(k not in torque for k in E43_FOUR_KEYS):
+        return None
+    out = {}
+    for k in E43_FOUR_KEYS:
+        n = _e43_num(torque.get(k))
+        if n is None:
+            return None
+        out[k] = n
+    return out
+
+
+def e43_design_tuple(geometry: object, skew: object) -> tuple | None:
+    """设计点四元组 (t_pm, pole_arc, cps, skew_slot)：几何块 3 项 + skew 块 1 项。"""
+    if not isinstance(geometry, dict) or not isinstance(skew, dict):
+        return None
+    gkeys = ("t_pm", "pole_arc", "cps")
+    if any(k not in geometry for k in gkeys) or "slot" not in skew:
+        return None
+    return (geometry["t_pm"], geometry["pole_arc"],
+            geometry["cps"], skew["slot"])
+
+
+def e43_four_in_criteria(four: dict | None) -> bool:
+    """四项真机值须全部落在 E38 判据窗内（引用真源 check_wave 声明，未在 E43 复制判据）。"""
+    if four is None:
+        return False
+    lo, hi = E43_CRITERIA["t_avg_range"]
+    return (lo <= four["t_avg_nm"] <= hi
+            and 0 <= four["pp_pct"] <= E43_CRITERIA["pp_max_pct"]
+            and 0 <= four["main_harmonic_pct"] <= E43_CRITERIA["harmonic_max_pct"]
+            and 0 <= four["jump_max_pct"] <= E43_CRITERIA["jump_max_pct"])
+
+
+def e43_rows_ok(csv_rows: object) -> bool:
+    """三片各 401 行（禁 5 点凑数）；接受 list/tuple，逐位比。"""
+    if not isinstance(csv_rows, (list, tuple)) or len(csv_rows) != 3:
+        return False
+    return all(_e43_num(v) == exp for v, exp in zip(csv_rows, E43_CSV_ROWS))
+
+
+def e43_not_prescreen(excitation: object, e34core: object) -> bool:
+    """防解析预筛冒充真机：imax 由 E34 真机 BEMF 反推（非 E31 预测 137.1832）。"""
+    if not isinstance(excitation, dict) or not isinstance(e34core, dict):
+        return False
+    bemf = _e43_num(e34core.get("bemf_v"))
+    imax = _e43_num(excitation.get("imax_a"))
+    if bemf is None or imax is None:
+        return False
+    pred = _e43_num(e34core.get("pred_bemf_v"))
+    # 若证据额外带预测值字段，须与真机值区分且不等于真机值
+    if pred is not None and abs(pred - E43_PRED_BEMF_V) > E43_FLOAT_TOL:
+        return False
+    return (abs(bemf - E43_E34_BEMF_V) <= E43_FLOAT_TOL
+            and abs(bemf - E43_PRED_BEMF_V) > 0.01  # 真机 137.61519 vs 预测 137.1832 差 0.432 V
+            and abs(imax - E43_IMAX_A) <= E43_FLOAT_TOL)
+
+
+def check_load_four(root: Path = _HERE) -> dict:
+    """E43 维度：E38 负载四项真机值接入链 A 末级（只读，不改任何证据）。
+
+    与 E36 字段级 16 级、E37 几何链、E40 判别三态、E41 Pareto、E42 ingest 独立承载；
+    异常时只提升 overall，不污染其他维度 counts。
+
+    三态：
+    * PASS    —— 四项真机值逐字命中、全在判据窗内、checks 四项全 PASS、三片 401 行、
+                 设计点/Imax/E34 真机口径冻结值一致、E34 空载与负载口径正交、
+                 DAILY_LESSONS §12-21 双锚点逐字命中；
+    * MISSING —— E38 证据/pre-screen/DAILY_LESSONS 缺失，或 torque/imax/e34Core 块缺失；
+    * STALE   —— 四值漂移、越窗、字段名变体、行数不足(5 点凑数)、预测值冒充真机、
+                 设计点漂移、E34 判别被重判、文档锚点漂移。
+    """
+    issues: list[str] = []
+    verdict = PASS
+    e38_path = root / E43_E38_JSON
+    pre_path = root / E43_PRESCREEN_JSON
+    doc_path = root / E43_DAILY_DOC
+    for p, label in ((e38_path, "E38"), (pre_path, "PRESCREEN"), (doc_path, "DAILY")):
+        if not p.is_file():
+            issues.append(f"{label} 证据缺失: {p}")
+            verdict = MISSING
+    if verdict == MISSING:
+        return {"verdict": verdict, "issues": issues, "four": {}, "checks": [],
+                "design": None, "imax_a": None, "rows": [], "criteria": {},
+                "doc_anchors": {}, "hard_checks": [], "evidence_sha256": None}
+
+    e38 = _load_json(root, E43_E38_JSON)
+    pre = _load_json(root, E43_PRESCREEN_JSON)
+    if not isinstance(e38, dict):
+        return {"verdict": MISSING, "issues": ["E38 证据非 JSON 对象"],
+                "four": {}, "checks": [], "design": None, "imax_a": None,
+                "rows": [], "criteria": {}, "doc_anchors": {},
+                "hard_checks": [], "evidence_sha256": None}
+
+    four = e43_four_from_torque(e38.get("torque"))
+    if four is None:
+        return {"verdict": MISSING, "issues": ["E38 torque 四项字段缺失（字段 ⊂ 导出字段失败）"],
+                "four": {}, "checks": [], "design": None, "imax_a": None,
+                "rows": [], "criteria": {}, "doc_anchors": {},
+                "hard_checks": [], "evidence_sha256": None}
+
+    four_ok = all(abs(four[k] - exp) <= E43_FLOAT_TOL
+                  for k, exp in zip(E43_FOUR_KEYS,
+                                    (E43_T_AVG, E43_PP_PCT, E43_HARM_PCT, E43_JUMP_PCT)))
+    if not four_ok:
+        issues.append(f"E38 四项真机值漂移: {four!r}")
+        verdict = STALE
+    crit_ok = e43_four_in_criteria(four)
+    if not crit_ok:
+        issues.append("E38 四项真机值越出判据窗（T_avg 22.5–27.5/pp≤10/主谐波≤5/跳变≤15）")
+        verdict = STALE
+
+    # checks 四项名称 + status 全 PASS（字段名 ⊂ tq_load 导出字段，防变体蒙混）
+    checks = e38.get("checks")
+    check_names = [c.get("name") for c in checks] if isinstance(checks, list) else []
+    check_status = [c.get("status") for c in checks] if isinstance(checks, list) else []
+    checks_ok = (tuple(check_names) == E43_FOUR_NAMES
+                 and all(s == PASS for s in check_status)
+                 and e38.get("verdict") == PASS)
+    if not checks_ok:
+        issues.append(f"E38 checks 四项名称/status 与判据真源不一致: {check_names!r}/{check_status!r}")
+        verdict = STALE
+
+    rows = e38.get("csv_rows")
+    rows_ok = e43_rows_ok(rows)
+    if not rows_ok:
+        issues.append(f"E38 csv_rows 非 401×3（5 点凑数护栏）: {rows!r}")
+        verdict = STALE
+
+    design = e43_design_tuple(e38.get("geometry"), e38.get("skew"))
+    design_ok = design == E43_TOP1_DESIGN
+    if not design_ok:
+        issues.append(f"E38 设计点漂移: {design!r} != {E43_TOP1_DESIGN!r}")
+        verdict = STALE
+
+    imax = _e43_num(e38.get("excitation", {}).get("imax_a")
+                    if isinstance(e38.get("excitation"), dict) else None)
+    ortho_ok = e43_not_prescreen(e38.get("excitation"), e38.get("e34Core"))
+    if not ortho_ok:
+        issues.append("E38 Imax/E34 BEMF 口径破坏（预测值 137.1832 冒充真机 137.61519，或 Imax 漂移）")
+        verdict = STALE
+    e34c = e38.get("e34Core")
+    cbg = _e43_num(e34c.get("bg_T")) if isinstance(e34c, dict) else None
+    core_ok = (isinstance(e34c, dict)
+               and e34c.get("core_objective") == E43_E34_CORE
+               and e34c.get("discrimination") == E43_E34_DISC
+               and cbg is not None and abs(cbg - E43_E34_BG_T) <= E43_FLOAT_TOL
+               and E40_BG_BAND[0] <= cbg <= E40_BG_BAND[1])
+    if not core_ok:
+        issues.append("E34 空载五项/Bg 判别口径被重判或与 E38 负载四项混用")
+        verdict = STALE
+
+    # prescreen 真机 BEMF 与 E38 e34Core 逐字一致（防两处口径分叉）
+    pre_bemf = _e43_num(pre.get("inputs", {}).get("bemf_v")
+                        if isinstance(pre, dict) and isinstance(pre.get("inputs"), dict) else None)
+    pre_ok = pre_bemf is not None and abs(pre_bemf - E43_E34_BEMF_V) <= E43_FLOAT_TOL
+    if not pre_ok:
+        issues.append("E38 prescreen BEMF 与真机证据分叉")
+        verdict = STALE
+
+    doc_text = doc_path.read_text(encoding="utf-8-sig")
+    anchors = (E43_ANCHOR_T, E43_ANCHOR_PASS)
+    doc_missing = [a for a in anchors if a not in doc_text]
+    doc_anchors = {"verdict": PASS if not doc_missing else MISSING,
+                   "missing": doc_missing, "anchors": list(anchors)}
+    if doc_missing:
+        issues.append(f"DAILY_LESSONS 12-21 负载四项锚点缺失: {doc_missing}")
+        verdict = STALE
+
+    baselines = e38.get("comparison_baselines_nm")
+    base_ok = (isinstance(baselines, dict)
+               and all((baselines.get(k) is None and v is None) or
+                       (_e43_num(baselines.get(k)) is not None and v is not None
+                        and abs(_e43_num(baselines[k]) - v) <= E43_FLOAT_TOL)
+                       for k, v in E43_BASELINES_NM.items()))
+    if not base_ok:
+        issues.append("E38 对照基线 E21/E27/E20 漂移")
+        verdict = STALE
+
+    evidence_sha = hashlib.sha256(e38_path.read_bytes()).hexdigest()
+    hard_checks = [
+        {"id": "FOUR_VALUES_VERBATIM", "verdict": PASS if four_ok else STALE},
+        {"id": "FOUR_IN_CRITERIA_WINDOW", "verdict": PASS if crit_ok else STALE},
+        {"id": "CHECKS_FIELD_SUBSET_PASS", "verdict": PASS if checks_ok else STALE},
+        {"id": "NO_5PT_PADDING", "verdict": PASS if rows_ok else STALE},
+        {"id": "DESIGN_POINT_FROZEN", "verdict": PASS if design_ok else STALE},
+        {"id": "NO_PRESCREEN_AS_FEA", "verdict": PASS if ortho_ok and pre_ok else STALE},
+        {"id": "E34_NOLOAD_ORTHOGONAL", "verdict": PASS if core_ok else STALE},
+        {"id": "BASELINES_VERBATIM", "verdict": PASS if base_ok else STALE},
+        {"id": "DOC_DAILY_1221_ANCHOR", "verdict": doc_anchors["verdict"]},
+    ]
+    return {
+        "verdict": verdict, "issues": issues, "four": four,
+        "four_declared": {k: exp for k, exp in zip(E43_FOUR_KEYS,
+                          (E43_T_AVG, E43_PP_PCT, E43_HARM_PCT, E43_JUMP_PCT))},
+        "checks": {"names": check_names, "status": check_status, "ok": checks_ok},
+        "design": list(design) if design else None,
+        "imax_a": imax, "rows": list(rows) if isinstance(rows, (list, tuple)) else None,
+        "criteria": E43_CRITERIA, "baselines_nm": baselines,
+        "doc_anchors": doc_anchors, "hard_checks": hard_checks,
+        "evidence_sha256": evidence_sha,
+    }
+
+
 def check_doc_anchors(contract: dict, root: Path) -> dict:
     """核对契约引用的 E30 文档锚点仍逐字存在，防文档与契约脱节。"""
     dc = contract.get("doc_consistency", {})
@@ -1220,6 +1472,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     disc = check_bg_discrimination(root)
     pareto = check_pareto_linkage(root)
     ingest = check_ingest_migration(root)
+    load_four = check_load_four(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -1244,6 +1497,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E42 ingest 迁移维度独立承载，不污染 E36 counts；异常时提升 overall。
     if ingest["verdict"] != PASS:
         overall = STALE if ingest["verdict"] == STALE else MISSING
+    # E43 负载四项维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if load_four["verdict"] != PASS:
+        overall = STALE if load_four["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -1255,6 +1511,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "bg_discrimination": disc,
         "pareto_linkage": pareto,
         "ingest_migration": ingest,
+        "load_four": load_four,
     }
 
 
@@ -1363,6 +1620,24 @@ def format_table(report: dict) -> str:
         for h in ing.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in ing["issues"]:
+            lines.append(f"  ! {issue}")
+    lf = report.get("load_four")
+    if lf:
+        f = lf.get("four", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E43 负载四项维度: {lf['verdict']} — "
+            f"T_avg={f.get('t_avg_nm')} / pp={f.get('pp_pct')}% / "
+            f"主谐波={f.get('main_harmonic_pct')}% / 跳变={f.get('jump_max_pct')}%, "
+            f"csv_rows={lf.get('rows')}, design={lf.get('design')}"
+        )
+        lines.append(
+            f"  Imax={lf.get('imax_a')} A (E34 真机 BEMF 反推, 非 E31 预测 137.1832 V), "
+            f"E34 空载/Bg 判别口径正交"
+        )
+        for h in lf.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in lf["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

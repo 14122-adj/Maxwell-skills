@@ -884,3 +884,26 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化落点：case/天=0 AEDT（纯解析）；参数化覆盖维持 E36 16 级、新增 8 项迁移硬校验；人工介入从人工逐字核对 E39 前后表降为机器判定；有效 case 率不重算（复用 E28 13/19=68.42%，分母口径未混用）。
 - 诚实口径：零 AEDT、零新依赖、未改任何既有证据 JSON、未改判据、未改共享 store、未 --freeze；未碰主线资产（`scripts/**`、三个入口脚本、冻结白名单）——工作区他线遗留（`skew_slice_check.json`、4 个 `.miora`、2 个 PATCH_GUIDE）一律未 add。
 - 队列：E42 DONE；按 §4 自提 E46（§0 四指标能力度量索引 + 契约校验）置唯一 `TOOL_NEXT`，12-22 接棒；主线 `NEXT_P0`=E43 未动。门禁：全量 pytest **1037 passed / 3 skipped**（1011+26，全新 basetemp 串行 364.33s）、ruff 全仓 All checks passed、guard 10 passed / FROZEN-ASSETS-OK。
+
+---
+
+## 2026-12-21（18:30 用户触发 E43）— E38 负载四项接入 E36 契约（纯解析零 AEDT）
+
+### 问题
+- 开工实测：HEAD 已是 `b7defa7`（含副线 E42 commit），非 E38 收工的 `df74371`；HEAD==origin==main。副线已完成 push，无并发 AEDT，共享 `interface_contract_checker.py` 可安全写。
+- E43 是 E38 自提的 NEXT_P0。缺口：E36 契约链 A 末级 A5 只登记 E21 负载四项真机值，E38（Top-1 arc=0.83）四项真机值仅存在于证据 JSON，未进机器可读校验；靠人工核对挡不住"E31 解析预筛值冒充真机""5 点凑数""字段缺失仍 PASS"三类口径风险。
+
+### 根因
+- 两类实现 bug 在烟测中暴露并当场修正（非数据问题）：①防预筛冒充用 `abs(137.61519−137.1832)>1.0` 判真伪，实际两值只差 0.432 V，误判真机为预测冒充——改为 >0.01 V；②E34 口径正交护栏误要求 `bg_T` 远离 band 下限 0.727278（差 0.0099<0.01 即失败），但真机 Bg 0.737171 本就该落带内——改为逐字命中 E34 真机冻结值 0.737171 且落 E40 带内。修正后实跑 PASS。
+
+### 突破
+- 扩展 `interface_contract_checker.py`：加 E43 常量区（四项冻结值/csv_rows/design/Imax/真机 BEMF 137.61519 vs E31 预测 137.1832/E34 Bg 0.737171/双文档锚点）+ 5 个纯函数（`e43_four_from_torque`/`e43_design_tuple`/`e43_four_in_criteria`/`e43_rows_ok`/`e43_not_prescreen`）+ `check_load_four()` 三态维度 + 接入 `check_contracts` 主聚合与 `format_table`。
+- 实跑：overall=PASS、E36 16 级全 PASS、9 项 hard_checks 全 PASS（FOUR_VALUES_VERBATIM / FOUR_IN_CRITERIA_WINDOW / CHECKS_FIELD_SUBSET_PASS / NO_5PT_PADDING / DESIGN_POINT_FROZEN / NO_PRESCREEN_AS_FEA / E34_NOLOAD_ORTHOGONAL / BASELINES_VERBATIM / DOC_DAILY_1221_ANCHOR）；四项真机值 25.214/3.3428/0.6993/1.3638、rows=[401,401,401]、design=[0.96,0.83,7,0.75]、Imax 13.481054、E38 证据 SHA `a23906b8…` 前后一致。
+- 新测试 `tests/test_e43_load_four.py` 27 passed：实值对账 + 纯函数（bool 拒收/字段缺失/判据窗/5 点凑数/设计点/防预测冒充）+ 三态护栏（四值漂移/越窗/字段名变体/5 点凑数/退回 arc0.82/E31 预测冒充真机/E34 重判/基线漂移/DAILY 锚点漂移/prescreen 分叉→STALE，证据缺失或 torque 字段缺失→MISSING）+ E36/E37/E40/E41/E42 不污染 + 只读 SHA。
+- 证据 `projects/results/ipm8p48s/e43_load_four_contract_2026-12-21.json`，图 `figures/2026-12-21/e43_load_four_contract.png`（dpi180 三面板：四项实测/判据上限归一化 91.7%/33.4%/14.0%/9.1% + 9 项硬校验全 PASS + 6 维度独立承载）。
+
+### 对 skill 的影响
+- 契约校验第九维度 LOAD_FOUR 落地：链 A 末级"设计→性能"的负载四项由人工核对升为 9 项机器判定，与 E36 16 级/E37 几何链/E40 判别三态/E41 Pareto/E42 ingest 五维度分列、互不顶替；异常只提升 overall、不污染 counts。
+- §0 量化：case/天=0（本轮零 AEDT）；参数化覆盖 +1 契约维度（负载四项机器可读）；人工介入下降（四类口径风险机器挡）；有效 case 率沿用 E28 13/19=68.42% 不重算。
+- 诚实口径：只读、零新依赖、零 AEDT、不改任何既有证据 JSON、不改判据、未 --freeze、未碰冻结资产/副线并发文档；E43 四项真机口径与 E34 空载五项/Bg 判别正交、不混用；η 94.9265% 仍上界，25 N·m 冻结基线未动。
+- 队列：E43 DONE；按序取 E44（E38 负载点 ingest 回闭环）为唯一 NEXT_P0，E45 仍 TODO，TOOL_NEXT 副线 E46 未动。门禁数字见当日回复。
