@@ -931,3 +931,26 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化：case/天=0 AEDT（纯解析，3 项工程产出 E44/E45/E47）；参数化覆盖 +1 契约维度（10 项几何对齐 + 9 判据）；人工介入下降（E44/E45 声明对账机器化）；有效 case 率沿用 E28 13/19=68.42% 不重算。
 - 诚实口径：零 AEDT，故本日无新建模图（未用整屏截图冒充）；判据/声明带/冻结资产/共享 store/既有证据 JSON 零改动，未 --freeze、未 merge；η 94.9265 % 仍上界，25 N·m 冻结基线未动。CI 两 red job 未定位到代码缺陷，需无并发窗口重跑确认，不宣称 CI 全绿。
 - 队列：E44/E45/E47 DONE；E48（负载层残差记忆接入闭环选点）置唯一 `NEXT_P0`，E49 TODO，副线 TOOL_NEXT=E46 未动。
+
+---
+
+## 2026-12-22（14:00 副线工具线）— E46 §0 四指标能力度量索引 + 契约校验（纯解析零 AEDT）
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = NO_AEDT_PROCESS，主线未跑可写；仓库实际 HEAD=`76b1d2e`（主线 E44/E45/E47 已提交），状态列唯一 `TOOL_NEXT`=E46（任务书"当前 E36"过时，按仓库实测执行）。他线遗留（skew_slice_check.json CRLF、5 个 .miora、2 个 PATCH_GUIDE、CI_RED_PATCH_GUIDE、ci_red_diagnosis_2026-12-22.json）一律未碰。
+- BACKLOG §0 四项指标（case/天、参数化覆盖、人工介入、有效 case 率）首测数字散落在 E28 台账、E37 几何链、E39/E42 ingest、E41/E43/E47 契约与 docs/EVIDENCE_LEDGER.md 中，没有统一机器可读索引；且存在真实分母漂移陷阱：`sweep_b4x.json::summary.effective_case_rate=1.0` 是 24 个解析生成组合的几何前置通过率，与 §0 真机 FEA `13/19=68.42%` 分母不同，口头声称极易混用。
+
+### 根因
+- 实现期四处纠错（均为代码/口径问题，非数据问题）：①`fm` 局部变量在硬校验 #2–#5 间被复用覆盖，导致 #6–#8 误读人工介入的 first_measured → 拆为 `fm_case/fm_param/fm_rate/fm_human`；②`design_ledger.RATE_DEFINITION.note` 是跨行字符串拼接且含额外「分母只算真跑过的 FEA case…」句，索引首写为前缀、源码原文含 `""` 拼接符 → 索引改由 `design_ledger.RATE_DEFINITION` 直接实读，校验器去空白与 `""` 后逐字比对；③BACKLOG §0 原文为 `**≥70%**（解析预筛后）`，声明值去加粗标记，单测按两段逐字命中；④`evidence_sha256` 初漏 E36 契约文件，补齐至 14 份；⑤`valid_case_rate` 缺失时按 MISSING 返回而非 STALE，落实「证据/必需字段缺失→MISSING」。
+
+### 突破
+- 新增 `projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json`（四指标 declared/current-target-upper_bound、unit、denominator、first_measured + 14 份证据 SHA256 + 5 份文档锚点，数值全由磁盘实读）+ 扩展 `interface_contract_checker.py` 加 E46 常量区、4 纯函数（`e46_metric_map`/`e46_rate_from_ledger`/`e46_doc_anchors_ok`/`e46_sha_ok`）与 `check_capability_metrics()` 独立三态维度 + 接入 `check_contracts`/`format_table`；新增 `tests/test_e46_capability_metrics.py`（38 passed）。
+- 实跑 10 项硬校验全 PASS：BACKLOG_SECTION0_ANCHORS / CASE_PER_DAY_401_SOLVES / PARAM_GROUPS_34_VERBATIM / NO_SWEEP_RATE_DENOMINATOR_MIXING / HUMAN_INTERVENTION_MACHINE_CHECKS / VALID_RATE_13_OF_19 / VALID_RATE_FAMILY_SPLIT / DENOMINATOR_EXCLUDES_BROKEN_27 / RATE_DEFINITION_VERBATIM / EVIDENCE_SHA256_UNCHANGED。
+- 四项实测数字与分母：case/天=**3 次 401 点 FEA 求解/天**（E34 三片 12-18 `slices=3` 且 `tq_noload.csv=401` 行；E38 三片 12-21 `csv_rows=[401,401,401]`；零 AEDT 日=0；§0 声明 3–4 / 目标 12–16 / 24h 理论 39）；参数化覆盖 **6 组 34 CLI 参数**（5→34，8/8 几何校验、5 非法拒绝、24 扫参、链 A 7/7，证据 `param_baseline.json`）；人工介入代理 **既有 6 维度 34 项机器硬校验**（E36 1 / E40 4 / E41 4 / E42 8 / E43 9 / E47 8；E41 口径「人工逐字核对→4 项机器判定」，E42 ingest 8 项 delta 独立重算）；有效 case 率 **13/19=68.42%**（磁路族 25.0%(2/8)→预筛后 50.0%(2/4)、转矩族 100%(11/11)、27 断链占 175 语料 15.4286%、误并入稀释 19/46=41.30%，证据 `e28_evidence_ledger_2026-12-15.json` 与 `e37_geometry_linkage_2026-12-18.json`）。
+- 图 `projects/results/figures/2026-12-22/e46_capability_metrics.png`（dpi180 三面板带单位：有效 case 率分母隔离 / case/天与参数数双轴 / 44 项机器硬校验分布）。
+
+### 对 skill 的影响
+- 契约维度扩至 10（E36 16 级字段 + E37 几何链 + E40 判别 + E41 Pareto + E42 ingest + E43 负载四项 + E47 Top-1 合一 + E46 §0 能力度量），E46 独立承载不污染 E36 16 级 counts；异常只提升 overall。
+- §0 量化：case/天=0 新 AEDT（本轮纯解析，首测 3 次/天来自 E34/E38 既有真机日）；参数化覆盖 34 参数/6 组机器可读；人工介入代理从人工逐字核对降为 44 项机器判定（既有 34 + E46 10）；有效 case 率沿用 E28 13/19=68.42% 不重算，并锁死 `sweep_b4x` 1.0 与真机 68.42% 的分母隔离。
+- 诚实口径：只读、零新依赖、零 AEDT、不改任何既有证据 JSON、不改判据、不改共享 store、未 --freeze、未碰冻结资产；零 AEDT 故无新建模图，未用整屏截图冒充。
+- 队列：E46 DONE；按 §4 自提 E50（34 参数逐项覆盖度索引）置副线唯一 `TOOL_NEXT`，E51/E52 TODO；主线 `NEXT_P0`=E48 未动。门禁数字见当日回复。

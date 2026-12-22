@@ -1595,6 +1595,384 @@ def check_top1_unified(root: Path = _HERE) -> dict:
             "bg_discrimination": disc.get("verdict")}
 
 
+# ── E46：§0 四指标能力度量索引 + 分母口径护栏（2026-12-22，纯解析零 AEDT） ──
+E46_INDEX_JSON = "projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json"
+E46_METRIC_IDS = ("case_per_day", "parameterization_coverage",
+                  "human_intervention", "valid_case_rate")
+E46_BACKLOG_DOC = "docs/BACKLOG.md"
+E46_LEDGER_DOC = "docs/EVIDENCE_LEDGER.md"
+E46_CLOSED_LOOP_DOC = "docs/CLOSED_LOOP.md"
+E46_DAILY_DOC = "docs/DAILY_LESSONS.md"
+E46_RATE_DEF_DOC = "design_ledger.py"
+E46_DECLARED = {
+    "case_per_day": {"current": "3–4", "target": "12–16", "upper_bound": "39"},
+    "parameterization_coverage": {"current": "5 个 CLI 参数",
+                                  "target": "全部尺寸（6 组）", "upper_bound": "工程工作量"},
+    "human_intervention": {"current": "每天 1–2 次",
+                           "target": "每周 ≤1 次", "upper_bound": "需决策项才打断"},
+    "valid_case_rate": {"current": "未统计",
+                        "target": "≥70%（解析预筛后）", "upper_bound": "解析模型精度"},
+}
+E46_RATE_DEFINITION = {
+    "denominator": "语料中判定为 fea_case 且抽出几何(t, arc, cps)的真机 FEA 结果数",
+    "numerator": "其中真机判据 verdict=PASS 的数量（失败留档，不删除、不改判）",
+    "prescreened_denominator": "上述集合中，E22 解析预筛判 feasible=True（值得送 FEA）的数量",
+    "prescreened_numerator": "其中真机判据 verdict=PASS 的数量",
+    "note": "「预筛后」= 先过 E22 解析磁路窗再送 401 点 FEA 的口径，"
+            "对应 BACKLOG §0「有效 case 率 ≥70%（解析预筛后）」。"
+            "分母只算真跑过的 FEA case，不含解析预筛产出、建模检查、汇总 JSON。",
+}
+E46_E28_JSON = "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json"
+E46_E28_INDEX = "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json"
+E46_E37_JSON = "projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json"
+E46_E34_JSON = "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
+E46_E38_JSON = "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json"
+E46_PARAM_BASE = "projects/results/ipm8p48s/param_baseline.json"
+E46_PARAM_LEGAL = "projects/results/ipm8p48s/param_legal_bs30.json"
+E46_PARAM_REJECT = "projects/results/ipm8p48s/param_reject_report.json"
+E46_SWEEP = "projects/results/ipm8p48s/sweep_b4x.json"
+E46_E36_JSON = "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json"
+E46_N_CASES = 19
+E46_N_PASS = 13
+E46_N_MAG = 8
+E46_N_PRESCR = 4
+E46_N_TORQUE = 11
+E46_N_BROKEN = 27
+E46_N_CORPUS = 175
+E46_BROKEN_SHARE_PCT = 15.4286
+E46_PARAM_GROUPS = 6
+E46_PARAM_COUNT = 34
+E46_BASELINE_HARD = 34
+E46_FLOAT_TOL = 1e-9
+E46_PCT_TOL = 1e-4
+E46_HARD_IDS = (
+    "BACKLOG_SECTION0_ANCHORS", "CASE_PER_DAY_401_SOLVES", "PARAM_GROUPS_34_VERBATIM",
+    "NO_SWEEP_RATE_DENOMINATOR_MIXING", "HUMAN_INTERVENTION_MACHINE_CHECKS",
+    "VALID_RATE_13_OF_19", "VALID_RATE_FAMILY_SPLIT", "DENOMINATOR_EXCLUDES_BROKEN_27",
+    "RATE_DEFINITION_VERBATIM", "EVIDENCE_SHA256_UNCHANGED",
+)
+
+
+def e46_metric_map(index: object) -> dict | None:
+    """校验四指标结构完整；缺任一 metric_id 返回 None。"""
+    if not isinstance(index, dict) or not isinstance(index.get("metrics"), list):
+        return None
+    out = {}
+    for m in index["metrics"]:
+        if isinstance(m, dict) and m.get("metric_id") in E46_METRIC_IDS:
+            out[m["metric_id"]] = m
+    return out if set(out) == set(E46_METRIC_IDS) else None
+
+
+def e46_rate_from_ledger(ledger: object) -> dict | None:
+    """从 E28 台账读取有效 case 率首测数字，不采信索引自述。"""
+    if not isinstance(ledger, dict) or not isinstance(ledger.get("valid_case_rate"), dict):
+        return None
+    vr = ledger["valid_case_rate"]
+    return {
+        "all": _e43_num(vr.get("all")),
+        "n_fea_cases": vr.get("n_fea_cases"),
+        "n_verdict_pass": vr.get("n_verdict_pass"),
+        "magnetic_family_rate": _e43_num(vr.get("magnetic_family_rate")),
+        "n_magnetic_family": vr.get("n_magnetic_family"),
+        "prescreened": _e43_num(vr.get("prescreened")),
+        "torque_family_rate": _e43_num(vr.get("torque_family_rate")),
+        "n_torque_family": vr.get("n_torque_family"),
+        "n_fea_without_geometry": vr.get("n_fea_without_geometry"),
+    }
+
+
+def e46_doc_anchors_ok(root: Path, anchors: object) -> tuple[bool, list[str]]:
+    """逐字核对索引登记的文档锚点是否仍存在于磁盘。"""
+    if not isinstance(anchors, dict) or not anchors:
+        return False, ["doc_anchors 缺失"]
+    missing = []
+    for rel, lines in anchors.items():
+        p = root / rel
+        if not isinstance(rel, str) or not p.is_file():
+            missing.append(f"{rel}: 文档缺失")
+            continue
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if not isinstance(lines, list) or not lines:
+            missing.append(f"{rel}: 锚点列表为空")
+            continue
+        for a in lines:
+            if not isinstance(a, str) or a not in text:
+                missing.append(f"{rel}: {a}")
+    return (not missing), missing
+
+
+def e46_sha_ok(root: Path, sha_map: object, required: set[str]) -> tuple[bool, list[str]]:
+    """核对索引登记的证据 SHA256 与磁盘实测逐位一致（只读）。"""
+    if not isinstance(sha_map, dict) or not required.issubset(sha_map):
+        return False, ["evidence_sha256 覆盖不全"]
+    bad = []
+    for rel in sorted(required):
+        p = root / rel
+        if not p.is_file():
+            bad.append(f"{rel}: 文件缺失")
+            continue
+        if sha_map.get(rel) != hashlib.sha256(p.read_bytes()).hexdigest():
+            bad.append(f"{rel}: SHA 漂移")
+    return (not bad), bad
+
+
+def check_capability_metrics(root: Path = _HERE) -> dict:
+    """E46 三态维度：§0 四指标首测数字 + 分母口径硬护栏，独立承载不污染 E36 16 级 counts。"""
+    p = root / E46_INDEX_JSON
+    if not p.is_file():
+        return {"verdict": MISSING, "issues": ["E46 能力度量索引缺失"],
+                "hard_checks": [], "metrics": {}}
+    index = _load_json(root, E46_INDEX_JSON)
+    mm = e46_metric_map(index)
+    if mm is None:
+        return {"verdict": MISSING, "issues": ["E46 四指标结构缺失或 metric_id 不全"],
+                "hard_checks": [], "metrics": {}}
+    missing = []
+    for mid, m in mm.items():
+        for k in ("declared", "denominator", "first_measured", "unit", "label"):
+            if k not in m:
+                missing.append(f"{mid}: 缺字段 {k}")
+        fm = m.get("first_measured")
+        if not isinstance(fm, dict):
+            missing.append(f"{mid}: first_measured 非对象")
+            continue
+        refs = [fm.get("evidence")]
+        for k in ("broken_evidence", "ingest_evidence", "analytic_day_evidence"):
+            if k in fm:
+                refs.append(fm[k])
+        if isinstance(fm.get("supporting_evidence"), list):
+            refs.extend(fm["supporting_evidence"])
+        cc = fm.get("cross_check")
+        if isinstance(cc, dict):
+            refs.append(cc.get("evidence"))
+        for rel in refs:
+            if not isinstance(rel, str) or not rel or not (root / rel).is_file():
+                missing.append(f"{mid}: 证据路径不存在 {rel}")
+    paths = {
+        "e28": E46_E28_JSON, "e28i": E46_E28_INDEX, "e37": E46_E37_JSON,
+        "e34": E46_E34_JSON, "e38": E46_E38_JSON, "pb": E46_PARAM_BASE,
+        "pl": E46_PARAM_LEGAL, "pr": E46_PARAM_REJECT, "sw": E46_SWEEP,
+        "e36": E46_E36_JSON, "e41": ("projects/results/ipm8p48s/"
+                                     "e41_pareto_linkage_2026-12-20.json"),
+        "e42": ("projects/results/ipm8p48s/"
+                "e42_ingest_migration_2026-12-21.json"),
+        "e43": ("projects/results/ipm8p48s/"
+                "e43_load_four_contract_2026-12-21.json"),
+        "e47": ("projects/results/ipm8p48s/"
+                "e47_top1_unified_contract_2026-12-22.json"),
+    }
+    docs = {k: _load_json(root, v) for k, v in paths.items()}
+    if missing or any(v is None for v in docs.values()):
+        missing.extend(f"{k}: 证据 JSON 缺失" for k, v in docs.items() if v is None)
+        return {"verdict": MISSING, "issues": missing,
+                "hard_checks": [], "metrics": {}}
+    e28, e28i, e37, e34, e38 = (docs[k] for k in ("e28", "e28i", "e37", "e34", "e38"))
+    pb, pl, pr, sw, e36 = (docs[k] for k in ("pb", "pl", "pr", "sw", "e36"))
+    e41, e42, e43, e47 = (docs[k] for k in ("e41", "e42", "e43", "e47"))
+    vr = e46_rate_from_ledger(e28)
+    s0 = e37.get("section0_impact", {}) if isinstance(e37, dict) else {}
+    if vr is None or vr["all"] is None or not isinstance(s0, dict) or not s0:
+        return {"verdict": MISSING,
+                "issues": ["E28 台账 valid_case_rate 或 E37 section0_impact 缺失"],
+                "hard_checks": [], "metrics": {}}
+    issues: list[str] = []
+    hard: list[dict] = []
+
+    def _h(cid: str, ok: bool, note: str = "") -> None:
+        hard.append({"id": cid, "verdict": PASS if ok else STALE, "note": note})
+        if not ok:
+            issues.append(f"{cid}: {note}")
+
+    def _decl(mid: str) -> bool:
+        d = mm[mid].get("declared")
+        return isinstance(d, dict) and all(d.get(k) == v
+                                           for k, v in E46_DECLARED[mid].items())
+
+    def _close(v: object, target: float, tol: float = E46_FLOAT_TOL) -> bool:
+        x = _e43_num(v)
+        return x is not None and abs(x - target) <= tol
+
+    # 1. BACKLOG §0 行逐字锚点
+    anchors = index.get("doc_anchors", {})
+    backlog_anchors = anchors.get(E46_BACKLOG_DOC) if isinstance(anchors, dict) else None
+    backlog_text = (root / E46_BACKLOG_DOC).read_text(encoding="utf-8", errors="replace")
+    _h("BACKLOG_SECTION0_ANCHORS",
+       isinstance(backlog_anchors, list) and len(backlog_anchors) >= 5
+       and all(isinstance(a, str) and a in backlog_text for a in backlog_anchors),
+       "BACKLOG §0 四指标行 + 能力判据须逐字命中")
+
+    # 2. case/天：E34 三片 401 点 + E38 三片 401 点，零 AEDT 日=0
+    fm_case = mm["case_per_day"]["first_measured"]
+    cc = fm_case.get("cross_check", {}) if isinstance(fm_case, dict) else {}
+    e34_rows = e34.get("csv_rows", {}) if isinstance(e34, dict) else {}
+    ok_case = (_decl("case_per_day")
+               and isinstance(fm_case, dict) and isinstance(cc, dict)
+               and isinstance(e34.get("slices"), list)
+               and len(e34["slices"]) == 3
+               and e34_rows.get("tq_noload.csv") == 401
+               and _e43_num(fm_case.get("value")) == 3.0
+               and _e43_num(fm_case.get("denominator_n")) == 3.0
+               and _e43_num(cc.get("value")) == 3.0
+               and cc.get("csv_rows") == [401, 401, 401]
+               and _e43_num(fm_case.get("analytic_day_value")) == 0.0
+               and "401" in mm["case_per_day"].get("denominator", "")
+               and "解析预筛" in mm["case_per_day"].get("denominator", ""))
+    _h("CASE_PER_DAY_401_SOLVES", bool(ok_case),
+       "声明 3–4/12–16/39；实测 E34/E38 各 3 次 401 点求解，解析日=0")
+
+    # 3. 参数化覆盖：6 组 34 参数 + 8/8 几何校验 + 5 非法拒绝 + 24 扫参 + 链 A 7/7
+    fm_param = mm["parameterization_coverage"]["first_measured"]
+    pgroups = pb.get("param_groups", {}) if isinstance(pb, dict) else {}
+    gcheck = pb.get("geometry_check", {}) if isinstance(pb, dict) else {}
+    a_stages = sum(1 for s in e36.get("stages", [])
+                   if isinstance(s, dict) and str(s.get("stage_id", "")).startswith("A"))
+    ok_param = (_decl("parameterization_coverage")
+                and isinstance(fm_param, dict) and isinstance(pgroups, dict)
+                and len(pgroups) == E46_PARAM_GROUPS
+                and sum(len(v) for v in pgroups.values() if isinstance(v, dict)) == E46_PARAM_COUNT
+                and fm_param.get("n_groups") == E46_PARAM_GROUPS
+                and fm_param.get("n_params") == E46_PARAM_COUNT
+                and fm_param.get("geometry_check_pass") == 8
+                and fm_param.get("geometry_check_total") == len(gcheck.get("checks", [])) == 8
+                and fm_param.get("legal_case_status") == pl.get("status") == PASS
+                and fm_param.get("rejected_illegal_cases") == len(pr.get("cases", {})) == 5
+                and fm_param.get("sweep_b4x_generated") == sw.get("summary", {}).get("total") == 24
+                and fm_param.get("chain_a_stages") == "7/7" and a_stages == 7)
+    _h("PARAM_GROUPS_34_VERBATIM", bool(ok_param),
+       "6 组 34 CLI 参数 / 8/8 几何校验 / 5 非法拒绝 / 24 扫参 / 链 A 7/7")
+
+    # 4. 分母隔离：sweep 1.0（24 解析生成）禁冒充 §0 有效 case 率 13/19
+    fm_rate = mm["valid_case_rate"]["first_measured"]
+    sweep_rate = _e43_num(sw.get("summary", {}).get("effective_case_rate"))
+    all_rate = _e43_num(fm_rate.get("all")) if isinstance(fm_rate, dict) else None
+    ok_denom = (vr is not None and isinstance(fm_rate, dict) and all_rate is not None
+                and sweep_rate == 1.0
+                and _e43_num(fm_rate.get("sweep_b4x_effective_case_rate")) == sweep_rate
+                and sw.get("summary", {}).get("total") == 24
+                and "24" in str(fm_rate.get("sweep_rate_denominator", ""))
+                and "解析生成口径" in str(fm_rate.get("sweep_rate_denominator", ""))
+                and all_rate != sweep_rate
+                and _close(vr["all"], all_rate)
+                and "24" in str(fm_rate.get("denominator_warning", ""))
+                and "68.42%" in str(fm_rate.get("denominator_warning", "")))
+    _h("NO_SWEEP_RATE_DENOMINATOR_MIXING", bool(ok_denom),
+       "sweep_b4x 1.0=24 组合成口径，禁冒充 §0 真机 FEA 13/19=68.42%")
+
+    # 5. 人工介入：E41/E42/E43/E47 机器判定数与既有维度硬校验总数逐项对账
+    fm_human = mm["human_intervention"]["first_measured"]
+    hi = e41.get("section0", {}).get("human_intervention", {})
+    actual_hard = {
+        "E36": len(check_hard_checks(load_contract(latest_contract(root / "projects/results/ipm8p48s")), root)),
+        "E40": len(check_bg_discrimination(root).get("hard_checks", [])),
+        "E41": len(check_pareto_linkage(root).get("hard_checks", [])),
+        "E42": len(check_ingest_migration(root).get("hard_checks", [])),
+        "E43": len(check_load_four(root).get("hard_checks", [])),
+        "E47": len(check_top1_unified(root).get("hard_checks", [])),
+    }
+    bd = fm_human.get("baseline_hard_checks_breakdown", {}) if isinstance(fm_human, dict) else {}
+    ok_human = (_decl("human_intervention")
+                and isinstance(fm_human, dict) and isinstance(bd, dict)
+                and fm_human.get("before") == hi.get("before")
+                and fm_human.get("after") == hi.get("after")
+                and fm_human.get("ingest_machine_checks") == len(e42.get("hard_checks", [])) == 8
+                and fm_human.get("load_four_machine_checks") == len(e43.get("hard_checks", [])) == 9
+                and fm_human.get("top1_unified_machine_checks") == len(e47.get("hard_checks", [])) == 8
+                and all(bd.get(k) == v for k, v in actual_hard.items())
+                and sum(actual_hard.values()) == E46_BASELINE_HARD
+                and fm_human.get("baseline_hard_checks_total") == E46_BASELINE_HARD
+                and _e43_num(fm_human.get("analytic_day_needs_decision")) == 0.0)
+    _h("HUMAN_INTERVENTION_MACHINE_CHECKS", bool(ok_human),
+       "E39 ingest 人工核对→机器判定；6 维度 34 项硬校验逐项对账")
+
+    # 6. 有效 case 率首测 13/19，独立重算不采信索引自述
+    ok_rate = (vr is not None and _decl("valid_case_rate")
+               and isinstance(fm_rate, dict)
+               and vr["n_fea_cases"] == E46_N_CASES
+               and vr["n_verdict_pass"] == E46_N_PASS
+               and all_rate is not None
+               and abs(all_rate - E46_N_PASS / E46_N_CASES) <= E46_FLOAT_TOL
+               and abs(vr["all"] - E46_N_PASS / E46_N_CASES) <= E46_FLOAT_TOL
+               and fm_rate.get("n_verdict_pass") == E46_N_PASS
+               and fm_rate.get("n_fea_cases") == E46_N_CASES
+               and all_rate < 0.70)
+    _h("VALID_RATE_13_OF_19", bool(ok_rate),
+       "13/19=0.6842105263157895，未达 70% 目标，不虚报达标")
+
+    # 7. 分族口径：磁路族 25.0%(2/8) → 预筛后 50.0%(2/4)，转矩族 100%(11/11)
+    ok_fam = (vr is not None and isinstance(fm_rate, dict)
+              and _close(fm_rate.get("magnetic_family_rate"), 2 / 8)
+              and _close(fm_rate.get("prescreened"), 2 / 4)
+              and _close(fm_rate.get("torque_family_rate"), 11 / 11)
+              and _close(vr["magnetic_family_rate"], 2 / 8)
+              and _close(vr["prescreened"], 2 / 4)
+              and _close(vr["torque_family_rate"], 11 / 11)
+              and fm_rate.get("n_magnetic_family") == vr["n_magnetic_family"] == E46_N_MAG
+              and fm_rate.get("n_prescreened") == E46_N_PRESCR
+              and fm_rate.get("n_torque_family") == vr["n_torque_family"] == E46_N_TORQUE)
+    _h("VALID_RATE_FAMILY_SPLIT", bool(ok_fam),
+       "磁路族 25.0%(2/8)→预筛后 50.0%(2/4)；转矩族 100%(11/11)")
+
+    # 8. 分母排除 27 条断链：175 语料 15.4286%，误并入稀释 19/46=41.30%
+    mis = _e43_num(fm_rate.get("rate_if_misadmitted")) if isinstance(fm_rate, dict) else None
+    ok_broken = (vr is not None and isinstance(fm_rate, dict)
+                 and fm_rate.get("n_fea_without_geometry") == vr["n_fea_without_geometry"]
+                 == e37.get("counts", {}).get("n_broken") == E46_N_BROKEN
+                 and fm_rate.get("n_corpus_json") == s0.get("n_corpus_json")
+                 == e28i.get("n") == E46_N_CORPUS
+                 and _close(fm_rate.get("broken_share_pct"), E46_BROKEN_SHARE_PCT, E46_PCT_TOL)
+                 and _close(s0.get("broken_share_pct"), E46_BROKEN_SHARE_PCT, E46_PCT_TOL)
+                 and mis is not None and all_rate is not None
+                 and _close(s0.get("rate_if_misadmitted"), mis, 1e-6)
+                 and _close(mis, (E46_N_PASS + 6) / (E46_N_CASES + E46_N_BROKEN), 1e-6)
+                 and mis < all_rate
+                 and "fea_no_geometry" in mm["valid_case_rate"].get("denominator", "")
+                 and "真机 FEA" in mm["valid_case_rate"].get("denominator", ""))
+    _h("DENOMINATOR_EXCLUDES_BROKEN_27", bool(ok_broken),
+       "27 条断链占 175 语料 15.4286%，不进分母；误并入稀释 19/46=41.30%")
+
+    # 9. 口径定义逐字对账 design_ledger.RATE_DEFINITION（源码字符串跨行拼接，去空白后比对）
+    rd = fm_rate.get("rate_definition") if isinstance(fm_rate, dict) else None
+    def_text = "".join((root / E46_RATE_DEF_DOC).read_text(
+        encoding="utf-8", errors="replace").split()).replace('""', "")
+    ok_def = (isinstance(rd, dict)
+              and all(rd.get(k) == v for k, v in E46_RATE_DEFINITION.items())
+              and all("".join(v.split()) in def_text
+                      for v in E46_RATE_DEFINITION.values()))
+    _h("RATE_DEFINITION_VERBATIM", bool(ok_def),
+       "design_ledger.RATE_DEFINITION 分子/分母/预筛口径逐字一致")
+
+    # 10. 证据 SHA256 + 文档锚点全量核对
+    sha_map = index.get("evidence_sha256", {})
+    required = {paths[k] for k in paths}
+    required.discard(E46_INDEX_JSON)
+    sha_ok, sha_bad = e46_sha_ok(root, sha_map, required)
+    doc_ok, doc_bad = e46_doc_anchors_ok(root, anchors)
+    _h("EVIDENCE_SHA256_UNCHANGED", sha_ok and doc_ok,
+       "; ".join(sha_bad + doc_bad) or "14 份证据 SHA + 5 份文档锚点全命中")
+
+    verdict = PASS if not issues else STALE
+    return {
+        "verdict": verdict,
+        "issues": issues,
+        "hard_checks": hard,
+        "metrics": {mid: {"declared": mm[mid]["declared"],
+                          "unit": mm[mid]["unit"],
+                          "denominator": mm[mid]["denominator"],
+                          "first_measured": mm[mid]["first_measured"]}
+                    for mid in E46_METRIC_IDS},
+        "section0": {
+            "case_per_day": 3,
+            "parameterization_coverage": f"{E46_PARAM_COUNT} params / {E46_PARAM_GROUPS} groups",
+            "human_intervention": f"{E46_BASELINE_HARD} hard checks machine-decided",
+            "valid_case_rate": E46_N_PASS / E46_N_CASES,
+            "valid_case_rate_prescreened": 0.5,
+            "broken_share_pct": E46_BROKEN_SHARE_PCT,
+            "rate_if_misadmitted": (E46_N_PASS + 6) / (E46_N_CASES + E46_N_BROKEN),
+        },
+    }
+
+
 def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> dict:
     """主入口：返回完整 report dict（不写盘）。"""
     cp = contract_path or latest_contract(root / "projects/results/ipm8p48s")
@@ -1608,6 +1986,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     ingest = check_ingest_migration(root)
     load_four = check_load_four(root)
     top1_unified = check_top1_unified(root)
+    capability_metrics = check_capability_metrics(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -1638,6 +2017,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E47 Top-1 合一证据链维度独立承载，不污染 E36 counts；异常时提升 overall。
     if top1_unified["verdict"] != PASS:
         overall = STALE if top1_unified["verdict"] == STALE else MISSING
+    # E46 §0 四指标能力度量维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if capability_metrics["verdict"] != PASS:
+        overall = STALE if capability_metrics["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -1651,6 +2033,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "ingest_migration": ingest,
         "load_four": load_four,
         "top1_unified": top1_unified,
+        "capability_metrics": capability_metrics,
     }
 
 
@@ -1789,6 +2172,26 @@ def format_table(report: dict) -> str:
         for h in tu.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in tu["issues"]:
+            lines.append(f"  ! {issue}")
+    cm = report.get("capability_metrics")
+    if cm:
+        s0 = cm.get("section0", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E46 §0 能力度量维度: {cm['verdict']} — "
+            f"case/天={s0.get('case_per_day')}(401点求解), "
+            f"参数化={s0.get('parameterization_coverage')}, "
+            f"有效 case 率={s0.get('valid_case_rate')} "
+            f"(预筛后 {s0.get('valid_case_rate_prescreened')})"
+        )
+        lines.append(
+            f"  人工介入={s0.get('human_intervention')}; "
+            f"27 断链占 {s0.get('broken_share_pct')}%, "
+            f"误并入稀释 {s0.get('rate_if_misadmitted')}"
+        )
+        for h in cm.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in cm["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

@@ -1,0 +1,200 @@
+{
+  "case": "E46_capability_metrics",
+  "stage": "E46",
+  "date": "2026-12-22",
+  "purpose": "BACKLOG §0 四指标能力度量索引 + 分母口径护栏（纯解析零 AEDT，只读）",
+  "source_doc": "docs/BACKLOG.md",
+  "source_section": "§0 诚实的能力口径（先看这个，避免自欺）",
+  "rate_definition_source": "design_ledger.py::RATE_DEFINITION",
+  "schema_version": 1,
+  "metrics": [
+    {
+      "metric_id": "case_per_day",
+      "label": "case / 天",
+      "unit": "401点FEA求解/天",
+      "declared": {
+        "current": "3–4",
+        "target": "12–16",
+        "upper_bound": "39",
+        "upper_bound_source": "AEDT 单实例，单次 401 点 17–30 min；24h 连续理论 39"
+      },
+      "denominator": "AEDT 单实例 401 点时域 FEA 求解次数（三片斜槽=3 次求解/设计）；解析预筛/build/网格检查不计入",
+      "first_measured": {
+        "value": 3,
+        "unit": "401点FEA求解/天",
+        "date": "2026-12-18",
+        "denominator_n": 3,
+        "denominator_scope": "E34 三片斜槽 401 点空载求解（slices=3, csv_rows.tq_noload.csv=401）",
+        "cross_check": {
+          "value": 3,
+          "date": "2026-12-21",
+          "csv_rows": [
+            401,
+            401,
+            401
+          ],
+          "evidence": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json"
+        },
+        "analytic_day_value": 0,
+        "analytic_day_evidence": "docs/DAILY_LESSONS.md",
+        "evidence": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
+      }
+    },
+    {
+      "metric_id": "parameterization_coverage",
+      "label": "参数化覆盖",
+      "unit": "CLI 参数 / 参数组",
+      "declared": {
+        "current": "5 个 CLI 参数",
+        "target": "全部尺寸（6 组）",
+        "upper_bound": "工程工作量"
+      },
+      "denominator": "param_baseline.json::param_groups 全部 CLI 参数键（6 组 34 参数），分母随 B3 基线锁定",
+      "first_measured": {
+        "n_groups": 6,
+        "n_params": 34,
+        "geometry_check_pass": 8,
+        "geometry_check_total": 8,
+        "legal_case_status": "PASS",
+        "rejected_illegal_cases": 5,
+        "sweep_b4x_generated": 24,
+        "sweep_b4x_effective_case_rate": 1.0,
+        "sweep_rate_denominator": "24 个扫参组合通过几何前置 / 24 生成（解析生成口径，非 §0 真机 FEA 口径）",
+        "chain_a_stages": "7/7",
+        "evidence": "projects/results/ipm8p48s/param_baseline.json",
+        "supporting_evidence": [
+          "projects/results/ipm8p48s/param_legal_bs30.json",
+          "projects/results/ipm8p48s/param_reject_report.json",
+          "projects/results/ipm8p48s/sweep_b4x.json",
+          "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json"
+        ]
+      }
+    },
+    {
+      "metric_id": "human_intervention",
+      "label": "人工介入",
+      "unit": "次/天（基线声明）；机器判定硬校验数（代理读数，非人工次数换算）",
+      "declared": {
+        "current": "每天 1–2 次",
+        "target": "每周 ≤1 次",
+        "upper_bound": "需决策项才打断"
+      },
+      "denominator": "需人工改系数/重跑/拍板的决策次数；代理读数 = check_contracts 既有维度 hard_checks 总数（E36/E40/E41/E42/E43/E47）",
+      "first_measured": {
+        "before": "链 A '设计→性能'可达性靠人工逐字核对 E29 文档与证据",
+        "after": "4 个硬校验项机器判定（CHAIN_A_REACHABLE_NEEDS_PARETO / CORRELATION_IN_DECLARED_BAND / E18_PROXY_NOT_QUANTITATIVE / DOC_MULTIPHYSICS_CHAIN_A_ANCHOR）",
+        "evidence": "projects/results/ipm8p48s/e41_pareto_linkage_2026-12-20.json",
+        "ingest_machine_checks": 8,
+        "ingest_evidence": "projects/results/ipm8p48s/e42_ingest_migration_2026-12-21.json",
+        "load_four_machine_checks": 9,
+        "top1_unified_machine_checks": 8,
+        "baseline_hard_checks_total": 34,
+        "baseline_hard_checks_breakdown": {
+          "E36": 1,
+          "E40": 4,
+          "E41": 4,
+          "E42": 8,
+          "E43": 9,
+          "E47": 8
+        },
+        "analytic_day_needs_decision": 0,
+        "note": "0 次仅指本轮纯解析无 NEED-DECISION，不等于每天人工介入实际统计；机器判定数下降代表需人工逐字核对的口径减少",
+        "supporting_evidence": [
+          "projects/results/ipm8p48s/e43_load_four_contract_2026-12-21.json",
+          "projects/results/ipm8p48s/e47_top1_unified_contract_2026-12-22.json"
+        ]
+      }
+    },
+    {
+      "metric_id": "valid_case_rate",
+      "label": "有效 case 率",
+      "unit": "比例",
+      "declared": {
+        "current": "未统计",
+        "target": "≥70%（解析预筛后）",
+        "upper_bound": "解析模型精度"
+      },
+      "denominator": "语料中判定为 fea_case 且抽出几何(t, arc, cps)的真机 FEA 结果数；解析预筛产出、建模检查、扫参汇总、fea_no_geometry 一律不进分母",
+      "first_measured": {
+        "all": 0.6842105263157895,
+        "n_verdict_pass": 13,
+        "n_fea_cases": 19,
+        "magnetic_family_rate": 0.25,
+        "n_magnetic_family": 8,
+        "prescreened": 0.5,
+        "n_prescreened": 4,
+        "torque_family_rate": 1.0,
+        "n_torque_family": 11,
+        "n_fea_without_geometry": 27,
+        "n_corpus_json": 175,
+        "broken_share_pct": 15.4286,
+        "rate_if_misadmitted": 0.413043,
+        "evidence": "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json",
+        "broken_evidence": "projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json",
+        "sweep_b4x_effective_case_rate": 1.0,
+        "sweep_rate_denominator": "24 个扫参组合通过几何前置 / 24 生成（解析生成口径，非 §0 真机 FEA 口径）",
+        "rate_definition": {
+          "denominator": "语料中判定为 fea_case 且抽出几何(t, arc, cps)的真机 FEA 结果数",
+          "numerator": "其中真机判据 verdict=PASS 的数量（失败留档，不删除、不改判）",
+          "prescreened_denominator": "上述集合中，E22 解析预筛判 feasible=True（值得送 FEA）的数量",
+          "prescreened_numerator": "其中真机判据 verdict=PASS 的数量",
+          "note": "「预筛后」= 先过 E22 解析磁路窗再送 401 点 FEA 的口径，对应 BACKLOG §0「有效 case 率 ≥70%（解析预筛后）」。分母只算真跑过的 FEA case，不含解析预筛产出、建模检查、汇总 JSON。"
+        },
+        "denominator_warning": "sweep_b4x.json::summary.effective_case_rate=1.0 为 24 个解析生成组合的几何前置通过率，与本指标 13/19=68.42% 分母不同，禁混用"
+      }
+    }
+  ],
+  "evidence_sha256": {
+    "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json": "edd9bbacead00c2ba3093c40d15ab81421985528719943176fc52c8255f9d8b4",
+    "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json": "8c562dca4f461f025e6fd07baeaf7b09f34059152ad57f6e6464b8f6db57cd57",
+    "projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json": "f093eb2ed1c66db16eeec34959bb5520759dc080239784b693f5d78ac43084b6",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "f271a2fcf7eeaffa097d83ed59ac08d5f84478fb037e01898ef8436d57be779b",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "projects/results/ipm8p48s/param_baseline.json": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+    "projects/results/ipm8p48s/param_legal_bs30.json": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
+    "projects/results/ipm8p48s/param_reject_report.json": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+    "projects/results/ipm8p48s/sweep_b4x.json": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
+    "projects/results/ipm8p48s/e41_pareto_linkage_2026-12-20.json": "a374176a0aac0a29390a8cf5f7dc9dab77859c53d1feaabef0ffdafd216f59ec",
+    "projects/results/ipm8p48s/e42_ingest_migration_2026-12-21.json": "74cc11150dfc2d06611e03647f9bbe0a34cf0f0b7532da143f745b8fc2582f98",
+    "projects/results/ipm8p48s/e43_load_four_contract_2026-12-21.json": "174620839cd5650f32036a691d1f48ccf4b7e80bc82affbd8f3da69b98fab612",
+    "projects/results/ipm8p48s/e47_top1_unified_contract_2026-12-22.json": "2c5451ff6c75b4d239af60d6a6feb72472cbadacad35e3cccf6376382b72c2c9",
+    "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json": "0a09fa334344c245f7b888941c59aad812d10e441a093a45e15458c093027c08"
+  },
+  "doc_anchors": {
+    "docs/BACKLOG.md": [
+      "| case / 天 | **3–4** | **12–16** | AEDT 单实例，单次 401 点 17–30 min；24h 连续理论 39 |",
+      "| 参数化覆盖 | 5 个 CLI 参数 | **全部尺寸（6 组）** | 工程工作量 |",
+      "| 人工介入 | 每天 1–2 次 | **每周 ≤1 次** | 需决策项才打断 |",
+      "| 有效 case 率 | 未统计 | **≥70%**（解析预筛后） | 解析模型精度 |",
+      "判据：任何\"能力提升\"必须落到上表某一行的数字变化，否则不算。"
+    ],
+    "docs/EVIDENCE_LEDGER.md": [
+      "磁路族 **25.0%**（2/8）→ 预筛后 **50.0%**（2/4）",
+      "全部 19 个 FEA case **68.4%**（13/19）"
+    ],
+    "design_ledger.py": [
+      "分母只算真跑过的 FEA case，不含解析预筛产出、建模检查、汇总 JSON。",
+      "语料中判定为 fea_case 且抽出几何(t, arc, cps)的真机 FEA 结果数"
+    ],
+    "docs/CLOSED_LOOP.md": [
+      "| 人工介入 | 新证据要人工改系数/重跑脚本；下一 FEA 靠人挑 | 一条命令：校准→反解→选点；新证据 `--ingest` 自更新 | FEA 执行仍需外部 AEDT |"
+    ],
+    "docs/DAILY_LESSONS.md": [
+      "§0 量化：case/天=0 AEDT（纯解析，3 项工程产出 E44/E45/E47）",
+      "有效 case 率沿用 E28 13/19=68.42% 不重算"
+    ]
+  },
+  "hard_checks_expected": [
+    "BACKLOG_SECTION0_ANCHORS",
+    "CASE_PER_DAY_401_SOLVES",
+    "PARAM_GROUPS_34_VERBATIM",
+    "NO_SWEEP_RATE_DENOMINATOR_MIXING",
+    "HUMAN_INTERVENTION_MACHINE_CHECKS",
+    "VALID_RATE_13_OF_19",
+    "VALID_RATE_FAMILY_SPLIT",
+    "DENOMINATOR_EXCLUDES_BROKEN_27",
+    "RATE_DEFINITION_VERBATIM",
+    "EVIDENCE_SHA256_UNCHANGED"
+  ],
+  "note": "四项指标首测数字与分母口径全部来自磁盘实读；纯解析零 AEDT，不改任何既有证据 JSON、判据与共享 store。"
+}
