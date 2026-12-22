@@ -37,6 +37,9 @@
    401 行字段接入链 A 末级"设计→性能"级校验。核心护栏：禁解析预筛值
    （E31 预测）冒充真机，禁 5 点凑数（csv_rows 必须 401×3），禁字段缺失仍 PASS；
    E34 空载五项/Bg 判别与 E38 负载四项口径正交不混用。
+10. **E47 Top-1 合一证据链维度** —— TOP1_UNIFIED：独立重算 E34/E38 共同几何 6 项
+   + 斜槽 4 项对齐、空载五项 + 负载四项判据、Bg 判别 CONFIRMED、口径正交、
+   401/181 行数，并与 E45 自述逐项对账（防声明漂移）。
 
 三态输出
 --------
@@ -1461,6 +1464,137 @@ def check_doc_anchors(contract: dict, root: Path) -> dict:
     return {"verdict": PASS if not missing and text else MISSING, "missing_anchors": missing}
 
 
+# ── E47：Top-1 合一证据链维度（2026-12-22，纯解析零 AEDT） ─────────────────
+E47_E45_JSON = "projects/results/ipm8p48s/e45_top1_unified_2026-12-22.json"
+E47_E34_JSON = "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
+E47_E38_JSON = "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json"
+E47_TOP1 = (0.96, 0.83, 7, 0.75)
+E47_BG_BAND = (0.727278, 0.741140)
+E47_BG_T = 0.737171
+E47_NOLOAD_FIVE = ("Bg ∈ 0.70–0.90 T (未改)", "BEMF RMS ∈ 118–145 V (未改)",
+                   "齿槽峰峰 ≤ 1.25 N·m (5%)", "B_tooth ≤ 1.65 T", "B_yoke ≤ 1.50 T")
+E47_LOAD_FOUR = ("T_avg ∈ 22.5–27.5", "pp ≤ 10% T_avg",
+                 "主谐波 ≤ 5% T_avg", "跳变 ≤ 15% T_avg")
+E47_TOL = 1e-6
+
+
+def e47_geom_align_ok(e34: object, e38: object, tol: float = 1e-9) -> bool:
+    """E34(pm_t)/E38(t_pm) 共同几何 6 项 + 斜槽 4 项逐项对齐。"""
+    if not isinstance(e34, dict) or not isinstance(e38, dict):
+        return False
+    g34, g38 = e34.get("geometry"), e38.get("geometry")
+    s34, s38 = e34.get("skew"), e38.get("skew")
+    if not all(isinstance(x, dict) for x in (g34, g38, s34, s38)):
+        return False
+    if "pm_t" not in g34 or "t_pm" not in g38:
+        return False
+    pairs = [(g34["pm_t"], g38["t_pm"]),
+             (g34.get("pole_arc"), g38.get("pole_arc")),
+             (g34.get("cps"), g38.get("cps")),
+             (g34.get("core_od"), g38.get("core_od")),
+             (g34.get("airgap"), g38.get("airgap")),
+             (g34.get("slot"), g38.get("slot")),
+             (s34.get("slot"), s38.get("slot")),
+             (s34.get("n_slices"), s38.get("n_slices")),
+             (s34.get("gamma_elec_deg"), s38.get("gamma_elec_deg"))]
+    for a, b in pairs:
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            if abs(float(a) - float(b)) > tol:
+                return False
+        elif a != b:
+            return False
+    a_ang, b_ang = s34.get("angles_mech_deg"), s38.get("angles_mech_deg")
+    if (not isinstance(a_ang, list) or not isinstance(b_ang, list)
+            or len(a_ang) != len(b_ang)
+            or any(abs(float(x) - float(y)) > tol for x, y in zip(a_ang, b_ang))):
+        return False
+    return True
+
+
+def e47_checks_from(doc: object, names: tuple) -> dict | None:
+    """从 checks[] 提取全部判据 PASS 值；缺项或非 PASS 返回 None。"""
+    if not isinstance(doc, dict) or not isinstance(doc.get("checks"), list):
+        return None
+    by = {c.get("name"): c for c in doc["checks"] if isinstance(c, dict)}
+    out = {}
+    for n in names:
+        c = by.get(n)
+        if c is None or c.get("status") != PASS or not isinstance(c.get("value"), (int, float)):
+            return None
+        out[n] = float(c["value"])
+    return out
+
+
+def e47_orthogonal_ok(e34: dict, e38: dict) -> bool:
+    """E34 判据无负载转矩字段；E38 checks 无空载磁场字段；正交不混用。"""
+    nl = [str(c.get("name", "")) for c in e34.get("checks", []) if isinstance(c, dict)]
+    ld = [str(c.get("name", "")) for c in e38.get("checks", []) if isinstance(c, dict)]
+    tokens = ("T_avg", "pp ≤", "主谐波", "跳变")
+    if any(any(t in n for t in tokens) for n in nl):
+        return False
+    if any(any(q in n for q in ("Bg ", "BEMF", "B_tooth", "B_yoke", "齿槽")) for n in ld):
+        return False
+    return not any(k in e34 for k in ("t_avg_nm", "pp_pct", "main_harmonic_pct", "jump_max_pct"))
+
+
+def check_top1_unified(root: Path = _HERE) -> dict:
+    """E47 合一证据链三态维度：独立重算几何对齐/9 判据/正交/Bg 判别，并对账 E45。"""
+    p45 = root / E47_E45_JSON
+    p34 = root / E47_E34_JSON
+    p38 = root / E47_E38_JSON
+    if not p45.is_file() or not p34.is_file() or not p38.is_file():
+        return {"verdict": MISSING, "issues": ["E45/E34/E38 证据缺失"],
+                "hard_checks": []}
+    e45, e34, e38 = _load_json(root, E47_E45_JSON), _load_json(root, E47_E34_JSON), \
+        _load_json(root, E47_E38_JSON)
+    issues = []
+    hard = []
+
+    def _h(cid: str, ok: bool, note: str = "") -> None:
+        hard.append({"id": cid, "verdict": PASS if ok else STALE, "note": note})
+        if not ok:
+            issues.append(f"{cid}: {note}")
+
+    geom_ok = e47_geom_align_ok(e34, e38)
+    _h("GEOM_10_ALIGNED", geom_ok, "E34/E38 共同几何 6 + 斜槽 4 项须逐位对齐")
+    nl = e47_checks_from(e34, E47_NOLOAD_FIVE)
+    ld = e47_checks_from(e38, E47_LOAD_FOUR)
+    _h("NOLOAD_FIVE_PASS", nl is not None, "E34 空载五项须全 PASS")
+    _h("LOAD_FOUR_PASS", ld is not None, "E38 负载四项须全 PASS")
+    disc = e34.get("e34_discrimination", {}) if isinstance(e34, dict) else {}
+    disc_ok = (disc.get("verdict") == "CONFIRMED" and disc.get("in_band") is True
+               and abs(float(disc.get("bg_measured_T", -1)) - E47_BG_T) <= E47_TOL
+               and E47_BG_BAND[0] <= float(disc.get("bg_measured_T", -1)) <= E47_BG_BAND[1])
+    _h("BG_DISCRIMINATION_CONFIRMED", disc_ok, "Bg 判别取 E34 原文 CONFIRMED，未重判")
+    ortho_ok = isinstance(e34, dict) and isinstance(e38, dict) and e47_orthogonal_ok(e34, e38)
+    _h("NOLOAD_LOAD_ORTHOGONAL", ortho_ok, "空载五项与负载四项分列不混用")
+    rows_ok = (isinstance(e34.get("csv_rows"), dict)
+               and e34["csv_rows"].get("tq_noload.csv") == 401
+               and e34["csv_rows"].get("gap_mag.csv") == 181
+               and e38.get("csv_rows") == [401, 401, 401])
+    _h("NO_5PT_PADDING", rows_ok, "E34 401 时域/181 空间 + E38 401×3")
+    design_ok = (isinstance(e45.get("design"), dict)
+                 and (e45["design"].get("t_pm"), e45["design"].get("pole_arc"),
+                      e45["design"].get("cps"), e45["design"].get("skew_slot")) == E47_TOP1
+                 and e45.get("verdict") == PASS)
+    _h("TOP1_DESIGN_FROZEN", design_ok, "E45 设计点 (0.96,0.83,7,0.75) 且 verdict=PASS")
+    # 独立重算值对账 E45 自述（防声明漂移）
+    agree = (nl is not None and ld is not None
+             and isinstance(e45.get("noload", {}).get("checks"), dict)
+             and isinstance(e45.get("load", {}).get("checks"), dict)
+             and all(abs(float(e45["noload"]["checks"][k]) - v) <= E47_TOL
+                     for k, v in nl.items())
+             and all(abs(float(e45["load"]["checks"][k]) - v) <= E47_TOL
+                     for k, v in ld.items())
+             and e45.get("geometry_alignment", {}).get("aligned") is True
+             and e45.get("orthogonality", {}).get("ok") is True)
+    _h("E45_CLAIMS_RECOMPUTED", agree, "E45 自述九值/几何对齐/正交须与原始数据重算一致")
+    verdict = PASS if not issues else STALE
+    return {"verdict": verdict, "issues": issues, "hard_checks": hard,
+            "noload_five": nl, "load_four": ld, "design": list(E47_TOP1),
+            "bg_discrimination": disc.get("verdict")}
+
+
 def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> dict:
     """主入口：返回完整 report dict（不写盘）。"""
     cp = contract_path or latest_contract(root / "projects/results/ipm8p48s")
@@ -1473,6 +1607,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     pareto = check_pareto_linkage(root)
     ingest = check_ingest_migration(root)
     load_four = check_load_four(root)
+    top1_unified = check_top1_unified(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -1500,6 +1635,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E43 负载四项维度独立承载，不污染 E36 counts；异常时提升 overall。
     if load_four["verdict"] != PASS:
         overall = STALE if load_four["verdict"] == STALE else MISSING
+    # E47 Top-1 合一证据链维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if top1_unified["verdict"] != PASS:
+        overall = STALE if top1_unified["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -1512,6 +1650,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "pareto_linkage": pareto,
         "ingest_migration": ingest,
         "load_four": load_four,
+        "top1_unified": top1_unified,
     }
 
 
@@ -1638,6 +1777,18 @@ def format_table(report: dict) -> str:
         for h in lf.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in lf["issues"]:
+            lines.append(f"  ! {issue}")
+    tu = report.get("top1_unified")
+    if tu:
+        lines.append("-" * 78)
+        lines.append(
+            f"E47 Top-1 合一证据链维度: {tu['verdict']} — "
+            f"design={tu.get('design')}, Bg 判别={tu.get('bg_discrimination')}, "
+            f"空载五项 + 负载四项 + 几何 10 项独立重算"
+        )
+        for h in tu.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in tu["issues"]:
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

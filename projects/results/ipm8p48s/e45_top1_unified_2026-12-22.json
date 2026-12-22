@@ -1,0 +1,201 @@
+{
+  "case": "E45_top1_unified",
+  "stage": "E45",
+  "date": "2026-12-22",
+  "purpose": "E34 空载五项 + Bg 判别 + E38 负载四项合一 Top-1 完整证据链",
+  "design": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew_slot": 0.75
+  },
+  "noload": {
+    "source": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+    "sha256": "f271a2fcf7eeaffa097d83ed59ac08d5f84478fb037e01898ef8436d57be779b",
+    "verdict": "PASS",
+    "csv_rows": {
+      "flux_a.csv": 401,
+      "flux_b.csv": 401,
+      "flux_c.csv": 401,
+      "tq_noload.csv": 401,
+      "gap_mag.csv": 181,
+      "gap_bx.csv": 181,
+      "gap_by.csv": 181,
+      "tooth_mag.csv": 46,
+      "yoke_mag.csv": 91
+    },
+    "checks": {
+      "Bg ∈ 0.70–0.90 T (未改)": 0.73717077523,
+      "BEMF RMS ∈ 118–145 V (未改)": 137.61519375449498,
+      "齿槽峰峰 ≤ 1.25 N·m (5%)": 0.47415645442,
+      "B_tooth ≤ 1.65 T": 1.150697838,
+      "B_yoke ≤ 1.50 T": 1.1831531177
+    },
+    "discrimination": {
+      "verdict": "CONFIRMED",
+      "bg_measured_T": 0.737171,
+      "band": [
+        0.727278,
+        0.74114
+      ],
+      "in_band": true,
+      "guarded": [
+        0.706608,
+        0.891504
+      ],
+      "min_margin_target": 0.111792
+    },
+    "note": "Bg 为 t=0.02s 末时刻气隙弧 |B| 峰快照；三片逐点平均为 3 切片近似"
+  },
+  "load": {
+    "source": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+    "sha256": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "verdict": "PASS",
+    "csv_rows": [
+      401,
+      401,
+      401
+    ],
+    "checks": {
+      "T_avg ∈ 22.5–27.5": 25.214,
+      "pp ≤ 10% T_avg": 3.3428,
+      "主谐波 ≤ 5% T_avg": 0.6993,
+      "跳变 ≤ 15% T_avg": 1.3638
+    },
+    "imax_a": 13.481053957738446,
+    "comparison_baselines_nm": {
+      "E21": 25.2261,
+      "E27": 25.1686,
+      "E20": null
+    },
+    "e34_core_reference": {
+      "bg_T": 0.737171,
+      "bemf_v": 137.61519375449498,
+      "core_objective": "PASS",
+      "discrimination": "CONFIRMED",
+      "note": "E34 空载五项/Bg 判别与 E38 负载四项口径正交，不混用"
+    },
+    "note": "Imax 由 E34 真机 BEMF 137.61519375 V 经冻结 imax_from_bemf 反推，非手选"
+  },
+  "geometry_alignment": {
+    "rows": [
+      {
+        "field": "geometry.t_pm",
+        "e34": 0.96,
+        "e38": 0.96,
+        "aligned": true
+      },
+      {
+        "field": "geometry.pole_arc",
+        "e34": 0.83,
+        "e38": 0.83,
+        "aligned": true
+      },
+      {
+        "field": "geometry.cps",
+        "e34": 7,
+        "e38": 7,
+        "aligned": true
+      },
+      {
+        "field": "geometry.core_od",
+        "e34": 89.73,
+        "e38": 89.73,
+        "aligned": true
+      },
+      {
+        "field": "geometry.airgap",
+        "e34": 0.675,
+        "e38": 0.6749999999999972,
+        "aligned": true
+      },
+      {
+        "field": "geometry.slot",
+        "e34": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "e38": "A方案 Bs1=1.0/Hs2=16.5/yoke_min=12.0",
+        "aligned": true
+      },
+      {
+        "field": "skew.slot",
+        "e34": 0.75,
+        "e38": 0.75,
+        "aligned": true
+      },
+      {
+        "field": "skew.n_slices",
+        "e34": 3,
+        "e38": 3,
+        "aligned": true
+      },
+      {
+        "field": "skew.angles_mech_deg",
+        "e34": [
+          -2.8125,
+          0.0,
+          2.8125
+        ],
+        "e38": [
+          -2.8125,
+          0.0,
+          2.8125
+        ],
+        "aligned": true
+      },
+      {
+        "field": "skew.gamma_elec_deg",
+        "e34": 22.5,
+        "e38": 22.5,
+        "aligned": true
+      }
+    ],
+    "n_checked": 10,
+    "n_aligned": 10,
+    "aligned": true,
+    "one_side_only": {
+      "e34": [
+        "stator_od",
+        "delta_vs_e27"
+      ],
+      "e38": [
+        "pm_area",
+        "band_r",
+        "unchanged_vs_e34"
+      ]
+    },
+    "tol": 1e-09
+  },
+  "orthogonality": {
+    "noload_checks": [
+      "Bg ∈ 0.70–0.90 T (未改)",
+      "BEMF RMS ∈ 118–145 V (未改)",
+      "齿槽峰峰 ≤ 1.25 N·m (5%)",
+      "B_tooth ≤ 1.65 T",
+      "B_yoke ≤ 1.50 T"
+    ],
+    "load_checks": [
+      "T_avg ∈ 22.5–27.5",
+      "pp ≤ 10% T_avg",
+      "主谐波 ≤ 5% T_avg",
+      "跳变 ≤ 15% T_avg"
+    ],
+    "load_four_keys_used": [
+      "t_avg_nm",
+      "pp_pct",
+      "main_harmonic_pct",
+      "jump_max_pct"
+    ],
+    "no_load_in_e34": true,
+    "no_field_in_e34": true,
+    "no_field_in_e38_checks": true,
+    "e34_core_is_reference_only": true,
+    "ok": true
+  },
+  "verdict": "PASS",
+  "boundaries": [
+    "E34 空载五项/Bg 判别与 E38 负载四项分列，口径正交不混用",
+    "E38.e34Core 仅作指向 E34 的引用，不重复计为负载真机测量",
+    "Bg 判别三态取 E34 证据原文 CONFIRMED，未重新判、未改判据",
+    "η 94.9265 % 仍为上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）",
+    "两份证据 JSON 只读；未跑新 AEDT、未改共享 store"
+  ]
+}

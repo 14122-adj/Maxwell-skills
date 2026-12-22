@@ -1,0 +1,249 @@
+{
+  "case": "E44_E38_load_ingest",
+  "stage": "E44",
+  "date": "2026-12-22",
+  "purpose": "E38 Top-1 负载四项真机点按 E39 临时 store 模式分层 ingest 回闭环",
+  "e38": {
+    "source": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+    "design": {
+      "t_pm": 0.96,
+      "pole_arc": 0.83,
+      "cps": 7,
+      "skew_slot": 0.75
+    },
+    "imax_a": 13.481054,
+    "csv_rows": [
+      401,
+      401,
+      401
+    ],
+    "four_measured": {
+      "t_avg_nm": 25.214,
+      "pp_pct": 3.3428,
+      "main_harmonic_pct": 0.6993,
+      "jump_max_pct": 1.3638
+    },
+    "e34_core": {
+      "bg_T": 0.737171,
+      "bemf_v": 137.61519375449498,
+      "core_objective": "PASS",
+      "discrimination": "CONFIRMED"
+    },
+    "comparison_baselines_nm": {
+      "E21": 25.2261,
+      "E27": 25.1686,
+      "E20": null
+    },
+    "note": "负载四项与 E34 空载五项/Bg 判别口径正交，未混用"
+  },
+  "before": {
+    "n_corpus": 7,
+    "h": 0.8,
+    "loo": {
+      "bg": {
+        "static": 0.9508634037362573,
+        "calibrated": 0.7550087434480046,
+        "within_declared": true
+      },
+      "bemf": {
+        "static": 1.5668674301386298,
+        "calibrated": 0.9649450241870694,
+        "within_declared": true
+      },
+      "b_tooth": {
+        "static": 1.804790748972196,
+        "calibrated": 1.609130866812869,
+        "within_declared": true
+      },
+      "b_yoke": {
+        "static": 1.8001209461132706,
+        "calibrated": 1.599853200963619,
+        "within_declared": true
+      }
+    },
+    "loo_max_calibrated": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    }
+  },
+  "after": {
+    "n_corpus": 7,
+    "h": 0.8,
+    "loo": {
+      "bg": {
+        "static": 0.9508634037362573,
+        "calibrated": 0.7550087434480046,
+        "within_declared": true
+      },
+      "bemf": {
+        "static": 1.5668674301386298,
+        "calibrated": 0.9649450241870694,
+        "within_declared": true
+      },
+      "b_tooth": {
+        "static": 1.804790748972196,
+        "calibrated": 1.609130866812869,
+        "within_declared": true
+      },
+      "b_yoke": {
+        "static": 1.8001209461132706,
+        "calibrated": 1.599853200963619,
+        "within_declared": true
+      }
+    },
+    "loo_max_calibrated": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    }
+  },
+  "noload_invariant": {
+    "delta_n_corpus": 0,
+    "h_changed": false,
+    "delta_feasible": 0,
+    "delta_flip": 0,
+    "top1_moved": false,
+    "delta_margin": 0.0,
+    "loo_max_calibrated_after": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "loo_within_declared_after": {
+      "bg": true,
+      "bemf": true,
+      "b_tooth": true,
+      "b_yoke": true
+    }
+  },
+  "load_layer_store": {
+    "case": "e44_load_layer_store",
+    "date": "2026-12-22",
+    "note": "负载层残差记忆（临时，不写共享 store）；n=1 时 LOO=n/a",
+    "points": [
+      {
+        "name": "E38_top1_load",
+        "source": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "imax_a": 13.481054,
+        "csv_rows": [
+          401,
+          401,
+          401
+        ],
+        "four_measured": {
+          "t_avg_nm": 25.214,
+          "pp_pct": 3.3428,
+          "main_harmonic_pct": 0.6993,
+          "jump_max_pct": 1.3638
+        },
+        "residuals": {
+          "static_kernel": {
+            "pred_nm": 24.66097610074906,
+            "measured_nm": 25.214,
+            "residual_nm": 0.5530238992509382,
+            "residual_pct": 2.1933207712022615
+          },
+          "e34_measured_bemf": {
+            "pred_nm": 25.053973521892708,
+            "measured_nm": 25.214,
+            "residual_nm": 0.16002647810729087,
+            "residual_pct": 0.6346731106024069
+          },
+          "e31_calibrated_bemf": {
+            "pred_nm": 24.9753255195068,
+            "measured_nm": 25.214,
+            "residual_nm": 0.23867448049319862,
+            "residual_pct": 0.9465950681890959
+          }
+        },
+        "comparison_baselines_nm": {
+          "E21": 25.2261,
+          "E27": 25.1686,
+          "E20": null
+        },
+        "noload_source": "E34_t096a083c7_skew075",
+        "noload_discrimination": "CONFIRMED"
+      }
+    ],
+    "loo": "n/a (n=1)"
+  },
+  "guards": {
+    "declared_bands": {
+      "bg": 0.00944,
+      "bemf": 0.01602,
+      "b_tooth": 0.02,
+      "b_yoke": 0.02
+    },
+    "guard_bg": [
+      0.7066079999999999,
+      0.891504
+    ],
+    "guard_bemf": [
+      119.89035999999999,
+      142.6771
+    ],
+    "bands_unchanged": true,
+    "shared_store_sha256_before": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_sha256_after": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_unchanged": true,
+    "e38_sha256": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "noload_schema_rejected": true,
+    "noload_schema_error": "ValueError: 证据 JSON 缺少数值字段: geometry.pm_t",
+    "temp_store_used": true
+  },
+  "verdict": "PASS",
+  "boundaries": [
+    "空载残差记忆 schema 只含 Bg/BEMF/B_tooth/B_yoke 四量；E38 负载 JSON 不伪造空载字段",
+    "E34 空载核心已在同一设计点入 E39 对照，E44 不重复计数、不把 E34 判别重判",
+    "负载层残差记忆为首个真机点，n=1 时 LOO=n/a，预测值非 FEA",
+    "声明带 GUARD_* 未放宽；共享 store 零改动（临时 store 对照）",
+    "η 94.9265 % 仍为上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）"
+  ],
+  "ci_priority_note": "CI 优先排查：run 50783152865 (head ad1e7af) 2 failure =ubuntu-latest py3.12/py3.13 的 Run pytest with coverage；GitHub API 拉取 job 日志返回 403 Must have admin rights，WSL Ubuntu py3.12.3 用 CI 原命令复现 1045 passed/22 skipped 无失败；无代码层复现，不构成可信基线，待无并发窗口重跑确认。"
+}

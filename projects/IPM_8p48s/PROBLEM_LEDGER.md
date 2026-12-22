@@ -1933,3 +1933,33 @@ P1 自动前移到下一个判决翻转点 t=0.91/arc=0.82（静态 FAIL→校�
 
 **结论**：E31 残差自校准的"判决翻转"不是纸面推演——一次真机证实静态模型在无直接证据处
 高估、校准修正有效。这是本项目首次"模型预测→真机裁判→闭环入库"完整闭环。
+
+## 2026-12-22（CI 红优先排查 + E44/E45/E47；纯解析零 AEDT）
+
+**临时插队理由**：开工核验 CI run `50783152865`（head `ad1e7af` 一致）`failure`，
+失败 job = `Test (ubuntu-latest · py3.12)`、`Test (ubuntu-latest · py3.13)`
+（均在 `Run pytest with coverage` 退出码 1；其余 10 cancelled + 1 skipped + 3 success）。
+按"红 CI = 提交不是可信基线"优先排查后回归状态列唯一 `NEXT_P0`=E44。
+API 日志 403 无 admin 权限；WSL Ubuntu py3.12.3 隔离 venv 用 CI 原命令
+`pytest --cov=scripts --cov-report=xml --cov-report=term-missing -v` 复现
+**1045 passed / 22 skipped（RC=0）**，无代码层复现，未定位到具体失败用例，
+不宣称 CI 全绿，需无并发 push 窗口重跑确认。
+
+**E44 DONE（分层 ingest）**：`kernel_calibration` 只收空载四量，实测
+`kc.ingest_evidence(E38_JSON)` 抛 `ValueError` 拒收负载转矩 JSON；不伪造空载字段、
+不重复计 E34 空载核心。临时 store 前后 noload 语料 Δ=0、h=0.7 不变、可行域
+113→113、翻转 34→34、Top-1 未迁移、margin Δ=0.0；共享 store SHA 零改动。
+负载层首点残差（预测非 FEA）：静态内核 24.660976→25.2140（+2.1933%）、
+E31 校准 BEMF→24.975326（+0.9466%）、E34 真机 BEMF→25.053974（+0.6347%），
+n=1 时 LOO=n/a。证据 `e44_e38_load_ingest_2026-12-22.json`。
+
+**E45 DONE（Top-1 合一）**：E34 空载五项 + Bg 判别 CONFIRMED
+（0.737171 ∈ [0.727278, 0.741140]）与 E38 负载四项（25.214 / 3.3428% / 0.6993% /
+1.3638%，401×3 行）合一；共同几何 6 + 斜槽 4 项 10/10 对齐；口径正交不混用。
+证据 `e45_top1_unified_2026-12-22.json`。
+
+**E47 DONE（队列取空自提）**：`interface_contract_checker.py` 新增
+`check_top1_unified()` 独立维度 + 8 项硬校验全 PASS，不污染 E36 16 级 counts；
+证据 `e47_top1_unified_contract_2026-12-22.json`。
+队列：E48 置唯一 `NEXT_P0`，E49 TODO，副线 TOOL_NEXT=E46。
+η 94.9265 % 仍上界，25 N·m 冻结基线未动。

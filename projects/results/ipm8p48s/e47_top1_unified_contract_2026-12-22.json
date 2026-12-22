@@ -1,0 +1,86 @@
+{
+  "case": "E47_top1_unified_contract",
+  "stage": "E47",
+  "date": "2026-12-22",
+  "purpose": "Top-1 合一证据链接入 E36 契约校验器（独立维度，纯解析零 AEDT）",
+  "verdict": "PASS",
+  "overall": "PASS",
+  "counts": {
+    "PASS": 16,
+    "MISSING": 0,
+    "STALE": 0
+  },
+  "design": [
+    0.96,
+    0.83,
+    7,
+    0.75
+  ],
+  "bg_discrimination": "CONFIRMED",
+  "noload_five": {
+    "Bg ∈ 0.70–0.90 T (未改)": 0.73717077523,
+    "BEMF RMS ∈ 118–145 V (未改)": 137.61519375449498,
+    "齿槽峰峰 ≤ 1.25 N·m (5%)": 0.47415645442,
+    "B_tooth ≤ 1.65 T": 1.150697838,
+    "B_yoke ≤ 1.50 T": 1.1831531177
+  },
+  "load_four": {
+    "T_avg ∈ 22.5–27.5": 25.214,
+    "pp ≤ 10% T_avg": 3.3428,
+    "主谐波 ≤ 5% T_avg": 0.6993,
+    "跳变 ≤ 15% T_avg": 1.3638
+  },
+  "hard_checks": [
+    {
+      "id": "GEOM_10_ALIGNED",
+      "verdict": "PASS",
+      "note": "E34/E38 共同几何 6 + 斜槽 4 项须逐位对齐"
+    },
+    {
+      "id": "NOLOAD_FIVE_PASS",
+      "verdict": "PASS",
+      "note": "E34 空载五项须全 PASS"
+    },
+    {
+      "id": "LOAD_FOUR_PASS",
+      "verdict": "PASS",
+      "note": "E38 负载四项须全 PASS"
+    },
+    {
+      "id": "BG_DISCRIMINATION_CONFIRMED",
+      "verdict": "PASS",
+      "note": "Bg 判别取 E34 原文 CONFIRMED，未重判"
+    },
+    {
+      "id": "NOLOAD_LOAD_ORTHOGONAL",
+      "verdict": "PASS",
+      "note": "空载五项与负载四项分列不混用"
+    },
+    {
+      "id": "NO_5PT_PADDING",
+      "verdict": "PASS",
+      "note": "E34 401 时域/181 空间 + E38 401×3"
+    },
+    {
+      "id": "TOP1_DESIGN_FROZEN",
+      "verdict": "PASS",
+      "note": "E45 设计点 (0.96,0.83,7,0.75) 且 verdict=PASS"
+    },
+    {
+      "id": "E45_CLAIMS_RECOMPUTED",
+      "verdict": "PASS",
+      "note": "E45 自述九值/几何对齐/正交须与原始数据重算一致"
+    }
+  ],
+  "evidence_sha256": {
+    "projects/results/ipm8p48s/e45_top1_unified_2026-12-22.json": "b1fb6544045911adddf1ec1732f74e89dfcb6e8e740f98f01db0e73c0e2efc6e",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "f271a2fcf7eeaffa097d83ed59ac08d5f84478fb037e01898ef8436d57be779b",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42"
+  },
+  "boundaries": [
+    "E47 独立承载不污染 E36 16 级 counts",
+    "E34 空载五项/Bg 判别与 E38 负载四项口径正交不混用",
+    "Bg 判别取 E34 原文 CONFIRMED 未重判",
+    "判据/既有证据 JSON/共享 store 零改动；零 AEDT"
+  ]
+}

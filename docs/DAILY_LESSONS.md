@@ -907,3 +907,27 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化：case/天=0（本轮零 AEDT）；参数化覆盖 +1 契约维度（负载四项机器可读）；人工介入下降（四类口径风险机器挡）；有效 case 率沿用 E28 13/19=68.42% 不重算。
 - 诚实口径：只读、零新依赖、零 AEDT、不改任何既有证据 JSON、不改判据、未 --freeze、未碰冻结资产/副线并发文档；E43 四项真机口径与 E34 空载五项/Bg 判别正交、不混用；η 94.9265% 仍上界，25 N·m 冻结基线未动。
 - 队列：E43 DONE；按序取 E44（E38 负载点 ingest 回闭环）为唯一 NEXT_P0，E45 仍 TODO，TOOL_NEXT 副线 E46 未动。门禁数字见当日回复。
+
+---
+
+## 2026-12-22（11:30 触发，CI 红优先排查 + E44/E45/E47；纯解析零 AEDT）
+
+### 问题
+- 开工实测 HEAD==origin==main=`ad1e7af`，状态列唯一 `NEXT_P0`=E44；无 AEDT 进程。开工 CI 核验 run `50783152865`（head ad1e7af 逐位一致）`conclusion=failure`：16 job = 3 success + 10 cancelled + 1 skipped + **2 failure** = `Test (ubuntu-latest · py3.12)` 与 `Test (ubuntu-latest · py3.13)`，均在 `Run pytest with coverage` 步骤退出码 1；`Type-check (mypy)`、`Lint (ruff)`、`Build sdist + wheel` 全 success。按"红 CI = 提交不是可信基线"优先排查，临时插队理由写入 E44 行与证据 `ci_priority_note`。
+- E44 原口径"把 E38 负载四项按 E39 模式入残差记忆"与现有 schema 冲突：`kernel_calibration.py` 的 `parse_evidence`/`QUANTITIES` 只收空载四量（Bg/BEMF/B_tooth/B_yoke），E38 是负载转矩证据（torque 四项 + csv_rows 401×3），且同一设计点的 E34 空载核心已在 E39 对照中入库，重复 ingest 会污染可行域与 Top-1。
+
+### 根因
+- CI 失败日志取不到：GitHub API `/actions/jobs/<id>/logs` 返回 `403 Must have admin rights to Repository`，`check-runs/<id>/annotations` 只有 `Process completed with exit code 1`，无失败用例名。改用 WSL Ubuntu 22.04 / Python 3.12.3 隔离 venv 复现 CI 原命令 `pytest --cov=scripts --cov-report=xml --cov-report=term-missing -v`：首轮 `-q` 1045 passed/22 skipped（381.52 s），次轮带 coverage 仍 **1045 passed/22 skipped（801.78 s，RC=0）**，无代码层复现 ⇒ 失败限定在 GitHub runner 环境或瞬时依赖/资源，未定位到具体用例，不得宣称 CI 已绿。同期并发会话指引 `docs/CI_RED_PATCH_GUIDE_2026-12-22.md`（未入库、未代其收口）据 GitHub API 时间线补证：10 个 cancelled 全部落在 15:01–15:18，对应 `ci.yml:97` 的 `timeout-minutes: 15`；耗时中心为 6 组 build 被 5 处重复生成（30 次→6 次，省约 230 s），该指引未改代码未提交。WSL 复现产生 `.coverage`/`coverage.xml`/`D:＼ANSYS_Run`（28 个相对路径脚本，目录名含 U+F03A 映射冒号），已全部清理，未入库。
+- E44 schema 冲突的实测定性：`kc.ingest_evidence(E38_JSON)` 在临时 store 上确实抛 `ValueError`（缺 `flux_density.gap.b_max`），证明不能"填假的空载四量"凑 ingest；正确处置是分层——noload 层零漂移 + 独立负载层残差记忆（n=1，LOO 明确 n/a）。
+- 实现期间三处断言错误当场修正（非数据问题）：E44 测试把 E34 `case` 写死为 `E34_top1_t096a083c7`，实读为 `E34_t096a083c7_skew075`；E45 正交护栏把"齿槽峰峰"误判成负载峰峰，改为负载专属词元 `("T_avg","pp ≤","主谐波","跳变")`；E45 判别 Bg 常量 0.73717077523→0.737171（判别字段原值，checks 保留全精度），Imax 断言用全精度 13.481053957738446。
+
+### 突破
+- E44 新增 `e44_e38_load_ingest.py` + `tests/test_e44_e38_load_ingest.py`（14 passed）：noload schema 拒收=True，临时 store 前后对照语料 Δ=0、h=0.7 不变、可行域 113→113、翻转 34→34、Top-1 未迁移、margin Δ=0.0、LOO 四量全在声明带内；共享 store SHA `2644d9b5…` 零改动。负载层首点残差（预测非 FEA）：静态内核 24.660976 N·m→实测 25.2140（+0.553024/+2.1933%）、E31 校准 BEMF→24.975326（+0.238674/+0.9466%）、E34 真机 BEMF→25.053974（+0.160026/+0.6347%）。证据 `projects/results/ipm8p48s/e44_e38_load_ingest_2026-12-22.json` + 图 `figures/2026-12-22/e44_e38_load_ingest_401pt.png`（dpi180 三面板带单位）。
+- E45 新增 `e45_top1_unified.py` + `tests/test_e45_top1_unified.py`（10 passed）：E34 空载五项（Bg 0.73717077523 / BEMF 137.61519375 / 齿槽 0.47415645442 / B_tooth 1.150697838 / B_yoke 1.1831531177）+ Bg 判别 CONFIRMED ∈ [0.727278,0.741140] 与 E38 负载四项（25.214 / 3.3428% / 0.6993% / 1.3638%，401×3 行）合一；共同几何 6 项 + 斜槽 4 项 **10/10 逐项对齐**（airgap 0.675 vs 0.6749999999999972 为浮点表示差，容差 1e-9）；口径正交通过，E38.e34Core 仅作引用。证据 `e45_top1_unified_2026-12-22.json` + 图 `figures/2026-12-22/e45_top1_unified_401pt.png`（dpi180）。
+- E47 队列取空按 §4 自提 E47/E48/E49 并执行 E47：扩展 `interface_contract_checker.py` 加 `check_top1_unified()` + 3 纯函数 + 8 项硬校验全 PASS（独立重算几何 10 项/九判据/判别/正交/行数/声明对账），不污染 E36 16 级 counts；`tests/test_e47_top1_unified_contract.py` 14 passed；证据 `e47_top1_unified_contract_2026-12-22.json` + 图 `figures/2026-12-22/e47_top1_unified_contract.png`（dpi180）。
+
+### 对 skill 的影响
+- 契约维度扩到 9：Top-1 合一证据链由人工核对升为机器 8 项判定，与 E43 负载四项维度分列、互不顶替；异常只提升 overall、不污染 counts。
+- §0 量化：case/天=0 AEDT（纯解析，3 项工程产出 E44/E45/E47）；参数化覆盖 +1 契约维度（10 项几何对齐 + 9 判据）；人工介入下降（E44/E45 声明对账机器化）；有效 case 率沿用 E28 13/19=68.42% 不重算。
+- 诚实口径：零 AEDT，故本日无新建模图（未用整屏截图冒充）；判据/声明带/冻结资产/共享 store/既有证据 JSON 零改动，未 --freeze、未 merge；η 94.9265 % 仍上界，25 N·m 冻结基线未动。CI 两 red job 未定位到代码缺陷，需无并发窗口重跑确认，不宣称 CI 全绿。
+- 队列：E44/E45/E47 DONE；E48（负载层残差记忆接入闭环选点）置唯一 `NEXT_P0`，E49 TODO，副线 TOOL_NEXT=E46 未动。
