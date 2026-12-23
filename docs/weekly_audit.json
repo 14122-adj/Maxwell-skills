@@ -138,5 +138,56 @@
     ],
     "no_add_all": true,
     "crlf_item_excluded": "projects/results/fea/skew_slice_check.json"
+  },
+  "weekly_visual_check_2026_12_23": {
+    "report": "docs/WEEKLY_AUDIT_2026-12-23.md",
+    "frequency": "weekly_only (no daily simulation budget)",
+    "user_request": "两项做一遍试可行性，写进周检；不用每天都仿真，一周做一次；已检验可行直接写进周检",
+    "items": {
+      "gap_flux_waveform_B_theta": {
+        "feasibility": "PASS_VERIFIED",
+        "case": "e34_t096a083c7_skew075",
+        "scripts": ["plot_gap_flux.py", "plot_gap_flux_circle.py"],
+        "analysis_doc": "docs/GAP_FLUX_ANALYSIS.md",
+        "evidence": [
+          "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json",
+          "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json"
+        ],
+        "key_values": {
+          "Bg_b_max_T": 0.737170775,
+          "Br_max_T": 0.73419404,
+          "Bt_max_T": 0.178700944,
+          "Br_at_pole_axis_T": 0.485837239,
+          "r_gap_mm": 46.3025,
+          "circumference_mm": 290.9272,
+          "pole_pitch_mm": 36.3659,
+          "n_points_full_circle": 2896,
+          "h12_pct_avg": 2.221
+        }
+      },
+      "space_harmonic_fft_and_cloud": {
+        "feasibility": "PASS_SPATIAL_ONLY",
+        "frequency_dimension": "MISSING (B8/G6 remain NEED-DECISION)",
+        "scripts": ["plot_gap_flux.py", "plot_field_cloud.py"],
+        "aedt_export": "D:/ANSYS_Run/feas_cloud_probe.py (FieldsReporter.ExportToFile on solved s1, 0-45deg 121x181=21901 pts, 3 components in 5.2s, zero re-solve)",
+        "aedt_21_1_api_limitation": "CreateFieldPlot -> 'Plot definition data is not valid'; ExportFieldPlot absent on oDesign; ExportPlotImageToFile needs existing plot folder",
+        "evidence": [
+          "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json",
+          "projects/results/ipm8p48s/feas_field_cloud_e34_t096a083c7_skew075_s1.json"
+        ],
+        "key_values": {
+          "Mag_B_max_T": 1.277120429,
+          "gap_band_single_slice_max_T": 0.710744387,
+          "force_wave_dc_mean_Pa": 138934.32,
+          "force_wave_m8_Pa": 70302.75,
+          "force_wave_m16_Pa": 48889.18,
+          "force_wave_m24_Pa": 29305.79,
+          "pr_max_Pa": 211578.93
+        },
+        "spectrum_method": "exact periodic DFT (rectangular window) on 8-pole tiled 0-45deg real Bx/By; avoids Hanning DC leakage into m=1 and m=8 leakage into m=7/9",
+        "boundary": "t=0.02s single-time single-slice spatial orders only; no time/frequency dimension, no modal/stress FEA; B8/G6 unchanged"
+      }
+    },
+    "guardrails": ["no criteria change", "no B7/B8/G6 status change", "no --freeze", "no ImageGrab", "no analytic-as-FEA"]
   }
 }

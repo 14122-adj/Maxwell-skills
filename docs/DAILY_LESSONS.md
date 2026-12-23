@@ -985,3 +985,10 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **根因**：`plot_gap_flux.py` / `plot_gap_flux_circle.py` 是纯解析零 AEDT 后处理，挂靠在真机空载 CSV 上，若不在提示词里明确触发条件与口径，容易出现「跑了空载却没出圆周图」或「把 `Br_max` 与 Bg、`h=12` 幅值与齿槽混用」。
 - **突破**：新增 `docs/GAP_FLUX_ANALYSIS.md`（E34 真机实测 `Bg 0.737170775` / `Br_max 0.734194040` / `Bt_max 0.178700944` / `Br(0°) 0.485837239` / `h12 2.2210%` / `r_gap 46.3025 mm` / 周长 `290.9272 mm` / 极距 `36.3659 mm` / 2896 点，峰值位置 Br=|B| 同在 θ=0.875°、|Bt| 峰在 θ=15.5°；8 极对称延拓 4 电周期、90° 周期/45° 反对称残差 0 属构造恒等非实测校验）；`docs/BACKLOG.md` §8 新增 E53（气隙磁密自动出图与波形→诊断→选点自优化闭环，状态 `TODO`，不占 `NEXT_P0`=E49/`TOOL_NEXT`=E50）；主线 automation `74244a4a` 在【真机执行口径】与【每日必做】加入双脚本出图与口径纠偏，rrule 仍为每日 11:30。
 - **对 skill 的影响**：零 AEDT、不改判据/声明带/共享 store/既有证据 JSON、未 `--freeze`；后续每次真机空载 401 点后必出 3 张 dpi180 图 + 两份证据 JSON，无新空载时复用最新 CSV 并注明；§0 人工介入维度由 E53 落地（自动挑图与数值核对→单命令复现 + ≥10 项三态护栏）。
+
+### 当日追加 2（12-23 周检专项：B(θ)/FFT/云图/力波空间阶次可行性）
+
+- **问题**：能力矩阵两行标 ✗——「气隙磁密波形图 B(θ) 没有专门出图」与「空间谐波 FFT / 云图没做（G6 NVH 卡点：只有单时刻空间分布，无力波频率维度）」。用户要求试可行性并写进周检，每周一次、不进每日仿真预算。
+- **根因**：①AEDT 21.1 `FieldsReporter.CreateFieldPlot` 对本工程报 `Plot definition data is not valid for this defintion type`，`ExportFieldPlot` 不在 `oDesign` 上，`ExportPlotImageToFile` 需已存在 Plot Folder（MCP server 新版本写法不适配 21.1）；②首次 `-RunScriptAndExit` 中断残留 `.aedt.lock` + `.asol*.semaphore` 导致用户桌面弹窗 `Project ... is locked and cannot be opened`（`tasklist` 确无进程）；③半极距对称延拓算 Br² 会因 Br 峰偏离 0°（θ=0.875°）引入 m=4 伪阶次，Hanning 窗又把 DC 泄漏成 m=1、m=8 泄漏成 m=7/9。
+- **突破**：①波形 B(θ) 与圆周展开、h=12 FFT 已在前一步验证可行，直接写进周检；②云图改走已验证的 `FieldsReporter.ExportToFile`，在已求解 E34 s1 上导出 0–45° 整极距 121×181=21901 点 `Mag/ScalarX/ScalarY`（t=0.02 s，零重解 5.2 s），按 8 极延拓渲染 `Mag_B` 云图（`Mag_B_max 1.277120 T`、气隙带单片 `0.710744 T`）；③由整极距真机 Bx/By 插值得 Br(θ)，8 极 Tile 成严格 45° 周期 1440 点，用精确周期 DFT（矩形窗）算 `p_r=Br²/(2μ0)`，得主导 m=8 70302.75 Pa（2p）、m=16 48889.18、m=24 29305.79、静态均值 138934.32 Pa；④只清目标工程 3 个孤儿锁后重试成功。新增 `plot_field_cloud.py`、`docs/WEEKLY_AUDIT_2026-12-23.md`，扩展 `docs/weekly_audit.json`，周检 automation `386a03a5` 加入每周一次专项（rrule 未改）。
+- **对 skill 的影响**：两项均已检验可行并写进周检，频次每周一次、从已求解工程导出零重解；**单时刻空间阶次 ≠ 力波频率维度**，B8/G6 维持 `NEED-DECISION`（需授权多时刻场 FEA + 结构模态/应力 FEA）；判据/状态/冻结资产/共享 store 零改动，未 `--freeze`。

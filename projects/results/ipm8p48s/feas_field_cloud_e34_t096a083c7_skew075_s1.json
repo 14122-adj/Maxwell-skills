@@ -1,0 +1,85 @@
+{
+  "tag": "e34_t096a083c7_skew075_s1",
+  "source_csv": "D:/ANSYS_Run/cloud_mag_b_e34_s1.csv",
+  "bx_csv": "D:/ANSYS_Run/cloud_bx_e34_s1.csv",
+  "by_csv": "D:/ANSYS_Run/cloud_by_e34_s1.csv",
+  "t_s": 0.02,
+  "slice": "s1 (middle slice, single slice, no skew average)",
+  "n_export_points": 21901,
+  "n_radial": 121,
+  "n_theta_sector": 181,
+  "r_range_mm": [
+    0.0,
+    76.0
+  ],
+  "theta_sector_deg": [
+    0.0,
+    45.0
+  ],
+  "r_monotone": true,
+  "th_monotone": true,
+  "origin_mean_T": 4.23e-07,
+  "Mag_B_max_T": 1.277120429,
+  "gap_band_max_T": 0.710744387,
+  "force_wave": {
+    "orders_Pa": {
+      "0": 138934.32,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 70302.75,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 48889.18,
+      "17": 0.0,
+      "18": 0.0,
+      "19": 0.0,
+      "20": 0.0,
+      "21": 0.0,
+      "22": 0.0,
+      "23": 0.0,
+      "24": 29305.79
+    },
+    "dc_mean_Pa": 138934.32,
+    "top_orders": [
+      [
+        8,
+        70302.75
+      ],
+      [
+        16,
+        48889.18
+      ],
+      [
+        24,
+        29305.79
+      ],
+      [
+        3,
+        0.0
+      ],
+      [
+        18,
+        0.0
+      ]
+    ],
+    "pr_max_Pa": 211578.93,
+    "Br_max_T": 0.729215908,
+    "r_interp_mm": 46.3025,
+    "n_points_full_circle": 1440,
+    "source": "0–45° 整极距真机 Bx/By 场导出（单片 s1，非半极距对称延拓）",
+    "note": "单时刻 t=0.02s 单片 s1 的 Br²/(2μ0) 空间阶次谱（机械阶次 m）。仅有空间维度，无力波频率维度；B8/G6 频率维度与模态仍需多时刻场 FEA + 结构模态 FEA。"
+  },
+  "png_cloud": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-23/feas_mag_b_cloud_e34_t096a083c7_skew075_s1.png",
+  "png_spectrum": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-23/feas_force_wave_spectrum_e34_t096a083c7_skew075_s1.png",
+  "note": "可行性验证：FieldsReporter.ExportToFile 在已求解工程上 4.7s 导出 21901 点单时刻 Mag_B 场，按 8 极对称延拓渲染云图；力波谱只有空间阶次、无频率维度。不改判据、不改 B8/G6 状态、不生成新仿真值、零新 AEDT 求解。"
+}
