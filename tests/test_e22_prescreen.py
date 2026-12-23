@@ -106,18 +106,9 @@ def test_sweep_magnetic_prescreen_skips_out_of_window():
     assert s["effective_case_rate"] == 0.0
 
 
-def test_default_build_sha_unchanged_after_hook():
+def test_default_build_sha_unchanged_after_hook(six_group_build_sha):
     """6 组参数脚本 build SHA 逐位不变（sweep/auto_design 改动未触及 generate）。"""
-    from tests.test_run_motor import _v
-
-    for group, overrides in GROUP_OVERRIDES.items():
-        v = _v(**overrides)
-        v["case"] = "guard_" + group  # 与 LOCKED_BUILD_SHA 基准同源命名
-        cfg = run_motor.build_config(v)
-        geom = run_motor.validate_geometry(cfg, v)
-        ev = run_motor.generate(cfg, v, geom)
-        with open(ev["outputs"]["script"], encoding="utf-8") as fh:
-            digest = hashlib.sha256(fh.read().encode("utf-8")).hexdigest()
+    for group, digest in six_group_build_sha.items():
         assert digest == LOCKED_BUILD_SHA[group], group
 
 

@@ -179,17 +179,9 @@ GROUP_OVERRIDES = {
 
 
 @pytest.mark.parametrize("group", sorted(LOCKED_BUILD_SHA))
-def test_six_group_build_scripts_byte_identical(group):
-    """6 组参数脚本逐字不变（E14 只动 solve 模板，不动冻结资产）。"""
-    v = _v(**GROUP_OVERRIDES[group])
-    v["case"] = "guard_" + group
-    cfg = run_motor.build_config(v)
-    geom = run_motor.validate_geometry(cfg, v)
-    assert geom["status"] == "PASS"
-    ev = run_motor.generate(cfg, v, geom)
-    with open(ev["outputs"]["script"], encoding="utf-8") as fh:
-        text = fh.read()
-    assert hashlib.sha256(text.encode("utf-8")).hexdigest() == LOCKED_BUILD_SHA[group]
+def test_six_group_build_scripts_byte_identical(group, six_group_build_sha):
+    """6 组参数脚本逐字不变（E14 只动 solve 模板，不动冻结资产；会话级缓存）。"""
+    assert six_group_build_sha[group] == LOCKED_BUILD_SHA[group]
 
 
 def test_full_loss_exports_contract():

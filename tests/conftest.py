@@ -65,6 +65,36 @@ def slot_pole_pair(request) -> tuple[int, int]:
     return request.param
 
 
+@pytest.fixture(scope="session")
+def six_group_build_sha() -> dict[str, str]:
+    """6 组 guard build 脚本 SHA（会话级缓存，CI 超时收口）。
+
+    5 处测试/报告以完全相同输入重复生成同一 6 组脚本（30 次 → 6 次），
+    产物逐字节确定。缓存只改「算几次」，不改「算什么」：6 个 LOCKED_BUILD_SHA
+    与用例总数均逐字不变。
+    """
+    import hashlib
+    import sys
+
+    root = str(ROOT)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import run_motor
+    from tests.test_run_motor import GROUP_OVERRIDES, _v
+
+    out = {}
+    for group, overrides in GROUP_OVERRIDES.items():
+        v = _v(**overrides)
+        v["case"] = "guard_" + group
+        cfg = run_motor.build_config(v)
+        geom = run_motor.validate_geometry(cfg, v)
+        assert geom["status"] == "PASS", group
+        ev = run_motor.generate(cfg, v, geom)
+        with open(ev["outputs"]["script"], encoding="utf-8") as fh:
+            out[group] = hashlib.sha256(fh.read().encode("utf-8")).hexdigest()
+    return out
+
+
 # ────────────────────────────────────────────────────────────────────
 #  Skip markers
 # ────────────────────────────────────────────────────────────────────

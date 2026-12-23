@@ -96,16 +96,9 @@ def test_gate_writes_prescreen_into_evidence_when_on():
     assert p["bg_window"] == list(chk.BG_RANGE)
 
 
-def test_six_group_build_sha_byte_identical_after_gate():
+def test_six_group_build_sha_byte_identical_after_gate(six_group_build_sha):
     """6 组 build SHA 逐位不变（闸门只在 main 前置，generate 默认路径零改动）。"""
-    for group, overrides in GROUP_OVERRIDES.items():
-        v = _v(**overrides)
-        v["case"] = "guard_" + group
-        cfg = run_motor.build_config(v)
-        geom = run_motor.validate_geometry(cfg, v)
-        ev = run_motor.generate(cfg, v, geom)
-        with open(ev["outputs"]["script"], encoding="utf-8") as fh:
-            digest = hashlib.sha256(fh.read().encode("utf-8")).hexdigest()
+    for group, digest in six_group_build_sha.items():
         assert digest == LOCKED_BUILD_SHA[group], group
 
 

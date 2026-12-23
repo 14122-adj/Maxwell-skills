@@ -1702,8 +1702,19 @@ def e46_doc_anchors_ok(root: Path, anchors: object) -> tuple[bool, list[str]]:
     return (not missing), missing
 
 
+def _sha256_eol_variants(data: bytes) -> set[str]:
+    """同一文本内容的 CRLF/LF 行尾变体 SHA256（只容行尾差异，不容内容篡改）。
+
+    `.gitattributes` 对证据 JSON 设 `eol=lf`：Linux CI 检出为 LF，Windows 工作树
+    可带 CRLF；索引 SHA 登记于 Windows 侧，故必须按文本内容而非行尾字节判漂移。
+    """
+    lf = data.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return {hashlib.sha256(v).hexdigest() for v in (data, lf, crlf)}
+
+
 def e46_sha_ok(root: Path, sha_map: object, required: set[str]) -> tuple[bool, list[str]]:
-    """核对索引登记的证据 SHA256 与磁盘实测逐位一致（只读）。"""
+    """核对索引登记的证据 SHA256 与磁盘实测一致（只读，行尾归一化）。"""
     if not isinstance(sha_map, dict) or not required.issubset(sha_map):
         return False, ["evidence_sha256 覆盖不全"]
     bad = []
@@ -1712,7 +1723,7 @@ def e46_sha_ok(root: Path, sha_map: object, required: set[str]) -> tuple[bool, l
         if not p.is_file():
             bad.append(f"{rel}: 文件缺失")
             continue
-        if sha_map.get(rel) != hashlib.sha256(p.read_bytes()).hexdigest():
+        if sha_map.get(rel) not in _sha256_eol_variants(p.read_bytes()):
             bad.append(f"{rel}: SHA 漂移")
     return (not bad), bad
 

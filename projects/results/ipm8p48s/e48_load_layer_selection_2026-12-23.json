@@ -1,0 +1,245 @@
+{
+  "case": "E48_load_layer_selection",
+  "stage": "E48",
+  "date": "2026-12-23",
+  "purpose": "E48 负载层残差记忆接入 closed_loop 候选评估（纯解析零 AEDT）",
+  "load_layer": {
+    "source": "projects/results/ipm8p48s/e44_e38_load_ingest_2026-12-22.json",
+    "n_points": 1,
+    "factor": 1.0063872693873273,
+    "residual_nm": 0.16002647810729087,
+    "residual_pct": 0.6346731106024069,
+    "residual_key": "e34_measured_bemf",
+    "e38_imax_a": 13.481054,
+    "e38_t_avg_nm": 25.214,
+    "t_pred_at_e38_imax_nm": 25.053973521892708,
+    "t_adjusted_at_e38_imax_nm": 25.214,
+    "loo": {
+      "status": "n/a (n=1)",
+      "n_points": 1,
+      "note": "单负载真机点无留一余地；常数偏置假设 assumption=待验证"
+    },
+    "assumption": "常数负载层偏置在全部设计点成立 assumption=待验证；n=1 无设计相关性证据，需 n≥2 个不同设计点的负载真机点检验"
+  },
+  "before": {
+    "noload_only": true,
+    "n_corpus": 7,
+    "h": 0.8,
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    },
+    "loo_max_calibrated": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "acquisition": [
+      {
+        "rank": 1,
+        "reason": "判决翻转：静态 FAIL → 校准 PASS 中裕度最高，一次真机即可证实/证伪校准的新结论",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.02313,
+        "verdict": "PASS",
+        "imax_a": 13.877089437598308,
+        "t_pred_nm": 25.0
+      },
+      {
+        "rank": 2,
+        "reason": "校准后 robust Top-1（裕度 0.1133）",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.113288,
+        "verdict": "PASS",
+        "imax_a": 13.491821307808893,
+        "t_pred_nm": 25.0
+      },
+      {
+        "rank": 3,
+        "reason": "距现有真机证据最远（覆盖度最大）",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.017477,
+        "verdict": "PASS",
+        "imax_a": 14.474389856785532,
+        "t_pred_nm": 25.0
+      }
+    ]
+  },
+  "after": {
+    "noload_plus_load_layer": true,
+    "n_corpus": 7,
+    "h": 0.8,
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    },
+    "loo_max_calibrated": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "acquisition": [
+      {
+        "rank": 1,
+        "reason": "判决翻转：静态 FAIL → 校准 PASS 中裕度最高，一次真机即可证实/证伪校准的新结论",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.02313,
+        "verdict": "PASS",
+        "imax_a": 13.789015282403623,
+        "t_pred_nm": 25.159681734683183
+      },
+      {
+        "rank": 2,
+        "reason": "校准后 robust Top-1（裕度 0.1133）",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.113288,
+        "verdict": "PASS",
+        "imax_a": 13.406192345837702,
+        "t_pred_nm": 25.159681734683183
+      },
+      {
+        "rank": 3,
+        "reason": "距现有真机证据最远（覆盖度最大）",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.017477,
+        "verdict": "PASS",
+        "imax_a": 14.38252479644075,
+        "t_pred_nm": 25.159681734683183
+      }
+    ],
+    "top1_adjusted": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "min_margin": 0.113288,
+      "verdict": "PASS",
+      "imax_noload_a": 13.491821307808893,
+      "imax_load_adj_a": 13.406192345837702,
+      "delta_imax_a": -0.08562896197119052,
+      "delta_imax_pct": -0.6346731106024179,
+      "t_noload_pred_nm": 25.0,
+      "t_load_adj_at_noload_imax_nm": 25.159681734683183,
+      "delta_t_pred_nm": 0.15968173468318136
+    }
+  },
+  "invariants": {
+    "delta_n_corpus": 0,
+    "h_changed": false,
+    "delta_feasible": 0,
+    "delta_flip": 0,
+    "top1_moved": false,
+    "delta_margin": 0.0,
+    "loo_max_calibrated_after": {
+      "bg": 0.7550087434480046,
+      "bemf": 0.9649450241870694,
+      "b_tooth": 1.609130866812869,
+      "b_yoke": 1.599853200963619
+    },
+    "loo_within_declared_after": {
+      "bg": true,
+      "bemf": true,
+      "b_tooth": true,
+      "b_yoke": true
+    },
+    "picks_moved": false,
+    "load_factor": 1.0063872693873273,
+    "load_delta_imax_pct": -0.6346731106024128,
+    "load_delta_t_pct": 0.6387269387327255
+  },
+  "guards": {
+    "declared_bands": {
+      "bg": 0.00944,
+      "bemf": 0.01602,
+      "b_tooth": 0.02,
+      "b_yoke": 0.02
+    },
+    "guard_bg": [
+      0.7066079999999999,
+      0.891504
+    ],
+    "guard_bemf": [
+      119.89035999999999,
+      142.6771
+    ],
+    "bands_unchanged": true,
+    "shared_store_sha256_before": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_sha256_after": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_unchanged": true,
+    "e44_sha256": "5a7fefdd90ddeab5923440b242b6564c9de3a23db3097a36dcaef7486ba8fba4",
+    "e38_sha256": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "e34_sha256": "f271a2fcf7eeaffa097d83ed59ac08d5f84478fb037e01898ef8436d57be779b",
+    "load_residual_key": "e34_measured_bemf",
+    "noload_schema_separated": true,
+    "no_fabricated_loo": true
+  },
+  "verdict": "PASS",
+  "boundaries": [
+    "负载层偏置仅来自 E44 首个 Top-1 真机点的 e34_measured_bemf 残差；预测值非 FEA",
+    "n=1 时 LOO 明确 n/a (n=1)，常数偏置跨设计点成立标 assumption=待验证",
+    "空载 113 可行域 / margin 0.113288 / Top-1 与 P1-P3 设计点零迁移",
+    "负载层只改 Imax 目标与固定 Imax 下 T_avg 预测，不改判据/声明带/共享 store",
+    "η 94.9265 % 仍为上界（P_pm NOT_MEASURED / P_stray NOT_MODELLED）"
+  ]
+}

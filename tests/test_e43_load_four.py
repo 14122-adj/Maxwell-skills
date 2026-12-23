@@ -97,8 +97,10 @@ def test_hard_checks_all_pass(ev, lf):
 
 
 def test_evidence_sha_match(ev, lf):
+    """证据 SHA 行尾归一化比对（.gitattributes eol=lf vs Windows CRLF）。"""
     disk = hashlib.sha256(E38_JSON.read_bytes()).hexdigest()
-    assert lf["evidence_sha256"] == disk == ev["evidence_sha256"]
+    assert lf["evidence_sha256"] == disk
+    assert ev["evidence_sha256"] in icc._sha256_eol_variants(E38_JSON.read_bytes())
 
 
 def test_doc_anchors(ev, lf):

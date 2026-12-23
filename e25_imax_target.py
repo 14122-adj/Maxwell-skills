@@ -27,6 +27,7 @@ Imax-BEMF 反推（E21 用实测 BEMF 136.948190 V 反推 Imax 13.545548 A）。
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -98,8 +99,9 @@ def candidate_predictions() -> list[dict]:
     return out
 
 
+@functools.lru_cache(maxsize=1)
 def six_group_sha() -> dict:
-    """6 组 build SHA 逐字不变（与 tests/test_run_motor.py 锁定基准对照）。"""
+    """6 组 build SHA 逐字不变（与 tests/test_run_motor.py 锁定基准对照；会话级缓存）。"""
     from tests.test_run_motor import LOCKED_BUILD_SHA, GROUP_OVERRIDES, _v
     out = {}
     for group, z in LOCKED_BUILD_SHA.items():

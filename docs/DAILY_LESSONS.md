@@ -954,3 +954,34 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化：case/天=0 新 AEDT（本轮纯解析，首测 3 次/天来自 E34/E38 既有真机日）；参数化覆盖 34 参数/6 组机器可读；人工介入代理从人工逐字核对降为 44 项机器判定（既有 34 + E46 10）；有效 case 率沿用 E28 13/19=68.42% 不重算，并锁死 `sweep_b4x` 1.0 与真机 68.42% 的分母隔离。
 - 诚实口径：只读、零新依赖、零 AEDT、不改任何既有证据 JSON、不改判据、不改共享 store、未 --freeze、未碰冻结资产；零 AEDT 故无新建模图，未用整屏截图冒充。
 - 队列：E46 DONE；按 §4 自提 E50（34 参数逐项覆盖度索引）置副线唯一 `TOOL_NEXT`，E51/E52 TODO；主线 `NEXT_P0`=E48 未动。门禁数字见当日回复。
+
+---
+
+## 2026-12-23（11:30 触发，CI 红根因定位 + E48 + E49；主线）
+
+### 问题
+- 开工实测 HEAD==origin==main=`19ffe4c`（副线 E46 提交），状态列唯一 `NEXT_P0`=E48；无 AEDT 进程/孤儿锁。开工 CI 核验 run `50991282790`（head `19ffe4c` 逐位一致）`conclusion=failure`：16 job = 3 success + **4 failure**（`Test (macos-latest · py3.12)` 847s、`Test (macos-latest · py3.13)` 592s、`Test (ubuntu-latest · py3.12)` 688s、`Test (ubuntu-latest · py3.13)` 710s）+ 8 cancelled（全部 911–918s，命中 `ci.yml:97` `timeout-minutes: 15`）+ 1 skipped。按「红 CI = 提交不是可信基线」优先排查，临时插队理由写入 BACKLOG E48 行与账本；E48 纯解析零 AEDT 并行推进，不占 AEDT 单实例预算。
+- GitHub API `/actions/jobs/<id>/logs` 仍 403（无 admin 权限），`check-runs/<id>/annotations` 仅给 `Process completed with exit code 1`，无失败用例名。
+
+### 根因
+- **WSL Ubuntu 22.04 / Python 3.12.3 干净检出复现 CI 原命令**（`pytest --cov=scripts --cov-report=xml --cov-report=term-missing -v`）：**16 failed / 1105 passed / 22 skipped，743.60 s，RC=1**，失败清单集中在 E36/E37/E40/E41/E42/E43/E46/E47 8 个契约测试文件，全部报 `overall=STALE == PASS`。
+- 单独运行 `interface_contract_checker.py --json` 定位唯一 STALE 维度 = `capability_metrics`，硬校验 `EVIDENCE_SHA256_UNCHANGED` 报 4 份证据 SHA 漂移（`e28_evidence_index_2026-12-15.json` / `e28_evidence_ledger_2026-12-15.json` / `e34_p2_top1_check_2026-12-18.json` / `e38_top1_load_rediagnose_2026-12-21.json`）。
+- **真因是行尾归一化，不是证据被篡改**：`.gitattributes` 对这些 JSON 设 `text=auto eol=lf`，Linux CI 检出 LF（CRLF 计数 0），Windows 工作树为 CRLF；E46 索引登记的 SHA 来自 Windows CRLF 字节，LF 归一化后 Windows 文件 SHA 与 Linux 文件 SHA **逐位一致**（例 `e38_top1_load_rediagnose_2026-12-21.json` Win-LF=`caf4eb06c18c3f8c` == Linux=`caf4eb06c18c3f8c`）。结论：CI 红 = E46 契约校验把「行尾字节差」误判为「内容篡改」，16 个失败全为同一根因；8 个 cancelled 是另一独立根因（套件耗时贴 900s 悬崖，6 组 build 被 5 处重复生成 30 次→6 次可省约 230s）。
+- 实现期两处纠错：①E48 `_snapshot` 误读 `loo["quantities"][q]["within_declared"]`，实为 `within_declared_band`；②E49 建模图脚本用 `os.makedirs(FIG, exist_ok=True)`，IronPython 2.7 报 `TypeErrorException: makedirs() got an unexpected keyword argument 'exist_ok'`，改 try/except 后修复（与 E38 同口径）。
+
+### 突破
+- **CI 根因修复（零改判据/零改证据 JSON/零解冻）**：`interface_contract_checker.py` 新增 `_sha256_eol_variants()`，`e46_sha_ok()` 比较原始 / LF / CRLF 三种行尾变体 SHA，只容行尾差异、内容篡改仍 STALE；`tests/test_e46_capability_metrics.py` 加回归护栏 `test_e46_sha_ok_eol_normalized_not_content_tampered`。同步落地会话级缓存治超时：`tests/conftest.py` 加 `six_group_build_sha` session fixture（保 `geom["status"]=="PASS"` 断言），`tests/test_run_motor.py` / `test_e22_prescreen.py` / `test_e23_run_prescreen.py` 改读缓存，`e25_imax_target.six_group_sha()` 加 `lru_cache(maxsize=1)` 使 e33 复用；6 组 `LOCKED_BUILD_SHA` 与用例总数逐字不变。
+- **E48 DONE（纯解析零 AEDT）**：新增 `e48_load_layer_selection.py` + `tests/test_e48_load_layer_selection.py`（24 passed）。从 E44 实读首个负载真机点，负载层因子取 `e34_measured_bemf` 残差 `factor=1.006387269`（+0.160026 N·m / +0.634673%，预测 25.0539735 N·m 非 FEA，实测 25.214 N·m）。前后对照：空载语料 7→7、h 0.8 不变、可行域 113→113、翻转 33→33、Top-1 与 P1–P3 设计点零迁移、margin 0.113288 零漂移、LOO 四量全在声明带内；负载层 Imax 目标 13.491821→13.406192 A（−0.6347%）、固定 Imax 下 T_avg 预测 +0.160026 N·m。**n=1 时 LOO 明确 `n/a (n=1)` 不编造**，常数偏置跨设计点成立标 `assumption=待验证`。共享 store SHA `2644d9b5…` 零改动、声明带/GUARD_*/判据零改动。证据 `e48_load_layer_selection_2026-12-23.json` + 图 `figures/2026-12-23/e48_load_layer_selection.png`（dpi180 三面板带单位）。
+
+### 对 skill 的影响
+- CI 两个独立根因均定位并修复（E46 行尾 SHA 误判 + 15min timeout），不再以「runner 环境偶发」含糊收口；三态护栏对内容篡改仍有效，6 组冻结脚本 SHA 与用例数零变化。
+- §0 量化：case/天由 E49 真机决定（E48 零 AEDT）；参数化覆盖未变（6 组 34 参数）；人工介入下降（CI 失败由不可复现降为单点行尾归一化修复 + 30→6 次重复生成）；有效 case 率沿用 E28 13/19=68.42% 不重算。
+- 诚实口径：E48 零 AEDT；判据/声明带/冻结资产/共享 store/既有证据 JSON 零改动，未 --freeze、未 merge；η 94.9265% 仍上界，25 N·m 冻结基线未动。CI 最终是否全绿以 push 后 GitHub Actions 实跑为准。
+- 队列：E48 DONE；E49（Top-1 三片斜槽全损耗 401 点真机）置唯一 `NEXT_P0` 并 DOING。
+
+### 当日追加（12-23 气隙磁密圆周展开图固化进每日主线）
+
+- **问题**：气隙磁密完整圆周展开双图（Br+Bt / Br）与半极距波形+FFT 已出图并入库（`366a73a`），但每日主线 11:30 提示词尚未把这一步列为必做，缺分析报告与自优化迭代任务。
+- **根因**：`plot_gap_flux.py` / `plot_gap_flux_circle.py` 是纯解析零 AEDT 后处理，挂靠在真机空载 CSV 上，若不在提示词里明确触发条件与口径，容易出现「跑了空载却没出圆周图」或「把 `Br_max` 与 Bg、`h=12` 幅值与齿槽混用」。
+- **突破**：新增 `docs/GAP_FLUX_ANALYSIS.md`（E34 真机实测 `Bg 0.737170775` / `Br_max 0.734194040` / `Bt_max 0.178700944` / `Br(0°) 0.485837239` / `h12 2.2210%` / `r_gap 46.3025 mm` / 周长 `290.9272 mm` / 极距 `36.3659 mm` / 2896 点，峰值位置 Br=|B| 同在 θ=0.875°、|Bt| 峰在 θ=15.5°；8 极对称延拓 4 电周期、90° 周期/45° 反对称残差 0 属构造恒等非实测校验）；`docs/BACKLOG.md` §8 新增 E53（气隙磁密自动出图与波形→诊断→选点自优化闭环，状态 `TODO`，不占 `NEXT_P0`=E49/`TOOL_NEXT`=E50）；主线 automation `74244a4a` 在【真机执行口径】与【每日必做】加入双脚本出图与口径纠偏，rrule 仍为每日 11:30。
+- **对 skill 的影响**：零 AEDT、不改判据/声明带/共享 store/既有证据 JSON、未 `--freeze`；后续每次真机空载 401 点后必出 3 张 dpi180 图 + 两份证据 JSON，无新空载时复用最新 CSV 并注明；§0 人工介入维度由 E53 落地（自动挑图与数值核对→单命令复现 + ≥10 项三态护栏）。

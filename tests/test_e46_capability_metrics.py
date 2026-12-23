@@ -320,6 +320,20 @@ def test_doc_anchor_drift_stale(tmp_path):
     assert "EVIDENCE_SHA256_UNCHANGED" in _hids(out)
 
 
+def test_e46_sha_ok_eol_normalized_not_content_tampered(tmp_path):
+    """CRLF/LF 行尾差异不算 SHA 漂移（.gitattributes eol=lf vs Windows CRLF）；
+    内容篡改仍必须 STALE。"""
+    p = tmp_path / "evidence.json"
+    p.write_bytes(b'{"a": 1}\r\n')
+    crlf_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    p.write_bytes(b'{"a": 1}\n')
+    ok, bad = icc.e46_sha_ok(tmp_path, {"evidence.json": crlf_sha}, {"evidence.json"})
+    assert ok is True and bad == []
+    p.write_bytes(b'{"a": 2}\n')
+    ok2, bad2 = icc.e46_sha_ok(tmp_path, {"evidence.json": crlf_sha}, {"evidence.json"})
+    assert ok2 is False and "evidence.json: SHA 漂移" in bad2
+
+
 def test_evidence_sha_drift_stale(tmp_path):
     def _m(name, d):
         if name == "e28_evidence_ledger_2026-12-15.json":
