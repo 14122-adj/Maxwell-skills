@@ -1,0 +1,16 @@
+{
+  "case": "e34_t096a083c7_skew075",
+  "source_avg_csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "r_gap_mm": 46.3025,
+  "circumference_mm": 290.9272,
+  "pole_pitch_mm": 36.3659,
+  "n_points_full_circle": 2896,
+  "n_points_half_pole": 181,
+  "Br_max_T": 0.73419404,
+  "Br_min_T": -0.73419404,
+  "Bt_max_T": 0.178700944,
+  "Bmag_max_T": 0.737170775,
+  "png_br_bt": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-23/gap_circle_br_bt_e34_t096a083c7_skew075.png",
+  "png_br": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-23/gap_circle_br_e34_t096a083c7_skew075.png",
+  "note": "由 0–22.5° 半极距 181 点 3片斜槽逐点平均 CSV 按 8 极对称性延拓为完整360° 机械圆周（4 电周期）；Br=[half,-half[::-1],-half,half[::-1]]，Bt=[half,half[::-1],-half,-half[::-1]]；Distance=θ_mech[rad]×r_gap。纯解析零 AEDT，不生成新仿真值。"
+}
