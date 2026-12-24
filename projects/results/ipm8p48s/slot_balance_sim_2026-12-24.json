@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-24",
+  "mode": "analytic_simulation_only",
+  "aedt_runs": 0,
+  "frozen_assets_modified": 0,
+  "cases": {
+    "baseline": {
+      "Bs2": 3.5,
+      "r_step": null,
+      "rs": 1.75,
+      "x3": 61.25,
+      "slot_area_mm2": 47.886,
+      "B_tooth_analytic_T": 1.5842,
+      "tooth_at_step_mm": 3.4377,
+      "B_yoke_analytic_T": 1.3615,
+      "bottom_gap_mm": 4.518,
+      "coil_rect": {
+        "x_range": [
+          53.2,
+          61.02
+        ],
+        "y_outer": 1.5252,
+        "wall_mm": 0.2248
+      },
+      "copper_window_mm2": 20.726,
+      "window_ratio_pct": 43.28,
+      "slot_fill_cps7": 0.4202,
+      "fill_in_coil": 0.9669,
+      "P_cu_est_W": 157.0004,
+      "status": "PASS"
+    },
+    "screenshot_legal": {
+      "Bs2": 3.5,
+      "r_step": 51.96,
+      "rs": 1.75,
+      "x3": 61.25,
+      "slot_area_mm2": 42.986,
+      "B_tooth_analytic_T": 1.6478,
+      "tooth_at_step_mm": 3.3051,
+      "B_yoke_analytic_T": 1.3615,
+      "bottom_gap_mm": 4.518,
+      "coil_rect": {
+        "x_range": [
+          52.2,
+          61.02
+        ],
+        "y_outer": 1.5252,
+        "wall_mm": 0.2248
+      },
+      "copper_window_mm2": 23.377,
+      "window_ratio_pct": 54.38,
+      "slot_fill_cps7": 0.4684,
+      "fill_in_coil": 0.8572,
+      "P_cu_est_W": 139.2,
+      "checks": [
+        {
+          "name": "槽口齿宽≥b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "台阶前齿宽≥b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "齿部磁密≤1.65",
+          "value": 1.6478,
+          "limit": 1.65,
+          "ok": true
+        },
+        {
+          "name": "轭厚≥12",
+          "value": 12.0,
+          "limit": 12.0,
+          "ok": true
+        },
+        {
+          "name": "轭部磁密≤1.45",
+          "value": 1.3615,
+          "limit": 1.45,
+          "ok": true
+        },
+        {
+          "name": "槽面积≥铜耗所需",
+          "value": 42.986,
+          "limit": 37.776,
+          "ok": true
+        },
+        {
+          "name": "Rs=Bs2/2",
+          "value": 1.75,
+          "limit": 1.75,
+          "ok": true
+        },
+        {
+          "name": "槽底净距≥1.0",
+          "value": 4.518,
+          "limit": 1.0,
+          "ok": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "balance_A": {
+      "Bs2": 2.9,
+      "r_step": 48.17,
+      "rs": 1.45,
+      "x3": 61.55,
+      "slot_area_mm2": 43.975,
+      "B_tooth_analytic_T": 1.5974,
+      "tooth_at_step_mm": 3.4094,
+      "B_yoke_analytic_T": 1.3615,
+      "bottom_gap_mm": 5.157,
+      "coil_rect": {
+        "x_range": [
+          48.4,
+          61.32
+        ],
+        "y_outer": 1.2252,
+        "wall_mm": 0.2248
+      },
+      "copper_window_mm2": 26.491,
+      "window_ratio_pct": 60.24,
+      "slot_fill_cps7": 0.4578,
+      "fill_in_coil": 0.7565,
+      "P_cu_est_W": 122.8,
+      "checks": [
+        {
+          "name": "槽口齿宽≥b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "台阶前齿宽≥b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "齿部磁密≤1.65",
+          "value": 1.5974,
+          "limit": 1.65,
+          "ok": true
+        },
+        {
+          "name": "轭厚≥12",
+          "value": 12.0,
+          "limit": 12.0,
+          "ok": true
+        },
+        {
+          "name": "轭部磁密≤1.45",
+          "value": 1.3615,
+          "limit": 1.45,
+          "ok": true
+        },
+        {
+          "name": "槽面积≥铜耗所需",
+          "value": 43.975,
+          "limit": 37.776,
+          "ok": true
+        },
+        {
+          "name": "Rs=Bs2/2",
+          "value": 1.45,
+          "limit": 1.45,
+          "ok": true
+        },
+        {
+          "name": "槽底净距≥1.0",
+          "value": 5.157,
+          "limit": 1.0,
+          "ok": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "balance_B": {
+      "Bs2": 3.0,
+      "r_step": 48.93,
+      "rs": 1.5,
+      "x3": 61.5,
+      "slot_area_mm2": 43.874,
+      "B_tooth_analytic_T": 1.5978,
+      "tooth_at_step_mm": 3.4085,
+      "B_yoke_analytic_T": 1.3615,
+      "bottom_gap_mm": 5.05,
+      "coil_rect": {
+        "x_range": [
+          49.2,
+          61.27
+        ],
+        "y_outer": 1.2752,
+        "wall_mm": 0.2248
+      },
+      "copper_window_mm2": 25.955,
+      "window_ratio_pct": 59.16,
+      "slot_fill_cps7": 0.4588,
+      "fill_in_coil": 0.7721,
+      "P_cu_est_W": 125.4,
+      "checks": [
+        {
+          "name": "槽口齿宽≥b_t_min",
+          "value": 5.0868,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "台阶前齿宽≥b_t_min",
+          "value": 5.1523,
+          "limit": 3.3007,
+          "ok": true
+        },
+        {
+          "name": "齿部磁密≤1.65",
+          "value": 1.5978,
+          "limit": 1.65,
+          "ok": true
+        },
+        {
+          "name": "轭厚≥12",
+          "value": 12.0,
+          "limit": 12.0,
+          "ok": true
+        },
+        {
+          "name": "轭部磁密≤1.45",
+          "value": 1.3615,
+          "limit": 1.45,
+          "ok": true
+        },
+        {
+          "name": "槽面积≥铜耗所需",
+          "value": 43.874,
+          "limit": 37.776,
+          "ok": true
+        },
+        {
+          "name": "Rs=Bs2/2",
+          "value": 1.5,
+          "limit": 1.5,
+          "ok": true
+        },
+        {
+          "name": "槽底净距≥1.0",
+          "value": 5.05,
+          "limit": 1.0,
+          "ok": true
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "n_pass_candidates": 36,
+  "recommended": "balance_A",
+  "note": "纯解析几何与扁线填充模拟，零 AEDT；P_cu 估算按铜窗面积反比于基线实测 157.0004 W（叠长/端部长度不变，assumption=待验证）；B_tooth 为保守解析值，E34 真机实测 1.1507 T。不改判据、不碰冻结资产、不 --freeze。",
+  "png_compare": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/slot_balance_compare.png",
+  "png_frontier": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/slot_balance_frontier.png"
+}
