@@ -189,5 +189,16 @@
       }
     },
     "guardrails": ["no criteria change", "no B7/B8/G6 status change", "no --freeze", "no ImageGrab", "no analytic-as-FEA"]
+  },
+  "weekly_goals_2026_12_24": {
+    "user_request": "周检目标就是实现当前槽型电机的转矩从零到 25 的仿真图和气隙磁密还有热分布，网格剖分",
+    "frequency": "weekly_only (zero re-solve, reuse solved projects/CSVs)",
+    "motor": "平衡点 A 圆顶直槽 + 扁线：slot_type=capsule, Bs0=1.0/Hs0=0.5/Bs2=2.9/Rs=1.45/r_step=48.17/Hs2=16.5/yoke=12, 48p/t=0.96/arc=0.83/cps=7/skew=0.75, flat wire 12.9200x1.0252mm",
+    "goals": [
+      {"id": 1, "name": "转矩从0到25的仿真图", "method": "ipm_m4_start.py --steady --soft-start (1500rpm + i(t)=-Imax*min(t/T_soft,1)*sin(2*pi*f*t+phi))", "status": "PENDING_DATA", "needs": "capsule A 起动/负载 401 点 CSV（由每日主线 E57 后续生成）"},
+      {"id": 2, "name": "气隙磁密", "method": "plot_gap_flux.py + plot_gap_flux_circle.py + plot_field_cloud.py (B(theta)/360deg Br+Bt/Br/h=12 FFT/Mag_B cloud)", "status": "PARTIAL_PASS", "evidence": ["projects/results/ipm8p48s/capsule_a_noload_check.json", "projects/results/ipm8p48s/gap_flux_capsule_a_t096a083c7_skew075.json", "projects/results/ipm8p48s/gap_circle_capsule_a_t096a083c7_skew075.json"], "measured": {"Bg_T": 0.73713974293, "Br_max_T": 0.734164, "Bt_max_T": 0.178519, "h12_pct_avg": 2.216}, "needs": "Mag_B 云图与力波空间阶次谱待周检从已求解工程 ExportToFile 5.2s 零重解（不启新仿真）"},
+      {"id": 3, "name": "热分布", "method": "温度场云图 + 损耗密度分布", "status": "BLOCKED", "needs": "AEDT 21.1 Maxwell 2D 无独立 Thermal（B7 BLOCKED）；可先交真机损耗密度分布 P_cu 113.7860/P_fe 53.3878 W 口径，禁把损耗云图冒充温度场"},
+      {"id": 4, "name": "网格剖分", "method": "Mesh 图 (ExportModelImageToFile 显示 Mesh) + 单元数/气隙分层 Mesh_Airgap 0.15mm", "status": "PENDING_DATA", "needs": "从已求解 capsule A 工程导出 Mesh 视图，dpi180 带单位，禁 ImageGrab"}
+    ]
   }
 }
