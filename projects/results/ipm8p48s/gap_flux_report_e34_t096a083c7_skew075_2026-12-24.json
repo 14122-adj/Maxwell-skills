@@ -56,19 +56,19 @@
   "diagnostic_entries": [],
   "next_candidate": null,
   "images": {
-    "wave": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_flux_e34_t096a083c7_skew075.png",
-    "circle_br_bt": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_circle_br_bt_e34_t096a083c7_skew075.png",
-    "circle_br": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_circle_br_e34_t096a083c7_skew075.png",
+    "wave": "projects/results/figures/2026-12-24/gap_flux_e34_t096a083c7_skew075.png",
+    "circle_br_bt": "projects/results/figures/2026-12-24/gap_circle_br_bt_e34_t096a083c7_skew075.png",
+    "circle_br": "projects/results/figures/2026-12-24/gap_circle_br_e34_t096a083c7_skew075.png",
     "dpi": 180
   },
   "source_evidence": {
-    "wave_json": "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_flux_e34_t096a083c7_skew075.json",
-    "circle_json": "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_circle_e34_t096a083c7_skew075.json",
-    "wave_sha256_before": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
-    "circle_sha256_before": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a",
+    "wave_json": "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json",
+    "circle_json": "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json",
+    "wave_sha256_before": "9c29050293faf9d7bd1be59b1c10753ab9d9a4348663eb460b5cd997f6e48746",
+    "circle_sha256_before": "d937fda4a16acbba4a7c9f1a6c61036e72d2cef5f9514e7edcc89f457dbe9f21",
     "pre_run_sha256": {
-      "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_flux_e34_t096a083c7_skew075.json": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
-      "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_circle_e34_t096a083c7_skew075.json": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a"
+      "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
+      "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a"
     }
   },
   "boundaries": [

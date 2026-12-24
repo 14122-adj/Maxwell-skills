@@ -123,6 +123,17 @@ def test_numeric_tampering_returns_stale(monkeypatch):
     assert rep["status"] == "STALE"
 
 
+def test_evidence_paths_are_repo_relative(e34_report):
+    """CI 干净检出与本机工作区路径不同，证据 JSON 禁止写入机器绝对路径。"""
+    src = e34_report["source_evidence"]
+    paths = [src["wave_json"], src["circle_json"]]
+    paths += list(src["pre_run_sha256"])
+    paths += [e34_report["images"][k] for k in ("wave", "circle_br_bt", "circle_br")]
+    for p in paths:
+        assert not os.path.isabs(p), p
+        assert os.path.isfile(os.path.join(ROOT, p)), p
+
+
 def test_pre_run_evidence_sha_recorded(e34_report):
     src = e34_report["source_evidence"]
     assert src["wave_sha256_before"] == src["pre_run_sha256"][src["wave_json"]]
@@ -134,8 +145,9 @@ def test_three_dpi180_images_exist(e34_report):
     imgs = e34_report["images"]
     assert imgs["dpi"] == 180
     for k in ("wave", "circle_br_bt", "circle_br"):
-        assert os.path.isfile(imgs[k]), (k, imgs[k])
-        assert os.path.getsize(imgs[k]) > 10_000
+        p = imgs[k] if os.path.isabs(imgs[k]) else os.path.join(ROOT, imgs[k])
+        assert os.path.isfile(p), (k, p)
+        assert os.path.getsize(p) > 10_000
 
 
 def test_no_backlog_or_store_write_on_report(tmp_path, monkeypatch):

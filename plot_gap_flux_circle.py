@@ -32,9 +32,19 @@ import numpy as np
 
 import plot_gap_flux as pg
 
-RESULTS = "D:/桌面/ANSYS MaxWell_skill/projects/results"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(ROOT, "projects", "results")
 FIG_DIR = os.path.join(RESULTS, "figures")
 POLES = 8
+
+
+def rel_repo_path(p: str) -> str:
+    """证据 JSON 只记仓库相对路径（POSIX），避免检出目录变化导致 SHA 漂移。"""
+    abs_p = os.path.abspath(p)
+    try:
+        return os.path.relpath(abs_p, ROOT).replace("\\", "/")
+    except ValueError:
+        return abs_p.replace("\\", "/")
 CIRCLE_REPEATS = POLES // 2  # 4 个电周期 = 360° 机械
 
 
@@ -124,7 +134,7 @@ def main(argv=None) -> int:
         Br_min_T=round(float(np.min(circle["br"])), 9),
         Bt_max_T=round(float(np.max(np.abs(circle["bt"]))), 9),
         Bmag_max_T=round(float(np.max(circle["bmag"])), 9),
-        png_br_bt=p1.replace("\\", "/"), png_br=p2.replace("\\", "/"),
+        png_br_bt=rel_repo_path(p1), png_br=rel_repo_path(p2),
         note="由 0–22.5° 半极距 181 点 3片斜槽逐点平均 CSV 按 8 极对称性延拓为完整"
              "360° 机械圆周（4 电周期）；Br=[half,-half[::-1],-half,half[::-1]]，"
              "Bt=[half,half[::-1],-half,-half[::-1]]；Distance=θ_mech[rad]×r_gap。"

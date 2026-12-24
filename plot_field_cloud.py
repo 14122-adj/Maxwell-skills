@@ -30,7 +30,7 @@ import numpy as np
 
 import plot_gap_flux as pg
 
-RESULTS = "D:/桌面/ANSYS MaxWell_skill/projects/results"
+RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "projects", "results")
 FIG_DIR = os.path.join(RESULTS, "figures")
 POLES = 8
 NR = 121

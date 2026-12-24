@@ -26,8 +26,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RUN_DIR = "D:/ANSYS_Run"
-RESULTS = "D:/桌面/ANSYS MaxWell_skill/projects/results"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(ROOT, "projects", "results")
 FIG_DIR = os.path.join(RESULTS, "figures")
+
+
+def rel_repo_path(p: str) -> str:
+    """证据 JSON 只记仓库相对路径（POSIX），避免检出目录变化导致 SHA 漂移。"""
+    abs_p = os.path.abspath(p)
+    try:
+        return os.path.relpath(abs_p, ROOT).replace("\\", "/")
+    except ValueError:
+        return abs_p.replace("\\", "/")
+
+
 POLES = 8
 POLE_PAIRS = POLES // 2
 SLOTS = 48
@@ -184,7 +196,7 @@ def main(argv=None) -> int:
                           "斜槽 0.75 的齿槽下降（E17 1.6639→E34 0.4695 N·m）来自轴向错相积分效应，"
                           "不体现在单片局部 B(θ) 的 h=12 幅值上",
         spectrum_pct=peaks,
-        png=out_png.replace("\\", "/"),
+        png=rel_repo_path(out_png),
         note="Br=Bx·cosθ+By·sinθ, Bt=−Bx·sinθ+By·cosθ；181点0–22.5°半极距；"
              "FFT按8极对称延拓为1电周期(90°机械)加Hanning窗，幅值相对基波归一；"
              "纯解析零AEDT，不改任何既有证据。",

@@ -34,10 +34,20 @@ if _HERE not in sys.path:
 import plot_gap_flux as pg  # noqa: E402
 import plot_gap_flux_circle as pgc  # noqa: E402
 
-RESULTS = "D:/桌面/ANSYS MaxWell_skill/projects/results"
+ROOT = _HERE
+RESULTS = os.path.join(ROOT, "projects", "results")
 IPM_RESULTS = os.path.join(RESULTS, "ipm8p48s")
 FIG_DIR = os.path.join(RESULTS, "figures")
 DEFAULT_CASE = "e34_t096a083c7_skew075"
+
+
+def rel_repo_path(p: str) -> str:
+    """证据 JSON 只记仓库相对路径（POSIX），避免检出目录变化导致 SHA 漂移。"""
+    abs_p = os.path.abspath(p)
+    try:
+        return os.path.relpath(abs_p, ROOT).replace("\\", "/")
+    except ValueError:
+        return abs_p.replace("\\", "/")
 
 # E34 真机基线（docs/GAP_FLUX_ANALYSIS.md §4–5，逐位实读自证据 JSON）
 E34_BASELINE = dict(
@@ -177,17 +187,19 @@ def build_report(case: str, date: str, avg_dir: str | None = None,
         diagnostic_entries=entries,
         next_candidate=(entries[0]["next_candidate"] if entries else None),
         images=dict(
-            wave=wave["png"],
-            circle_br_bt=circle["png_br_bt"],
-            circle_br=circle["png_br"],
+            wave=rel_repo_path(wave["png"]),
+            circle_br_bt=rel_repo_path(circle["png_br_bt"]),
+            circle_br=rel_repo_path(circle["png_br"]),
             dpi=180,
         ),
-        source_evidence=dict(wave_json=wave_json, circle_json=circle_json,
+        source_evidence=dict(wave_json=rel_repo_path(wave_json),
+                             circle_json=rel_repo_path(circle_json),
                              wave_sha256_before=(_sha256(wave_json)
                                                  if os.path.isfile(wave_json) else None),
                              circle_sha256_before=(_sha256(circle_json)
                                                    if os.path.isfile(circle_json) else None),
-                             pre_run_sha256=before_sha),
+                             pre_run_sha256={rel_repo_path(k): v
+                                             for k, v in before_sha.items()}),
         boundaries=[
             "Bg 用 |B| 弧峰，不得与 Br_max 混比",
             "三片局部坐标 h=12 同相，平均不削弱局部空间谐波；"
