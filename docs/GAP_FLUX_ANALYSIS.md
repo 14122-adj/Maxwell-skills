@@ -88,7 +88,7 @@ Br_full = tile(Br_elec, 4)，Bt_full = tile(Bt_elec, 4)
 ## 7. 每日迭代固化与自优化触发
 
 1. **每日主线（11:30）固化步骤**：凡当日完成真机空载 401 点（含 3 片斜槽逐点平均 `gap_bx/by/mag.csv`），必须运行 `plot_gap_flux.py` + `plot_gap_flux_circle.py`，产出 `Br+Bt` 叠加、`Br` 单图、波形+FFT 附图及两份证据 JSON 到 `projects/results/figures/YYYY-MM-DD/` 与 `projects/results/ipm8p48s/`；零 AEDT。若当日无新空载真机，则复用最新 case 重出图保证流水线可复现，并在日报注明"复用既有 CSV，非新仿真"。
-2. **自优化迭代任务**：`docs/BACKLOG.md` E53（气隙磁密自动出图与自优化闭环），把上述三步封装成单一入口并生成诊断/下一候选，验收含单命令复现 E34 全部数值与 ≥10 项三态护栏测试。
+2. **自优化迭代任务（E53，12-24 DONE）**：`gap_flux_report.py` 单命令串联双脚本，产出 3 张 dpi180 图 + 两份单脚本证据 JSON + 合并证据 `projects/results/ipm8p48s/gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json`；诊断带 `|Br_max−Bg|≤0.005 T`、`Bt_max≤0.25 T`、`h12_pct_avg≤5.0%` 越界时只输出诊断条目与下一候选设计点（不自动写 BACKLOG、不改判据/声明带/共享 store）。`tests/test_gap_flux_report.py` 11 passed（字段子集、90° 周期与 45° 反对称延拓、Distance=θ·r_gap、CSV 缺失→MISSING、数值篡改→STALE、h=12 同相纠偏、只读 SHA 一致）。
 
 ## 8. 复现命令
 
@@ -97,3 +97,13 @@ cd "D:/桌面/ANSYS MaxWell_skill"
 python plot_gap_flux.py --case e34_t096a083c7_skew075 --date 2026-12-23
 python plot_gap_flux_circle.py --case e34_t096a083c7_skew075 --date 2026-12-23
 ```
+
+## 9. 每日复现记录
+
+| 日期 | 数据来源 | 3 张 dpi180 图 | 关键数值（逐位复现 E34 基线） |
+|---|---|---|---|
+| 2026-12-23 | E34 真机空载 401 点（新出图） | `figures/2026-12-23/gap_{flux,circle_br_bt,circle_br}_e34_t096a083c7_skew075.png` | Bg 0.737170775 T / Br_max 0.734194040 T / Bt_max 0.178700944 T / h12 2.2210 % |
+| 2026-12-24 | **复用既有 CSV，非新仿真**（当日真机为 E49 负载全损耗，无新空载场探针） | `figures/2026-12-24/gap_{flux,circle_br_bt,circle_br}_e34_t096a083c7_skew075.png` | Bg 0.737170775 T / Br_max 0.734194040 T / Bt_max 0.178700944 T / Br(0°) 0.485837239 T / h12 2.2210 % / 周长 290.9272 mm / 极距 36.3659 mm / 2896 点 |
+
+2026-12-24 用 E53 单命令 `python gap_flux_report.py --case e34_t096a083c7_skew075 --date 2026-12-24` 复现（status=PASS、诊断条目 0），两份单脚本证据数值与 12-23 逐位一致（仅 png 路径指向当日目录），合并证据 `gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json`；零新增空载仿真、判据/共享 store 零改动。
+

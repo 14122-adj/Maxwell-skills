@@ -1,0 +1,189 @@
+{
+  "case": "e49_top1_full_loss",
+  "stage": "E49",
+  "date": "2026-12-24",
+  "purpose": "Top-1 三片斜槽全损耗 401 点真机（单变量=仅导出表达式）",
+  "design": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "n_slices": 3,
+    "imax_a": 13.481054
+  },
+  "single_variable": {
+    "proof": "D:/ANSYS_Run/e49_gen_proof.json",
+    "aedt_sha256_equal_to_e38": true,
+    "changed_only": "solve/export expressions + SetCoreLoss flag",
+    "coreloss_side_effect": "ConsiderCoreLossEffectOnField=True (E14 预期副作用)，故 E49 转矩与 E38 存在小幅差异，如实记 delta"
+  },
+  "exports": [
+    {
+      "slice": 0,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    },
+    {
+      "slice": 1,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    },
+    {
+      "slice": 2,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    }
+  ],
+  "avg_csv_rows": {
+    "tq_load.csv": 401,
+    "stranded_loss.csv": 401,
+    "solid_loss.csv": 401,
+    "core_loss_total.csv": 401,
+    "core_loss_stator.csv": 401,
+    "core_loss_rotor.csv": 401
+  },
+  "torque_four": {
+    "t_avg_nm": 24.9898,
+    "pp_nm": 0.8656,
+    "pp_pct": 3.4637,
+    "main_harmonic_order": 12,
+    "main_harmonic_nm": 0.1743,
+    "main_harmonic_pct": 0.6974,
+    "jump_max_nm": 0.3431,
+    "jump_max_pct": 1.373,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 24.9898,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.4637,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.6974,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.373,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "e38_torque_four": {
+    "t_avg_nm": 25.214,
+    "pp_pct": 3.3428,
+    "main_harmonic_pct": 0.6993,
+    "jump_max_pct": 1.3638
+  },
+  "delta_vs_e38": {
+    "t_avg_nm": -0.2242,
+    "pp_pct": 0.1209,
+    "main_harmonic_pct": -0.0019,
+    "jump_max_pct": 0.0092
+  },
+  "losses_w": {
+    "P_cu": 113.786,
+    "P_fe": 53.38777,
+    "P_pm": 0.0,
+    "P_stray": 0.0,
+    "P_fe_split": {
+      "P_fe_stator": 53.33558,
+      "P_fe_rotor": 0.05219
+    },
+    "P_fe_designlevel_crosscheck": 53.38777
+  },
+  "efficiency": {
+    "eta_pct": 95.9152,
+    "upper_bound": true,
+    "reason": "P_stray NOT_MODELLED；铁损曲线 JFE 35JN270 库替代 M270-35A，assumption=待验证"
+  },
+  "checks": [
+    {
+      "name": "6 份 CSV × 3 片 ≥400 行",
+      "status": "PASS",
+      "value": {
+        "tq_load.csv": 401,
+        "stranded_loss.csv": 401,
+        "solid_loss.csv": 401,
+        "core_loss_total.csv": 401,
+        "core_loss_stator.csv": 401,
+        "core_loss_rotor.csv": 401
+      }
+    },
+    {
+      "name": "报告类别 Transient",
+      "status": "PASS",
+      "value": "Transient"
+    },
+    {
+      "name": "T_avg ∈ 22.5–27.5 N·m",
+      "status": "PASS",
+      "value": 24.9898
+    },
+    {
+      "name": "峰峰 ≤10%",
+      "status": "PASS",
+      "value": 3.4637
+    },
+    {
+      "name": "P_cu ≤160 W",
+      "status": "PASS",
+      "value": 113.786
+    },
+    {
+      "name": "η ≥93.8% (PASS_TARGET, 上界)",
+      "status": "PASS",
+      "value": 95.9152
+    },
+    {
+      "name": "E38 真机证据零改动",
+      "status": "PASS",
+      "value": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42"
+    }
+  ],
+  "verdict": "PASS",
+  "boundaries": [
+    "E38 证据 JSON 与四项真机值零改动；本轮 delta 仅作铁耗场反作用影响说明",
+    "6 条导出全部 Transient、csv_rows≥400；失败留档不删、判据不改",
+    "η 仍为上界（P_stray NOT_MODELLED；铁损材质曲线替代 assumption=待验证）",
+    "AEDT 单实例顺序求解，未同时启动第二个进程"
+  ],
+  "evidence": {
+    "avg_dir": "D:/ANSYS_Run/csv_e49_avg",
+    "geometry_image": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/e49_top1_geometry.png",
+    "figure": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/e49_top1_full_loss.png"
+  }
+}

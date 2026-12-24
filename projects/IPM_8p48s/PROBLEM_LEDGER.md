@@ -1963,3 +1963,36 @@ n=1 时 LOO=n/a。证据 `e44_e38_load_ingest_2026-12-22.json`。
 证据 `e47_top1_unified_contract_2026-12-22.json`。
 队列：E48 置唯一 `NEXT_P0`，E49 TODO，副线 TOOL_NEXT=E46。
 η 94.9265 % 仍上界，25 N·m 冻结基线未动。
+
+## 2026-12-24（CI 红优先排查 + E49 + E53；主线）
+
+**临时插队理由**：开工核验 CI run `51258709114`（head `7661b22` 一致）`conclusion=failure`，
+16 job = 8 success + 7 在 `Run pytest with coverage` 命中 15min timeout 被 cancelled
++ 1 skipped + 0 个 `conclusion=failure` job。按「红 CI = 提交不是可信基线」
+优先排查后回归 P0=E49。修复：`.github/workflows/ci.yml` test matrix
+`timeout-minutes: 15→25`；`tests/conftest.py::six_group_build_sha` 复用
+`e25_imax_target.six_group_sha()` 进程级 `lru_cache`（CI 原命令本地
+388.44→363.09s，1165 passed/3 skipped，RC=0；6 组 LOCKED_BUILD_SHA 与用例数逐字不变）。
+
+**E49 DONE（Top-1 三片斜槽全损耗 401 点真机）**：t=0.96/arc=0.83/cps=7/skew=0.75，
+Imax 13.481054 A（E34 真机 BEMF 反推）。s0/s1 为 12-23 既有真机
+（ANALYZE_OK 2115.9/2109.3s），s2 原工程中断后重跑 10.5s 报
+`Internal Solver Error: 'Missing data to continue solution process!'`，
+失败日志与导出状态留档（`*.fail_20261224_165126`），换新工程
+`M3_e49i134r_s2.aedt` 干净重跑 `ANALYZE_OK 1911.4s`，6 条 `Transient` 各 401 行。
+3 片逐点平均独立重算：T_avg **24.9898 N·m** / 峰峰 3.4637% / 主谐波 0.6974% /
+跳变 1.3730% 四项全 PASS（vs E38 25.2140 delta −0.2242 N·m，
+`ConsiderCoreLossEffectOnField=True` 预期副作用；E38 证据 SHA 零改动）；
+P_cu **113.7860 W ≤160 W PASS**、P_fe 53.3878 W、P_pm 0.0000 W、
+η **95.9152% ≥93.8% PASS_TARGET（上界：P_stray NOT_MODELLED；JFE 35JN270 替代 M270-35A，assumption=待验证）**。
+与 E13 94.9265%/157.0004 W 不同设计点（cps=7 三片 vs cps=8 单片），禁混比。
+证据 `projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json`。
+
+**E53 DONE（E49 后按序取首个主线 TODO，纯解析零 AEDT）**：新增 `gap_flux_report.py`
+单命令串联双出图脚本 + `tests/test_gap_flux_report.py`（11 passed）；
+对 E34 逐位复现 Bg 0.737170775 T / Br_max 0.734194040 T / Bt_max 0.178700944 T /
+h12 2.2210% / 周长 290.9272 mm / 2896 点，诊断条目 0。
+当日无新空载真机，圆周展开 3 图复用 E34 CSV 并注明「复用既有 CSV，非新仿真」。
+
+队列：E49/E53 DONE；按 §4 自提 E54/E55/E56，E54 置唯一 `NEXT_P0`，
+副线 TOOL_NEXT=E50 未动。η 95.9152% 仍上界，25 N·m 冻结基线未动。

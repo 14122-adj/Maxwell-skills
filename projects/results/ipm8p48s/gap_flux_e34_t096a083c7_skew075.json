@@ -46,6 +46,6 @@
     "23": 3.7305729027014287,
     "24": 3.2813335749403802
   },
-  "png": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-23/gap_flux_e34_t096a083c7_skew075.png",
+  "png": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_flux_e34_t096a083c7_skew075.png",
   "note": "Br=Bx·cosθ+By·sinθ, Bt=−Bx·sinθ+By·cosθ；181点0–22.5°半极距；FFT按8极对称延拓为1电周期(90°机械)加Hanning窗，幅值相对基波归一；纯解析零AEDT，不改任何既有证据。"
 }

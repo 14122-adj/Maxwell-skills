@@ -992,3 +992,28 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **根因**：①AEDT 21.1 `FieldsReporter.CreateFieldPlot` 对本工程报 `Plot definition data is not valid for this defintion type`，`ExportFieldPlot` 不在 `oDesign` 上，`ExportPlotImageToFile` 需已存在 Plot Folder（MCP server 新版本写法不适配 21.1）；②首次 `-RunScriptAndExit` 中断残留 `.aedt.lock` + `.asol*.semaphore` 导致用户桌面弹窗 `Project ... is locked and cannot be opened`（`tasklist` 确无进程）；③半极距对称延拓算 Br² 会因 Br 峰偏离 0°（θ=0.875°）引入 m=4 伪阶次，Hanning 窗又把 DC 泄漏成 m=1、m=8 泄漏成 m=7/9。
 - **突破**：①波形 B(θ) 与圆周展开、h=12 FFT 已在前一步验证可行，直接写进周检；②云图改走已验证的 `FieldsReporter.ExportToFile`，在已求解 E34 s1 上导出 0–45° 整极距 121×181=21901 点 `Mag/ScalarX/ScalarY`（t=0.02 s，零重解 5.2 s），按 8 极延拓渲染 `Mag_B` 云图（`Mag_B_max 1.277120 T`、气隙带单片 `0.710744 T`）；③由整极距真机 Bx/By 插值得 Br(θ)，8 极 Tile 成严格 45° 周期 1440 点，用精确周期 DFT（矩形窗）算 `p_r=Br²/(2μ0)`，得主导 m=8 70302.75 Pa（2p）、m=16 48889.18、m=24 29305.79、静态均值 138934.32 Pa；④只清目标工程 3 个孤儿锁后重试成功。新增 `plot_field_cloud.py`、`docs/WEEKLY_AUDIT_2026-12-23.md`，扩展 `docs/weekly_audit.json`，周检 automation `386a03a5` 加入每周一次专项（rrule 未改）。
 - **对 skill 的影响**：两项均已检验可行并写进周检，频次每周一次、从已求解工程导出零重解；**单时刻空间阶次 ≠ 力波频率维度**，B8/G6 维持 `NEED-DECISION`（需授权多时刻场 FEA + 结构模态/应力 FEA）；判据/状态/冻结资产/共享 store 零改动，未 `--freeze`。
+
+---
+
+## 2026-12-24（11:30 触发，CI 红排查 + E49 + E53；主线）
+
+### 问题
+- 开工实测 HEAD==origin==main=`7661b22`，状态列唯一 `NEXT_P0`=E49；无 AEDT 进程。开工 CI 核验 run `51258709114`（head `7661b22` 逐位一致）`conclusion=failure`：16 job = 8 success + **7 在 `Run pytest with coverage` 命中 15min timeout 被 cancelled**（`Test (ubuntu-latest · py3.10)`、`Test (windows-latest · py3.10/py3.11)`、`Test (macos-latest · py3.10/py3.11/py3.12/py3.13)`）+ 1 skipped + **0 个 `conclusion=failure` job**。按「红 CI = 提交不是可信基线」优先排查，临时插队理由写入 `docs/BACKLOG.md` E49 行与 IPM 账本。
+- E49 12-23 已跑完 s0（2115.9s）/s1（2109.3s），s2 因会话中断停在 `CONFIG_SAVE_OK` 留 `.aedt.lock`；清锁后重跑 s2 原工程在 10.5s 报 `Internal Solver Error: 'Missing data to continue solution process!'`（`BEFORE_CORELOSS=1` 说明旧工程已带半截求解/配置状态）。
+- 当日无新空载真机，气隙磁密圆周展开图须复用 E34 CSV 并标注「复用既有 CSV，非新仿真」。
+
+### 根因
+- CI 红不是测试失败而是 900s 超时悬崖：本地用 CI 原命令 `pytest --cov=scripts --cov-report=xml --cov-report=term-missing -q` 实跑 **1165 passed / 3 skipped，388.44s（第一次）/ 363.09s（共享缓存后），RC=0**；`--durations=25` 定位 6 组 build 生成仍被 conftest 与 `e25_imax_target.six_group_sha()` 各算一次（各 ~36s），加上 macOS/Ubuntu py3.10 runner 比本机慢约 2×，超过 15min 即被取消，run 结论为 failure。
+- E49 s2 失败根因是中断后的 `.aedt` 求解状态损坏（非几何/判据问题）；按 12-02 `t090_cps8 s1` 先例，换新工程名从 E38 原工程干净复制重跑即可，不删失败日志与失败导出状态。
+- `e49_top1_full_loss.py::_average_csvs()` 首版平均后只写单列 y，`e8_loss_analysis.read_series()` 需要 `x,y` 两列 ⇒ `--post` 报「转矩 CSV 缺失」；改为写 `x,y` 两列（x 取 slice0 时间轴）后通过，属后处理格式 bug，非 FEA 数据问题。
+
+### 突破
+- **CI 两处最小修复**：`.github/workflows/ci.yml` test matrix `timeout-minutes: 15→25`（仅 1 行，不弱化任何测试/判据）；`tests/conftest.py` `six_group_build_sha` fixture 改为复用 `e25_imax_target.six_group_sha()` 进程级 `lru_cache`（省 ~36s 重复生成，6 项 `LOCKED_BUILD_SHA` 与用例总数逐字不变）。定向 91 passed；CI 原命令全量 **1165 passed / 3 skipped，363.09s，RC=0**；ruff 绿、guard FROZEN-ASSETS-OK。
+- **E49 DONE（Top-1 三片斜槽全损耗 401 点真机）**：s2 换新工程 `M3_e49i134r_s2.aedt` 干净重跑 `ANALYZE_OK 1911.4s`、6×401 行；原失败留档 `e49_full_loss_s2.log.fail_20261224_165126` 与 `full_loss_export.json.fail_20261224_165126`。3 片 × 6 条 `Transient` 导出逐点平均后独立重算：**T_avg 24.9898 N·m / 峰峰 3.4637% / 主谐波 0.6974% / 跳变 1.3730% 四项全 PASS**（vs E38 25.2140 delta −0.2242 N·m，`ConsiderCoreLossEffectOnField=True` 预期副作用，E38 证据 SHA `a23906b8…` 逐位不变）；**P_cu 113.7860 W ≤160 W PASS**、P_fe 53.3878 W（定 53.3356/转 0.0522）、P_pm 0.0000 W、**η 95.9152% ≥93.8% PASS_TARGET（上界：P_stray NOT_MODELLED；JFE 35JN270 库替代 M270-35A，assumption=待验证）**。与 E13 94.9265%/157.0004 W 属**不同设计点**（cps=7 三片斜槽 Top-1 vs cps=8 单片），禁止混比。证据 `projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json`，图 `projects/results/figures/2026-12-24/e49_top1_{full_loss,geometry}.png`（dpi180 + `ExportModelImageToFile`）。
+- **E53 DONE（E49 后按序取首个主线 TODO，纯解析零 AEDT）**：新增 `gap_flux_report.py` + `tests/test_gap_flux_report.py`（11 passed），单命令对 E34 复现 `Bg 0.737170775 / Br_max 0.734194040 / Bt_max 0.178700944 / Br(0°) 0.485837239 / h12 2.2210% / 周长 290.9272 mm / 极距 36.3659 mm / 2896 点`，诊断条目 0；3 张 dpi180 图 + 合并证据 `gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json`；`docs/GAP_FLUX_ANALYSIS.md` §9 记录当日「复用既有 CSV，非新仿真」。
+
+### 对 skill 的影响
+- CI 超时根因由「不可复现」收敛为「15min 超时悬崖 + 重复 6 组 build」，两项均已最小修复；最终是否全绿以 push 后 GitHub Actions 实跑为准，不宣称全绿。
+- §0 量化：case/天=1 个新 401 点切片求解（s2 1911.4s；s0/s1 为 12-23 既有真机）+ 零 AEDT 的 E53；参数化覆盖未变（6 组 34 参数）；人工介入下降（CI 30→6 次 build 再合并为 6 次 + 气隙三图与诊断单命令化）；有效 case 率沿用 E28 13/19=68.42% 不重算。
+- 诚实口径：判据/声明带/冻结资产/共享 store/E38 证据零改动，未 `--freeze`、未 merge；η 95.9152% 仍上界，25 N·m 冻结基线未动；未用整屏截图冒充建模图。
+- 队列：E49/E53 DONE；按 §4 自提 E54/E55/E56，E54 置唯一 `NEXT_P0`，副线 `TOOL_NEXT`=E50 未动。

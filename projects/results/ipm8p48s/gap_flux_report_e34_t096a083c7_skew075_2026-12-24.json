@@ -1,0 +1,80 @@
+{
+  "case": "e34_t096a083c7_skew075",
+  "date": "2026-12-24",
+  "stage": "E53",
+  "status": "PASS",
+  "source_avg_csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "csv_reused": true,
+  "merged": {
+    "Bg_b_max_T": 0.737170775,
+    "Br_max_T": 0.73419404,
+    "Br_min_T": -0.73419404,
+    "Bt_max_T": 0.178700944,
+    "Br_at_pole_axis_T": 0.485837239,
+    "h12_pct_avg": 2.221,
+    "h12_pct_per_slice": [
+      1.657,
+      1.438,
+      3.4701
+    ],
+    "circumference_mm": 290.9272,
+    "pole_pitch_mm": 36.3659,
+    "n_points_full_circle": 2896,
+    "n_points_half_pole": 181,
+    "r_gap_mm": 46.3025
+  },
+  "baseline": {
+    "Bg_b_max_T": 0.737170775,
+    "Br_max_T": 0.73419404,
+    "Br_min_T": -0.73419404,
+    "Bt_max_T": 0.178700944,
+    "Br_at_pole_axis_T": 0.485837239,
+    "h12_pct_avg": 2.221,
+    "circumference_mm": 290.9272,
+    "pole_pitch_mm": 36.3659,
+    "n_points_full_circle": 2896,
+    "r_gap_mm": 46.3025
+  },
+  "delta_vs_e34": {
+    "Bg_b_max_T": 0.0,
+    "Br_max_T": 0.0,
+    "Br_min_T": 0.0,
+    "Bt_max_T": 0.0,
+    "Br_at_pole_axis_T": 0.0,
+    "h12_pct_avg": 0.0,
+    "circumference_mm": 0.0,
+    "pole_pitch_mm": 0.0,
+    "n_points_full_circle": 0,
+    "r_gap_mm": 0.0
+  },
+  "consistency_ok": true,
+  "diagnostic_band": {
+    "br_bg_diff_max_T": 0.005,
+    "bt_max_max_T": 0.25,
+    "h12_pct_avg_max": 5.0
+  },
+  "diagnostic_entries": [],
+  "next_candidate": null,
+  "images": {
+    "wave": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_flux_e34_t096a083c7_skew075.png",
+    "circle_br_bt": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_circle_br_bt_e34_t096a083c7_skew075.png",
+    "circle_br": "D:/桌面/ANSYS MaxWell_skill/projects/results/figures/2026-12-24/gap_circle_br_e34_t096a083c7_skew075.png",
+    "dpi": 180
+  },
+  "source_evidence": {
+    "wave_json": "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_flux_e34_t096a083c7_skew075.json",
+    "circle_json": "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_circle_e34_t096a083c7_skew075.json",
+    "wave_sha256_before": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
+    "circle_sha256_before": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a",
+    "pre_run_sha256": {
+      "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_flux_e34_t096a083c7_skew075.json": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
+      "D:/桌面/ANSYS MaxWell_skill/projects/results\\ipm8p48s\\gap_circle_e34_t096a083c7_skew075.json": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a"
+    }
+  },
+  "boundaries": [
+    "Bg 用 |B| 弧峰，不得与 Br_max 混比",
+    "三片局部坐标 h=12 同相，平均不削弱局部空间谐波；禁用 h12 幅值下降论证斜槽齿槽改善",
+    "诊断带仅触发自优化建议，不改判据/声明带/共享 store/既有证据",
+    "纯解析零 AEDT；8 极对称延拓残差 0 属构造恒等，非独立实测校验"
+  ]
+}
