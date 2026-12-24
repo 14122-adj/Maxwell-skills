@@ -88,6 +88,10 @@ class IPMConfig:
     slot_Bs2: float = 3.5
     slot_Rs: float = 1.75
     slot_Hs2: float = 16.5
+    # 2026-12-24 用户 B 方案：opt-in 圆顶直槽（窄颈→台阶→等宽直身→半圆顶）。
+    # 默认 "pear" 时所有既有路径逐位不变；平衡点 A = capsule / Bs2=2.9 / Rs=1.45 / r_step=48.17。
+    slot_type: str = "pear"                # "pear" | "capsule"
+    slot_r_step: float | None = None       # capsule 台阶半径（mm）；None 取 r_bore+Hs0+Hs1
 
     # D2（I2 定源）
     coil_pitch: int = 5          # 槽距数（全距 6，短距 1 槽）
@@ -235,11 +239,17 @@ def derive_slot(cfg: IPMConfig) -> dict:
                       value_mm=hs2, note="口径 = 内径 → 槽底最底端（与表 2 一致）"))
 
     # ---- 组装临时配置，复用 slot_profile 的唯一顶点源 ----
-    sc = _SlotOnly(cfg, bs0, hs0, bs1, hs1, bs2, rs, hs2)
-    pts = slot_profile.pear_key_points(sc)
-    area = slot_profile.pear_area_analytic(sc)
+    # capsule 为 opt-in 定源尺寸（不走梨形 7 步反推链），面积/日志/校验必须用实际值
+    if getattr(cfg, "slot_type", "pear") == "capsule":
+        sc = _SlotOnly(cfg, cfg.slot_Bs0, cfg.slot_Hs0, cfg.slot_Bs1,
+                       cfg.slot_Hs1, cfg.slot_Bs2, cfg.slot_Rs, cfg.slot_Hs2,
+                       slot_type="capsule", slot_r_step=cfg.slot_r_step)
+    else:
+        sc = _SlotOnly(cfg, bs0, hs0, bs1, hs1, bs2, rs, hs2)
+    pts = slot_key_points(sc)
+    area = slot_area_analytic(sc)
     eff = slot_profile.slot_effective_area(sc, area)
-    outline = slot_profile.pear_outline(sc)
+    outline = slot_outline(sc)
     coil_poly = slot_profile.shrink_toward_centroid(outline, 0.86)
     coil_area = slot_profile.polygon_area(coil_poly)
 
@@ -312,18 +322,55 @@ def derive_slot(cfg: IPMConfig) -> dict:
 class _SlotOnly:
     """把 IPMConfig + 定源尺寸适配成 slot_profile 需要的属性集合。"""
 
-    def __init__(self, cfg, b0, h0, b1, h1, b2, rs, h2):
+    def __init__(self, cfg, b0, h0, b1, h1, b2, rs, h2,
+                 slot_type="pear", slot_r_step=None):
         self.stator_id = cfg.stator_id
         self.stator_od = cfg.stator_od
         self.slots = cfg.slots
         self.slot_Bs0, self.slot_Hs0 = b0, h0
         self.slot_Bs1, self.slot_Hs1 = b1, h1
         self.slot_Bs2, self.slot_Rs, self.slot_Hs2 = b2, rs, h2
+        self.slot_type = slot_type
+        self.slot_r_step = (slot_r_step if slot_r_step is not None
+                            else cfg.stator_id / 2.0 + h0 + h1)
 
 
 def slot_only(cfg: IPMConfig) -> _SlotOnly:
     return _SlotOnly(cfg, cfg.slot_Bs0, cfg.slot_Hs0, cfg.slot_Bs1,
-                     cfg.slot_Hs1, cfg.slot_Bs2, cfg.slot_Rs, cfg.slot_Hs2)
+                     cfg.slot_Hs1, cfg.slot_Bs2, cfg.slot_Rs, cfg.slot_Hs2,
+                     slot_type=getattr(cfg, "slot_type", "pear"),
+                     slot_r_step=getattr(cfg, "slot_r_step", None))
+
+
+def slot_key_points(sc) -> list:
+    """槽轮廓顶点唯一入口：pear 或 capsule 按 sc.slot_type 分派。"""
+    if getattr(sc, "slot_type", "pear") == "capsule":
+        return slot_profile.capsule_key_points(sc)
+    return slot_profile.pear_key_points(sc)
+
+
+def slot_segments(sc) -> list:
+    if getattr(sc, "slot_type", "pear") == "capsule":
+        return slot_profile.capsule_segments()
+    return slot_profile.pear_segments()
+
+
+def slot_outline(sc) -> list:
+    if getattr(sc, "slot_type", "pear") == "capsule":
+        return slot_profile.capsule_outline(sc)
+    return slot_profile.pear_outline(sc)
+
+
+def slot_area_analytic(sc) -> float:
+    if getattr(sc, "slot_type", "pear") == "capsule":
+        return slot_profile.capsule_area_analytic(sc)
+    return slot_profile.pear_area_analytic(sc)
+
+
+def slot_radii(sc) -> dict:
+    if getattr(sc, "slot_type", "pear") == "capsule":
+        return slot_profile.capsule_radii(sc)
+    return slot_profile.pear_radii(sc)
 
 
 # ------------------------------------------------------------------- I3 槽满率
@@ -464,7 +511,7 @@ def coil_layers(cfg: IPMConfig, shrink: float = 0.86, gap: float = 0.4,
     保留 `upper`/`lower` 键名只兼容既有调用方（电气 U/L 边），几何上是左/右。
     """
     sc = slot_only(cfg)
-    outline = slot_profile.pear_outline(sc)
+    outline = slot_outline(sc)
     coil = slot_profile.shrink_toward_centroid(outline, shrink)
 
     def in_poly(x: float, y: float, poly) -> bool:
@@ -495,8 +542,9 @@ def coil_layers(cfg: IPMConfig, shrink: float = 0.86, gap: float = 0.4,
     step = 0.05 * scale
 
     sc_dom = slot_only(cfg)
-    r_dom = slot_profile.pear_radii(sc_dom)
-    x2_dom, x3_dom = r_dom["x2"] * scale, r_dom["x3"] * scale
+    r_dom = slot_radii(sc_dom)
+    x2_key = "r_step" if getattr(sc_dom, "slot_type", "pear") == "capsule" else "x2"
+    x2_dom, x3_dom = r_dom[x2_key] * scale, r_dom["x3"] * scale
 
     x_lo = x2_dom + x_pad_s
     x_hi = x3_dom - x_pad_s

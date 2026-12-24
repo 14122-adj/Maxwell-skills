@@ -211,8 +211,8 @@ def build_script(cfg: SPMConfig, aedt_out: str = AEDT_OUT, currents=None,
     layers = ipm_geom.coil_layers(cfg, scale=coil_scale)
     wind = ipm_winding.analyze(cfg)
     sc = ipm_geom.slot_only(cfg)
-    slot_pts = ipm_geom.slot_profile.pear_key_points(sc)
-    slot_segs = ipm_geom.slot_profile.pear_segments()
+    slot_pts = ipm_geom.slot_key_points(sc)
+    slot_segs = ipm_geom.slot_segments(sc)
 
     slot_angle = 360.0 / cfg.slots
     coils = []

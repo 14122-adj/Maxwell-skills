@@ -1,0 +1,116 @@
+{
+  "case": "capsule_a_geom",
+  "date": "2026-12-24",
+  "slot_type": "capsule",
+  "design": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew": 0.75,
+    "core_od": 89.73
+  },
+  "geometry": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "槽口齿宽 ≥ b_t_min",
+        "value": 5.0868,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "x1 齿宽 ≥ b_t_min",
+        "value": 5.1523,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "台阶处齿宽 ≥ b_t_min",
+        "value": 3.4054,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "齿部磁密 B_t ≤ 1.65",
+        "value": 1.5992,
+        "limit": 1.65,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭厚 ≥ yoke_min",
+        "value": 12.0,
+        "limit": 12.0,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭部 B_yoke ≤ 1.45",
+        "value": 1.3615,
+        "limit": 1.45,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "槽面积 ≥ 铜耗所需",
+        "value": 43.975,
+        "limit": 37.776,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "Rs = Bs2/2 相切",
+        "value": 1.45,
+        "limit": 1.45,
+        "op": "==",
+        "status": "PASS"
+      },
+      {
+        "name": "相邻槽底净距 ≥ 1.0 mm",
+        "value": 5.157,
+        "limit": 1.0,
+        "op": ">=",
+        "status": "PASS"
+      }
+    ],
+    "dims": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs2": 2.9,
+      "Rs": 1.45,
+      "Hs2": 16.5,
+      "r_step": 48.17
+    },
+    "areas": {
+      "slot_analytic": 43.975,
+      "slot_effective": 43.775
+    }
+  },
+  "flat_wire": {
+    "shape": "矩形扁线双边（关于 y=0 对称，顶部半圆留空）",
+    "radial_length_mm": 12.92,
+    "tangential_width_mm": 1.0252,
+    "x_range": [
+      48.4,
+      61.32
+    ],
+    "y_outer": 1.2252,
+    "wall_mm": 0.2248,
+    "gap_mm": 0.4,
+    "area_one_side_mm2": 13.246,
+    "copper_window_two_sides_mm2": 26.492,
+    "window_ratio_pct": 60.24,
+    "imax_a": 13.481053957738446,
+    "cps": 7,
+    "J_peak_A_per_mm2": 1.0177,
+    "J_peak_baseline": 1.3009,
+    "P_cu_baseline_W": 113.786,
+    "P_cu_est_W": 89.02,
+    "P_cu_delta_W": -24.77,
+    "assumption": "P_cu 估算按铜窗面积反比于 E49 实测 113.7860 W；叠长/端部长度不变，须 401 点真机确认；扁线绝缘/BOM 待验证。"
+  },
+  "note": "opt-in capsule 槽型；梨形基线路径逐位不变；判据未改、未 --freeze。"
+}
