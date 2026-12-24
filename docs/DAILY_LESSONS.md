@@ -1076,3 +1076,20 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **根因**：**不是平台矩阵问题，删 macOS/Ubuntu 定制完全无效**。12-24 commit `3b653ab` 新增 E53 `gap_flux_report.py` 把结果目录写死 `D:/桌面/ANSYS MaxWell_skill/projects/results`（`plot_gap_flux.py` / `plot_gap_flux_circle.py` / `plot_field_cloud.py` 同），且证据 JSON 的 `png`、`source_evidence.wave_json`、`pre_run_sha256` 键全记本机绝对路径；`tests/test_gap_flux_report.py` 的 `e34_report` fixture 直接 `open()` 这些路径且无 skip 保护 ⇒ 任何非 `D:/桌面/ANSYS MaxWell_skill` 检出（CI 三平台全部）必挂。时间线佐证：`7661b22`（12-23）0 failure，`3b653ab` 引入 E53 后首次完整跑 `51559742703` 即 11 failure。本机全量 1218 passed 是因 D 盘路径恰好存在。CI job 日志 API 403（需 admin）、check-runs annotations 仅 `Process completed with exit code 1`，靠 CI 等价 venv（`pytest 8.4.2 / numpy 2.5.5 / matplotlib 3.11.2`）+ 异路径 git clone 复现定位。
 - **突破**：4 个根目录脚本统一 `RESULTS` 由 `__file__` 推导 + 新增 `rel_repo_path()` 把证据路径写为仓库相对 POSIX；`tests/test_gap_flux_report.py` 图片路径按 `ROOT` 解析，并加 `test_evidence_paths_are_repo_relative` 护栏禁绝对路径回归；重生 3 份 E34 证据 JSON。异路径干净 clone（`E:/Temp/ci_clone`）+ CI 等价 venv 全量 **1218 passed / 3 skipped**，ruff 全过、contract PASS。
 - **对 skill 的影响**：不动 `.github/workflows/ci.yml` 平台矩阵、不改判据、不碰冻结资产与 `--freeze`；确立新规「证据 JSON 只记仓库相对路径，禁止写 `D:/桌面/...` 或 `D:/ANSYS_Run/...` 绝对路径」。
+
+## 2026-12-25（03:02 定源）— I2 全整直径 + Hs1=1 mm 新槽型
+
+### 问题
+- 用户 12-25 要求 `Hs1` 改为 1 mm，定转子直径采用取整设计避免加工难度，并计算新槽型；随后确认采用 **I2 全整方案**，要求按已有清单写明日的迭代计划。
+
+### 根因
+- 48 槽在 `r_step=r_bore+Hs0+Hs1=48.5 mm`（ID94）处槽距 `2π·48.5/48 = 6.350 mm`，扣齿宽下限 `b_t_min=3.3007` ⇒ `Bs2 ≤ 3.048 mm`；Hs1=1 mm 强制槽身宽收窄，不能照搬现 Bs2=2.9 之外的宽槽。
+- 现直径 `150/93/0.675/91.65/89.73` 后三者非整数；要让定转子直径全整毫米，气隙只能取 0.5 或 1.0 mm（0.675 下 93−2g 不可能为整数），气隙变动联动 Bg/BEMF，必须同时调 t_pm/cps。
+
+### 突破
+- I2 定源：`stator_od=150 / stator_id=94 / airgap=1.0 / rotor_od=92 / spm_core_od=89 / t_pm=1.5 / cps=7 / arc=0.83 / skew=0.75`；槽 `capsule, Bs0=1.0, Hs0=0.5, Bs1=1.0, Hs1=1.0, Bs2=3.0, Rs=1.50, Hs2=16.0, r_step=48.5, yoke=12`；扁线双边 `12.52 × 1.0752 mm`（单条 13.4615 mm²、双边 26.923 mm²、占槽 60.86%、边距 0.2248 mm、顶部半圆留空）。
+- 9 项几何解析全 PASS：槽面积 44.234 mm²、B_tooth 1.6254 ≤1.65（余 0.0246 T）、台阶齿宽 3.3506 ≥3.3007、槽底净距 5.050 mm；E19 域外推预测 Bg≈0.7452 T / BEMF≈138.51 V / Imax≈13.365 A / P_cu≈111.8 W（`assumption=待验证`，t_pm=1.5 与 g=1.0 均超 E19 标定域 [0.65,0.96]）。
+- BACKLOG E59 `TODO` 写明日的迭代计划；12-25 主线 = E58 轴修复 + E59 I2 槽型解析→建模→三片 401 点空载真机（单日唯一真机，~82 min）；E57 负载与起动曲线顺延 12-26/12-27；两线 rrule 与唯一锚点（主线 E55 / 副线 E51）未动。
+
+### 对 skill 的影响
+- 直径取整与 Hs1=1 mm 首次成为可复算定源；气隙 1.0 mm 降低加工/装配难度，代价是磁钢 0.96→1.5 mm（+56%）与 E19 域外推，须真机闭环；本轮纯解析零 AEDT、未改代码与冻结资产、未 `--freeze`。
