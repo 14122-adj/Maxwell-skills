@@ -1,0 +1,1754 @@
+{
+  "id": "E50",
+  "date": "2026-12-24",
+  "entry": "e50_param_coverage_index.py",
+  "checker": "interface_contract_checker.py::check_param_coverage",
+  "sources": {
+    "baseline": "projects/results/ipm8p48s/param_baseline.json",
+    "specs": "run_motor.py",
+    "ast_parsed": true
+  },
+  "groups": [
+    "stator",
+    "slot",
+    "winding",
+    "rotor",
+    "execute",
+    "validate"
+  ],
+  "group_sizes": {
+    "stator": 6,
+    "slot": 8,
+    "winding": 5,
+    "rotor": 5,
+    "execute": 7,
+    "validate": 3
+  },
+  "real_fea_evidence_whitelist": {
+    "projects/results/e8e6/e8_post_b1_pad1248.json": "E13 401 点全损耗真机（B1 修后）",
+    "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json": "B1 A 方案 401 点空载真机",
+    "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json": "B1 基线空载真机",
+    "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json": "E18 Hs2=14.85 真机（FAIL 留档）",
+    "projects/results/ipm8p48s/e21_load_current_rediagnose_2026-12-14.json": "E21 负载 401 点真机",
+    "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json": "E32 P1 空载 401 点真机",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "E34 Top-1 空载 401 点真机",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "E38 Top-1 负载 401 点真机",
+    "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json": "E49 Top-1 全损耗 401 点真机",
+    "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json": "M4 三片斜槽起动 401 点真机",
+    "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json": "OD120 变体负载真机",
+    "projects/results/ipm8p48s/m3_load_check_bs10.json": "Bs=1.0 变体负载真机"
+  },
+  "tier_rules": {
+    "REAL_FEA_VERIFIED": "真机 FEA 白名单证据中可逐字追溯取值且非纯控制参数",
+    "ANALYTIC_ONLY": "仅 CLI/几何/区间/单测或控制类/制造口径参数，无真机 FEA 字段可追溯",
+    "UNVERIFIED": "无代码消费或无单测"
+  },
+  "total_params": 34,
+  "counts": {
+    "REAL_FEA_VERIFIED": 23,
+    "ANALYTIC_ONLY": 11,
+    "UNVERIFIED": 0
+  },
+  "group_counts": {
+    "stator": {
+      "total": 6,
+      "REAL_FEA_VERIFIED": 6,
+      "ANALYTIC_ONLY": 0,
+      "UNVERIFIED": 0
+    },
+    "slot": {
+      "total": 8,
+      "REAL_FEA_VERIFIED": 8,
+      "ANALYTIC_ONLY": 0,
+      "UNVERIFIED": 0
+    },
+    "winding": {
+      "total": 5,
+      "REAL_FEA_VERIFIED": 1,
+      "ANALYTIC_ONLY": 4,
+      "UNVERIFIED": 0
+    },
+    "rotor": {
+      "total": 5,
+      "REAL_FEA_VERIFIED": 3,
+      "ANALYTIC_ONLY": 2,
+      "UNVERIFIED": 0
+    },
+    "execute": {
+      "total": 7,
+      "REAL_FEA_VERIFIED": 5,
+      "ANALYTIC_ONLY": 2,
+      "UNVERIFIED": 0
+    },
+    "validate": {
+      "total": 3,
+      "REAL_FEA_VERIFIED": 0,
+      "ANALYTIC_ONLY": 3,
+      "UNVERIFIED": 0
+    }
+  },
+  "n_non_default_real_fea": 12,
+  "hard_check_ids": [
+    "PARAM_KEYS_34_VERBATIM",
+    "GROUPS_6_VERBATIM",
+    "DEFAULTS_UNITS_MATCH_SOURCE",
+    "TIERS_RECOMPUTED_FROM_DISK",
+    "EVIDENCE_VALUES_VERBATIM",
+    "NO_ANALYTIC_PRESCREEN_AS_REAL_FEA",
+    "CONSUMPTION_REFS_EXIST",
+    "UNIT_TEST_LINKS_EXIST",
+    "COUNTS_RECOMPUTED",
+    "DOC_ANCHORS_AND_SHA256"
+  ],
+  "doc_anchors": {
+    "docs/BACKLOG.md": [
+      "| E50 | **34 参数逐项覆盖度索引 + 契约校验**",
+      "6 组 34 个 CLI 参数逐项映射"
+    ],
+    "docs/DAILY_LESSONS.md": [
+      "E50 DONE（纯解析零 AEDT）",
+      "23 项真机可追溯"
+    ]
+  },
+  "evidence_sha256_lf": {
+    "projects/results/ipm8p48s/param_baseline.json": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+    "projects/results/e8e6/e8_post_b1_pad1248.json": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+    "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json": "856eaab1f44b10fe1d63a94f4c9b857a1ded8335c38315fb2af5344995a536c1",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "46ebafa0eaf16096e3cda39669c6e09b6053fd8095b483310219bc5494fe9fd7",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2",
+    "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+    "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json": "435dac02d35e26572fe251509a2cb7091268336760f04ca14d478c63b9216698",
+    "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json": "b16d3fe79df93d472bbb8deb8fd2b1b37216e791e250697c22503f06e8466860",
+    "projects/results/ipm8p48s/m3_load_check_bs10.json": "b046bbce4c8afa8745bc7c04165e48bb931c1a674e77be4dd35278235982e17b",
+    "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json": "08b64b4070a9f7e85a74bf02e0d5e7200e7ca1692a68e9afee832016f0721cbe",
+    "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json": "a9944e41e3f09a96632793fb06970c47dab2b7a3d72f29a1f5a0690dde586071"
+  },
+  "params": [
+    {
+      "param": "stator-od",
+      "group": "stator",
+      "default": 150.0,
+      "specs_default": 150.0,
+      "effective_default": 150.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.stator_od"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.stator_od",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 150.0,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "geometry.stator_od",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 120.0,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        120.0
+      ],
+      "note": "OD120 变体真机取 120.0 mm（非默认），证明外径参数进入 FEA 几何"
+    },
+    {
+      "param": "stator-id",
+      "group": "stator",
+      "default": 93.0,
+      "specs_default": 93.0,
+      "effective_default": 93.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.stator_id"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.stator_id",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 93.0,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "geometry.stator_id",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 74.4,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        74.4
+      ],
+      "note": "OD120 变体真机取 74.4 mm（非默认）；同时反算 rotor_od"
+    },
+    {
+      "param": "airgap",
+      "group": "stator",
+      "default": 0.675,
+      "specs_default": 0.675,
+      "effective_default": 0.675,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.airgap"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.airgap",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 0.675,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "geometry.airgap",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 0.5399999999999991,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        0.5399999999999991
+      ],
+      "note": "OD120 变体气隙 0.54 mm（非默认）"
+    },
+    {
+      "param": "stack",
+      "group": "stator",
+      "default": 160.0,
+      "specs_default": 160.0,
+      "effective_default": 160.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.stack_length"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "geometry.stack_length",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 200.0,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        200.0
+      ],
+      "note": "OD120 变体叠长 200.0 mm（非默认）；基线 160.0 mm 见 param_baseline.json"
+    },
+    {
+      "param": "slots",
+      "group": "stator",
+      "default": 48,
+      "specs_default": 48,
+      "effective_default": 48,
+      "unit": "个",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.slots"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+          "json_path": "geometry.slots",
+          "match_mode": "equal",
+          "role": "B1 基线空载真机",
+          "value": 48,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "槽数 48 在 B1 真机几何中逐字可追溯"
+    },
+    {
+      "param": "poles",
+      "group": "stator",
+      "default": 8,
+      "specs_default": 8,
+      "effective_default": 8,
+      "unit": "个",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.poles"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json",
+          "json_path": "geometry.poles",
+          "match_mode": "equal",
+          "role": "B1 基线空载真机",
+          "value": 8,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "极数 8（偶数约束）在 B1 真机几何中逐字可追溯"
+    },
+    {
+      "param": "Bs0",
+      "group": "slot",
+      "default": 1.0,
+      "specs_default": 1.0,
+      "effective_default": 1.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Bs0"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Bs0",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 1.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "槽口宽进入 11 点梨形槽轮廓，E13 真机 slot_dims 可追溯"
+    },
+    {
+      "param": "Hs0",
+      "group": "slot",
+      "default": 0.5,
+      "specs_default": 0.5,
+      "effective_default": 0.5,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Hs0"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Hs0",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 0.5,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "颈高进入 slot_only 关键点与 x1 齿宽校验"
+    },
+    {
+      "param": "Bs1",
+      "group": "slot",
+      "default": 1.0,
+      "specs_default": 1.0,
+      "effective_default": 1.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Bs1"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Bs1",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 1.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "肩宽进入 slot_only 关键点与 A 方案标识"
+    },
+    {
+      "param": "Hs1",
+      "group": "slot",
+      "default": 6.0,
+      "specs_default": 6.0,
+      "effective_default": 6.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Hs1"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Hs1",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 6.0,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json",
+          "json_path": "geometry.slot_Hs1",
+          "match_mode": "equal",
+          "role": "E18 Hs2=14.85 真机（FAIL 留档）",
+          "value": 6.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "斜肩高在 E13/E18 两份真机证据中一致为 6.0 mm"
+    },
+    {
+      "param": "Bs2",
+      "group": "slot",
+      "default": 3.5,
+      "specs_default": 3.5,
+      "effective_default": 3.5,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Bs2"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_single_parameter_violations_rejected"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Bs2",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 3.5,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "槽身宽；param_legal_bs30.json 的 3.0 mm 仅解析校验，非真机"
+    },
+    {
+      "param": "Rs",
+      "group": "slot",
+      "default": null,
+      "specs_default": null,
+      "effective_default": 1.75,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Rs"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_invalid_rs_rejected_with_item_and_limit"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_explicit_rs_equal_half_bs2_passes"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Rs",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 1.75,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "CLI 默认 None 表示自动 Rs=Bs2/2=1.75 mm；真机按生效值 1.75 mm 对账"
+    },
+    {
+      "param": "Hs2",
+      "group": "slot",
+      "default": 16.5,
+      "specs_default": 16.5,
+      "effective_default": 16.5,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "scripts/slot_profile.py::cfg.slot_Hs2"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_single_parameter_violations_rejected"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_script_points_match_actual_dims"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+          "json_path": "geometry.slot_dims.Hs2",
+          "match_mode": "equal",
+          "role": "E13 401 点全损耗真机（B1 修后）",
+          "value": 16.5,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json",
+          "json_path": "geometry.slot_Hs2",
+          "match_mode": "equal",
+          "role": "E18 Hs2=14.85 真机（FAIL 留档）",
+          "value": 14.85,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        14.85
+      ],
+      "note": "E18 真机把 Hs2 改为 14.85 mm（FAIL 留档），是槽深非默认真机证据"
+    },
+    {
+      "param": "yoke-min",
+      "group": "slot",
+      "default": 12.0,
+      "specs_default": 12.0,
+      "effective_default": 12.0,
+      "unit": "mm",
+      "consumption": "analytic_check",
+      "build_refs": [
+        "run_motor.py::validate_geometry",
+        "projects/IPM_8p48s/ipm_geom.py::cfg.yoke_min"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_baseline_geometry_check_all_pass_with_traceable_numbers"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.yoke_min",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 12.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "轭厚下限进入 8 项几何前置校验，A 方案真机证据记 12.0 mm"
+    },
+    {
+      "param": "cps",
+      "group": "winding",
+      "default": 8,
+      "specs_default": 8,
+      "effective_default": 8,
+      "unit": "根/槽",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.conductors_per_slot"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.cps",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 8,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+          "json_path": "geometry.cps",
+          "match_mode": "equal",
+          "role": "E34 Top-1 空载 401 点真机",
+          "value": 7,
+          "field_ok": true,
+          "matched": false
+        },
+        {
+          "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+          "json_path": "design.cps",
+          "match_mode": "equal",
+          "role": "E49 Top-1 全损耗 401 点真机",
+          "value": 7,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        7,
+        7
+      ],
+      "note": "默认 8（B1）；E34/E38/E49 Top-1 真机取 7（非默认），匝数随之变化"
+    },
+    {
+      "param": "coil-pitch",
+      "group": "winding",
+      "default": 5,
+      "specs_default": 5,
+      "effective_default": 5,
+      "unit": "槽距",
+      "consumption": "analytic_check",
+      "build_refs": [
+        "run_motor.py::validate_geometry",
+        "projects/IPM_8p48s/ipm_geom.py::cfg.coil_pitch"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "节距进入端部长度与铜耗预算反算；现有真机 JSON 无 coil_pitch 字段，不冒充真机验证"
+    },
+    {
+      "param": "layers",
+      "group": "winding",
+      "default": 2,
+      "specs_default": 2,
+      "effective_default": 2,
+      "unit": "层",
+      "consumption": "range_check_only",
+      "build_refs": [
+        "run_motor.py::_range_check",
+        "projects/IPM_8p48s/ipm_geom.py::layers: int = 2"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "仅声明于 SPECS/SPMConfig 并做 1/2 区间校验；build_script 未消费，属已点名缺口"
+    },
+    {
+      "param": "wire-diam",
+      "group": "winding",
+      "default": 1.5,
+      "specs_default": 1.5,
+      "effective_default": 1.5,
+      "unit": "mm",
+      "consumption": "analytic_check",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/ipm_geom.py::cfg.wire_diameter_mm"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "槽定标线径用于 derive_slot 反推 bs2_wire；真机 JSON 无该字段，不记真机档"
+    },
+    {
+      "param": "wind-wire",
+      "group": "winding",
+      "default": 1.35,
+      "specs_default": 1.35,
+      "effective_default": 1.35,
+      "unit": "mm",
+      "consumption": "manufacturing_only",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/ipm_geom.py::cfg.wind_wire_mm"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_range_check_catches_bad_values"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "制造绕线口径，明确不进 FEA（slot_fill_factor），不能记真机档"
+    },
+    {
+      "param": "tpm",
+      "group": "rotor",
+      "default": 0.65,
+      "specs_default": 0.65,
+      "effective_default": 0.65,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.spm_pm_t"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.pm_t",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 0.65,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+          "json_path": "geometry.pm_t",
+          "match_mode": "equal",
+          "role": "E34 Top-1 空载 401 点真机",
+          "value": 0.96,
+          "field_ok": true,
+          "matched": false
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "geometry.pm_t_mm",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 0.52,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        0.96,
+        0.52
+      ],
+      "note": "默认 0.65 mm（B1）；E34 0.96 mm、OD120 0.52 mm 均为非默认真机；反算 core_od"
+    },
+    {
+      "param": "pole-arc",
+      "group": "rotor",
+      "default": 0.9,
+      "specs_default": 0.9,
+      "effective_default": 0.9,
+      "unit": "系数",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.pm_pole_arc"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json",
+          "json_path": "geometry.pole_arc",
+          "match_mode": "equal",
+          "role": "B1 A 方案 401 点空载真机",
+          "value": 0.9,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+          "json_path": "geometry.pole_arc",
+          "match_mode": "equal",
+          "role": "E34 Top-1 空载 401 点真机",
+          "value": 0.83,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        0.83
+      ],
+      "note": "默认 0.90（B1）；E34 Top-1 取 0.83（非默认真机）"
+    },
+    {
+      "param": "glue-gap",
+      "group": "rotor",
+      "default": 0.02,
+      "specs_default": 0.02,
+      "effective_default": 0.02,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.pm_glue_gap"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "进入 spm_snapshot 的铁心外半径收缩，避免共面；真机 JSON 无 glue_gap 字段"
+    },
+    {
+      "param": "rotor-id",
+      "group": "rotor",
+      "default": 30.0,
+      "specs_default": 30.0,
+      "effective_default": 30.0,
+      "unit": "mm",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.rotor_id"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "轴孔直径进入转子面积与 shaft_r=rotor_id/2；真机证据仅记间接 shaft_r，不记直接真机档"
+    },
+    {
+      "param": "init-deg",
+      "group": "rotor",
+      "default": 0.0,
+      "specs_default": 0.0,
+      "effective_default": 0.0,
+      "unit": "deg",
+      "consumption": "build_geometry",
+      "build_refs": [
+        "run_motor.py::build_config",
+        "projects/IPM_8p48s/spm_build.py::cfg.rotor_init_deg"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_defaults_match_frozen_baseline"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json",
+          "json_path": "excitation.rotor_init_deg_mech",
+          "match_mode": "contains",
+          "role": "M4 三片斜槽起动 401 点真机",
+          "value": [
+            -2.8125,
+            0.0,
+            2.8125
+          ],
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        -2.8125,
+        2.8125
+      ],
+      "note": "转子初始机械角；M4 三片斜槽真机实跑 [-2.8125, 0.0, 2.8125] deg（含非默认）"
+    },
+    {
+      "param": "imax",
+      "group": "execute",
+      "default": 13.856,
+      "specs_default": 13.856,
+      "effective_default": 13.856,
+      "unit": "A",
+      "consumption": "build_expression",
+      "build_refs": [
+        "run_motor.py::compute_currents(v[\"imax\"]",
+        "run_motor.py::freq=v[\"freq\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_group_build_scripts_byte_identical"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_full_loss_exports_contract"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_solve_template_mock_401_rows_all_pass"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+          "json_path": "excitation.imax_a",
+          "match_mode": "equal",
+          "role": "E38 Top-1 负载 401 点真机",
+          "value": 13.481053957738446,
+          "field_ok": true,
+          "matched": false
+        },
+        {
+          "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+          "json_path": "design.imax_a",
+          "match_mode": "equal",
+          "role": "E49 Top-1 全损耗 401 点真机",
+          "value": 13.481054,
+          "field_ok": true,
+          "matched": false
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "excitation.current_A",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 13.978,
+          "field_ok": true,
+          "matched": false
+        },
+        {
+          "path": "projects/results/ipm8p48s/m3_load_check_bs10.json",
+          "json_path": "excitation.current_A",
+          "match_mode": "equal",
+          "role": "Bs=1.0 变体负载真机",
+          "value": 14.5019,
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        13.481053957738446,
+        13.481054,
+        13.978,
+        14.5019
+      ],
+      "note": "峰值相电流；E38/E49 13.481054 A（E34 BEMF 反推）、OD120 13.978 A 均非默认"
+    },
+    {
+      "param": "phi",
+      "group": "execute",
+      "default": 0.0,
+      "specs_default": 0.0,
+      "effective_default": 0.0,
+      "unit": "deg",
+      "consumption": "build_expression",
+      "build_refs": [
+        "run_motor.py::BEMF_OFFSET_DEG + v[\"phi\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_solve_template_contains_all_constraints"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_full_loss_exports_contract"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "excitation.phase_deg",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 0.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "电流相对反相点偏移；真机 0.0 deg 与默认一致，无非默认真机点"
+    },
+    {
+      "param": "freq",
+      "group": "execute",
+      "default": 100.0,
+      "specs_default": 100.0,
+      "effective_default": 100.0,
+      "unit": "Hz",
+      "consumption": "build_expression",
+      "build_refs": [
+        "run_motor.py::freq=v[\"freq\"]",
+        "run_motor.py::compute_currents"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_solve_template_contains_all_constraints"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_full_loss_exports_contract"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+          "json_path": "excitation.frequency_hz",
+          "match_mode": "equal",
+          "role": "E38 Top-1 负载 401 点真机",
+          "value": 100.0,
+          "field_ok": true,
+          "matched": true
+        },
+        {
+          "path": "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json",
+          "json_path": "excitation.frequency_hz",
+          "match_mode": "equal",
+          "role": "OD120 变体负载真机",
+          "value": 100.0,
+          "field_ok": true,
+          "matched": true
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "电频率进入电流表达式 2*pi*f*Time；真机 100 Hz"
+    },
+    {
+      "param": "stop",
+      "group": "execute",
+      "default": "0.02s",
+      "specs_default": "0.02s",
+      "effective_default": "0.02s",
+      "unit": "s",
+      "consumption": "build_expression",
+      "build_refs": [
+        "run_motor.py::stop_time=v[\"stop\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_solve_template_contains_all_constraints"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_full_loss_exports_contract"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json",
+          "json_path": "timing.stop_time",
+          "match_mode": "equal",
+          "role": "M4 三片斜槽起动 401 点真机",
+          "value": "0.2s",
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        "0.2s"
+      ],
+      "note": "求解停止时间；M4 起动真机 0.2 s 为非默认（基线 0.02 s）"
+    },
+    {
+      "param": "dt",
+      "group": "execute",
+      "default": "0.00005s",
+      "specs_default": "0.00005s",
+      "effective_default": "0.00005s",
+      "unit": "s",
+      "consumption": "build_expression",
+      "build_refs": [
+        "run_motor.py::time_step=v[\"dt\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_solve_template_contains_all_constraints"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_full_loss_exports_contract"
+        }
+      ],
+      "real_fea_evidence": [
+        {
+          "path": "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json",
+          "json_path": "timing.time_step",
+          "match_mode": "equal",
+          "role": "M4 三片斜槽起动 401 点真机",
+          "value": "0.0005s",
+          "field_ok": true,
+          "matched": false
+        }
+      ],
+      "tier": "REAL_FEA_VERIFIED",
+      "non_default_in_real_fea": true,
+      "non_default_values": [
+        "0.0005s"
+      ],
+      "note": "求解时间步；M4 起动真机 0.0005 s 为非默认（基线 0.00005 s）"
+    },
+    {
+      "param": "case",
+      "group": "execute",
+      "default": "baseline",
+      "specs_default": "default",
+      "effective_default": "baseline",
+      "unit": "-",
+      "consumption": "control_only",
+      "build_refs": [
+        "run_motor.py::case = v[\"case\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_cli_check_only_baseline_rc0"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "输出文件名后缀控制参数，不进几何/表达式，不可记真机档"
+    },
+    {
+      "param": "run",
+      "group": "execute",
+      "default": false,
+      "specs_default": false,
+      "effective_default": false,
+      "unit": "-",
+      "consumption": "control_only",
+      "build_refs": [
+        "run_motor.py::if v[\"run\"]:"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_cli_check_only_baseline_rc0"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "端到端建模+求解开关，控制流参数，不可记真机档"
+    },
+    {
+      "param": "check-only",
+      "group": "validate",
+      "default": false,
+      "specs_default": false,
+      "effective_default": false,
+      "unit": "-",
+      "consumption": "control_only",
+      "build_refs": [
+        "run_motor.py::if v[\"check-only\"]:"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_cli_check_only_baseline_rc0"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "只校验不生成脚本开关，控制流参数"
+    },
+    {
+      "param": "json",
+      "group": "validate",
+      "default": null,
+      "specs_default": null,
+      "effective_default": null,
+      "unit": "path",
+      "consumption": "control_only",
+      "build_refs": [
+        "run_motor.py::json_path = v[\"json\"]"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_cli_check_only_baseline_rc0"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "证据 JSON 输出路径控制参数"
+    },
+    {
+      "param": "quiet",
+      "group": "validate",
+      "default": false,
+      "specs_default": false,
+      "effective_default": false,
+      "unit": "-",
+      "consumption": "control_only",
+      "build_refs": [
+        "run_motor.py::print_checks(geom, v[\"quiet\"])"
+      ],
+      "unit_tests": [
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_six_groups_cover_all_params"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_parser_exposes_all_six_groups"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_cli_check_only_baseline_rc0"
+        },
+        {
+          "file": "tests/test_run_motor.py",
+          "test": "test_generate_baseline_evidence_json_schema"
+        }
+      ],
+      "real_fea_evidence": [],
+      "tier": "ANALYTIC_ONLY",
+      "non_default_in_real_fea": false,
+      "non_default_values": [],
+      "note": "静默模式控制参数"
+    }
+  ]
+}

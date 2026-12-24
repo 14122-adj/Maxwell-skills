@@ -64,6 +64,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import sys
@@ -1984,6 +1985,296 @@ def check_capability_metrics(root: Path = _HERE) -> dict:
     }
 
 
+# ── E50：B3 6 组 34 参数逐项覆盖度索引 + 真机/解析分档护栏 ──
+E50_INDEX_GLOB = "e50_param_coverage_*.json"
+E50_BASELINE = E46_PARAM_BASE
+E50_SPECS_SRC = "run_motor.py"
+E50_GROUPS = ("stator", "slot", "winding", "rotor", "execute", "validate")
+E50_GROUP_SIZES = {"stator": 6, "slot": 8, "winding": 5,
+                   "rotor": 5, "execute": 7, "validate": 3}
+E50_TIERS = ("REAL_FEA_VERIFIED", "ANALYTIC_ONLY", "UNVERIFIED")
+E50_CONTROL_CONSUMPTION = "control_only"
+E50_DEFAULT_OVERRIDES = {"case": ("baseline", "default")}
+E50_FLOAT_TOL = 1e-9
+E50_FORBIDDEN_EVIDENCE = {
+    "projects/results/ipm8p48s/param_baseline.json",
+    "projects/results/ipm8p48s/param_legal_bs30.json",
+    "projects/results/ipm8p48s/param_reject_report.json",
+    "projects/results/ipm8p48s/b1_pad1248_run.json",
+    "projects/results/ipm8p48s/sweep_b4x.json",
+    "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json",
+    "projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json",
+    "projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json",
+    "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json",
+}
+E50_WHITELIST = {
+    "projects/results/e8e6/e8_post_b1_pad1248.json": "E13 401 点全损耗真机（B1 修后）",
+    "projects/results/ipm8p48s/m2_noload_spm_A_t065c8_fields.json": "B1 A 方案 401 点空载真机",
+    "projects/results/ipm8p48s/m2_noload_spm_t065c8_fields.json": "B1 基线空载真机",
+    "projects/results/ipm8p48s/e18_hs1485_check_2026-12-11.json": "E18 Hs2=14.85 真机（FAIL 留档）",
+    "projects/results/ipm8p48s/e21_load_current_rediagnose_2026-12-14.json": "E21 负载 401 点真机",
+    "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json": "E32 P1 空载 401 点真机",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "E34 Top-1 空载 401 点真机",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "E38 Top-1 负载 401 点真机",
+    "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json": "E49 Top-1 全损耗 401 点真机",
+    "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json": "M4 三片斜槽起动 401 点真机",
+    "projects/results/ipm8p48s/spm_m3_load_od120_t052_cps8_i13978.json": "OD120 变体负载真机",
+    "projects/results/ipm8p48s/m3_load_check_bs10.json": "Bs=1.0 变体负载真机",
+}
+E50_HARD_IDS = (
+    "PARAM_KEYS_34_VERBATIM", "GROUPS_6_VERBATIM", "DEFAULTS_UNITS_MATCH_SOURCE",
+    "TIERS_RECOMPUTED_FROM_DISK", "EVIDENCE_VALUES_VERBATIM",
+    "NO_ANALYTIC_PRESCREEN_AS_REAL_FEA", "CONSUMPTION_REFS_EXIST",
+    "UNIT_TEST_LINKS_EXIST", "COUNTS_RECOMPUTED", "DOC_ANCHORS_AND_SHA256",
+)
+
+
+def e50_specs_from_ast(root: Path) -> dict | None:
+    """AST 读 run_motor.py::SPECS（不执行主线脚本），返回 {param: {group, default, unit}}。"""
+    p = root / E50_SPECS_SRC
+    if not p.is_file():
+        return None
+    try:
+        tree = ast.parse(p.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return None
+    out: dict[str, dict] = {}
+    for node in tree.body:
+        target = value = None
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            target, value = node.target.id, node.value
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            target, value = node.targets[0].id, node.value
+        if target != "SPECS" or not isinstance(value, ast.Dict):
+            continue
+        for k, v in zip(value.keys, value.values):
+            if not (isinstance(k, ast.Constant) and isinstance(k.value, str)):
+                continue
+            if not (isinstance(v, ast.Call) and len(v.args) >= 4):
+                continue
+            g, default, _typ, unit = v.args[:4]
+            if not (isinstance(g, ast.Constant) and isinstance(unit, ast.Constant)):
+                continue
+            try:
+                dv = ast.literal_eval(default)
+            except Exception:
+                dv = None
+            out[k.value] = {"group": g.value, "default": dv, "unit": unit.value}
+    return out if len(out) == 34 else None
+
+
+def e50_num_eq(a: object, b: object, tol: float = E50_FLOAT_TOL) -> bool:
+    if a == b:
+        return True
+    if (isinstance(a, (int, float)) and isinstance(b, (int, float))
+            and not isinstance(a, bool) and not isinstance(b, bool)):
+        return abs(float(a) - float(b)) <= tol
+    return False
+
+
+def e50_reclassify(entry: dict, baseline_default: object,
+                   whitelist: dict, root: Path) -> dict:
+    """独立重算单参数档位；不采信索引自述 tier / value / matched。"""
+    if not isinstance(entry, dict):
+        return {"tier": None, "non_default": False, "ok": False, "issues": ["条目非对象"]}
+    eff = entry.get("effective_default", baseline_default)
+    issues: list[str] = []
+    evs = entry.get("real_fea_evidence")
+    if not isinstance(evs, list):
+        evs = []
+        issues.append("real_fea_evidence 非列表")
+    non_default = False
+    field_ok = True
+    for e in evs:
+        if not isinstance(e, dict):
+            issues.append("证据条目非对象")
+            field_ok = False
+            continue
+        rel, jp, mode = e.get("path"), e.get("json_path"), e.get("match_mode")
+        if not isinstance(rel, str) or rel not in whitelist:
+            issues.append(f"证据不在真机白名单: {rel}")
+            field_ok = False
+            continue
+        obj = _load_json(root, rel)
+        ok, val = dig(obj, jp) if isinstance(jp, str) else (False, None)
+        if not ok or val is None:
+            issues.append(f"字段不可追溯: {rel}::{jp}")
+            field_ok = False
+            continue
+        if not e50_num_eq(e.get("value"), val):
+            issues.append(f"证据值漂移: {rel}::{jp}")
+            field_ok = False
+        if mode == "equal":
+            matched = e50_num_eq(val, eff)
+        elif mode == "contains" and isinstance(val, list):
+            matched = any(e50_num_eq(x, eff) for x in val)
+        else:
+            issues.append(f"match_mode 非法: {mode}")
+            field_ok = False
+            matched = False
+        if e.get("matched") is not matched:
+            issues.append(f"matched 漂移: {rel}::{jp}")
+            field_ok = False
+        if not matched or (isinstance(val, list) and any(not e50_num_eq(x, eff) for x in val)):
+            non_default = True
+    consumption = entry.get("consumption")
+    if consumption == E50_CONTROL_CONSUMPTION:
+        tier = "ANALYTIC_ONLY"
+        if evs:
+            issues.append("纯控制参数不得挂真机证据")
+            field_ok = False
+    elif (evs and field_ok
+          and any(not e50_num_eq(x.get("value"), eff) or x.get("matched")
+                  for x in evs if isinstance(x, dict))):
+        tier = "REAL_FEA_VERIFIED"
+    elif isinstance(entry.get("build_refs"), list) and entry["build_refs"] and isinstance(entry.get("unit_tests"), list) and entry["unit_tests"]:
+        tier = "ANALYTIC_ONLY"
+    else:
+        tier = "UNVERIFIED"
+    if tier != entry.get("tier"):
+        issues.append(f"tier 漂移: 声明={entry.get('tier')} 重算={tier}")
+    return {"tier": tier, "non_default": non_default, "ok": not issues, "issues": issues}
+
+
+def check_param_coverage(root: Path = _HERE) -> dict:
+    """E50 三态维度：34 CLI 参数逐项覆盖度 + 真机/解析分档护栏，独立不污染 E36 16 级 counts。"""
+    matches = sorted((root / "projects/results/ipm8p48s").glob(E50_INDEX_GLOB))
+    if not matches:
+        return {"verdict": MISSING, "issues": ["E50 参数覆盖度索引缺失"],
+                "hard_checks": [], "counts": {}}
+    p = matches[-1]
+    index = _load_json(root, str(p.relative_to(root).as_posix()))
+    if not isinstance(index, dict) or not isinstance(index.get("params"), list):
+        return {"verdict": MISSING, "issues": ["E50 索引 params 缺失"],
+                "hard_checks": [], "counts": {}}
+    baseline = _load_json(root, E50_BASELINE)
+    specs = e50_specs_from_ast(root)
+    if not isinstance(baseline, dict) or specs is None:
+        return {"verdict": MISSING, "issues": ["param_baseline.json 或 run_motor.py::SPECS 缺失"],
+                "hard_checks": [], "counts": {}}
+    pgroups = baseline.get("param_groups")
+    if not isinstance(pgroups, dict) or set(pgroups) != set(E50_GROUPS):
+        return {"verdict": MISSING, "issues": ["param_baseline.json 6 组缺失"],
+                "hard_checks": [], "counts": {}}
+    flat = {k: v for g in E50_GROUPS for k, v in pgroups[g].items()}
+    params = index["params"]
+    required = ("param", "group", "default", "unit", "consumption",
+                "build_refs", "unit_tests", "tier", "real_fea_evidence")
+    malformed = [f"params[{i}]: 缺字段" for i, e in enumerate(params)
+                 if not isinstance(e, dict) or any(k not in e for k in required)]
+    if malformed:
+        return {"verdict": MISSING, "issues": malformed,
+                "hard_checks": [], "counts": {}}
+    issues: list[str] = []
+    hard: list[dict] = []
+
+    def _h(cid: str, ok: bool, note: str) -> None:
+        hard.append({"id": cid, "verdict": PASS if ok else STALE, "note": note})
+        if not ok:
+            issues.append(f"{cid}: {note}")
+
+    pkeys = [e["param"] for e in params]
+    _h("PARAM_KEYS_34_VERBATIM",
+       len(pkeys) == 34 and len(set(pkeys)) == 34
+       and set(pkeys) == set(flat) == set(specs),
+       "索引键集须与 param_baseline.json 与 SPECS AST 34 项逐字一致")
+    _h("GROUPS_6_VERBATIM",
+       index.get("groups") == list(E50_GROUPS)
+       and index.get("group_sizes") == E50_GROUP_SIZES
+       and all(e["group"] == specs[e["param"]]["group"] for e in params if e["param"] in specs),
+       "6 组名与组大小 6/8/5/5/7/3 须逐字一致")
+    unit_ok = True
+    for e in params:
+        k = e["param"]
+        if k not in flat or k not in specs:
+            unit_ok = False
+            continue
+        d_ok = e50_num_eq(e["default"], flat[k]) and e50_num_eq(e.get("specs_default", flat[k]), specs[k]["default"])
+        allowed = E50_DEFAULT_OVERRIDES.get(k)
+        if not d_ok and not (allowed and (flat[k], specs[k]["default"]) == allowed):
+            unit_ok = False
+        if e["unit"] != specs[k]["unit"]:
+            unit_ok = False
+    _h("DEFAULTS_UNITS_MATCH_SOURCE", unit_ok, "默认值与单位须与基线 JSON 和 SPECS AST 逐字一致")
+
+    wl = index.get("real_fea_evidence_whitelist")
+    wl_ok = (isinstance(wl, dict) and wl == E50_WHITELIST
+             and not (set(wl) & E50_FORBIDDEN_EVIDENCE))
+    _h("NO_ANALYTIC_PRESCREEN_AS_REAL_FEA", wl_ok,
+       "真机白名单须与校验器逐字一致，且禁解析预筛/建模证据混入")
+
+    recomputed = []
+    ev_ok = True
+    for e in params:
+        eff = e.get("effective_default", flat.get(e["param"]))
+        r = e50_reclassify(e, eff, E50_WHITELIST, root)
+        recomputed.append(r)
+        if not r["ok"]:
+            ev_ok = False
+    _h("TIERS_RECOMPUTED_FROM_DISK", ev_ok and all(r["tier"] == e["tier"]
+                                                   for r, e in zip(recomputed, params)),
+       "逐参档位须由磁盘真机证据独立重算，不得声明漂移")
+    _h("EVIDENCE_VALUES_VERBATIM", all(r["ok"] for r in recomputed),
+       "每条真机证据字段须可 dig 且值与 matched 逐字一致")
+
+    ref_ok = True
+    for e in params:
+        for ref in e["build_refs"]:
+            if not isinstance(ref, str) or "::" not in ref:
+                ref_ok = False
+                continue
+            rel, sym = ref.split("::", 1)
+            fp = root / rel
+            if not fp.is_file() or sym not in fp.read_text(encoding="utf-8", errors="replace"):
+                ref_ok = False
+        if e["consumption"] == E50_CONTROL_CONSUMPTION and e["real_fea_evidence"]:
+            ref_ok = False
+    _h("CONSUMPTION_REFS_EXIST", ref_ok,
+       "代码消费点 file::symbol 须在磁盘源码逐字存在；控制类禁挂真机证据")
+
+    test_ok = True
+    for e in params:
+        for t in e["unit_tests"]:
+            if not isinstance(t, dict) or not isinstance(t.get("file"), str) or not isinstance(t.get("test"), str):
+                test_ok = False
+                continue
+            fp = root / t["file"]
+            if not fp.is_file() or ("def " + t["test"] + "(") not in fp.read_text(encoding="utf-8", errors="replace"):
+                test_ok = False
+    _h("UNIT_TEST_LINKS_EXIST", test_ok, "每参单测链接文件与 def test 须在磁盘存在")
+
+    counts = {t: sum(r["tier"] == t for r in recomputed) for t in E50_TIERS}
+    gc = {g: {"total": sum(e["group"] == g for e in params),
+              **{t: sum(e["group"] == g and r["tier"] == t
+                        for e, r in zip(params, recomputed)) for t in E50_TIERS}}
+          for g in E50_GROUPS}
+    nd = sum(r["non_default"] for r in recomputed)
+    _h("COUNTS_RECOMPUTED",
+       index.get("total_params") == len(params) == 34
+       and index.get("counts") == counts
+       and index.get("group_counts") == gc
+       and index.get("n_non_default_real_fea") == nd,
+       "三档计数/分组计数/非默认真机变体数须与磁盘重算一致")
+
+    sha_map = index.get("evidence_sha256_lf")
+    used_ev = sorted({e["path"] for p_entry in params for e in p_entry["real_fea_evidence"]
+                      if isinstance(e, dict) and isinstance(e.get("path"), str)})
+    required_sha = {E50_BASELINE, *used_ev}
+    sha_ok, sha_bad = e46_sha_ok(root, sha_map, required_sha)
+    doc_ok, doc_bad = e46_doc_anchors_ok(root, index.get("doc_anchors"))
+    _h("DOC_ANCHORS_AND_SHA256", sha_ok and doc_ok,
+       f"文档锚点与证据 SHA256（EOL 归一化）须一致: {doc_bad or '-'} {sha_bad or '-'}")
+
+    verdict = STALE if any(h["verdict"] != PASS for h in hard) else PASS
+    return {
+        "verdict": verdict, "index": str(p), "total_params": len(params),
+        "declared_counts": index.get("counts"), "counts": counts,
+        "group_counts": gc, "n_non_default_real_fea": nd,
+        "hard_checks": hard, "doc_anchors_ok": doc_ok, "sha256_ok": sha_ok,
+        "issues": issues,
+    }
+
+
 def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> dict:
     """主入口：返回完整 report dict（不写盘）。"""
     cp = contract_path or latest_contract(root / "projects/results/ipm8p48s")
@@ -1998,6 +2289,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     load_four = check_load_four(root)
     top1_unified = check_top1_unified(root)
     capability_metrics = check_capability_metrics(root)
+    param_coverage = check_param_coverage(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -2031,6 +2323,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E46 §0 四指标能力度量维度独立承载，不污染 E36 counts；异常时提升 overall。
     if capability_metrics["verdict"] != PASS:
         overall = STALE if capability_metrics["verdict"] == STALE else MISSING
+    # E50 逐参覆盖度维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if param_coverage["verdict"] != PASS:
+        overall = STALE if param_coverage["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -2045,6 +2340,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "load_four": load_four,
         "top1_unified": top1_unified,
         "capability_metrics": capability_metrics,
+        "param_coverage": param_coverage,
     }
 
 
@@ -2203,6 +2499,21 @@ def format_table(report: dict) -> str:
         for h in cm.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in cm["issues"]:
+            lines.append(f"  ! {issue}")
+    pc = report.get("param_coverage")
+    if pc:
+        cc = pc.get("counts", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E50 逐参覆盖度维度: {pc['verdict']} — "
+            f"34 参数: 真机可追溯={cc.get('REAL_FEA_VERIFIED')}, "
+            f"仅解析/控制={cc.get('ANALYTIC_ONLY')}, "
+            f"未验证={cc.get('UNVERIFIED')}, "
+            f"真机非默认变体={pc.get('n_non_default_real_fea')}"
+        )
+        for h in pc.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in pc.get("issues", []):
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

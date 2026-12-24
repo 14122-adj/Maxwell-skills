@@ -1017,3 +1017,25 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - §0 量化：case/天=1 个新 401 点切片求解（s2 1911.4s；s0/s1 为 12-23 既有真机）+ 零 AEDT 的 E53；参数化覆盖未变（6 组 34 参数）；人工介入下降（CI 30→6 次 build 再合并为 6 次 + 气隙三图与诊断单命令化）；有效 case 率沿用 E28 13/19=68.42% 不重算。
 - 诚实口径：判据/声明带/冻结资产/共享 store/E38 证据零改动，未 `--freeze`、未 merge；η 95.9152% 仍上界，25 N·m 冻结基线未动；未用整屏截图冒充建模图。
 - 队列：E49/E53 DONE；按 §4 自提 E54/E55/E56，E54 置唯一 `NEXT_P0`，副线 `TOOL_NEXT`=E50 未动。
+
+---
+
+## 2026-12-24（14:00 触发，E50 逐参覆盖度索引；工具线）
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写；HEAD 起点 `3b653ab`（主线 E49/E53），状态列唯一 `TOOL_NEXT`=E50（任务书仍写 E36 已过时，按仓库实测执行）。
+- §0 与 E46 均宣称「参数化覆盖 6 组 34 CLI 参数」，但此前无逐参映射：哪些参数真机 FEA 取值可追溯、哪些仅解析校验、哪些只是控制开关，无法按项举证，存在把「34 项 CLI 声明」笼统当成「34 项已真机验证」的口径风险。
+
+### 根因
+- `run_motor.py::SPECS` 是 34 项护栏单一真源，但真机证据 JSON 的字段命名与 CLI 参数并非一一对应（`tpm`↔`pm_t`/`pm_t_mm`、`stack`↔`stack_length`、`init-deg`↔`rotor_init_deg_mech` 列表、`imax`↔`imax_a`/`current_A`），且部分参数只进几何校验或控制流（`layers` 仅声明 + 1/2 区间校验、build_script 未消费；`wind-wire` 明确不进 FEA）。
+- 索引若采信自身声明的 tier/value 或允许 `sweep_b4x.json`、`param_baseline.json` 等解析产物作真机证据，会把解析覆盖冒充真机覆盖。
+
+### 突破
+- **E50 DONE（纯解析零 AEDT）**：新增根目录 `e50_param_coverage_index.py`（AST 读 `run_motor.py::SPECS` 不执行主线脚本）+ 证据 `projects/results/ipm8p48s/e50_param_coverage_2026-12-24.json` + 扩展 `interface_contract_checker.py::check_param_coverage()`（10 项硬校验，独立承载不污染 E36 16 级 counts）+ `tests/test_e50_param_coverage.py` + 图 `figures/2026-12-24/e50_param_coverage.png`（dpi180 三面板带单位）。
+- **三档硬数据 23/11/0（34 参数，23 项真机可追溯）**：真机可追溯 23、仅解析/控制 11、未验证 0；其中 **12 项在真机中取过非默认值**（stator-od 120 mm / stator-id 74.4 mm / airgap 0.54 mm / stack 200 mm / Hs2 14.85 mm / cps 7 / tpm 0.96·0.52 mm / pole-arc 0.83 / init-deg ±2.8125° / imax 13.481054·13.978 A / stop 0.2 s / dt 0.0005 s）。分组真机档：stator 6/6、slot 8/8、winding 1/5、rotor 3/5、execute 5/7、validate 0/3；11 项仅解析/控制逐项点名（`coil-pitch`/`layers`/`wire-diam`/`wind-wire`/`glue-gap`/`rotor-id`/`case`/`run`/`check-only`/`json`/`quiet`）。
+- 护栏：12 份 401 点 FEA 证据白名单逐条实读，禁 `sweep_b4x.json`/`param_baseline.json`/预筛 JSON 冒充；逐参 tier、字段取值、matched、计数、代码符号 `file::symbol`、单测 `def test`、文档锚点与 LF 归一化 SHA256 全量独立重算。修正一处口径：`param_baseline.json::param_groups.execute.case="baseline"` 与 CLI 默认 `"default"` 属已核对合法覆盖，显式登记不误判漂移。
+
+### 对 skill 的影响
+- §0 参数化覆盖第一次落到逐参证据：23/34 真机可追溯、12/34 非默认真机变体、11/34 仅解析或控制，杜绝「34 参数全已真机验证」的口头声称；`layers` 的代码消费缺口与 `wind-wire` 不进 FEA 边界显式留档，不为此改冻结资产或判据。
+- 诚实口径：零 AEDT、只读；既有证据 JSON/判据/共享 store/冻结资产零改动，未 `--freeze`、未 merge；case/天与有效 case 率沿用既有口径不重算（E50 不产生新 FEA 算例）。
+- 队列：E50 DONE；按 §4 自提 E51（401 点求解时长台账与 case/天上限）置副线唯一 `TOOL_NEXT`，主线 `NEXT_P0`=E54 未动。
