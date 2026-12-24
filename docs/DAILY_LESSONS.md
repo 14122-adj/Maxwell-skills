@@ -1093,3 +1093,4 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 
 ### 对 skill 的影响
 - 直径取整与 Hs1=1 mm 首次成为可复算定源；气隙 1.0 mm 降低加工/装配难度，代价是磁钢 0.96→1.5 mm（+56%）与 E19 域外推，须真机闭环；本轮纯解析零 AEDT、未改代码与冻结资产、未 `--freeze`。
+- **CI 后续核验（03:10）**：修复提交 `2e70efd` 的 run `51605243029` 仍 **9 failure / 3 cancelled**（macOS 1 + Ubuntu 4 + Windows 4，耗时 5.8–21.6 min，未触 timeout），较修复前 11 failure 减少 2 个，说明绝对路径修复有效但**尚有第二个跨平台根因未定位**。异路径 Windows clone 1218 passed 全绿，剩余失败疑与 CI runner 缺失 `D:/ANSYS_Run` 或 Linux/macOS 路径/行尾语义有关；已列为 12-25 主线开工第一排查项（需仓库 owner 授权读 job log 或在 Linux 干净环境复现，勿再凭猜测改 ci.yml）。
