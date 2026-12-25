@@ -1,0 +1,116 @@
+{
+  "case": "E54_full_loss_top1_contract",
+  "stage": "E54",
+  "date": "2026-12-25",
+  "purpose": "E49 Top-1 全损耗真机接入 E36 契约校验器独立维度 check_full_loss_top1()；纯解析零 AEDT、只读，既有证据/判据/共享 store 零改动",
+  "source_evidence": {
+    "e49": {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "sha256_raw": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "sha256_lf": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83"
+    },
+    "e38": {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "sha256_raw": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "sha256_lf": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2"
+    },
+    "e13": {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "sha256_raw": "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4",
+      "sha256_lf": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708"
+    }
+  },
+  "design_top1": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "n_slices": 3,
+    "imax_a": 13.481054
+  },
+  "exports": {
+    "n_slices": 3,
+    "n_exports_per_slice": 6,
+    "report_category": "Transient",
+    "rows_per_export": 401,
+    "analyze_ok": [true, true, true],
+    "status": ["PASS", "PASS", "PASS"],
+    "slices": [0, 1, 2],
+    "avg_csv_rows": {
+      "tq_load.csv": 401,
+      "stranded_loss.csv": 401,
+      "solid_loss.csv": 401,
+      "core_loss_total.csv": 401,
+      "core_loss_stator.csv": 401,
+      "core_loss_rotor.csv": 401
+    }
+  },
+  "torque_four": {
+    "t_avg_nm": 24.9898,
+    "pp_nm": 0.8656,
+    "pp_pct": 3.4637,
+    "main_harmonic_order": 12,
+    "main_harmonic_pct": 0.6974,
+    "jump_max_pct": 1.373,
+    "status": "PASS"
+  },
+  "e38_reference": {
+    "t_avg_nm": 25.214,
+    "delta_t_avg_nm": -0.2242,
+    "sha256_in_e49_checks": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "sha256_disk_raw": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+    "coreloss_side_effect": "ConsiderCoreLossEffectOnField=True (E14 预期副作用)，非判据改动"
+  },
+  "losses_w": {
+    "P_cu": 113.786,
+    "P_fe": 53.38777,
+    "P_pm": 0.0,
+    "P_stray": 0.0,
+    "P_fe_stator": 53.33558,
+    "P_fe_rotor": 0.05219,
+    "P_fe_designlevel_crosscheck": 53.38777,
+    "p_cu_limit_w": 160.0
+  },
+  "efficiency": {
+    "eta_pct": 95.9152,
+    "target_min_pct": 93.8,
+    "upper_bound": true,
+    "status": "PASS_TARGET",
+    "reason": "P_stray NOT_MODELLED；铁损曲线 JFE 35JN270 库替代 M270-35A，assumption=待验证",
+    "forbidden_claim": "不得把上界当实测总效率或把 P_stray=0.0 当已建模为零损耗"
+  },
+  "different_design_point_guard": {
+    "e13_label": "cps=8 单片无斜槽（E8/E13 修后效率）",
+    "e13_cps": 8,
+    "e13_slice": "single-slice (no skew)",
+    "e13_core_od_mm": 90.35,
+    "e13_pm_t_mm": 0.65,
+    "e13_eta_pct": 94.9265,
+    "e13_p_cu_w": 157.0004,
+    "e49_label": "cps=7 三片斜槽 Top-1（E49 全损耗）",
+    "e49_cps": 7,
+    "e49_slices": 3,
+    "verdict": "MIXING_FORBIDDEN",
+    "anchor": "注意与 E13 94.9265%/157.0004 W 是**不同设计点**（cps=7 三片斜槽 Top-1 vs cps=8 单片），不得混比",
+    "anchor_path": "docs/BACKLOG.md"
+  },
+  "forbidden_sources": [
+    "解析预筛/代理模型数值冒充 401 点真机",
+    "5 点凑数或 csv_rows < 400",
+    "E13 94.9265% / 157.0004 W 旧设计点数字冒充 E49 Top-1",
+    "thermal_summary.json 或 LPTN 解析损耗冒充 FEA"
+  ],
+  "hard_checks_expected": [
+    "EXPORTS_3X6_401_TRANSIENT",
+    "TORQUE_FOUR_VERBATIM",
+    "LOSSES_VERBATIM_AND_PCU_LIMIT",
+    "ETA_UPPER_BOUND_NOT_MEASURED",
+    "E38_EVIDENCE_UNCHANGED",
+    "E13_DIFFERENT_DESIGN_POINT_NOT_MIXED",
+    "NO_ANALYTIC_PRESCREEN_AS_FEA",
+    "NO_5PT_PADDING",
+    "CHECKS_ALL_PASS",
+    "E36_16_LEVEL_COUNTS_UNPOLLUTED"
+  ],
+  "note": "所有证据路径均为仓库相对 POSIX；E49/E38/E13 原件只读、SHA 逐位核验；不写盘既有证据、不改判据、不碰共享 store、未 --freeze、零 AEDT。"
+}

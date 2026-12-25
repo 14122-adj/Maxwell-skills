@@ -1,0 +1,110 @@
+{
+  "case": "E56_efficiency_upper_bound_ledger",
+  "stage": "E56",
+  "date": "2026-12-25",
+  "purpose": "E49 vs E13 效率上界口径对照台账；固化两份真机设计点差异、材质替代与 P_stray NOT_MODELLED 边界，防旧效率数字冒充新性能；纯解析零 AEDT、只读",
+  "e49": {
+    "label": "cps=7 三片斜槽 Top-1 全损耗（E49）",
+    "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+    "sha256_raw": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+    "sha256_lf": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+    "source": "FEA_401pt_3slices_x6_Transient",
+    "design": {
+      "t_pm_mm": 0.96,
+      "pole_arc": 0.83,
+      "cps": 7,
+      "skew_slot": 0.75,
+      "n_slices": 3,
+      "imax_a": 13.481054
+    },
+    "t_avg_nm": 24.9898,
+    "omega_mech_rad_s": 157.079633,
+    "p_mech_recomputed_w": 3925.3886,
+    "losses_w": {
+      "P_cu": 113.786,
+      "P_fe": 53.38777,
+      "P_pm": 0.0,
+      "P_stray": 0.0,
+      "total_modelled": 167.17377
+    },
+    "efficiency_pct": 95.9152,
+    "efficiency_recomputed_pct": 95.91518,
+    "upper_bound": true,
+    "eta_status": "PASS_TARGET"
+  },
+  "e13": {
+    "label": "cps=8 单片无斜槽修后效率（E8/E13）",
+    "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+    "sha256_raw": "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4",
+    "sha256_lf": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+    "source": "FEA",
+    "design": {
+      "core_od_mm": 90.35,
+      "pm_t_mm": 0.65,
+      "cps": 8,
+      "y_pad_mm": 0.1248,
+      "slice": "single-slice (no skew)",
+      "pole_pairs": 4,
+      "turns_per_phase": 64
+    },
+    "t_avg_nm": 24.75645,
+    "omega_mech_rad_s": 157.079633,
+    "p_mech_w": 3888.7339,
+    "losses_w": {
+      "P_cu": 157.0004,
+      "P_fe": 50.838,
+      "P_pm": 0.0,
+      "P_stray": 0.0,
+      "total_modelled": 207.8384
+    },
+    "efficiency_pct": 94.9265,
+    "efficiency_recomputed_pct": 94.92653,
+    "upper_bound": true,
+    "eta_status": "PASS_TARGET"
+  },
+  "delta_e49_minus_e13": {
+    "eta_percentage_points": 0.9887,
+    "P_cu_w": -43.2144,
+    "P_cu_pct": -27.525,
+    "P_fe_w": 2.54977,
+    "P_fe_pct": 5.0155,
+    "total_modelled_loss_w": -40.66463,
+    "t_avg_nm": 0.23335,
+    "t_avg_pct": 0.9426,
+    "interpretation": "不同设计点与不同切片数，仅作对照台账，不得表述为同设计点单变量提升"
+  },
+  "eta_upper_bound_caliber": {
+    "formula": "η = P_mech / (P_mech + P_cu + P_fe + P_pm + P_stray)",
+    "p_stray_status": "NOT_MODELLED",
+    "p_pm_status_e13": "NOT_MEASURED (GetEddyEffect=0；0.0 W 为占位，非零损耗实测)",
+    "p_pm_status_e49": "0.0 W 占位，未单独开启 PM 涡流实测",
+    "consequence": "两份 η 均为上界，非整机实测总效率；P_cu/P_fe 为 FEA 实算项，P_stray 需三维/多物理或整机实测给出",
+    "forbidden_claim": "不得把 P_stray=0.0 或 P_pm=0.0 当作物理零损耗；不得把上界当实测达标"
+  },
+  "material_substitution": {
+    "declared_design": "M270-35A",
+    "library_curve_used": "JFE 35JN270 (JFE_Steel.amat)",
+    "status": "assumption=待验证",
+    "shared_by": ["E13", "E49"],
+    "impact": "铁损曲线替代使 P_fe 为库曲线口径，非 M270-35A 实测；两份对照同口径替代，但不消除材质假设"
+  },
+  "thermal_input_boundary": {
+    "e13_c2_anchor": "157.0004 + 50.8380 W",
+    "e49_modelled_anchor": "113.786 + 53.38777 = 167.17377 W",
+    "lptn_forbidden": "thermal_summary.json 256.52 W (7-node LPTN, 8p12s 冻结基线) 不得冒充 FEA 输入",
+    "doc_path": "docs/MULTIPHYSICS_INTERFACES.md",
+    "doc_anchor": "热 FEA 输入必须用**真机口径** 157.0004 + 50.8380 W"
+  },
+  "doc_anchors": [
+    {"path": "docs/BACKLOG.md", "text": "注意与 E13 94.9265%/157.0004 W 是**不同设计点**"},
+    {"path": "docs/MULTIPHYSICS_INTERFACES.md", "text": "热 FEA 输入必须用**真机口径** 157.0004 + 50.8380 W"}
+  ],
+  "hard_checks_expected": [
+    "SHA_BOTH_VERBATIM", "TWO_DIFFERENT_DESIGN_POINTS",
+    "ETA_UPPER_BOUND_FORMULA_RECOMPUTED", "P_STRAY_NOT_MODELLED_BOUNDARY",
+    "P_PM_NOT_MEASURED_BOUNDARY", "MATERIAL_SUBSTITUTION_DECLARED",
+    "DELTA_INDEPENDENTLY_RECOMPUTED", "NO_OLD_NUMBER_AS_NEW_PERFORMANCE",
+    "THERMAL_INPUT_CALIBER_SEPARATED", "DOC_ANCHORS_VERBATIM"
+  ],
+  "note": "全仓库相对 POSIX 路径；E49/E13 原件只读零改动、SHA 逐位核验；不改判据/声明带/共享 store，未 --freeze，零 AEDT。"
+}

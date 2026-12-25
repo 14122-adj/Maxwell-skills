@@ -1113,3 +1113,23 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - CI 新规落地为可执行护栏：证据 JSON 中 `avg_csvdir` / `source_avg_csvdir` 同样禁止绝对路径；测试 fixture 不得依赖仓库外 `D:/ANSYS_Run` 文件，CI 只读已提交证据或跳过。不删失败数据、不改判据、不碰冻结资产、未 `--freeze`。
 - E59 顺延 12-26（单日唯一三片真机），E57 负载与起动顺延其后；主线唯一 `NEXT_P0` 仍 E55，副线 `TOOL_NEXT` 仍 E51，rrule 未动。零 AEDT 求解，内存释放。
+
+## 2026-12-25（14:00 触发，17:00 起跑）— 工具线 E51 + 分担主线 E54/E56 全 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线 11:30 已收工（HEAD `2ccf012`），本线可写。BACKLOG 状态列唯一 `TOOL_NEXT`=E51（E50 12-24 DONE），分担项 E54 `DOING`（12-25 副线接管）、E56 `TODO`（E54 后按序）；主线唯一 `NEXT_P0`=E55 未动。
+- §0 表「AEDT 单实例，单次 401 点 17–30 min；24h 连续理论 39」缺少口径来源与分母定义；E34/E38/E49/capsule A/M4 时长散落在文档与外部求解日志，E49 全损耗与 E13 旧效率数字存在被混比风险。
+
+### 根因
+- **§0 自相矛盾与分母混用**：`39 case/天` 隐含 `1440/39=36.9231 min/次`，超出声明带 17–30 min（带内换算应为 **48.0–84.7059 次/天**）；39 实际以「1 次切片求解」为单位（39÷3=**13 设计 case/天**，恰与目标 12–16 吻合），而 E46 记「case/天=3 次 401 点 FEA 求解/天」实为 **1 个设计 case/天**（3 片斜槽）。证据 `docs/BACKLOG.md:12`、`docs/DAILY_LESSONS.md:949`、`projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json`。
+- **E34 文档标签错把 TOTAL 当 ANALYZE_OK**：`docs/BACKLOG.md:170` 写 `ANALYZE_OK 1082.1/1041.0/1010.7s`，原始日志 `RUN_DIR/spm_m2_e34_t096a083c7_skew075_s{0,1,2}.log` 实为 `ANALYZE_OK 1064.7/1024.6/994.6s` + `TOTAL 1082.1/1041.0/1010.7s`（虚高 17.4/16.4/16.1 s）；capsule A 文档 1395.8/1576.5/1809.8 s 同为 TOTAL，净求解 1379.9/1559.7/1786.3 s。
+- **E49 与 E13 属不同设计点**：E49 为 cps=7 三片斜槽 Top-1（η 95.9152% / P_cu 113.786 W，上界），E13 为 cps=8 单片无斜槽（η 94.9265% / P_cu 157.0004 W，上界）；两者均用 JFE 35JN270 库替代 M270-35A（`assumption=待验证`），P_stray NOT_MODELLED、E13 P_pm NOT_MEASURED。证据 `projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json`、`projects/results/e8e6/e8_post_b1_pad1248.json`、`docs/MULTIPHYSICS_INTERFACES.md:81`。
+
+### 突破
+- **E51 DONE**：新增根目录 `e51_solve_duration_index.py` + 证据 `projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json`（26 条：16 `SOLVE_401` / 9 `BUILD_VALIDATE` / 1 `ANALYZE_FAIL`，逐项带仓库相对证据路径与外部 `RUN_DIR/<basename>` 日志引用）+ `interface_contract_checker.py::check_solve_duration_ledger()` 10 项硬校验 + `tests/test_e51_solve_duration.py` **20 passed** + 图 `projects/results/figures/2026-12-25/e51_solve_duration.png`（dpi180）。16 次净求解 **943.5–2115.9 s**（均值 1331.1562 s），17–30 min 带内 9 / 超 30 min 3（E49 全损耗 2115.9/2109.3/1911.4 s）/ 不足 17 min 4；4 个完整设计 case 合计 53.31/53.65/102.28/80.82 min（E34/E38/E49/capsule A），24h 理论换算 27.011/26.843/14.0795/17.817 设计 case/天，全部仅理论换算不作实测达标；M4 稳态 1209.6 s、三片斜槽起动 1015.8/943.5/1053.5 s、capsule A 建模 35.5/40.7/47.2 s、E49 s2 失败 10.5 s 单列不计入。
+- **E54 DONE**：`interface_contract_checker.py::check_full_loss_top1()` 10 项硬校验 + 证据 `projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json` + `tests/test_e54_full_loss_top1.py` **18 passed** + 图 `projects/results/figures/2026-12-25/e54_full_loss_top1_contract.png`（dpi180）。独立重算 E49 3 片 × 6 条 `Transient` × 401 行、T_avg 24.9898 / P_cu 113.786 ≤160 / P_fe 53.38777 / η 95.9152%（上界）；E38 原件 raw SHA `a23906b8…` 与 E49 checks 逐位一致（零改动）；E13 94.9265%/157.0004 W 锚定不同设计点禁混比；E36 16/0/0 不污染。
+- **E56 DONE**：`interface_contract_checker.py::check_efficiency_bound()` 10 项硬校验 + 证据 `projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json` + `tests/test_e56_efficiency_bound.py` **18 passed** + 图 `projects/results/figures/2026-12-25/e56_efficiency_bound.png`（dpi180）。两份真机 SHA 逐位对账（E49 `e01996e5…` / E13 `0ec61a87…`），η 上界公式 `P_mech/(P_mech+Σloss)` 独立重算 **95.91518% / 94.92653%**；delta **Δη +0.9887 pt / ΔP_cu −43.2144 W (−27.525%) / ΔP_fe +2.54977 W / ΔT_avg +0.23335 N·m**，禁表述为单变量提升；固化 JFE 35JN270 替代、P_stray NOT_MODELLED、E13 P_pm NOT_MEASURED、C2 热输入 157.0004+50.8380 W 与 256.52 W LPTN 禁冒充 FEA。
+
+### 对 skill 的影响
+- 三项工具线维度全部独立承载，E36 16 级 counts 始终 16/0/0、overall=PASS；既有证据 JSON / 判据 / 声明带 / 共享 store 零改动，未 `--freeze`，零 AEDT；三态护栏合计 E51 20 + E54 18 + E56 18 = **56 passed**，且证据 JSON 全部遵守 12-25「只记仓库相对路径」新规。
+- §0 口径首次落到机器可读台账：后续任何「case/天」提升必须声明分母（切片求解 vs 设计 case），不得把 39 理论上限或 24h 换算当实测达标；`TOOL_NEXT` 按 §4 自提 **E52（契约校验器维度健康度自检）**，主线唯一 `NEXT_P0`=E55 未动，rrule 未改。
