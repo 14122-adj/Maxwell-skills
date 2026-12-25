@@ -1,6 +1,6 @@
 {
   "case": "e34_t096a083c7_skew075",
-  "source_avg_csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "source_avg_csvdir": "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg",
   "r_gap_mm": 46.3025,
   "circumference_mm": 290.9272,
   "pole_pitch_mm": 36.3659,

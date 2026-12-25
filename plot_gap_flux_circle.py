@@ -124,7 +124,7 @@ def main(argv=None) -> int:
 
     # ── 证据 JSON ────────────────────────────────────────────────
     ev = dict(
-        case=args.case, source_avg_csvdir=avg_dir.replace("\\", "/"),
+        case=args.case, source_avg_csvdir=pg.symbolic_avg_dir(avg_dir),
         r_gap_mm=round(circle["r_gap_mm"], 4),
         circumference_mm=round(circle["circumference_mm"], 4),
         pole_pitch_mm=round(circle["circumference_mm"] / POLES, 4),

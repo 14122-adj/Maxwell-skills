@@ -40,6 +40,22 @@ def rel_repo_path(p: str) -> str:
         return abs_p.replace("\\", "/")
 
 
+def symbolic_avg_dir(p: str) -> str:
+    """证据 JSON 的 CSV 目录字段：仓库内记相对路径，外部 RUN_DIR 记逻辑名，禁写绝对路径。"""
+    norm = p.replace("\\", "/").rstrip("/")
+    base = norm.rsplit("/", 1)[-1]
+    if os.path.isabs(p) or (len(norm) >= 2 and norm[1] == ":"):
+        return "RUN_DIR/" + base
+    abs_p = os.path.abspath(p)
+    try:
+        rel = os.path.relpath(abs_p, ROOT).replace("\\", "/")
+    except ValueError:
+        return "RUN_DIR/" + base
+    if rel.startswith("../") or rel == ".." or (len(rel) >= 2 and rel[1] == ":"):
+        return "RUN_DIR/" + base
+    return rel
+
+
 POLES = 8
 POLE_PAIRS = POLES // 2
 SLOTS = 48
@@ -181,7 +197,7 @@ def main(argv=None) -> int:
     slice_h12 = ([round(float(harmonic_spectrum(sl["br"])["amp_pct"][SLOT_HARMONIC]), 4)
                   for sl in slices] if slices else [])
     ev = dict(
-        case=args.case, avg_csvdir=avg_dir, n_points=len(avg["theta"]),
+        case=args.case, avg_csvdir=symbolic_avg_dir(avg_dir), n_points=len(avg["theta"]),
         r_gap_mm=round(float(np.mean(avg["r_mm"])), 4),
         theta_range_deg=[round(float(np.min(avg["theta"])), 4), round(float(np.max(avg["theta"])), 4)],
         Bg_b_max_T=round(float(np.max(avg["bmag"])), 9),

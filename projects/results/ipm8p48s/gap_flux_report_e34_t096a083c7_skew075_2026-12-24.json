@@ -3,7 +3,7 @@
   "date": "2026-12-24",
   "stage": "E53",
   "status": "PASS",
-  "source_avg_csvdir": "D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "source_avg_csvdir": "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg",
   "csv_reused": true,
   "merged": {
     "Bg_b_max_T": 0.737170775,
@@ -64,11 +64,11 @@
   "source_evidence": {
     "wave_json": "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json",
     "circle_json": "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json",
-    "wave_sha256_before": "9c29050293faf9d7bd1be59b1c10753ab9d9a4348663eb460b5cd997f6e48746",
-    "circle_sha256_before": "d937fda4a16acbba4a7c9f1a6c61036e72d2cef5f9514e7edcc89f457dbe9f21",
+    "wave_sha256_before": "4b35076d853940371d5999aadabee96cc7c3f0c3353e6321e987e714dda808fe",
+    "circle_sha256_before": "b0e08bcbfbabb726634f31fcc9de8a32ff9765897dab0db802bafa2d42cef759",
     "pre_run_sha256": {
-      "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json": "f4f68d38bb0b0fff47400a39283026e85ff321625dbe8e6d43a3482457f59b7d",
-      "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json": "286f3f6734a8ea0ed71d8fb1981c4de837d9043a10d141c9863516363079917a"
+      "projects/results/ipm8p48s/gap_flux_e34_t096a083c7_skew075.json": "4b35076d853940371d5999aadabee96cc7c3f0c3353e6321e987e714dda808fe",
+      "projects/results/ipm8p48s/gap_circle_e34_t096a083c7_skew075.json": "b0e08bcbfbabb726634f31fcc9de8a32ff9765897dab0db802bafa2d42cef759"
     }
   },
   "boundaries": [

@@ -177,7 +177,7 @@ def build_report(case: str, date: str, avg_dir: str | None = None,
     out = dict(
         case=case, date=date, stage="E53",
         status="PASS" if consistency_ok and not entries else "STALE",
-        source_avg_csvdir=avg_dir.replace("\\", "/"),
+        source_avg_csvdir=pg.symbolic_avg_dir(avg_dir),
         csv_reused=(date != "2026-12-23"),
         merged=merged,
         baseline=base,

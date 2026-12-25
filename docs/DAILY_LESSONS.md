@@ -1094,3 +1094,22 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - 直径取整与 Hs1=1 mm 首次成为可复算定源；气隙 1.0 mm 降低加工/装配难度，代价是磁钢 0.96→1.5 mm（+56%）与 E19 域外推，须真机闭环；本轮纯解析零 AEDT、未改代码与冻结资产、未 `--freeze`。
 - **CI 后续核验（03:10）**：修复提交 `2e70efd` 的 run `51605243029` 仍 **9 failure / 3 cancelled**（macOS 1 + Ubuntu 4 + Windows 4，耗时 5.8–21.6 min，未触 timeout），较修复前 11 failure 减少 2 个，说明绝对路径修复有效但**尚有第二个跨平台根因未定位**。异路径 Windows clone 1218 passed 全绿，剩余失败疑与 CI runner 缺失 `D:/ANSYS_Run` 或 Linux/macOS 路径/行尾语义有关；已列为 12-25 主线开工第一排查项（需仓库 owner 授权读 job log 或在 Linux 干净环境复现，勿再凭猜测改 ci.yml）。
+
+## 2026-12-25（11:30 触发，16:36 起跑）— CI 第二根因根治 + E58 Winding Plot 三轴对称修复
+
+### 问题
+- 开工 CI run `51649303128`（head `cfdfdbc`）`conclusion=failure`，16 job = 8 failure（三平台 `Test (ubuntu/windows · py3.10–3.13)` 全组）+ 5 cancelled + 1 skipped + 3 success；2e70efd 修复后仍有 8 failure，API 日志 403 无 admin 权限。
+- 用户 12-24 截图指出的 Winding Plot 1 Y2 轴全负 `−200 ~ −100 V` 导致感应电压越界被裁平（E58）。
+- 11:30 起算 5h 收工窗口（16:30）已过，E59 三片 401 点空载约 80 min，不硬跑以免留孤儿锁与半截 CSV。
+
+### 根因
+- **CI 第二根因（实锤复现，非猜测）**：WSL Ubuntu 22.04/py3.12.3 干净异路径 clone `cfdfdbc` + CI 等价 venv 跑全量 `pytest -q` 得 `1194 passed / 22 skipped / 6 errors`，6 个 error 全在 `tests/test_gap_flux_report.py::e34_report` fixture：调用 `gap_flux_report.build_report()` 默认 `avg_dir = D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg`，CI 无该外部 FEA CSV ⇒ `FileNotFoundError: gap_bx.csv`。2e70efd 只修了证据 JSON 的 png/wave_json/pre_run_sha256，漏了三份 E53 证据 JSON 的 `avg_csvdir` / `source_avg_csvdir` 仍是 `D:/ANSYS_Run/...` 绝对路径，且测试 fixture 依赖外部 CSV。
+- **E58 根因**：Y2 轴设置错误属报表轴范围问题；Y1 磁链平顶是 8p48s 集中绕组 + 极弧 0.83 + 5/6 短距的真实物理波形，非求解削波（三相 120° 对称、均值≈0、−dλ/dt 峰值 ±174.33 V、RMS 137.76 V、线 THD 0.867% PASS）。
+
+### 突破
+- **CI 根治**：`plot_gap_flux.py` 新增 `symbolic_avg_dir()`（仓库内记相对路径、外部 RUN_DIR 记 `RUN_DIR/<basename>`，禁写机器绝对路径），`plot_gap_flux_circle.py` / `gap_flux_report.py` 同步使用；3 份 E53 证据 JSON 重生（`source_avg_csvdir` 改 `RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg`，SHA 稳定、数值逐位不变 Bg 0.737170775 / Br_max 0.734194040 / Bt_max 0.178700944 / h12 2.2210%）；`tests/test_gap_flux_report.py` fixture 改为「本机有外部 CSV 则重出图，CI 无外部 CSV 则读已提交合并证据 JSON」+ 新增 `test_evidence_json_has_no_machine_absolute_paths` 护栏。
+- **E58 DONE（零重解）**：新增 `e58_winding_plot_fix.py` + `tests/test_e58_winding_plot_fix.py`（6 passed），Y1/Y2/Y3 三轴对称，旧轴 e_A 越界 **64.59% → 0.00%**，dpi180 图 `projects/results/figures/2026-12-25/e58_winding_plot_symmetric.png` + 证据 `projects/results/ipm8p48s/e58_winding_plot_fix_2026-12-25.json`（全仓库相对路径）。
+
+### 对 skill 的影响
+- CI 新规落地为可执行护栏：证据 JSON 中 `avg_csvdir` / `source_avg_csvdir` 同样禁止绝对路径；测试 fixture 不得依赖仓库外 `D:/ANSYS_Run` 文件，CI 只读已提交证据或跳过。不删失败数据、不改判据、不碰冻结资产、未 `--freeze`。
+- E59 顺延 12-26（单日唯一三片真机），E57 负载与起动顺延其后；主线唯一 `NEXT_P0` 仍 E55，副线 `TOOL_NEXT` 仍 E51，rrule 未动。零 AEDT 求解，内存释放。

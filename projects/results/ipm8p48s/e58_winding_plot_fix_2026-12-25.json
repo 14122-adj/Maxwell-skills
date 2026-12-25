@@ -1,0 +1,93 @@
+{
+  "task": "E58",
+  "case": "capsule_a_t096a083c7_skew075",
+  "date": "2026-12-25",
+  "stage": "Winding Plot 三轴对称修复 + 磁链平顶物理解释（零重解）",
+  "csv_source": "RUN_DIR/csv_spm_m2_capsule_a_t096a083c7_skew075_avg/flux_{a,b,c}.csv",
+  "csv_source_note": "三片 401 点逐点平均 CSV，位于外部运行目录 RUN_DIR，不入库；证据 JSON 仅记仓库相对路径",
+  "baseline_evidence": "projects/results/ipm8p48s/capsule_a_noload_check.json",
+  "baseline_bemf_rms_V": 137.65490044384856,
+  "baseline_bemf_verdict": "PASS",
+  "axes": {
+    "Y1_FluxLinkage_Wb": {
+      "limits": [
+        -0.35,
+        0.35
+      ],
+      "label": "FluxLinkage [Wb]"
+    },
+    "Y2_InducedVoltage_V": {
+      "limits": [
+        -200.0,
+        200.0
+      ],
+      "label": "InducedVoltage [V]"
+    },
+    "Y3_NormalizedFlux_pu": {
+      "limits": [
+        -1.0,
+        1.0
+      ],
+      "label": "FluxLinkage [p.u.]"
+    }
+  },
+  "old_Y2_axis": {
+    "limits": [
+      -200.0,
+      -100.0
+    ],
+    "defect": "全负且倒置，正半周与 −100 V 以上越界裁平"
+  },
+  "metrics": {
+    "phase_count": 3,
+    "phases": {
+      "A": {
+        "n_points": 401,
+        "flux_mean_Wb": 6.417796320425269e-09,
+        "flux_abs_max_Wb": 0.3188114261,
+        "flat_top_fraction_gt_0p295_Wb": 0.22942643391521197,
+        "e_peak_V": 174.32950358000008,
+        "e_rms_V": 137.75598897210082,
+        "old_Y2_clipped_fraction": 0.6458852867830424,
+        "new_Y2_clipped_fraction": 0.0
+      },
+      "B": {
+        "n_points": 401,
+        "flux_mean_Wb": 0.0006663596439344145,
+        "flux_abs_max_Wb": 0.31879107094,
+        "flat_top_fraction_gt_0p295_Wb": 0.2194513715710723,
+        "e_peak_V": 174.3820416999996,
+        "e_rms_V": 137.62068560265917,
+        "old_Y2_clipped_fraction": 0.6384039900249376,
+        "new_Y2_clipped_fraction": 0.0
+      },
+      "C": {
+        "n_points": 401,
+        "flux_mean_Wb": -0.0006663669038132174,
+        "flux_abs_max_Wb": 0.31879181422,
+        "flat_top_fraction_gt_0p295_Wb": 0.2194513715710723,
+        "e_peak_V": 174.38154688999956,
+        "e_rms_V": 137.6209072170777,
+        "old_Y2_clipped_fraction": 0.6384039900249376,
+        "new_Y2_clipped_fraction": 0.0
+      }
+    },
+    "three_phase_mean_abs_max_Wb": 0.0006663669038132174,
+    "three_phase_peak_spread_pct": 0.006384702157336095,
+    "ab_correlation_symmetry": -0.49733055624439665,
+    "physics_note": "磁链平顶为 8p48s 集中绕组 + 极弧 0.83 + 5/6 短距的真实物理波形，非求解削波；三相 120° 对称、均值≈0；平顶小凹陷来自 48 槽齿槽调制（h=12 约 2.216%）。旧 Y2 轴 [-200,-100] V 全负且倒置，正半周全部越界被裁平；修正为 ±200 V 对称轴。",
+    "verdict": "PASS"
+  },
+  "input_current_check": {
+    "CURRENTS": "{\"A\": \"0A\", \"B\": \"0A\", \"C\": \"0A\"}",
+    "source": "projects/IPM_8p48s/spm_build.py:465",
+    "note": "空载工程激励为 0 A；若 Maxwell 报表出现非零正弦 InputCurrent，属负载工程或激励表达式未改，非本诊断范围"
+  },
+  "forbidden_actions": [
+    "不改判据（ipm_m2_check.py 未改）",
+    "不为使波形看起来像正弦去改绕组匝数 cps=7 或极弧 0.83",
+    "零重解，未启动 AEDT"
+  ],
+  "figure": "projects/results/figures/2026-12-25/e58_winding_plot_symmetric.png",
+  "verdict": "PASS"
+}

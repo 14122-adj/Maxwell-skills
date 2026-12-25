@@ -1,6 +1,6 @@
 {
   "case": "e34_t096a083c7_skew075",
-  "avg_csvdir": "D:/ANSYS_Run\\csv_spm_m2_e34_t096a083c7_skew075_avg",
+  "avg_csvdir": "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg",
   "n_points": 181,
   "r_gap_mm": 46.3025,
   "theta_range_deg": [

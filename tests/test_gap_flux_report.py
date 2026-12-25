@@ -21,7 +21,31 @@ import plot_gap_flux_circle as pgc  # noqa: E402
 
 @pytest.fixture(scope="module")
 def e34_report():
-    return gfr.build_report("e34_t096a083c7_skew075", "2026-12-24")
+    """本机有外部 FEA 平均 CSV 时重出图；CI 无 D:/ANSYS_Run 时读已提交合并证据。"""
+    avg_dir = os.path.join(pg.RUN_DIR, "csv_spm_m2_e34_t096a083c7_skew075_avg")
+    if os.path.isfile(os.path.join(avg_dir, "gap_bx.csv")):
+        return gfr.build_report("e34_t096a083c7_skew075", "2026-12-24")
+    committed = os.path.join(gfr.IPM_RESULTS,
+                             "gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json")
+    with open(committed, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_evidence_json_has_no_machine_absolute_paths():
+    """新规：证据 JSON 禁写 D:/桌面/... 或 D:/ANSYS_Run/... 绝对路径。"""
+    for name in ("gap_flux_e34_t096a083c7_skew075.json",
+                 "gap_circle_e34_t096a083c7_skew075.json",
+                 "gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json"):
+        with open(os.path.join(gfr.IPM_RESULTS, name), encoding="utf-8") as fh:
+            doc = json.load(fh)
+        raw = json.dumps(doc, ensure_ascii=False)
+        assert "D:/ANSYS_Run" not in raw and "D:\\ANSYS_Run" not in raw, name
+        assert "D:/桌面" not in raw and "D:\\桌面" not in raw, name
+        for key in ("avg_csvdir", "source_avg_csvdir"):
+            if key in doc:
+                assert doc[key].startswith("RUN_DIR/") or not os.path.isabs(doc[key]), (name, key)
+    assert pg.symbolic_avg_dir("D:/ANSYS_Run/csv_spm_m2_e34_t096a083c7_skew075_avg") == \
+        "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg"
 
 
 def test_e34_baseline_verbatim(e34_report):
