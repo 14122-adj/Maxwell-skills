@@ -1,0 +1,815 @@
+{
+  "date": "2026-12-26",
+  "checker": "interface_contract_checker.py",
+  "verdict": "PASS",
+  "overall": "PASS",
+  "counts": {
+    "PASS": 16,
+    "MISSING": 0,
+    "STALE": 0
+  },
+  "reflected": {
+    "n_dimensions": 11,
+    "base_checks_called": [
+      "check_doc_anchors",
+      "check_hard_checks",
+      "check_stage"
+    ],
+    "base_keys_in_return": [
+      "contract",
+      "counts",
+      "doc_anchors",
+      "hard_checks",
+      "overall",
+      "stages"
+    ],
+    "base_keys_in_table": [
+      "contract",
+      "counts",
+      "doc_anchors",
+      "hard_checks",
+      "overall",
+      "stages"
+    ],
+    "counts_expr": {
+      "names": [
+        "MISSING",
+        "PASS",
+        "STALE",
+        "r",
+        "rows",
+        "sum"
+      ],
+      "rows_only": true
+    },
+    "dimensions": [
+      {
+        "function": "check_bg_discrimination",
+        "aggregate_key": "bg_discrimination",
+        "aggregate_var": "disc",
+        "report_key": "bg_discrimination",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E40_E32_JSON",
+          "E40_E34_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json",
+          "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json"
+        ],
+        "helper_functions": [
+          "e32_decision",
+          "e40_reclassify"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 4,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "E34_THREE_STATE_SELFCONSISTENT",
+          "E32_DECISION_LINE_NOT_RAW_WINDOW",
+          "DOC_CLOSED_LOOP_SECTION6_ANCHOR",
+          "JUDGE_LINE_SOURCE_GUARD_BG"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_capability_metrics",
+        "aggregate_key": "capability_metrics",
+        "aggregate_var": "capability_metrics",
+        "report_key": "capability_metrics",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E46_E28_INDEX",
+          "E46_E28_JSON",
+          "E46_E34_JSON",
+          "E46_E36_JSON",
+          "E46_E37_JSON",
+          "E46_E38_JSON",
+          "E46_INDEX_JSON",
+          "E46_PARAM_BASE",
+          "E46_PARAM_LEGAL",
+          "E46_PARAM_REJECT",
+          "E46_SWEEP"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json",
+          "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json",
+          "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+          "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json",
+          "projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json",
+          "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+          "projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json",
+          "projects/results/ipm8p48s/param_baseline.json",
+          "projects/results/ipm8p48s/param_legal_bs30.json",
+          "projects/results/ipm8p48s/param_reject_report.json",
+          "projects/results/ipm8p48s/sweep_b4x.json"
+        ],
+        "helper_functions": [
+          "e46_doc_anchors_ok",
+          "e46_metric_map",
+          "e46_rate_from_ledger",
+          "e46_sha_ok"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 10,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "BACKLOG_SECTION0_ANCHORS",
+          "CASE_PER_DAY_401_SOLVES",
+          "PARAM_GROUPS_34_VERBATIM",
+          "NO_SWEEP_RATE_DENOMINATOR_MIXING",
+          "HUMAN_INTERVENTION_MACHINE_CHECKS",
+          "VALID_RATE_13_OF_19",
+          "VALID_RATE_FAMILY_SPLIT",
+          "DENOMINATOR_EXCLUDES_BROKEN_27",
+          "RATE_DEFINITION_VERBATIM",
+          "EVIDENCE_SHA256_UNCHANGED"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_efficiency_bound",
+        "aggregate_key": "efficiency_bound",
+        "aggregate_var": "efficiency_bound",
+        "report_key": "efficiency_bound",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E56_INDEX_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json"
+        ],
+        "helper_functions": [
+          "e51_num",
+          "e54_close",
+          "e56_delta_from",
+          "e56_eta_recompute"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 10,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "SHA_BOTH_VERBATIM",
+          "TWO_DIFFERENT_DESIGN_POINTS",
+          "ETA_UPPER_BOUND_FORMULA_RECOMPUTED",
+          "P_STRAY_NOT_MODELLED_BOUNDARY",
+          "P_PM_NOT_MEASURED_BOUNDARY",
+          "MATERIAL_SUBSTITUTION_DECLARED",
+          "DELTA_INDEPENDENTLY_RECOMPUTED",
+          "NO_OLD_NUMBER_AS_NEW_PERFORMANCE",
+          "THERMAL_INPUT_CALIBER_SEPARATED",
+          "DOC_ANCHORS_VERBATIM"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_full_loss_top1",
+        "aggregate_key": "full_loss_top1",
+        "aggregate_var": "full_loss_top1",
+        "report_key": "full_loss_top1",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E54_INDEX_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json"
+        ],
+        "helper_functions": [
+          "e54_close",
+          "e54_e13_design_point_ok",
+          "e54_e38_sha_ok",
+          "e54_rows_ok",
+          "e54_values_from"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 10,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "EXPORTS_3X6_401_TRANSIENT",
+          "TORQUE_FOUR_VERBATIM",
+          "LOSSES_VERBATIM_AND_PCU_LIMIT",
+          "ETA_UPPER_BOUND_NOT_MEASURED",
+          "E38_EVIDENCE_UNCHANGED",
+          "E13_DIFFERENT_DESIGN_POINT_NOT_MIXED",
+          "NO_ANALYTIC_PRESCREEN_AS_FEA",
+          "NO_5PT_PADDING",
+          "CHECKS_ALL_PASS",
+          "E36_16_LEVEL_COUNTS_UNPOLLUTED"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_geometry_linkage",
+        "aggregate_key": "geometry_linkage",
+        "aggregate_var": "geom",
+        "report_key": "geometry_linkage",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "LEDGER_BOOK",
+          "LEDGER_INDEX"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json",
+          "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json"
+        ],
+        "helper_functions": [],
+        "verdict": "PASS",
+        "hard_checks_present": false,
+        "anchors_count": 4,
+        "hard_checks_count": 0,
+        "hard_checks_all_pass": false,
+        "hard_check_ids": [],
+        "issues": []
+      },
+      {
+        "function": "check_ingest_migration",
+        "aggregate_key": "ingest_migration",
+        "aggregate_var": "ingest",
+        "report_key": "ingest_migration",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E42_E39_JSON",
+          "E42_STORE_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e39_e34_ingest_2026-12-20.json",
+          "projects/results/ipm8p48s/e31_calibration_store.json"
+        ],
+        "helper_functions": [
+          "e42_delta_agrees",
+          "e42_guard_snapshot_ok",
+          "e42_margin_ok",
+          "e42_recompute_delta",
+          "e42_top1_design"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 8,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "INGEST_DELTA_RECOMPUTED",
+          "FEASIBLE_NOT_DRIFTED",
+          "TOP1_NOT_MIGRATED",
+          "MARGIN_IMPROVED_NOT_INVENTED",
+          "GUARDS_AND_STORE_UNCHANGED",
+          "DISCRIMINATION_NOT_REJUDGED",
+          "LOO_WITHIN_DECLARED",
+          "DOC_CLOSED_LOOP_SECTION6_ANCHOR"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_load_four",
+        "aggregate_key": "load_four",
+        "aggregate_var": "load_four",
+        "report_key": "load_four",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E43_E38_JSON",
+          "E43_PRESCREEN_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+          "projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json"
+        ],
+        "helper_functions": [
+          "e43_design_tuple",
+          "e43_four_from_torque",
+          "e43_four_in_criteria",
+          "e43_not_prescreen",
+          "e43_rows_ok"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 9,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "FOUR_VALUES_VERBATIM",
+          "FOUR_IN_CRITERIA_WINDOW",
+          "CHECKS_FIELD_SUBSET_PASS",
+          "NO_5PT_PADDING",
+          "DESIGN_POINT_FROZEN",
+          "NO_PRESCREEN_AS_FEA",
+          "E34_NOLOAD_ORTHOGONAL",
+          "BASELINES_VERBATIM",
+          "DOC_DAILY_1221_ANCHOR"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_param_coverage",
+        "aggregate_key": "param_coverage",
+        "aggregate_var": "param_coverage",
+        "report_key": "param_coverage",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E50_INDEX_GLOB"
+        ],
+        "evidence_paths": [
+          "e50_param_coverage_*.json"
+        ],
+        "helper_functions": [
+          "e46_doc_anchors_ok",
+          "e46_sha_ok",
+          "e50_num_eq",
+          "e50_reclassify",
+          "e50_specs_from_ast"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 10,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "PARAM_KEYS_34_VERBATIM",
+          "GROUPS_6_VERBATIM",
+          "DEFAULTS_UNITS_MATCH_SOURCE",
+          "NO_ANALYTIC_PRESCREEN_AS_REAL_FEA",
+          "TIERS_RECOMPUTED_FROM_DISK",
+          "EVIDENCE_VALUES_VERBATIM",
+          "CONSUMPTION_REFS_EXIST",
+          "UNIT_TEST_LINKS_EXIST",
+          "COUNTS_RECOMPUTED",
+          "DOC_ANCHORS_AND_SHA256"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_pareto_linkage",
+        "aggregate_key": "pareto_linkage",
+        "aggregate_var": "pareto",
+        "report_key": "pareto_linkage",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E41_E29_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json"
+        ],
+        "helper_functions": [
+          "e41_corr_in_band",
+          "e41_proxy_guard"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 4,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "CHAIN_A_REACHABLE_NEEDS_PARETO",
+          "CORRELATION_IN_DECLARED_BAND",
+          "E18_PROXY_NOT_QUANTITATIVE",
+          "DOC_MULTIPHYSICS_CHAIN_A_ANCHOR"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_solve_duration_ledger",
+        "aggregate_key": "solve_duration_ledger",
+        "aggregate_var": "solve_duration",
+        "report_key": "solve_duration",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E51_INDEX_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json"
+        ],
+        "helper_functions": [
+          "e51_e34_correction_ok",
+          "e51_links_ok",
+          "e51_num",
+          "e51_recompute_summary",
+          "e51_section0_check"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 10,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "S0_39_VS_BAND_RECOMPUTED",
+          "DENOMINATOR_SEPARATED",
+          "THEORY_NOT_CLAIMED_AS_MEASURED",
+          "ALL_ENTRIES_EVIDENCE_LINKED",
+          "NO_MACHINE_ABSOLUTE_PATHS",
+          "SUMMARY_RECOMPUTED",
+          "E34_TOTAL_VS_ANALYZE_OK_CORRECTED",
+          "OVER_BAND_NOT_HIDDEN",
+          "E46_CASE_PER_DAY_NOT_DESIGN_CASE",
+          "FAILURE_EXCLUDED_FROM_MEASURED"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_top1_unified",
+        "aggregate_key": "top1_unified",
+        "aggregate_var": "top1_unified",
+        "report_key": "top1_unified",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E47_E34_JSON",
+          "E47_E38_JSON",
+          "E47_E45_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+          "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+          "projects/results/ipm8p48s/e45_top1_unified_2026-12-22.json"
+        ],
+        "helper_functions": [
+          "e47_checks_from",
+          "e47_geom_align_ok",
+          "e47_orthogonal_ok"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 8,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "GEOM_10_ALIGNED",
+          "NOLOAD_FIVE_PASS",
+          "LOAD_FOUR_PASS",
+          "BG_DISCRIMINATION_CONFIRMED",
+          "NOLOAD_LOAD_ORTHOGONAL",
+          "NO_5PT_PADDING",
+          "TOP1_DESIGN_FROZEN",
+          "E45_CLAIMS_RECOMPUTED"
+        ],
+        "issues": []
+      }
+    ]
+  },
+  "totals": {
+    "dimensions": 11,
+    "hard_checks_total": 83,
+    "geometry_linkage_anchors": 4,
+    "evidence_refs": 21,
+    "sha_claims_checked": 14,
+    "hard_checks_pass": 10
+  },
+  "hard_checks": [
+    {
+      "id": "DIMENSIONS_REFLECTED_NONEMPTY",
+      "verdict": "PASS",
+      "detail": "AST 反射独立维度 11 个（排除 4 个基础设施 check_*）"
+    },
+    {
+      "id": "ALL_DIMENSIONS_CALLED_IN_AGGREGATE",
+      "verdict": "PASS",
+      "detail": "check_contracts() 调用 11/11"
+    },
+    {
+      "id": "ALL_DIMENSIONS_IN_RETURN_DICT",
+      "verdict": "PASS",
+      "detail": "返回字典含 11/11 维度键"
+    },
+    {
+      "id": "ALL_DIMENSIONS_PROMOTE_OVERALL",
+      "verdict": "PASS",
+      "detail": "overall 提升逻辑覆盖 11/11"
+    },
+    {
+      "id": "ALL_DIMENSIONS_IN_FORMAT_TABLE",
+      "verdict": "PASS",
+      "detail": "format_table() 呈现 11/11"
+    },
+    {
+      "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
+      "verdict": "PASS",
+      "detail": "counts 表达式 rows_only=True；实跑 {'PASS': 16, 'MISSING': 0, 'STALE': 0}"
+    },
+    {
+      "id": "ALL_DIMENSIONS_VERDICT_PASS",
+      "verdict": "PASS",
+      "detail": "overall=PASS；11/11 维度 PASS"
+    },
+    {
+      "id": "HARD_CHECKS_COUNTS_VERBATIM",
+      "verdict": "PASS",
+      "detail": "独立维度硬校验合计 83 项（10 维度 hard_checks + E37 geometry_linkage anchors 4 项）"
+    },
+    {
+      "id": "EVIDENCE_PATHS_ALL_RELATIVE_AND_PRESENT",
+      "verdict": "PASS",
+      "detail": "反射证据引用 21 项，磁盘逐项存在且无机器绝对路径"
+    },
+    {
+      "id": "EVIDENCE_SHA_CLAIMS_VERBATIM",
+      "verdict": "PASS",
+      "detail": "证据 SHA 声明核对 14/14 项（CRLF/LF 行尾变体）"
+    }
+  ],
+  "evidence_audit": [
+    {
+      "path": "e50_param_coverage_*.json",
+      "kind": "glob",
+      "n_matches": 1,
+      "matches": [
+        "projects/results/ipm8p48s/e50_param_coverage_2026-12-24.json"
+      ]
+    },
+    {
+      "path": "projects/results/ipm8p48s/e28_evidence_index_2026-12-15.json",
+      "kind": "json",
+      "size_bytes": 84452,
+      "sha256_raw": "8c562dca4f461f025e6fd07baeaf7b09f34059152ad57f6e6464b8f6db57cd57",
+      "sha256_lf": "17c7ed79bace7dbcbcc393f65348d901028f58d3623e64a9997cf1971cdf497c",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e28_evidence_ledger_2026-12-15.json",
+      "kind": "json",
+      "size_bytes": 38014,
+      "sha256_raw": "edd9bbacead00c2ba3093c40d15ab81421985528719943176fc52c8255f9d8b4",
+      "sha256_lf": "c9973e3eed2c0b324650d9b460aa1cbab5f4f00d847d9731f0c228c24565d1b8",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e29_correlation_pareto_2026-12-15.json",
+      "kind": "json",
+      "size_bytes": 14410,
+      "sha256_raw": "0d065da6e220efba0580270980f399526706b1d0698866f508ea2e0e0a364ba2",
+      "sha256_lf": "2464f1eb75050ead96b23ec91cc223158a850f1201739b3a27ab79ceba0d3a9a",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e31_calibration_store.json",
+      "kind": "json",
+      "size_bytes": 587,
+      "sha256_raw": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+      "sha256_lf": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json",
+      "kind": "json",
+      "size_bytes": 5681,
+      "sha256_raw": "b750d0bee30833b3159340df574d88d8d3cd307f19685a58cdab7211f3a07fdf",
+      "sha256_lf": "67114019b4cbbbf6279b6222bbff365055326721161bb33f4ba0adb2bc496fcd",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+      "kind": "json",
+      "size_bytes": 6511,
+      "sha256_raw": "f271a2fcf7eeaffa097d83ed59ac08d5f84478fb037e01898ef8436d57be779b",
+      "sha256_lf": "46ebafa0eaf16096e3cda39669c6e09b6053fd8095b483310219bc5494fe9fd7",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e36_interface_contracts_2026-12-17.json",
+      "kind": "json",
+      "size_bytes": 17993,
+      "sha256_raw": "0a09fa334344c245f7b888941c59aad812d10e441a093a45e15458c093027c08",
+      "sha256_lf": "0a09fa334344c245f7b888941c59aad812d10e441a093a45e15458c093027c08",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e37_geometry_linkage_2026-12-18.json",
+      "kind": "json",
+      "size_bytes": 15482,
+      "sha256_raw": "f093eb2ed1c66db16eeec34959bb5520759dc080239784b693f5d78ac43084b6",
+      "sha256_lf": "f093eb2ed1c66db16eeec34959bb5520759dc080239784b693f5d78ac43084b6",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_prescreen_2026-12-19.json",
+      "kind": "json",
+      "size_bytes": 3328,
+      "sha256_raw": "c656ca5f6bdb7bce3ff70b545314ae5d5294248781ce54d8b859d256d28d465a",
+      "sha256_lf": "d69afd2e835b2322f5efd1dff6778c57a35e591c8892963ea13fd460f7af1ed1",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "kind": "json",
+      "size_bytes": 3901,
+      "sha256_raw": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "sha256_lf": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e39_e34_ingest_2026-12-20.json",
+      "kind": "json",
+      "size_bytes": 22880,
+      "sha256_raw": "19703e2074fd49c191a82ff08488857c27a75b794dd74d14147e1584c1693900",
+      "sha256_lf": "19703e2074fd49c191a82ff08488857c27a75b794dd74d14147e1584c1693900",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e45_top1_unified_2026-12-22.json",
+      "kind": "json",
+      "size_bytes": 5074,
+      "sha256_raw": "b1fb6544045911adddf1ec1732f74e89dfcb6e8e740f98f01db0e73c0e2efc6e",
+      "sha256_lf": "b1fb6544045911adddf1ec1732f74e89dfcb6e8e740f98f01db0e73c0e2efc6e",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json",
+      "kind": "json",
+      "size_bytes": 10564,
+      "sha256_raw": "257512f4c414538e4eec19a72a3588282bb2f65ee67e68c6b45a395deffbc089",
+      "sha256_lf": "257512f4c414538e4eec19a72a3588282bb2f65ee67e68c6b45a395deffbc089",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json",
+      "kind": "json",
+      "size_bytes": 22960,
+      "sha256_raw": "f4ffe980a3e196c07ed5696393a7dfbd52b71c9b59af21f0edd5226282943dbb",
+      "sha256_lf": "f4ffe980a3e196c07ed5696393a7dfbd52b71c9b59af21f0edd5226282943dbb",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "kind": "json",
+      "size_bytes": 4229,
+      "sha256_raw": "803d2ce1a295a4c701a29ccdfea1e19405422d514072f1c63d337ecb585f0591",
+      "sha256_lf": "803d2ce1a295a4c701a29ccdfea1e19405422d514072f1c63d337ecb585f0591",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json",
+      "kind": "json",
+      "size_bytes": 4568,
+      "sha256_raw": "c92a37dbee7d5fcbc1705ead7a1ec890934f6e629c40748b313321506f8bb764",
+      "sha256_lf": "c92a37dbee7d5fcbc1705ead7a1ec890934f6e629c40748b313321506f8bb764",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_baseline.json",
+      "kind": "json",
+      "size_bytes": 4114,
+      "sha256_raw": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+      "sha256_lf": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_legal_bs30.json",
+      "kind": "json",
+      "size_bytes": 4113,
+      "sha256_raw": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
+      "sha256_lf": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/param_reject_report.json",
+      "kind": "json",
+      "size_bytes": 8927,
+      "sha256_raw": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+      "sha256_lf": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/sweep_b4x.json",
+      "kind": "json",
+      "size_bytes": 14042,
+      "sha256_raw": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
+      "sha256_lf": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
+      "json_valid": true
+    }
+  ],
+  "sha_audit": [
+    {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "field": "sha256_raw",
+      "claimed": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "field": "sha256_lf",
+      "claimed": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "field": "sha256_raw",
+      "claimed": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "field": "sha256_lf",
+      "claimed": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "field": "sha256_raw",
+      "claimed": "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "field": "sha256_lf",
+      "claimed": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+      "owner": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "field": "sha256_raw",
+      "claimed": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "owner": "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "field": "sha256_lf",
+      "claimed": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "owner": "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "field": "sha256_raw",
+      "claimed": "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4",
+      "owner": "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "field": "sha256_lf",
+      "claimed": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+      "owner": "projects/results/ipm8p48s/e56_efficiency_bound_2026-12-25.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "field": "full_loss_top1.e38_sha256_disk",
+      "claimed": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "field": "full_loss_top1.e49_sha256_disk",
+      "claimed": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "ok": true
+    },
+    {
+      "path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "field": "full_loss_top1.e13_sha256_disk",
+      "claimed": "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "field": "load_four.evidence_sha256",
+      "claimed": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "ok": true
+    }
+  ],
+  "missing": [],
+  "stale": []
+}

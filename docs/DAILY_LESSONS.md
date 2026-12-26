@@ -1133,3 +1133,23 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - 三项工具线维度全部独立承载，E36 16 级 counts 始终 16/0/0、overall=PASS；既有证据 JSON / 判据 / 声明带 / 共享 store 零改动，未 `--freeze`，零 AEDT；三态护栏合计 E51 20 + E54 18 + E56 18 = **56 passed**，且证据 JSON 全部遵守 12-25「只记仓库相对路径」新规。
 - §0 口径首次落到机器可读台账：后续任何「case/天」提升必须声明分母（切片求解 vs 设计 case），不得把 39 理论上限或 24h 换算当实测达标；`TOOL_NEXT` 按 §4 自提 **E52（契约校验器维度健康度自检）**，主线唯一 `NEXT_P0`=E55 未动，rrule 未改。
+
+## 2026-12-26（14:00 触发，18:06 起跑）— 工具线 E52 契约校验器维度健康度自检 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线 11:30 已收工（HEAD `77f910d`），本线可写。BACKLOG 状态列唯一 `TOOL_NEXT`=E52（E51/E54/E56 12-25 DONE），主线唯一 `NEXT_P0`=E55；分担项 E54/E56 均 DONE。
+- 契约校验器 `interface_contract_checker.py` 已累积 11 个独立维度与 83 项硬校验，但缺少机器可读的「维度接入健康度」自检：新维度可能漏接 `check_contracts()` 聚合、返回字典、overall 提升或 `format_table()`，或意外污染 E36 16 级 counts，且证据 SHA 声明没有全量对账入口。
+- 工作区存在主线 12-26 未提交产物（E59 DONE 状态行、`docs/GAP_FLUX_ANALYSIS.md`、`interface_contract_checker.py` 的 EOL 变体修复、`tests/test_e5{4,6}_*.py` 等）；本线不覆盖、不 add、不替主线收口。
+
+### 根因
+- 维度接入契约此前靠人工评审与约定维持，没有从代码 AST 反射出「已登记维度清单」并与聚合调用/返回键/overall 提升/表格呈现做逐项闭环；命名也不统一（10 个维度报告键与函数名去 `check_` 同名，E51 为 `check_solve_duration_ledger` → 报告键 `solve_duration`），若写死映射会漏检或误报。
+- 证据 SHA 声明分散在多维索引 JSON 与实跑报告的 `sha256_raw`/`sha256_lf`/`evidence_sha256`/`*_sha256_disk` 字段中，且 Windows CRLF 与 CI LF 检出对应不同 SHA，必须按行尾变体逐位对账而非单值比较。证据 `projects/results/ipm8p48s/e52_contract_health_2026-12-26.json`、`projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json`。
+
+### 突破
+- **E52 DONE**：新增根目录 `e52_contract_health_index.py`（纯 stdlib、只读；不修改 `interface_contract_checker.py`）+ 证据 `projects/results/ipm8p48s/e52_contract_health_2026-12-26.json`（全仓库相对路径）+ `tests/test_e52_contract_health.py` **18 passed** + 图 `projects/results/figures/2026-12-26/e52_contract_health.png`（dpi180 三面板带单位）。
+- 反射实测（源码 AST 而非手写）：独立维度 **11 个**（排除 4 个基础设施 `check_*`），`check_contracts()` 调用/返回字典/overall 提升/`format_table()` 呈现均 **11/11**；`counts` 表达式 `rows_only=True`（仅由 `rows` 三态求和构成），实跑 counts **16/0/0**、overall=PASS；11 维度 verdict 全 PASS，硬校验合计 **83 项**（10 维度 hard_checks + E37 geometry_linkage anchors 4 项）；21 项反射证据引用全存在且无机器绝对路径，**14/14 项证据 SHA 声明逐位对账**（CRLF/LF 行尾变体）。10 项硬校验全 PASS。
+- 三态护栏覆盖漏接入新维度/返回键缺失/overall 未提升/表格漏呈现/counts 污染/维度 verdict 与硬校验漂移/证据 SHA 漂移/绝对路径→STALE、checker 缺失或报告缺维度→MISSING；`ruff check` 全绿。
+
+### 对 skill 的影响
+- 维度健康度首次成为可执行门禁：后续每新增一个 `check_*` 维度，`python e52_contract_health_index.py --check` 即可检出漏聚合或污染；E36 16/0/0 不被任何独立维度污染。既有证据 JSON / 判据 / 声明带 / 共享 store 零改动，未 `--freeze`，零 AEDT；只 add 本线产物，主线工作区遗留原样保留。
+- `TOOL_NEXT` 按 §4 自提 **E60（全仓证据 JSON 路径与行尾规范巡检索引）**，直接针对 12-25 CI 第二根因减少人工介入与无效返工；主线唯一 `NEXT_P0`=E55 未动，rrule 未改。
