@@ -1153,3 +1153,21 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - 维度健康度首次成为可执行门禁：后续每新增一个 `check_*` 维度，`python e52_contract_health_index.py --check` 即可检出漏聚合或污染；E36 16/0/0 不被任何独立维度污染。既有证据 JSON / 判据 / 声明带 / 共享 store 零改动，未 `--freeze`，零 AEDT；只 add 本线产物，主线工作区遗留原样保留。
 - `TOOL_NEXT` 按 §4 自提 **E60（全仓证据 JSON 路径与行尾规范巡检索引）**，直接针对 12-25 CI 第二根因减少人工介入与无效返工；主线唯一 `NEXT_P0`=E55 未动，rrule 未改。
+
+## 2026-12-26（11:30 触发，16:36 起跑，20:2x 收口）— CI 第三根因（EOL SHA 漂移）根治 + E59 I2 全整直径三片 401 点空载全 PASS
+
+### 问题
+- 开工 CI run `51817479244`（head `77f910d` 逐位一致）`conclusion=failure`：16 job = **10 个 `Test` job failure**（`ubuntu/windows/macos-latest · py3.10–3.13` 全组）+ 3 success + 2 cancelled + 1 skipped；job log API 403 无 admin 权限。
+- 多日顺延的 E59（用户 12-25 03:02 确认的 I2 全整直径 + Hs1=1 mm 新槽型）需在单日唯一三片真机窗口内完成 401 点空载五项验证。
+
+### 根因
+- **CI 第三根因实锤（干净检出复现，非猜测）**：`git archive HEAD` 到异路径跑全量 `pytest -q` 得 `23 failed / 1259 passed / 3 skipped`；其中 21 个失败为契约维度 `STALE`，根因是 `.gitattributes * text=auto eol=lf` 下 CI 检出 LF、Windows 工作树长期 CRLF，而 E42/E54/E56 等证据 JSON 登记的 SHA 锚点采自 Windows CRLF 字节（如 E38 `a23906b8…` CRLF vs `caf4eb06…` LF），`interface_contract_checker.py` 的 `check_ingest_migration`/`e54_e38_sha_ok`/`check_full_loss_top1`/`check_efficiency_bound` 与 `tests/test_e54_full_loss_top1.py`/`tests/test_e56_efficiency_bound.py` 直接比对 raw 磁盘 SHA，导致 CI 干净检出必红。另 2 个失败为 `git archive` 无 `.git` 与 Windows 报告重写出图行尾差异的复现假象，非 CI 缺陷。
+- **E59 风险点**：`ipm_geom.coil_layers(cfg)` 自动扫描给 x∈[48.70, 61.27]（12.57 mm），与定源 12.52 mm（x∈[48.75, 61.27]）差 0.05 mm；`slot_profile.capsule_key_points` 不含 `Hs1` 字段（由 `r_step=48.5` 表达 `Hs1=1.0`）。冻结资产不可改，也不能改判据凑结果。
+
+### 突破
+- **CI 根治**：统一复用已有 `interface_contract_checker._sha256_eol_variants()`（只容 CRLF/LF 行尾差异，不容内容篡改）到 E42/E54/E56 四个比较点；两处测试断言改为 EOL 变体比对；新增 `tests/test_contract_eol_sha_ci.py`（全仓 `git ls-files` 内容 LF 归一化副本模拟 CI 检出，校验 E43/E36/E54/E56 全 PASS，2 passed）。干净检出 13 个原失败测试文件 **294 passed**，本地补丁 43 passed、ruff 全过。
+- **E59 DONE（三片 401 点空载真机，五项全 PASS）**：新增非冻结 `i2_integer_noload.py` / `i2_integer_plot.py` + `tests/test_i2_integer_noload.py`（7 passed）；以 `_i2_coil_layers` 临时替换仅改 x_lo 48.70→48.75，96 边反旋转核验 `max_err=6e-7 mm`，冻结资产/梨形基线/平衡点 A 证据零改动、未 `--freeze`。9 项几何全 PASS（槽面积 44.234 mm²、B_t 1.6439 ≤1.65、台阶齿宽 3.3486≥3.3362、槽底净距 5.050 mm）；探针 gap_r 46.64 / yoke_r 64.0 / band_r 46.5 mm；`StatorOuter` AEDT 实测 8617.9919 vs 解析 8608.4345 mm²（+0.111%，弧离散差 `assumption=待验证`）。M1 三片全 `VALIDATE_OK`（109 sheet、96 边零 intersect，建模 49.6/54.2/60.1 s）；M2 三片 `ANALYZE_OK 1599.1/1498.6/1475.8 s`（各 9 CSV、401 点）。逐点平均独立重算：**Bg 0.72388638172 T**（vs E34 −1.801%、E19 域外推 0.7452 误差 −2.86%）、**BEMF 142.65871460 V**（+3.666%、距上限 145 V 余 2.3413 V）、**齿槽 0.29854567 N·m**（−37.04%）、**B_tooth 1.22199251 T**、**B_yoke 1.21301395 T**。气隙双图（零 AEDT）Bg 0.723886382 / Br_max 0.723023577 / Bt_max 0.124956960 / h12 1.6866% / 周长 293.0478 mm / 2896 点，E53 合并证据 status=PASS、诊断条目 0；5 张 dpi180 图 + `ExportModelImageToFile` 建模图 `projects/results/figures/2026-12-26/`；6 份新证据 JSON 全仓库相对路径、无机器绝对路径；收工 `tasklist` 无 ansysedt 进程。
+
+### 对 skill 的影响
+- **CI 新规**：所有证据 SHA 声明的比对一律走 `_sha256_eol_variants`，禁止 raw 字节直接比对；新维度必须包含 LF 检出回归护栏。E60（全仓证据 JSON 路径与行尾规范巡检索引）已由副线自提 `TOOL_NEXT`，与本轮根因同向。
+- **工程结论边界**：I2 五项空载判据全 PASS，且齿槽较 E34 降 37.04%，但 Bg 较 E19 预测低 2.86%、BEMF 距 145 V 上限仅 2.3413 V；负载四项、全损耗 P_cu、Imax 13.365 A 与起动曲线均未做真机，标 `assumption=待验证`，不得用 `P_cu≈111.8 W` 解析估算冒充达标。主线唯一 `NEXT_P0` 仍 E55、副线 `TOOL_NEXT` E60；E57 负载与起动曲线顺延至 12-27 起，rrule 未改。

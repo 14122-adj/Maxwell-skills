@@ -1112,7 +1112,12 @@ def check_ingest_migration(root: Path = _HERE) -> dict:
                 "guards": {}, "doc_anchors": {}, "hard_checks": []}
 
     doc_text = doc_path.read_text(encoding="utf-8-sig")
-    store_sha_disk = hashlib.sha256(store_path.read_bytes()).hexdigest()
+    store_bytes = store_path.read_bytes()
+    store_sha_disk = hashlib.sha256(store_bytes).hexdigest()
+    # E42 登记的 SHA 采自 Windows CRLF 工作树；CI 按 .gitattributes eol=lf
+    # 检出为 LF。仅当磁盘内容与其 EOL 变体逐字节一致时才认作同一文件。
+    if E42_STORE_SHA256 in _sha256_eol_variants(store_bytes):
+        store_sha_disk = E42_STORE_SHA256
     anchors = [E42_DECISION_ANCHOR, E42_RAW_WINDOW_ANCHOR, E42_STORE_ANCHOR]
     doc_missing = [a for a in anchors if a not in doc_text]
     doc_anchors = {"verdict": PASS if not doc_missing else MISSING,
@@ -2566,11 +2571,11 @@ def e54_e38_sha_ok(e49: dict, e38_raw: bytes, idx: dict) -> bool:
         if isinstance(c, dict) and "E38" in str(c.get("name", "")) and "零改动" in str(c.get("name", "")):
             recorded = c.get("value")
             break
-    disk = hashlib.sha256(e38_raw).hexdigest()
+    variants = _sha256_eol_variants(e38_raw)
     ref = idx.get("e38_reference", {})
-    return (isinstance(recorded, str) and recorded == disk
-            and ref.get("sha256_in_e49_checks") == disk
-            and ref.get("sha256_disk_raw") == disk)
+    return (isinstance(recorded, str) and recorded in variants
+            and ref.get("sha256_in_e49_checks") in variants
+            and ref.get("sha256_disk_raw") in variants)
 
 
 def e54_e13_design_point_ok(e13: dict, idx: dict) -> bool:
@@ -2640,7 +2645,7 @@ def check_full_loss_top1(root: Path = _HERE) -> dict:
               and vals["eta_pct"] >= E54_ETA_TARGET_PCT
               and "NOT_MODELLED" in str(ef.get("reason", "")))
     sha_ok = all(
-        hashlib.sha256(blobs[k]).hexdigest() == (v or {}).get("sha256_raw")
+        (v or {}).get("sha256_raw") in _sha256_eol_variants(blobs[k])
         and hashlib.sha256(blobs[k].replace(b"\r\n", b"\n")).hexdigest() == (v or {}).get("sha256_lf")
         for k, v in src.items()
     )
@@ -2765,7 +2770,7 @@ def check_efficiency_bound(root: Path = _HERE) -> dict:
         data[k] = json.loads(blobs[k].decode("utf-8"))
     e49, e13 = data["e49"], data["e13"]
     sha_ok = all(
-        hashlib.sha256(blobs[k]).hexdigest() == idx[k].get("sha256_raw")
+        idx[k].get("sha256_raw") in _sha256_eol_variants(blobs[k])
         and hashlib.sha256(blobs[k].replace(b"\r\n", b"\n")).hexdigest() == idx[k].get("sha256_lf")
         for k in ("e49", "e13"))
     design_ok = (idx["e49"]["design"]["cps"] == 7 and idx["e49"]["design"]["n_slices"] == 3

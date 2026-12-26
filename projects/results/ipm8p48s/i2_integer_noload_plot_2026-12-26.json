@@ -1,0 +1,16 @@
+{
+  "case": "i2_integer_t15a083c7_skew075",
+  "date": "2026-12-26",
+  "dpi": 180,
+  "csv_rows": {
+    "tq_noload": 401,
+    "flux_a": 401
+  },
+  "torque_unit_header": "\"Time [ms]\",\"Moving1.Torque [mNewtonMeter]\"",
+  "flux_unit_header": "\"Time [ms]\",\"FluxLinkage(WindingA) [Wb]\"",
+  "torque_scale": 0.001,
+  "cogging_pp_Nm": 0.298557,
+  "emf_a_rms_V": 142.7663,
+  "figure": "projects/results/figures/2026-12-26/i2_integer_noload_401pt.png",
+  "source_csvdir": "RUN_DIR/csv_spm_m2_i2_integer_t15a083c7_skew075_avg"
+}

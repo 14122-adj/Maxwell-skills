@@ -1,0 +1,16 @@
+{
+  "case": "i2_integer_t15a083c7_skew075",
+  "source_avg_csvdir": "RUN_DIR/csv_spm_m2_i2_integer_t15a083c7_skew075_avg",
+  "r_gap_mm": 46.64,
+  "circumference_mm": 293.0478,
+  "pole_pitch_mm": 36.631,
+  "n_points_full_circle": 2896,
+  "n_points_half_pole": 181,
+  "Br_max_T": 0.723023577,
+  "Br_min_T": -0.723023577,
+  "Bt_max_T": 0.12495696,
+  "Bmag_max_T": 0.723886382,
+  "png_br_bt": "projects/results/figures/2026-12-26/gap_circle_br_bt_i2_integer_t15a083c7_skew075.png",
+  "png_br": "projects/results/figures/2026-12-26/gap_circle_br_i2_integer_t15a083c7_skew075.png",
+  "note": "由 0–22.5° 半极距 181 点 3片斜槽逐点平均 CSV 按 8 极对称性延拓为完整360° 机械圆周（4 电周期）；Br=[half,-half[::-1],-half,half[::-1]]，Bt=[half,half[::-1],-half,-half[::-1]]；Distance=θ_mech[rad]×r_gap。纯解析零 AEDT，不生成新仿真值。"
+}

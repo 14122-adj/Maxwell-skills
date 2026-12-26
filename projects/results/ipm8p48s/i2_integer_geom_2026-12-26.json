@@ -1,0 +1,149 @@
+{
+  "case": "i2_integer_geom",
+  "date": "2026-12-26",
+  "design": {
+    "stator_od": 150.0,
+    "stator_id": 94.0,
+    "airgap": 1.0,
+    "rotor_od": 92.0,
+    "spm_core_od": 89.0,
+    "t_pm": 1.5,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew": 0.75,
+    "yoke_min": 12.0
+  },
+  "geometry": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "槽口齿宽 ≥ b_t_min",
+        "value": 5.1523,
+        "limit": 3.3362,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "x1 齿宽 ≥ b_t_min",
+        "value": 5.2177,
+        "limit": 3.3362,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "台阶处齿宽 ≥ b_t_min",
+        "value": 3.3486,
+        "limit": 3.3362,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "齿部磁密 B_t ≤ 1.65",
+        "value": 1.6439,
+        "limit": 1.65,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭厚 ≥ yoke_min",
+        "value": 12.0,
+        "limit": 12.0,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭部 B_yoke ≤ 1.45",
+        "value": 1.3762,
+        "limit": 1.45,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "槽面积 ≥ 铜耗所需",
+        "value": 44.234,
+        "limit": 37.744,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "Rs = Bs2/2 相切",
+        "value": 1.5,
+        "limit": 1.5,
+        "op": "==",
+        "status": "PASS"
+      },
+      {
+        "name": "相邻槽底净距 ≥ 1.0 mm",
+        "value": 5.05,
+        "limit": 1.0,
+        "op": ">=",
+        "status": "PASS"
+      }
+    ],
+    "dims": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs1": 1.0,
+      "Hs1": 1.0,
+      "Bs2": 3.0,
+      "Rs": 1.5,
+      "Hs2": 16.0,
+      "r_step": 48.5
+    },
+    "areas": {
+      "slot_analytic": 44.234,
+      "slot_effective": 44.034
+    }
+  },
+  "flat_wire": {
+    "shape": "矩形扁线双边（关于 y=0 对称，顶部半圆留空）",
+    "radial_length_mm": 12.52,
+    "tangential_width_mm": 1.0752,
+    "x_range": [
+      48.75,
+      61.27
+    ],
+    "y_outer": 1.2752,
+    "gap_mm": 0.4,
+    "wall_mm": 0.2248,
+    "area_one_side_mm2": 13.4615,
+    "copper_window_two_sides_mm2": 26.923,
+    "window_ratio_pct": 60.86,
+    "auto_coil_layers": {
+      "x_range": [
+        48.7,
+        61.27
+      ],
+      "y_outer": 1.2752,
+      "area_one_side_mm2": 13.515
+    },
+    "x_lo_patch": {
+      "from_mm": 48.7,
+      "to_mm": 48.75,
+      "delta_mm": 0.05,
+      "reason": "定源 12.52 mm 径向长度；不改冻结的 ipm_geom.coil_layers"
+    },
+    "imax_a": 13.365,
+    "cps": 7,
+    "J_peak_A_per_mm2": 0.9928,
+    "P_cu_baseline_W": 113.786,
+    "P_cu_inv_area_est_W": 87.6,
+    "P_cu_E19_extrap_W": 111.8,
+    "assumption": "P_cu 两种估算均为 assumption=待验证（铜窗反比与 E19 域外推，t_pm=1.5/g=1.0 超 E19 标定域 [0.65,0.96]），须 401 点真机确认；扁线绝缘/BOM 待验证。"
+  },
+  "probe": {
+    "gap_r_mm": 46.64,
+    "tooth_angle_deg": 3.75,
+    "tooth_r_lo_mm": 48.5,
+    "tooth_r_hi_mm": 61.0,
+    "yoke_r_mm": 64.0,
+    "band_r_mm": 46.5,
+    "airgap_ring_inner_r_mm": 46.5,
+    "airgap_ring_area_mm2": 146.86945655532284,
+    "StatorOuter_expect_mm2": 8608.4345,
+    "rotor_area_expect_mm2": 5508.689726927155,
+    "n_sheets_expect": 109,
+    "matches_brief": true
+  },
+  "note": "opt-in I2 定源；冻结资产/梨形基线/平衡点 A 证据零改动；判据未改、未 --freeze；解析预筛非 FEA 性能结论。"
+}

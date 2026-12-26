@@ -99,7 +99,8 @@ def test_two_sha_verbatim(rep):
     import hashlib
     for k in ("e49", "e13"):
         b = (ROOT / idx[k]["path"]).read_bytes()
-        assert hashlib.sha256(b).hexdigest() == idx[k]["sha256_raw"]
+        # EOL 变体：CI 为 LF、Windows 工作树可为 CRLF；内容篡改会同时破坏两者
+        assert idx[k]["sha256_raw"] in icc._sha256_eol_variants(b)
         assert hashlib.sha256(b.replace(b"\r\n", b"\n")).hexdigest() == idx[k]["sha256_lf"]
 
 

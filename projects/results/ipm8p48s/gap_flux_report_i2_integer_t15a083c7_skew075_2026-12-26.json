@@ -1,0 +1,80 @@
+{
+  "case": "i2_integer_t15a083c7_skew075",
+  "date": "2026-12-26",
+  "stage": "E53",
+  "status": "PASS",
+  "source_avg_csvdir": "RUN_DIR/csv_spm_m2_i2_integer_t15a083c7_skew075_avg",
+  "csv_reused": true,
+  "merged": {
+    "Bg_b_max_T": 0.723886382,
+    "Br_max_T": 0.723023577,
+    "Br_min_T": -0.723023577,
+    "Bt_max_T": 0.12495696,
+    "Br_at_pole_axis_T": 0.5708507,
+    "h12_pct_avg": 1.6866,
+    "h12_pct_per_slice": [
+      1.4464,
+      0.8495,
+      2.6998
+    ],
+    "circumference_mm": 293.0478,
+    "pole_pitch_mm": 36.631,
+    "n_points_full_circle": 2896,
+    "n_points_half_pole": 181,
+    "r_gap_mm": 46.64
+  },
+  "baseline": {
+    "Bg_b_max_T": 0.737170775,
+    "Br_max_T": 0.73419404,
+    "Br_min_T": -0.73419404,
+    "Bt_max_T": 0.178700944,
+    "Br_at_pole_axis_T": 0.485837239,
+    "h12_pct_avg": 2.221,
+    "circumference_mm": 290.9272,
+    "pole_pitch_mm": 36.3659,
+    "n_points_full_circle": 2896,
+    "r_gap_mm": 46.3025
+  },
+  "delta_vs_e34": {
+    "Bg_b_max_T": -0.013284393,
+    "Br_max_T": -0.011170463,
+    "Br_min_T": 0.011170463,
+    "Bt_max_T": -0.053743984,
+    "Br_at_pole_axis_T": 0.085013461,
+    "h12_pct_avg": -0.5344,
+    "circumference_mm": 2.1206,
+    "pole_pitch_mm": 0.2651,
+    "n_points_full_circle": 0,
+    "r_gap_mm": 0.3375
+  },
+  "consistency_ok": true,
+  "diagnostic_band": {
+    "br_bg_diff_max_T": 0.005,
+    "bt_max_max_T": 0.25,
+    "h12_pct_avg_max": 5.0
+  },
+  "diagnostic_entries": [],
+  "next_candidate": null,
+  "images": {
+    "wave": "projects/results/figures/2026-12-26/gap_flux_i2_integer_t15a083c7_skew075.png",
+    "circle_br_bt": "projects/results/figures/2026-12-26/gap_circle_br_bt_i2_integer_t15a083c7_skew075.png",
+    "circle_br": "projects/results/figures/2026-12-26/gap_circle_br_i2_integer_t15a083c7_skew075.png",
+    "dpi": 180
+  },
+  "source_evidence": {
+    "wave_json": "projects/results/ipm8p48s/gap_flux_i2_integer_t15a083c7_skew075.json",
+    "circle_json": "projects/results/ipm8p48s/gap_circle_i2_integer_t15a083c7_skew075.json",
+    "wave_sha256_before": "860f32cc49ccd8bd63d00e304297b08f191ebf2a39e66d1535605689caaf0812",
+    "circle_sha256_before": "e85bba0fc3ef7e2276135fcf1639d8aedc930302d446c3b18fd943496336f78d",
+    "pre_run_sha256": {
+      "projects/results/ipm8p48s/gap_flux_i2_integer_t15a083c7_skew075.json": "860f32cc49ccd8bd63d00e304297b08f191ebf2a39e66d1535605689caaf0812",
+      "projects/results/ipm8p48s/gap_circle_i2_integer_t15a083c7_skew075.json": "e85bba0fc3ef7e2276135fcf1639d8aedc930302d446c3b18fd943496336f78d"
+    }
+  },
+  "boundaries": [
+    "Bg 用 |B| 弧峰，不得与 Br_max 混比",
+    "三片局部坐标 h=12 同相，平均不削弱局部空间谐波；禁用 h12 幅值下降论证斜槽齿槽改善",
+    "诊断带仅触发自优化建议，不改判据/声明带/共享 store/既有证据",
+    "纯解析零 AEDT；8 极对称延拓残差 0 属构造恒等，非独立实测校验"
+  ]
+}

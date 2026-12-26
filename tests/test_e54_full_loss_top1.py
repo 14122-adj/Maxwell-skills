@@ -94,12 +94,13 @@ def test_four_values_recomputed_from_e49(rep):
 
 
 def test_e38_and_e13_sha_verbatim(rep):
-    assert rep["e38_sha256_disk"] == \
-        "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42"
-    assert rep["e49_sha256_disk"] == \
-        "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83"
-    assert rep["e13_sha256_disk"] == \
-        "0ec61a874bafbcb21b4d57fdb4b372d8ce1ae9e744d1ba75a9429754abe9f3f4"
+    """行尾归一化：CI 按 .gitattributes eol=lf 检出，Windows 工作树可带 CRLF。"""
+    assert rep["e38_sha256_disk"] in icc._sha256_eol_variants(
+        (ROOT / icc.E54_E38_JSON).read_bytes())
+    assert rep["e49_sha256_disk"] in icc._sha256_eol_variants(
+        (ROOT / icc.E54_E49_JSON).read_bytes())
+    assert rep["e13_sha256_disk"] in icc._sha256_eol_variants(
+        (ROOT / icc.E54_E13_JSON).read_bytes())
 
 
 def test_rows_3x6_401_transient(rep):
