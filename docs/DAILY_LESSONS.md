@@ -1171,3 +1171,22 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **CI 新规**：所有证据 SHA 声明的比对一律走 `_sha256_eol_variants`，禁止 raw 字节直接比对；新维度必须包含 LF 检出回归护栏。E60（全仓证据 JSON 路径与行尾规范巡检索引）已由副线自提 `TOOL_NEXT`，与本轮根因同向。
 - **工程结论边界**：I2 五项空载判据全 PASS，且齿槽较 E34 降 37.04%，但 Bg 较 E19 预测低 2.86%、BEMF 距 145 V 上限仅 2.3413 V；负载四项、全损耗 P_cu、Imax 13.365 A 与起动曲线均未做真机，标 `assumption=待验证`，不得用 `P_cu≈111.8 W` 解析估算冒充达标。主线唯一 `NEXT_P0` 仍 E55、副线 `TOOL_NEXT` E60；E57 负载与起动曲线顺延至 12-27 起，rrule 未改。
+
+## 2026-12-27（14:00 触发）— 工具线 E60 全仓证据 JSON 路径与行尾规范巡检 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑，本线可写。HEAD=`3830f80`，BACKLOG 状态列唯一 `TOOL_NEXT`=E60；分担项 E54/E56 均 DONE；主线唯一 `NEXT_P0`=E55 未动。工作区他线遗留（`skew_slice_check.json` CRLF、多个 `.miora`、`PATCH_GUIDE`、`coverage.xml`、`.coverage`）一律未覆盖、未 add、未替主线收口。
+- 12-25 CI 第二根因（证据 JSON 写机器绝对路径、Windows CRLF 与 CI LF 行尾 SHA 漂移）与 12-26 第三根因（契约维度 raw SHA 误判 STALE）此前只在单次提交中修补，缺少全仓机器可读巡检：到底多少文件带绝对路径、多少 SHA 声明属于纯行尾差异、CI 检出内容与 Windows 工作树是否逐字节一致，均无统一台账。
+
+### 根因
+- `.gitattributes * text=auto eol=lf` 使 CI 检出 LF、Windows 工作树长期 CRLF：`projects/results/ipm8p48s/e60_evidence_hygiene_2026-12-27.json` 实测全仓 git 跟踪 JSON **230** 份中 **CRLF 175 / LF 55 / MIXED 0**；**230/230** LF 归一化内容计算出的 git blob SHA1 与 `git ls-tree HEAD` 完全命中，证明内容无差异、纯行尾差异。
+- 同一内容在 CRLF 与 LF 下 SHA256 不同：**78 项携带 SHA 声明中 10 项 `PASS_EOL_ONLY`**（如 E38 真机证据 `a23906b8…` CRLF vs `caf4eb06…` LF；E13 `0ec61a87…` vs `6d1a5185…`），若按 raw 字节比对必判 STALE；raw 一致的 62 项、内容篡改 0 项、目标缺失 0 项、未映射 6 项（E23 构建脚本 SHA，非证据 JSON）。
+- 绝对路径命中 **141 文件 / 618 处**（`RUN_DIR` 574 / `REPO_ROOT` 42 / `ANSYS_INSTALL` 2），全部位于 12-24 及以前的历史证据；12-25 路径新规之后 **0 处**。证据：`projects/results/ipm8p48s/e60_evidence_hygiene_2026-12-27.json`、`docs/DAILY_LESSONS.md` 12-25 段、`docs/BACKLOG.md:196`。
+
+### 突破
+- **E60 DONE**：新增根目录 `e60_evidence_hygiene_index.py`（纯 stdlib、只读、零 AEDT）+ 证据 `projects/results/ipm8p48s/e60_evidence_hygiene_2026-12-27.json`（LF、全仓库相对路径、绝对路径命中全部脱敏为 `RUN_DIR/<basename>` 等类别）+ `tests/test_e60_evidence_hygiene.py` **18 passed** + 图 `projects/results/figures/2026-12-27/e60_evidence_hygiene.png`（dpi180 三面板带单位）。
+- **11 项硬校验全 PASS**：跟踪 JSON 枚举/解析 230/230、逐文件 `sha256_raw`/`sha256_lf`/`sha256_crlf`、git blob LF 一致性 230/230、EOL 分类完备、新规后绝对路径 0、历史 618 处脱敏登记、78 项 SHA 声明 EOL 变体对账（62 raw / 10 EOL_ONLY / 0 TAMPER）、纯行尾差异与篡改分离、E36 16 级 counts 16/0/0 与 overall=PASS 不污染、索引自身零机器绝对路径。三态护栏覆盖新规后绝对路径注入/声明篡改/混合行尾→STALE、checker 缺失或空列表→MISSING，只读二次运行逐位一致；ruff 全仓 All checks passed。
+
+### 对 skill 的影响
+- 12-25/12-26 两轮 CI 根因首次成为可重复执行的全仓门禁：`python e60_evidence_hygiene_index.py --check` 一条命令即可检出新证据 JSON 的绝对路径违规、行尾混合与 SHA 声明伪造，每次提交前可执行，直接减少人工介入与无效 CI 返工。
+- 依据 §4 自提 **E61（全仓 Python 源码机器绝对路径依赖巡检索引，E60 代码侧补集）** 置副线唯一 `TOOL_NEXT`，针对 12-22 CI 第一根因 `RUN_DIR = "D:/ANSYS_Run"`；主线唯一 `NEXT_P0`=E55 未动，rrule 未改。既有证据 JSON / 判据 / 声明带 / 共享 store 零改动、未 `--freeze`、零 AEDT。
