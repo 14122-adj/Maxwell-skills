@@ -1,0 +1,107 @@
+{
+  "case": "i2_integer_m4_steady_soft",
+  "date": "2026-12-27",
+  "stage": "E59 I2 全整直径设计点 M4 稳态 1500 rpm + 电流软启动：转矩 0→25 N·m 曲线（401 点）",
+  "design_point": {
+    "stator_od": 150.0,
+    "stator_id": 94.0,
+    "airgap": 1.0,
+    "rotor_od": 92.0,
+    "spm_core_od": 89.0,
+    "t_pm": 1.5,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "slot_type": "capsule",
+    "slot_Bs2": 3.0,
+    "slot_Rs": 1.5,
+    "slot_Hs2": 16.0,
+    "slot_Hs1": 1.0,
+    "slot_r_step": 48.5,
+    "yoke_min": 12.0,
+    "skew_slices": 1,
+    "note": "单片 0°（M4 稳态口径）；斜槽 0.75 三片负载口径属 E38/E49，禁混比"
+  },
+  "excitation": {
+    "imax_a": 12.993384288,
+    "source": "E59 真机 BEMF -> 冻结 ipm_m3_load.imax_from_bemf",
+    "bemf_rms_v": 142.65871460367157,
+    "phase_abs_deg": 90.0,
+    "sign": -1,
+    "f_hz": 100.0,
+    "soft_start_s": 0.02,
+    "formula": "i(t) = -Imax * min(t/T_soft,1) * sin(2*pi*100*t + phi_abs)",
+    "e19_extrap_imax_a": 13.365,
+    "note": "13.365 A 为 E19 域外推预测(assumption=待验证)，未用于 FEA；本曲线电流由 E59 真机 BEMF 经冻结函数反推"
+  },
+  "motion": {
+    "consider_mechanical_transient": false,
+    "rpm": 1500,
+    "note": "恒转速稳态口径（转速钉死 1500 rpm）；曲线描述电流环建立导致的转矩 0→25"
+  },
+  "timing": {
+    "stop_time": "0.2s",
+    "time_step": "0.0005s",
+    "n_steps": 400,
+    "n_points": 401,
+    "time_unit": "ms",
+    "save_fields_type": "None"
+  },
+  "torque": {
+    "n_points": 401,
+    "t_span_ms": [
+      0.0,
+      200.0
+    ],
+    "t_start_nm": -0.009657,
+    "t_peak_nm": 26.117,
+    "t_peak_ms": 55.0,
+    "t_min_nm": -0.009657,
+    "t_avg_nm": 25.2297,
+    "t_avg_plateau_nm": 25.2321,
+    "plateau_window_ms": [
+      160.5,
+      200.0
+    ],
+    "plateau_n_points": 80,
+    "plateau_pp_nm": 2.1165,
+    "plateau_pp_pct": 8.3891,
+    "t_settle_90pct_ms": 18.5,
+    "t_settle_95pct_ms": 19.5,
+    "overshoot_pct": 3.5169,
+    "speed_rpm": {
+      "n": 401,
+      "mean": 1500.0,
+      "min": 1500.0,
+      "max": 1500.0,
+      "pp": 0.0
+    }
+  },
+  "criteria": {
+    "start_near_zero": true,
+    "t_avg_in_band_22p5_27p5": true,
+    "settle_at_soft_start_15_30ms": true,
+    "plateau_pp_le_10pct": true
+  },
+  "criteria_source": "docs/DAILY_LESSONS.md 2026-12-05 M4 起动判据固化（四项，未改）；第五项「与冻结 baseline 对照 ≤0.5 N·m」因 I2 无同设计点负载基线→ not_applicable，仅记 E49 参考差",
+  "baseline_reference": {
+    "case": "e49_top1_full_loss(不同几何 t=0.96/airgap=0.675/梨形槽)",
+    "t_avg_nm": 24.9898,
+    "delta_reference_nm": 0.2399,
+    "note": "不同设计点，仅记录不作判据；不宣称 I2 负载四项已验"
+  },
+  "verdict": "PASS",
+  "figure": "projects/results/figures/2026-12-27/i2_integer_m4_steady_soft_401pt.png",
+  "evidence_paths": {
+    "source_csvdir": "RUN_DIR/csv_spm_m4_i2_integer_m4_steady_soft",
+    "tq_csv": "RUN_DIR/csv_spm_m4_i2_integer_m4_steady_soft/tq_start.csv",
+    "speed_csv": "RUN_DIR/csv_spm_m4_i2_integer_m4_steady_soft/speed.csv",
+    "m1_aedt": "RUN_DIR/SPM_8p48s_M4_i2_integer_m4_steady_soft.aedt",
+    "e59_noload_json": "projects/results/ipm8p48s/i2_integer_noload_check_2026-12-26.json"
+  },
+  "assumptions": [
+    "T_soft=20 ms 取伺服驱动器电流环建立时间典型值（assumption=待验证）",
+    "单片无斜槽（M4 稳态口径），不与三片斜槽 0.75 负载 T_avg 混比",
+    "I2 设计点负载四项、全损耗 P_cu 与 η 上界尚未真机（assumption=待验证）"
+  ],
+  "note": "证据 JSON 只记仓库相对路径；判据未改、失败留档、未删数据；建模图未在本轮新出（I2 几何与 E59 相同）"
+}

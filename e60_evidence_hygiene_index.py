@@ -17,6 +17,9 @@ git blob 一致性、携带 SHA 声明的 EOL 变体对账结果。
   本索引自身不含任何机器绝对路径（12-25 CI 新规）。
 * 12-25 为路径新规分界：12-25 及以后的证据 JSON 若出现绝对路径判 STALE；
   历史文件（12-24 及以前）的绝对路径作为 LEGACY 逐文件登记，不篡改既有证据。
+* 12-27 CI 根因修复：所有指标以 **LF 归一行尾**为唯一口径（仓库 .gitattributes eol=lf），
+  工作区原始行尾另记 `worktree_eol` 仅用于混合行尾诊断；`eol`/`eol_counts`/SHA 对账
+  因此在 Windows(CRLF/LF 混合工作区) 与 CI(全 LF 检出) 逐位一致。mix 判定取 worktree_eol。
 
 用法
 ----
@@ -255,8 +258,12 @@ def build_audit(root: Path = _HERE) -> dict:
         if not p.is_file():
             missing.append(f"跟踪 JSON 缺失: {rel}")
             continue
-        data = p.read_bytes()
-        lf = data.replace(b"\r\n", b"\n")
+        raw = p.read_bytes()
+        # 12-27 CI 根因修复：全量指标一律以 LF 归一行尾为口径（仓库 .gitattributes eol=lf），
+        # 工作区原始行尾仅记 worktree_eol 诊断 → 本地(CRLF/LF 混合工作区) 与 CI(全 LF 检出)
+        # 的 totals / hard_checks / sha 状态逐位一致，不再随平台抖动。
+        data = raw.replace(b"\r\n", b"\n")
+        lf = data
         crlf = lf.replace(b"\n", b"\r\n")
         row: dict = {
             "path": rel,
@@ -264,6 +271,7 @@ def build_audit(root: Path = _HERE) -> dict:
             "evidence_scope": rel.startswith(EVIDENCE_SCOPE),
             "size_bytes": len(data),
             "eol": classify_eol(data),
+            "worktree_eol": classify_eol(raw),
             "sha256_raw": hashlib.sha256(data).hexdigest(),
             "sha256_lf": hashlib.sha256(lf).hexdigest(),
             "sha256_crlf": hashlib.sha256(crlf).hexdigest(),
@@ -302,7 +310,7 @@ def build_audit(root: Path = _HERE) -> dict:
         targets[rel] = {"raw_bytes": data, "sha256_raw": row["sha256_raw"],
                         "sha256_lf": row["sha256_lf"]}
 
-        if row["eol"] == "MIXED":
+        if row["worktree_eol"] == "MIXED":
             stale.append(f"混合行尾: {rel}")
         if blobs and not row["git_blob_lf_match"]:
             stale.append(f"LF 归一化内容与 git blob 不一致: {rel}")
@@ -361,8 +369,9 @@ def build_audit(root: Path = _HERE) -> dict:
          "detail": f"逐文件输出 sha256_raw / sha256_lf / sha256_crlf {n}/{n}"},
         {"id": "GIT_BLOB_LF_CHECKOUT_MATCH", "verdict": PASS if (blobs and blob_matched == n) else STALE,
          "detail": f"LF 归一化内容 git blob SHA1 与 HEAD 一致 {blob_matched}/{n}（证明 CI 检出内容一致）"},
-        {"id": "EOL_TAXONOMY_COMPLETE", "verdict": PASS if (sum(eol_counts.values()) == n and eol_counts["MIXED"] == 0) else STALE,
-         "detail": f"CRLF={eol_counts['CRLF']} / LF={eol_counts['LF']} / MIXED={eol_counts['MIXED']} / NO_NEWLINE={eol_counts['NO_NEWLINE']}"},
+        {"id": "EOL_TAXONOMY_COMPLETE", "verdict": PASS if (sum(eol_counts.values()) == n and eol_counts["MIXED"] == 0
+                                                             and all(r["worktree_eol"] != "MIXED" for r in file_rows)) else STALE,
+         "detail": f"归一口径 CRLF={eol_counts['CRLF']} / LF={eol_counts['LF']} / MIXED={eol_counts['MIXED']} / NO_NEWLINE={eol_counts['NO_NEWLINE']}；工作区混合行尾 {sum(r['worktree_eol'] == 'MIXED' for r in file_rows)} 份"},
         {"id": "NO_POST_CUTOVER_ABSOLUTE_PATHS", "verdict": PASS if post_abs_hits == 0 else STALE,
          "detail": f"{POLICY_DATE} 及以后证据 JSON 绝对路径命中 {post_abs_hits} 处（违规即 STALE）"},
         {"id": "LEGACY_ABSOLUTE_PATHS_ACCOUNTED", "verdict": PASS if len(abs_files) > 0 else PASS,

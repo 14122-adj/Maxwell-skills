@@ -1,0 +1,598 @@
+{
+  "case": "E55_E49_load_layer_ingest",
+  "stage": "E55",
+  "date": "2026-12-27",
+  "purpose": "E49 负载层残差第二真机点 ingest 回闭环（n=2，LOO 首次可算；纯解析零 AEDT）",
+  "tri_state": {
+    "state": "PASS",
+    "reasons": []
+  },
+  "e38": {
+    "source": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+    "design": {
+      "t_pm": 0.96,
+      "pole_arc": 0.83,
+      "cps": 7,
+      "skew_slot": 0.75
+    },
+    "imax_a": 13.481054,
+    "csv_rows": [
+      401,
+      401,
+      401
+    ],
+    "four_measured": {
+      "t_avg_nm": 25.214,
+      "pp_pct": 3.3428,
+      "main_harmonic_pct": 0.6993,
+      "jump_max_pct": 1.3638
+    },
+    "three_precision_residuals": {
+      "static_kernel": {
+        "pred_nm": 24.66097610074906,
+        "measured_nm": 25.214,
+        "residual_nm": 0.5530238992509382,
+        "residual_pct": 2.1933207712022615
+      },
+      "e34_measured_bemf": {
+        "pred_nm": 25.053973521892708,
+        "measured_nm": 25.214,
+        "residual_nm": 0.16002647810729087,
+        "residual_pct": 0.6346731106024069
+      },
+      "e31_calibrated_bemf": {
+        "pred_nm": 24.9753255195068,
+        "measured_nm": 25.214,
+        "residual_nm": 0.23867448049319862,
+        "residual_pct": 0.9465950681890959
+      }
+    }
+  },
+  "e49": {
+    "source": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+    "design": {
+      "t_pm": 0.96,
+      "pole_arc": 0.83,
+      "cps": 7,
+      "skew_slot": 0.75
+    },
+    "imax_a": 13.481054,
+    "csv_rows": {
+      "tq_load.csv": 401,
+      "stranded_loss.csv": 401,
+      "solid_loss.csv": 401,
+      "core_loss_total.csv": 401,
+      "core_loss_stator.csv": 401,
+      "core_loss_rotor.csv": 401
+    },
+    "four_measured": {
+      "t_avg_nm": 24.9898,
+      "pp_pct": 3.4637,
+      "main_harmonic_pct": 0.6974,
+      "jump_max_pct": 1.373
+    },
+    "three_precision_residuals": {
+      "static_kernel": {
+        "pred_nm": 24.66097610074906,
+        "measured_nm": 24.9898,
+        "residual_nm": 0.32882389925093847,
+        "residual_pct": 1.3158324566460655
+      },
+      "e34_measured_bemf": {
+        "pred_nm": 25.053973521892708,
+        "measured_nm": 24.9898,
+        "residual_nm": -0.06417352189270886,
+        "residual_pct": -0.25679886150633
+      },
+      "e31_calibrated_bemf": {
+        "pred_nm": 24.9753255195068,
+        "measured_nm": 24.9898,
+        "residual_nm": 0.014474480493198882,
+        "residual_pct": 0.05792155396681399
+      }
+    },
+    "p_cu_w": 113.786,
+    "p_fe_w": 53.38777,
+    "eta_pct": 95.9152,
+    "eta_upper_bound": true,
+    "delta_vs_e38_nm": -0.2242
+  },
+  "load_layer": {
+    "n_points": 2,
+    "residual_key": "e34_measured_bemf",
+    "store": {
+      "case": "e55_load_layer_store",
+      "date": "2026-12-27",
+      "persisted_temp_roundtrip": true,
+      "shared_store_untouched": true
+    },
+    "loo_main": {
+      "status": "computed",
+      "n_points": 2,
+      "residual_key": "e34_measured_bemf",
+      "folds": [
+        {
+          "held_out": "E38_top1_load",
+          "factor_from_others": 0.9974385890590715,
+          "pred_nm": 25.053973521892708,
+          "loo_pred_nm": 24.9898,
+          "measured_nm": 25.214,
+          "err_nm": -0.22419999999999973,
+          "err_pct": -0.8891885460458465,
+          "abs_err_pct": 0.8891885460458465
+        },
+        {
+          "held_out": "E49_top1_full_loss",
+          "factor_from_others": 1.0063872693873273,
+          "pred_nm": 25.053973521892708,
+          "loo_pred_nm": 25.214000000000002,
+          "measured_nm": 24.9898,
+          "err_nm": 0.22420000000000329,
+          "err_pct": 0.8971660437458615,
+          "abs_err_pct": 0.8971660437458615
+        }
+      ],
+      "max_abs_err_pct": 0.8971660437458615,
+      "mean_abs_err_pct": 0.8931772948958541,
+      "note": "两点同设计点（E38 基线导出 vs E49 SetCoreLoss 副作用重解），LOO 反映求解/导出重复性，非跨设计点泛化；assumption=待验证"
+    },
+    "loo_by_key": {
+      "static_kernel": {
+        "status": "computed",
+        "n_points": 2,
+        "residual_key": "static_kernel",
+        "folds": [
+          {
+            "held_out": "E38_top1_load",
+            "factor_from_others": 1.0133337747016815,
+            "pred_nm": 24.66097610074906,
+            "loo_pred_nm": 24.9898,
+            "measured_nm": 25.214,
+            "err_nm": -0.22419999999999973,
+            "err_pct": -0.8891885460458465,
+            "abs_err_pct": 0.8891885460458465
+          },
+          {
+            "held_out": "E49_top1_full_loss",
+            "factor_from_others": 1.022425061238113,
+            "pred_nm": 24.66097610074906,
+            "loo_pred_nm": 25.214,
+            "measured_nm": 24.9898,
+            "err_nm": 0.22419999999999973,
+            "err_pct": 0.8971660437458473,
+            "abs_err_pct": 0.8971660437458473
+          }
+        ],
+        "max_abs_err_pct": 0.8971660437458473,
+        "mean_abs_err_pct": 0.893177294895847,
+        "note": "两点同设计点（E38 基线导出 vs E49 SetCoreLoss 副作用重解），LOO 反映求解/导出重复性，非跨设计点泛化；assumption=待验证"
+      },
+      "e34_measured_bemf": {
+        "status": "computed",
+        "n_points": 2,
+        "residual_key": "e34_measured_bemf",
+        "folds": [
+          {
+            "held_out": "E38_top1_load",
+            "factor_from_others": 0.9974385890590715,
+            "pred_nm": 25.053973521892708,
+            "loo_pred_nm": 24.9898,
+            "measured_nm": 25.214,
+            "err_nm": -0.22419999999999973,
+            "err_pct": -0.8891885460458465,
+            "abs_err_pct": 0.8891885460458465
+          },
+          {
+            "held_out": "E49_top1_full_loss",
+            "factor_from_others": 1.0063872693873273,
+            "pred_nm": 25.053973521892708,
+            "loo_pred_nm": 25.214000000000002,
+            "measured_nm": 24.9898,
+            "err_nm": 0.22420000000000329,
+            "err_pct": 0.8971660437458615,
+            "abs_err_pct": 0.8971660437458615
+          }
+        ],
+        "max_abs_err_pct": 0.8971660437458615,
+        "mean_abs_err_pct": 0.8931772948958541,
+        "note": "两点同设计点（E38 基线导出 vs E49 SetCoreLoss 副作用重解），LOO 反映求解/导出重复性，非跨设计点泛化；assumption=待验证"
+      },
+      "e31_calibrated_bemf": {
+        "status": "computed",
+        "n_points": 2,
+        "residual_key": "e31_calibrated_bemf",
+        "folds": [
+          {
+            "held_out": "E38_top1_load",
+            "factor_from_others": 1.0005795512247435,
+            "pred_nm": 24.9753255195068,
+            "loo_pred_nm": 24.9898,
+            "measured_nm": 25.214,
+            "err_nm": -0.22419999999999973,
+            "err_pct": -0.8891885460458465,
+            "abs_err_pct": 0.8891885460458465
+          },
+          {
+            "held_out": "E49_top1_full_loss",
+            "factor_from_others": 1.0095564111989965,
+            "pred_nm": 24.9753255195068,
+            "loo_pred_nm": 25.214,
+            "measured_nm": 24.9898,
+            "err_nm": 0.22419999999999973,
+            "err_pct": 0.8971660437458473,
+            "abs_err_pct": 0.8971660437458473
+          }
+        ],
+        "max_abs_err_pct": 0.8971660437458473,
+        "mean_abs_err_pct": 0.893177294895847,
+        "note": "两点同设计点（E38 基线导出 vs E49 SetCoreLoss 副作用重解），LOO 反映求解/导出重复性，非跨设计点泛化；assumption=待验证"
+      }
+    },
+    "kt_imax_bias": {
+      "residual_key": "e34_measured_bemf",
+      "factor_e38": 1.0063872693873273,
+      "factor_e49": 0.9974385890590715,
+      "factor_mean_n2": 1.0019129292231994,
+      "delta_factor_e49_vs_e38_pct": -0.8891885460458591,
+      "imax_adj_e38_a": 13.395493375236208,
+      "imax_adj_e49_a": 13.515673193191054,
+      "imax_adj_mean_n2_a": 13.455314934853767,
+      "delta_imax_e49_vs_e38_pct": 0.8971660437458562,
+      "t_pred_at_imax_nm": 25.053973521892708
+    },
+    "n1_reference": {
+      "factor_e38": 1.0063872693873273,
+      "imax_adj_e38_a": 13.395493375236208,
+      "loo_status_n1": "n/a (n=1)"
+    },
+    "assumption": "两点同设计点（E38 基线 vs E49 全损耗重解）：LOO 仅度量求解/导出重复性，不代表跨设计点泛化；常数偏置 assumption=待验证"
+  },
+  "noload_invariant": {
+    "delta_n_corpus": 0,
+    "h_changed": false,
+    "delta_feasible": 0,
+    "delta_flip": 0,
+    "top1_moved": false,
+    "delta_margin": 0.0,
+    "loo_within_declared_all": true,
+    "schema_rejected": true
+  },
+  "noload_before": {
+    "n_corpus": 7,
+    "h": 0.8,
+    "names": [
+      "baseline_t065c8",
+      "E15_t081",
+      "E16_t096a074",
+      "E17_t096a082c7",
+      "E20_skew075",
+      "E27_top1",
+      "E20_t096a082c7_skew075"
+    ],
+    "loo": {
+      "bg": {
+        "static": 0.9508634037362573,
+        "calibrated": 0.7550087434480046,
+        "within_declared": true
+      },
+      "bemf": {
+        "static": 1.5668674301386298,
+        "calibrated": 0.9649450241870694,
+        "within_declared": true
+      },
+      "b_tooth": {
+        "static": 1.804790748972196,
+        "calibrated": 1.609130866812869,
+        "within_declared": true
+      },
+      "b_yoke": {
+        "static": 1.8001209461132706,
+        "calibrated": 1.599853200963619,
+        "within_declared": true
+      }
+    },
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    }
+  },
+  "noload_after": {
+    "n_corpus": 7,
+    "h": 0.8,
+    "names": [
+      "baseline_t065c8",
+      "E15_t081",
+      "E16_t096a074",
+      "E17_t096a082c7",
+      "E20_skew075",
+      "E27_top1",
+      "E20_t096a082c7_skew075"
+    ],
+    "loo": {
+      "bg": {
+        "static": 0.9508634037362573,
+        "calibrated": 0.7550087434480046,
+        "within_declared": true
+      },
+      "bemf": {
+        "static": 1.5668674301386298,
+        "calibrated": 0.9649450241870694,
+        "within_declared": true
+      },
+      "b_tooth": {
+        "static": 1.804790748972196,
+        "calibrated": 1.609130866812869,
+        "within_declared": true
+      },
+      "b_yoke": {
+        "static": 1.8001209461132706,
+        "calibrated": 1.599853200963619,
+        "within_declared": true
+      }
+    },
+    "grid": {
+      "static_feasible": 85,
+      "calibrated_feasible": 113,
+      "n_verdict_flip": 33
+    },
+    "top1": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    }
+  },
+  "selection": {
+    "top1_noload": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "bg_t": 0.7344880946180338,
+      "bemf_v": 137.20914189407483,
+      "imax_a": 13.491821307808893,
+      "eta": 0.9540461136493772,
+      "min_margin": 0.113288
+    },
+    "top1_load_adjusted": {
+      "design": {
+        "t_pm": 0.96,
+        "pole_arc": 0.83,
+        "cps": 7,
+        "skew_slot": 0.75
+      },
+      "min_margin": 0.113288,
+      "imax_noload_cal_a": 13.491821307808893,
+      "imax_load_adj_n1_e38_a": 13.406192345837702,
+      "imax_load_adj_n2_mean_a": 13.46606168489046,
+      "eta": 0.9540461136493772
+    },
+    "top1_moved": false,
+    "picks_noload": [
+      {
+        "rank": 1,
+        "reason": "判决翻转：静态 FAIL → 校准 PASS 中裕度最高，一次真机即可证实/证伪校准的新结论",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7176593982184303,
+        "bemf_v": 133.39981936104306,
+        "imax_a": 13.877089437598308,
+        "torque_nm": 25.0,
+        "eta": 0.9533059231322389,
+        "b_tooth_t": 1.1224531089483996,
+        "b_yoke_t": 1.175423786104004,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.02313,
+        "verdict": "PASS",
+        "static_verdict": "FAIL",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 0.1250000000000001,
+          "name": "E20_t096a082c7_skew075",
+          "design": [
+            0.91,
+            0.83,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8300 --pole-arc 0.82 --cps 7 --imax 13.8771 --skew 0.75 --case e31_t091_a082_c07_s75 --run",
+        "command_tail": "--post"
+      },
+      {
+        "rank": 2,
+        "reason": "校准后 robust Top-1（裕度 0.1133）",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7344880946180338,
+        "bemf_v": 137.20914189407483,
+        "imax_a": 13.491821307808893,
+        "torque_nm": 25.0,
+        "eta": 0.9540461136493772,
+        "b_tooth_t": 1.1489181598608704,
+        "b_yoke_t": 1.1787520668189029,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.113288,
+        "verdict": "PASS",
+        "static_verdict": "PASS",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 0.1250000000000001,
+          "name": "E20_skew075",
+          "design": [
+            0.96,
+            0.82,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.7300 --pole-arc 0.83 --cps 7 --imax 13.4918 --skew 0.75 --case e31_t096_a083_c07_s75 --run",
+        "command_tail": "--post"
+      },
+      {
+        "rank": 3,
+        "reason": "距现有真机证据最远（覆盖度最大）",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "bg_t": 0.7166041837777517,
+        "bemf_v": 127.89494013558142,
+        "imax_a": 14.474389856785532,
+        "torque_nm": 25.0,
+        "eta": 0.9509071274618232,
+        "b_tooth_t": 1.1229210663201812,
+        "b_yoke_t": 1.1308968363540326,
+        "cogging_bound_nm": 0.650492258874848,
+        "min_margin": 0.017477,
+        "verdict": "PASS",
+        "static_verdict": "FAIL",
+        "validated": true,
+        "flags": [],
+        "nearest_evidence": {
+          "distance": 1.0476909133900125,
+          "name": "E20_skew075",
+          "design": [
+            0.96,
+            0.82,
+            7,
+            0.75
+          ]
+        },
+        "command": "python projects/IPM_8p48s/spm_skew_slices.py --core-od 89.8300 --pole-arc 0.74 --cps 7 --imax 14.4744 --skew 0.75 --case e31_t091_a074_c07_s75 --run",
+        "command_tail": "--post"
+      }
+    ],
+    "picks_load_adjusted": [
+      {
+        "rank": 1,
+        "reason": "判决翻转：静态 FAIL → 校准 PASS 中裕度最高，一次真机即可证实/证伪校准的新结论",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.82,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.02313,
+        "verdict": "PASS",
+        "imax_noload_a": 13.877089437598308,
+        "imax_load_adj_mean_n2_a": 13.850594231134892,
+        "t_noload_pred_nm": 25.0,
+        "t_load_adj_mean_n2_nm": 25.047823230579986
+      },
+      {
+        "rank": 2,
+        "reason": "校准后 robust Top-1（裕度 0.1133）",
+        "design": {
+          "t_pm": 0.96,
+          "pole_arc": 0.83,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.113288,
+        "verdict": "PASS",
+        "imax_noload_a": 13.491821307808893,
+        "imax_load_adj_mean_n2_a": 13.46606168489046,
+        "t_noload_pred_nm": 25.0,
+        "t_load_adj_mean_n2_nm": 25.047823230579986
+      },
+      {
+        "rank": 3,
+        "reason": "距现有真机证据最远（覆盖度最大）",
+        "design": {
+          "t_pm": 0.91,
+          "pole_arc": 0.74,
+          "cps": 7,
+          "skew_slot": 0.75
+        },
+        "min_margin": 0.017477,
+        "verdict": "PASS",
+        "imax_noload_a": 14.474389856785532,
+        "imax_load_adj_mean_n2_a": 14.446754238422473,
+        "t_noload_pred_nm": 25.0,
+        "t_load_adj_mean_n2_nm": 25.047823230579986
+      }
+    ],
+    "picks_moved": false
+  },
+  "guards": {
+    "declared_bands": {
+      "bg": 0.00944,
+      "bemf": 0.01602,
+      "b_tooth": 0.02,
+      "b_yoke": 0.02
+    },
+    "guard_bg": [
+      0.7066079999999999,
+      0.891504
+    ],
+    "guard_bemf": [
+      119.89035999999999,
+      142.6771
+    ],
+    "bands_unchanged": true,
+    "shared_store_sha256_before": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_sha256_after": "2644d9b537542bef7e7c43606f39b7cae96087244bf6bab8a2fc6b99ca7cb428",
+    "shared_store_unchanged": true,
+    "evidence_sha256": {
+      "e38": "a23906b8727a6d562a35f056c8704184e006ae3a8f6820963e3408c8213c3b42",
+      "e49": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "e44": "5a7fefdd90ddeab5923440b242b6564c9de3a23db3097a36dcaef7486ba8fba4"
+    },
+    "noload_schema_rejected": true,
+    "noload_schema_error": "ValueError: 证据 JSON 缺少数值字段: geometry.pm_t",
+    "temp_store_used": true,
+    "n_points": 2
+  },
+  "verdict": "PASS",
+  "figure": "projects/results/figures/2026-12-27/e55_e49_load_ingest.png",
+  "evidence_paths": {
+    "e49_json": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+    "e38_json": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+    "e44_json": "projects/results/ipm8p48s/e44_e38_load_ingest_2026-12-22.json",
+    "shared_store": "projects/results/ipm8p48s/e31_calibration_store.json"
+  },
+  "boundaries": [
+    "负载层残差记忆为临时 store（n=2），共享 e31 store 零改动（SHA 前后一致）",
+    "E38 与 E49 同设计点（0.96/0.83/7/0.75，Imax 13.481054 A）；E49 含 SetCoreLoss 副作用 ΔT=-0.2242 N·m，LOO 仅反映重复性 → assumption=待验证",
+    "n=1 时 LOO=n/a 的既有记录保留不改；n=2 LOO 结果不回写为跨设计点误差",
+    "Top-1 设计点与 P1–P3 排序未迁移（常数偏置只调 Imax 目标/T_avg 预测）",
+    "η 95.9152% 仍为上界（P_stray NOT_MODELLED）；P_cu 113.786 W ≤160 W 真机",
+    "判据未改、声明带未放宽、既有证据零改动、未跑 AEDT"
+  ]
+}

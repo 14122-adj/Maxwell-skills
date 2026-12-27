@@ -129,3 +129,20 @@ python plot_gap_flux_circle.py --case e34_t096a083c7_skew075 --date 2026-12-23
 
 `Br_max` 与 `Bg` 差 `0.001862805 T`（0.257%），仍按「Bg 用 \|B\| 弧峰、圆周图用 Br/Bt 分量」口径不混比；
 h12 三片局部同相、平均不削弱局部空间谐波，齿槽改善（0.474156→0.298546 N·m，−37.04%）必须取 `tq_noload.csv` 逐点平均，不得归因于 h12 幅值下降。
+
+## 11. 2026-12-27 每日复用（无新空载真机，非新仿真）
+
+当日主线真机为 E59 I2 设计点的 M4 稳态 1500 rpm + 电流软启动（`SaveFieldsType=None`，
+不存场快照），无新空载 401 点场数据；按每日纪律复用 E59/I2 既有三片 CSV（复用既有 CSV，
+非新仿真），单命令 `python gap_flux_report.py --case i2_integer_t15a083c7_skew075 --date 2026-12-27`
+复出 3 张 dpi180 图 `figures/2026-12-27/gap_{flux,circle_br_bt,circle_br}_i2_integer_t15a083c7_skew075.png`
+与合并证据 `projects/results/ipm8p48s/gap_flux_report_i2_integer_t15a083c7_skew075_2026-12-27.json`：
+**Bg 0.723886382 T / Br_max 0.723023577 T / Bt_max 0.124956960 T / h12 1.6866% / 周长 293.0478 mm / 2896 点**，
+与 12-26 逐位一致；两份不带日期的单脚本证据 `gap_flux_i2_integer_t15a083c7_skew075.json` /
+`gap_circle_i2_integer_t15a083c7_skew075.json` 保持 12-26 原样不改写（E60 证据不可变护栏：
+改写已提交证据会触发 TAMPER；12-27 的数值与路径以日期化合并证据 + 3 张 12-27 图为准），
+status=PASS、诊断条目 0。合并证据的 `source_evidence.wave_sha256_before` / `circle_sha256_before`
+已校正为运行前已提交内容实际 SHA（与 `pre_run_sha256` 一致；`gap_flux_report.py` 原在子进程跑完后
+取 `_sha256`，字段语义为运行后哈希，属脚本既有 bug，本轮未改脚本逻辑，只在合并证据加
+`source_evidence_note` 说明）。
+判据/共享 store/既有数值零改动。

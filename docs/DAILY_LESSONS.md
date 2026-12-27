@@ -1190,3 +1190,28 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - 12-25/12-26 两轮 CI 根因首次成为可重复执行的全仓门禁：`python e60_evidence_hygiene_index.py --check` 一条命令即可检出新证据 JSON 的绝对路径违规、行尾混合与 SHA 声明伪造，每次提交前可执行，直接减少人工介入与无效 CI 返工。
 - 依据 §4 自提 **E61（全仓 Python 源码机器绝对路径依赖巡检索引，E60 代码侧补集）** 置副线唯一 `TOOL_NEXT`，针对 12-22 CI 第一根因 `RUN_DIR = "D:/ANSYS_Run"`；主线唯一 `NEXT_P0`=E55 未动，rrule 未改。既有证据 JSON / 判据 / 声明带 / 共享 store 零改动、未 `--freeze`、零 AEDT。
+
+## 2026-12-27（11:30 触发，14:37 续跑，15:0x 收口）— E55 负载层 n=2 LOO 首算 + E62 I2 M4 起动曲线四项 PASS + CI 第四根因（E60 快照跨平台）修复
+
+### 问题
+- 开工实测 HEAD==origin==main==`7b7fbcd`（副线 E60，14:31 push）；状态列唯一 `NEXT_P0`=E55，`TOOL_NEXT`=E61 未动；E57 仍 `DOING` 未跑。无 ansysedt 进程/孤儿锁（14:37 起单实例求解）。工作树仅 CRLF 项 `skew_slice_check.json` 与本轮产物。
+- CI run `52069222537`（head `7b7fbcd` 逐位一致）`failure`：10 个 `Test` job（macos/windows/ubuntu × py3.10–3.13）全红，3 个非 test job success。按纪律 CI 红优先排查（缘由写入 BACKLOG E60/E62），不占 `NEXT_P0` 顺位。
+- 12-27 顺延任务：E59 I2 设计点 M4 稳态 1500 rpm + 电流软启动 401 点起动曲线；E55 按序解析闭环。
+
+### 根因
+- **CI 第四根因（E60 快照跨平台）**：本地干净 LF 克隆（模拟 CI 检出）`pytest tests/test_e60_evidence_hygiene.py` 复现 `2 failed/16 passed`，日志显示 `verdict=PASS` 但 `test_totals_verbatim`、`test_index_on_disk_matches_live_audit` 红——E60 索引与测试钉值采自 Windows 混合工作区：`eol_counts CRLF 175 / LF 55`、`PASS_RAW 62 / PASS_EOL_ONLY 10`；CI 全 LF 检出得 `LF 230 / PASS_RAW 50 / PASS_EOL_ONLY 22`。`build_audit` 对工作区原始行尾字节分类/哈希，平台相关维度被硬编码进断言 ⇒ CI 三平台必红。非 E60 逻辑错，是口径（工作区 vs 仓库 LF 规范）错。
+- **E49 负载层 n=1→n=2**：E38/E49 同设计点（0.96/0.83/7/0.75，Imax 13.481054 A），LOO 首算只反映求解/导出重复性（E49 含 `SetCoreLoss` 副作用 ΔT=−0.2242 N·m），非跨设计点泛化。
+- **E53 日常复跑陷阱**：`gap_flux_report.build_report` 调 `plot_gap_flux*` 默认输出路径会把不带日期的已提交单脚本证据覆写（仅 png 日期变），触发 E60 `git blob` 不一致 + 旧报告 `wave_sha256_before` TAMPER；且报告内 `wave_sha256_before` 实为子进程跑完后取值（字段语义 bug）。处置：还原已提交 12-26 文件，日期化报告 `source_evidence` 两字段校正为 `pre_run_sha256` 同名哈希并加 `source_evidence_note`。
+
+### 突破
+- **CI 根治**：`e60_evidence_hygiene_index.py::build_audit` 改为全量指标 **LF 归一行尾唯一口径**（仓库 `.gitattributes eol=lf`），工作区原始行尾仅记 `worktree_eol` 诊断（MIXED 仍 STALE，硬校验 `EOL_TAXONOMY_COMPLETE` 同步纳入）。修后同一命令在本地混合工作区与干净 LF 克隆结果逐位一致：`files 233 / evidence 226 / eol LF 233 / blob LF 一致 233/233 / abs 141 文件 618 处（新规后 0）/ sha 声明 82 项：PASS_RAW 52 / PASS_EOL_ONLY 24 / TAMPER 0 / UNMAPPED 6 / 硬校验 11/11`；索引重生成、测试钉值同步更新（`files 230→233` 含 12-27 三份新证据）。干净 LF 克隆与本地全量回归绿色（含新测试）。
+- **E55 DONE（纯解析零 AEDT）**：新增 `e55_e49_load_ingest.py` + `tests/test_e55_e49_load_ingest.py`（8 passed）+ 证据 JSON + dpi180 三面板图。n=2 LOO 首次可算：留出 E38 → LOO_pred 24.989800、Δ=−0.2242 N·m（−0.8892%）；留出 E49 → LOO_pred 25.214000、Δ=+0.2242（+0.8972%）；max 0.8972% / mean 0.8932%。负载因子 E38 1.006387269 / E49 0.997438589 / 均值 1.001912929；Imax 目标 E49-only 13.515673 / n=1 13.395493 / 均值 13.455315 A。Top-1 未迁移（min_margin 0.113288）、P1–P3 未迁移；noload 语料 7→7、可行域 113→113、翻转 33→33、h=0.8；共享 store SHA `2644d9b5…` 前后逐位一致；三态护栏 PASS/MISSING/STALE 全覆盖；noload 临时 store 拒收 E49 schema。
+- **E62 DONE（12-27 顺延真机唯一一跑，四判据全 PASS）**：新增 `i2_integer_m4_start.py`（`--gen/--build/--solve/--check`，非冻结）+ `tests/test_i2_integer_m4_start.py`（4 passed）。Imax 由 E59 实测 BEMF 142.65871460 V 经冻结 `imax_from_bemf` 反推 **12.993384288 A**（非手选；E19 域外推 13.365 A 未用）；T_soft=20 ms、T=0.2 s / 0.5 ms / 401 点、1500 rpm 恒定、`SaveFieldsType=None`、φ_abs=90°。M1 `VALIDATE_OK 33.9 s`、`SAVED_OK`（AirgapRing 146.8695 / Band 6792.9087 / 8×PM 44.215 mm² / 定子 8617.9919 mm²）；M4 `ANALYZE_OK 1413.5 s`（TOTAL 1421.2 s），三 CSV 各 402 行。独立重算四项：**T_start −0.009657 N·m ≤0.05 PASS；T_avg(末80点) 25.2297 N·m∈[22.5,27.5] PASS（平台均值 25.2321）；稳态峰峰 2.1165 N·m=8.3891% ≤10% PASS（余量 1.61 pt，160.5–200 ms）；t_settle(90%) 18.5 ms∈[15,30] PASS（95% 19.5 ms）**；峰值 26.117 N·m@55 ms、超调 3.5169%、速度 1500.000 rpm。单片 0° 口径不与三片斜槽负载 E38/E49 混比（Δ vs E49 +0.2399 仅记录）；I2 负载四项/全损耗 P_cu/η 仍未真机（assumption=待验证）。证据 `i2_integer_m4_steady_soft_2026-12-27.json` + 图 `figures/2026-12-27/i2_integer_m4_steady_soft_401pt.png`（dpi180 双面板）。
+- **每日气隙复用（非新仿真）**：无新空载真机，`gap_flux_report.py --case i2_integer_t15a083c7_skew075 --date 2026-12-27` 复用 E59 三片 CSV 复出 3 张 dpi180 图 + 日期化合并证据：Bg 0.723886382 T / Br_max 0.723023577 T / Bt_max 0.124956960 T / h12 1.6866% / 周长 293.0478 mm / 2896 点，与 12-26 逐位一致，status=PASS、诊断条目 0；`docs/GAP_FLUX_ANALYSIS.md` §11 已记。
+- **门禁**：本地全量 pytest（见收工行）、ruff 全过、guard FROZEN-ASSETS-OK；冻结资产/判据/共享 store 零改动、未 `--freeze`、未 merge；收工 `tasklist` 无 ansysedt 进程释放内存。
+
+### 对 skill 的影响
+- **新口径纪律**：仓库级巡检/证据对账一律以 LF 归一内容为唯一口径（工作区行尾只作诊断），不得把 Windows 工作区 EOL 分布写进索引或断言；CI 红排查以干净 LF 克隆复现为准。
+- **E60 工具改进**：`worktree_eol` 字段保留混合行尾 STALE 拦网，同时 cross-platform 输出确定；`--check` 可作为提交前一条命令门禁。
+- **遗留风险（诚实登记）**：① `gap_flux_report.py` 调单脚本会覆写不带日期的已提交证据 JSON 且 `*_sha256_before` 语义为运行后哈希，本轮未改脚本逻辑只校正日期化证据字段，后续建议加只读/隔离输出参数；② I2 负载四项/全损耗 P_cu/η 未真机、E57（平衡点 A 负载四项+P_cu）待续跑；③ 本地 173 份旧文件工作区仍 CRLF（口径已不受影响）。
+- 队列推进：E55 → `DONE`，新增 E62（12-27 M4 起动）`DONE`；E57 由 `DOING` 置唯一 `NEXT_P0`（12-28 接棒）；副线 `TOOL_NEXT` E61 未动；rrule 未改。
