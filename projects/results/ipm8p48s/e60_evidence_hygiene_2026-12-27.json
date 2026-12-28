@@ -4,15 +4,15 @@
   "verdict": "PASS",
   "git_ok": true,
   "totals": {
-    "files": 233,
-    "evidence_files": 226,
+    "files": 234,
+    "evidence_files": 227,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 233,
+      "LF": 234,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 233,
+    "git_blob_lf_match": 234,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -29,27 +29,27 @@
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 233 份，其中证据目录 226 份；git_ok=True"
+      "detail": "git 跟踪 JSON 234 份，其中证据目录 227 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 233/233"
+      "detail": "UTF-8 JSON 解析成功 234/234"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 233/233"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 234/234"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 233/233（证明 CI 检出内容一致）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 234/234（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=233 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=234 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -3237,6 +3237,27 @@
       "sha_claims": []
     },
     {
+      "path": "projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 232454,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "65aac570c891b2cb229f7f6944b129822ffd0d00850c3b649d6b104f0eaa4bc7",
+      "sha256_lf": "65aac570c891b2cb229f7f6944b129822ffd0d00850c3b649d6b104f0eaa4bc7",
+      "sha256_crlf": "cc34ab780943f965be031a1cb4128e8fdc17906cbddfa26ed97fa9a74896e94e",
+      "git_blob_expected": "ffd21911a959e7d36b16705072f35afd7febcbbe",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": []
+    },
+    {
       "path": "projects/results/ipm8p48s/feas_field_cloud_e34_t096a083c7_skew075_s1.json",
       "policy": "LEGACY",
       "evidence_scope": true,
@@ -3459,7 +3480,7 @@
       "evidence_scope": true,
       "size_bytes": 945,
       "eol": "LF",
-      "worktree_eol": "CRLF",
+      "worktree_eol": "LF",
       "sha256_raw": "7a551248ae6bf96ebe547529d26e879d2e69b2978968481fd3673d84ccd427ef",
       "sha256_lf": "7a551248ae6bf96ebe547529d26e879d2e69b2978968481fd3673d84ccd427ef",
       "sha256_crlf": "4f257eccb527add1fb3fbea499a5f10856dca209380092685674bd4191f173ed",
@@ -3545,7 +3566,7 @@
       "evidence_scope": true,
       "size_bytes": 1782,
       "eol": "LF",
-      "worktree_eol": "CRLF",
+      "worktree_eol": "LF",
       "sha256_raw": "e9d9f840aa91f1fc6fcb1b110f1844236a1b90270327ad2623e40f9973fa33d9",
       "sha256_lf": "e9d9f840aa91f1fc6fcb1b110f1844236a1b90270327ad2623e40f9973fa33d9",
       "sha256_crlf": "a28b21cc56857d597f157984e16ccf551569ba66662cb86b2e8f82148fcfd115",
