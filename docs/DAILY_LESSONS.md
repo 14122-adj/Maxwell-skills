@@ -1215,3 +1215,24 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **E60 工具改进**：`worktree_eol` 字段保留混合行尾 STALE 拦网，同时 cross-platform 输出确定；`--check` 可作为提交前一条命令门禁。
 - **遗留风险（诚实登记）**：① `gap_flux_report.py` 调单脚本会覆写不带日期的已提交证据 JSON 且 `*_sha256_before` 语义为运行后哈希，本轮未改脚本逻辑只校正日期化证据字段，后续建议加只读/隔离输出参数；② I2 负载四项/全损耗 P_cu/η 未真机、E57（平衡点 A 负载四项+P_cu）待续跑；③ 本地 173 份旧文件工作区仍 CRLF（口径已不受影响）。
 - 队列推进：E55 → `DONE`，新增 E62（12-27 M4 起动）`DONE`；E57 由 `DOING` 置唯一 `NEXT_P0`（12-28 接棒）；副线 `TOOL_NEXT` E61 未动；rrule 未改。
+
+## 2026-12-28（14:00 触发）— 工具线 E61 全仓 Python 源码机器绝对路径依赖巡检 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写。HEAD=`ab3bcbb`，BACKLOG 状态列唯一 `TOOL_NEXT`=E61，分担 E54/E56 均 DONE，主线唯一 `NEXT_P0`=E57 未动。工作区主线 12-28 未提交产物（`docs/GAP_FLUX_ANALYSIS.md`、`projects/results/fea/skew_slice_check.json`、`band_pm_align.py`、`capsule_a_full_loss.py`、`tests/test_band_pm_align.py`、`tests/test_capsule_a_full_loss.py`、`projects/results/figures/2026-12-28/` 下非本线图、多个 .miora、PATCH_GUIDE、coverage.xml/.coverage）一律未覆盖、未 add、未替主线收口。
+- 12-22 CI 第一根因此前只有文字诊断：`RUN_DIR = "D:/ANSYS_Run"` 在 Windows 是绝对路径、Linux 变相对路径，测试把 28 个 build 产物写进仓库工作树（`docs/DAILY_LESSONS.md:920`）；Linux 22 skipped vs Windows 3 skipped 的 19 条外部 CSV 依赖差值只记在未跟踪诊断 `docs/CI_RED_PATCH_GUIDE_2026-12-22.md` 与 `projects/results/ipm8p48s/ci_red_diagnosis_2026-12-22.json`。缺少代码侧机器可读索引，无法量化哪些源码真正宿主绑定、哪些只是文档/护栏负例提及，也无法把 19 条 skip 差值的来源诚实区分于已入库证据。
+
+### 根因
+- AST 实测 12-22 根因仍在：`RUN_DIR` 宿主绝对路径赋值文件 **14 份**（根目录 5 份 + `projects/IPM_8p48s/` 8 份 + `skills/motorcad_bridge/maxwell_runner.py` 1 份），其中 `projects/IPM_8p48s/spm_build.py:48` 是 12-22 诊断点名的写入源；`tests/` 静态 skip 门 **21 处**（16 个 `pytest.skip` + 5 个 `pytest.mark.skipif`），已入库 `docs/DAILY_LESSONS.md:920` 记录 WSL Linux 复现 `1045 passed/22 skipped`、CI job timeout 15 min。
+- 角色分类必须区分「运行时依赖」与「文本提及」，否则索引会把护栏负例与文档说明误报成代码违规：全仓 214 处绝对路径字面量中仅 **134 处**为 `CODE_HOST_BOUND`，其余 26 护栏负例 / 30 文档字符串 / 19 短前缀常量 / 4 正则模式 / 1 长文本均为非运行时依赖。首轮实现把 `D:/ANSYS_Run` 误纳入短前缀正则、且嵌套函数覆盖外层测试名，导致 RUN_DIR 赋值被判 `PATTERN_CONSTANT`、护栏负例被误判宿主绑定；改用「精确前缀正则 + 沿父链收集全部外层函数名」后修正，RUN_DIR 赋值文件 13→14、`CODE_HOST_BOUND` 107→134。
+- E61 证据 JSON 入跟踪后会使 E60 快照 `files` 从 233→234、且 E60 测试 `test_totals_verbatim` 钉死 233；同时在 E61 索引中写死 E60 文件数会形成两索引互锁循环。解法：E61 索引不记录 E60 文件数（只记录 `verdict` 与新规后绝对路径 0 处），E60 快照在 E61 提交后单独刷新，两者字节互不耦合。
+
+### 突破
+- **E61 DONE**：新增根目录 `e61_source_path_index.py`（纯 stdlib、只读、零 AEDT）+ 证据 `projects/results/ipm8p48s/e61_source_path_2026-12-28.json`（LF、全相对路径、命中全脱敏）+ `tests/test_e61_source_path_index.py` **17 passed** + 图 `projects/results/figures/2026-12-28/e61_source_path.png`（dpi180 三面板带单位）。
+- **12 项硬校验全 PASS**：跟踪 Python **281 份**（AST 成功 280，1 份历史 py2 语法错 `projects/e8e6/e6_demag_solver.py:34` 逐条登记不静默跳过）、LF 归一化 git blob **281/281** 一致、绝对路径字面量 **214 处 / 79 文件**、脱敏 6 类（RUN_DIR 116 / OTHER_ABS 69 / ANSYS_INSTALL 16 / MCP_SERVER 6 / REPO_ROOT 5 / MOTORCAD_INSTALL 2）、CI 可移植性 **NON_PORTABLE 65 / GUARD_ONLY 7 / PORTABLE 209**、RUN_DIR 赋值 14 份、134 处宿主绑定命中全给临时目录/环境变量替换建议、12-22 文档锚点 4/4、19 条 skip 差值诚实标 `delta_source_tracked=false`、E60 联动 PASS、E36 16/0/0 不污染、索引自身零机器绝对路径。三态护栏覆盖 MISSING / STALE（宿主绝对路径注入、文档锚点漂移），只读二次运行逐位一致。
+- `python e61_source_path_index.py --check` 可作为提交前一条命令门禁，直接定位 Linux 相对路径污染来源与优先替换点（`tmp_path` + `monkeypatch.setattr(mod, "RUN_DIR", str(tmp_path))`，仓库已有 `tests/test_i2_integer_m4_start.py:36` 与 `tests/test_spm_build.py:164,240` 先例）。
+- 依据 §4 自提 **E63（全仓 pytest skip 门与 CI 覆盖缺口索引）** 置副线唯一 `TOOL_NEXT`，把 E61 静态 skip 门 21 处与 19 条差值固化为逐门台账，防「CI 绿 = 全检查过」误读；主线唯一 `NEXT_P0`=E57 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：人工介入维度新增可重复执行的源码侧门禁（281 份 Python / 214 处命中 / 134 处待替换），与 E60 证据 JSON 侧 233 份 / 新规后绝对路径 0 处形成互补；有效 case 率口径继续隔离 13/19=68.42%（`projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json`），E61 不把 skip 门算成通过也不修改任何判据。
+- **现有代码零改动**：14 份 RUN_DIR 宿主绑定文件与 65 份 NON_PORTABLE 源码全部只读登记，未改任何源码/测试/冻结资产/判据，未 `--freeze`、零 AEDT。遗留风险：`projects/e8e6/e6_demag_solver.py` 历史 py2 语法错未修（不在本线改动范围）；19 条 skip 差值源自未跟踪诊断，待 E63 用已入库口径逐门核实。
