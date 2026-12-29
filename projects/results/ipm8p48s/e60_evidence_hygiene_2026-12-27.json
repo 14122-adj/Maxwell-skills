@@ -3288,7 +3288,7 @@
       "sha256_raw": "cd6b6cfda0412061c401728bb4975aa82a5db0379c20b8d52fa0faf6087d664f",
       "sha256_lf": "cd6b6cfda0412061c401728bb4975aa82a5db0379c20b8d52fa0faf6087d664f",
       "sha256_crlf": "fe9a35bf1b62a4fc87a938016a14fc2132b9bf7e8b00ed6f47ad239e2c22ee36",
-      "git_blob_expected": "",
+      "git_blob_expected": "4e0012d47cd1af9155bf1bb929630e2b39a64163",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
