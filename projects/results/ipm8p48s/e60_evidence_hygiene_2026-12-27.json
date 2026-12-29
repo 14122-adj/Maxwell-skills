@@ -23,7 +23,7 @@
       "PASS_EOL_ONLY": 24
     },
     "hard_checks_total": 11,
-    "hard_checks_pass": 10
+    "hard_checks_pass": 11
   },
   "hard_checks": [
     {
@@ -3261,13 +3261,13 @@
       "path": "projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 234253,
+      "size_bytes": 235470,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "eb31187eb3b807092f246b2a62fd25c3ae0a1f456dfbb07abaa13832d8642c5e",
-      "sha256_lf": "eb31187eb3b807092f246b2a62fd25c3ae0a1f456dfbb07abaa13832d8642c5e",
-      "sha256_crlf": "b9e454a601f920a0037aedb8e32ba20da0e26ab1a7434489795dee7d2929aef7",
-      "git_blob_expected": "571e155599aeb752746f7a6924cd4b1fe3e4eb79",
+      "sha256_raw": "9ea5d71ce0a3b0a51b92be417a987b8a2a38d9cba6ae11644cfdabd416de0aef",
+      "sha256_lf": "9ea5d71ce0a3b0a51b92be417a987b8a2a38d9cba6ae11644cfdabd416de0aef",
+      "sha256_crlf": "fdf7e5c65dbb3896ee34e299be11934375f9b27cb4bf1bb0431264d78d6e120e",
+      "git_blob_expected": "c8fff07e53808bce67c297ba68c972d1d68925f1",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,

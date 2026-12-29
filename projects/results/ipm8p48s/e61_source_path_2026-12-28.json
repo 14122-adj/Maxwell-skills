@@ -65,7 +65,7 @@
     "skip_gate_calls": 23,
     "git_blob_lf_match": 285,
     "hard_checks_total": 12,
-    "hard_checks_pass": 10
+    "hard_checks_pass": 12
   },
   "hard_checks": [
     {
