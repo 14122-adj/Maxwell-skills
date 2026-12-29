@@ -1256,3 +1256,22 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **工程结论**：平衡点 A 圆顶直槽 + 扁线成为第二个「25 N·m 且转矩平直」全链路真机设计点（空载五项 + 负载四项 + P_cu 全 PASS），P_cu 比 E49 Top-1 低 21.81%，η 上界高 0.5975 pt；但 η 仍为上界口径，禁写成已确认实测效率，且与 E49 属不同槽型/铜线设计点，禁把 ΔP_cu 表述为单变量提升。
 - **新口径纪律**：证据 JSON 的 `*_sha256_before` 必须取运行前哈希，不得在子进程重写后重取；所有 SHA 声明统一同源 `before_sha`，避免 Windows CRLF 与 CI LF 检出分叉。
 - **队列推进**：E57 → `DONE`，按 §4 自提 E64/E65/E66 三候选，E64（平衡点 A 0→25 N·m M4 起动曲线）置唯一 `NEXT_P0`；副线 `TOOL_NEXT`=E63 未动；rrule 未改。遗留：I2 负载四项/全损耗 P_cu/η 未真机；E64 起动曲线未跑；E60/E61 快照随本日提交需联动刷新。
+
+## 2026-12-29（14:00 触发）— 工具线 E63 全仓 pytest skip 门与 CI 覆盖缺口索引 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写；HEAD=`fc8c136`，BACKLOG 状态列唯一 `TOOL_NEXT`=E63，分担 E54/E56 均 DONE，主线唯一 `NEXT_P0`=E64 未动。工作区主线遗留（`.coverage`、`coverage.xml`、多个 `.miora`、PATCH_GUIDE、`skew_slice_check.json`、`band_pm_align.py`、`tests/test_band_pm_align.py`、12-28 未跟踪 PNG 与 JSON）一律未覆盖、未 add、未替主线收口。
+- 12-22 CI 第一根因的「Linux 22 skipped vs Windows 3 skipped = 19 条外部真机产物 skip 差值」此前只在未跟踪诊断 `docs/CI_RED_PATCH_GUIDE_2026-12-22.md` §1.6 以 8 条文件:行号文字列出；E61 只给出静态 skip 门总数 23 处，没有逐门台账，无法解释「8 条门如何对应 19 条 CI 跳过用例」，也无法把「CI 绿」与实际检查覆盖分开量化。
+
+### 根因
+- 8 条门对应 19 条用例的差异来自 `@pytest.mark.parametrize` 静态展开，而不是门数本身：`tests/test_motorcad_bridge_evidence.py:49` 与 `:63` 各挂 `REAL_CASES`（5 例，合计 10），`tests/test_motorcad_bridge_matrix.py:189` 挂 `MATRIX`（4 例），另 5 条未参数化门各 1 例 ⇒ **5 + 10 + 4 = 19**（占 Linux 22 skipped 的 86.36%）。另有 `tests/test_motorcad_bridge_mock.py:101` 参数化 2 例（`cps=[8,10]`）不在 12-22 差值内，全仓参数化 skip 门合计展开 16 例。
+- 首轮实现两处分类错误当场纠正：① `parametrize` 第二实参是模块级常量名 `REAL_CASES`/`MATRIX` 而非字面列表，需 AST 收集模块级 list/tuple 长度才能复算倍数（否则 19 误算成 8）；② `pytest.skip(f"CSV 已被清理（TEMP 区）: {csv}")` 是 `JoinedStr`，只取 `ast.Constant` 会漏理由，需按模板提取 `{expr}` 占位；③ 理由脱敏的 `e60.ABS_RE` 只匹配盘符前缀 `D:/`，必须用完整路径正则 `e63.PATH_RE` 才能把 `D:/ANSYS_Run/csv/tq.csv` 整段替换为 `RUN_DIR/<basename>`。
+- 提交前后确定性：E63 排除自身脚本/测试/证据 3 份；E60/E61 各自排除自身输出 JSON，新增 3 份文件入 HEAD 后 blob 校验逐位一致，故 E60（237 JSON / 230 证据 / 84 SHA 声明）与 E61（285 Python / 218 命中 / 23 skip 门）快照与测试钉值需同提交联动刷新，避免互锁。
+
+### 突破
+- **E63 DONE**：新增根目录 `e63_skip_gate_index.py`（纯 stdlib + E60/E61 只读联动）+ `tests/test_e63_skip_gate_index.py` **18 passed** + 证据 `projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json`（LF、全相对路径、脱敏）+ 图 `projects/results/figures/2026-12-29/e63_skip_gate_index.png`（dpi180 三面板带单位）。**14 项硬校验全 PASS**：跟踪 Python 283 份（blob LF 283/283，AST 282 成功 + 1 历史 py2 语法错逐条登记）、逐门台账 **23 门 / 35 静态用例**（`CALL_SKIP 16 / MARK_SKIPIF 7`，与 E61 `skip_gate_calls=23` 逐位一致）、依赖五类 `RUN_DIR_CSV 5 / GENERATED_EVIDENCE 7 / GENERATED_SCRIPT 3 / HOST_AEDT 5 / LEGACY_SCRIPT 3`、CI 可达性 `CI_SKIPPED_EXTERNAL 8 / CI_CONDITIONAL 5 / CI_GENERATED_OR_LOCAL 10`、**19 条差值 8 门逐行 AST 命中并独立复算 19 例**（`docs/CI_RED_PATCH_GUIDE_2026-12-22.md` §1.6 仍诚实登记 `delta_source_tracked=False`，已入库锚点仅 `docs/DAILY_LESSONS.md:920` 4/4）；`requires_maxwell` 1 定义 0 使用不重复计数；E60 新规后绝对路径 0 处、E36 16 级 counts 16/0/0 不污染；三态护栏 PASS/MISSING/STALE 全覆盖、只读二次运行逐位一致。
+- 依据 §4 自提 **E65（E57 负载四项 + 全损耗 P_cu 接入 E36 契约校验器）** 置副线唯一 `TOOL_NEXT`；主线唯一 `NEXT_P0`=E64 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：人工介入维度新增可重复执行的 skip 门台账门禁（`python e63_skip_gate_index.py --check`），明确「CI 绿 ≠ 全检查过」的量化边界（19/22 = 86.36% Linux skip 来自 `RUN_DIR` 外部真机产物），与 E60 证据路径规范、E61 源码绝对路径索引形成三件套；不把 skip 门算成通过，也不修改任何判据。
+- **现有代码零改动**：既有源码/测试/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：19 条差值来源仍是未跟踪诊断（仅逐行锚点经 AST 复算，未在当前 CI runner 重跑 Linux 22 vs Windows 3 实测）；`projects/e8e6/e6_demag_solver.py` 历史 py2 语法错仍在 E61/E63 中逐条登记未修（不在本线改动范围）。

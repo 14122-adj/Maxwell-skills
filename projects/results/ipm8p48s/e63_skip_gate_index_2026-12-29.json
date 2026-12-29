@@ -1,0 +1,3424 @@
+{
+  "date": "2026-12-29",
+  "verdict": "PASS",
+  "git_ok": true,
+  "self_excluded": [
+    "e63_skip_gate_index.py",
+    "projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json",
+    "tests/test_e63_skip_gate_index.py"
+  ],
+  "ci_coverage_gap": {
+    "run_id": 50783152865,
+    "head_sha": "ad1e7af0fbc72cdb73762004d4ec8c6478e9cbf0",
+    "windows_skipped": 3,
+    "linux_ci_skipped": 22,
+    "ci_coverage_delta": 19,
+    "delta_provenance": "未跟踪诊断 docs/CI_RED_PATCH_GUIDE_2026-12-22.md §1.6（逐行锚点实读 AST 复算），仅作历史登记，不冒充当前 CI 实测",
+    "delta_source": "docs/CI_RED_PATCH_GUIDE_2026-12-22.md:133-152",
+    "delta_source_tracked": false,
+    "tracked_anchor": "docs/DAILY_LESSONS.md:920",
+    "conclusion": "CI 绿 != 全检查过：19 条依赖 RUN_DIR 外部真机产物的用例在 CI 不执行"
+  },
+  "ci_root_cause_anchors": {
+    "1045 passed/22 skipped": true,
+    "28 个相对路径脚本": true,
+    "RUN_DIR": true,
+    "timeout-minutes: 15": true
+  },
+  "ci_delta_recomputed": [
+    {
+      "path": "tests/test_e17_bemf_cps.py",
+      "line": 143,
+      "reason": "生成脚本未生成（--gen 未跑）",
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_e18_slot_axis.py",
+      "line": 134,
+      "reason": "未生成真机脚本（--gen 未跑）",
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_e20_cogging_skew.py",
+      "line": 120,
+      "reason": "E17 CSV 不在本机",
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "RUN_DIR_CSV",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_e38_top1_load_rediagnose.py",
+      "line": 105,
+      "reason": "真机脚本未生成（非仓库资产）",
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_motorcad_bridge_dual_track.py",
+      "line": 36,
+      "reason": "原始 CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "RUN_DIR_CSV",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_motorcad_bridge_evidence.py",
+      "line": 49,
+      "reason": "原始 CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "parametrize_count": 5,
+      "case_count": 5,
+      "dependency_class": "RUN_DIR_CSV",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_motorcad_bridge_evidence.py",
+      "line": 63,
+      "reason": "CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "parametrize_count": 5,
+      "case_count": 5,
+      "dependency_class": "RUN_DIR_CSV",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    },
+    {
+      "path": "tests/test_motorcad_bridge_matrix.py",
+      "line": 189,
+      "reason": "CSV 已被清理（TEMP 区）: {expr}",
+      "parametrize_count": 4,
+      "case_count": 4,
+      "dependency_class": "RUN_DIR_CSV",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL"
+    }
+  ],
+  "ast_parse_errors": [
+    {
+      "path": "projects/e8e6/e6_demag_solver.py",
+      "error": "SyntaxError line 34: invalid syntax"
+    }
+  ],
+  "totals": {
+    "files": 283,
+    "parse_ok": 282,
+    "parse_errors": 1,
+    "gates_total": 23,
+    "static_case_count": 35,
+    "parametrized_case_count": 16,
+    "gate_type_counts": {
+      "CALL_SKIP": 16,
+      "MARK_SKIPIF": 7
+    },
+    "dependency_counts": {
+      "GENERATED_EVIDENCE": 7,
+      "GENERATED_SCRIPT": 3,
+      "HOST_AEDT": 5,
+      "LEGACY_SCRIPT": 3,
+      "RUN_DIR_CSV": 5
+    },
+    "ci_reachability_counts": {
+      "CI_CONDITIONAL": 5,
+      "CI_GENERATED_OR_LOCAL": 10,
+      "CI_SKIPPED_EXTERNAL": 8
+    },
+    "files_with_gates": 13,
+    "ci_delta_gate_lines": 8,
+    "ci_delta_cases": 19,
+    "requires_maxwell_definitions": 1,
+    "requires_maxwell_usages": 0,
+    "git_blob_lf_match": 283,
+    "hard_checks_total": 14,
+    "hard_checks_pass": 14
+  },
+  "hard_checks": [
+    {
+      "id": "TRACKED_PY_ENUMERATED",
+      "verdict": "PASS",
+      "detail": "git 跟踪 Python 283 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+    },
+    {
+      "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
+      "verdict": "PASS",
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 283/283"
+    },
+    {
+      "id": "AST_PARSE_ACCOUNTED",
+      "verdict": "PASS",
+      "detail": "AST 解析成功 282/283，失败 1 份逐条登记不静默跳过：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+    },
+    {
+      "id": "SKIP_GATE_LEDGER_COMPLETE",
+      "verdict": "PASS",
+      "detail": "逐门台账 23 门 / 35 静态用例，与 E61 skip_gate_calls=23 逐位一致"
+    },
+    {
+      "id": "GATE_TAXONOMY_COMPLETE",
+      "verdict": "PASS",
+      "detail": "类型 {'CALL_SKIP': 16, 'MARK_SKIPIF': 7}；依赖 {'GENERATED_EVIDENCE': 7, 'GENERATED_SCRIPT': 3, 'HOST_AEDT': 5, 'LEGACY_SCRIPT': 3, 'RUN_DIR_CSV': 5}"
+    },
+    {
+      "id": "CI_REACHABILITY_CLASSIFIED",
+      "verdict": "PASS",
+      "detail": "CI 可达性 {'CI_CONDITIONAL': 5, 'CI_GENERATED_OR_LOCAL': 10, 'CI_SKIPPED_EXTERNAL': 8}"
+    },
+    {
+      "id": "PARAMETRIZE_MULTIPLIER_VERBATIM",
+      "verdict": "PASS",
+      "detail": "参数化门静态展开 16 例 = 12-22 差值 14 例（REAL_CASES 5×2 + MATRIX 4）+ 非差值 2 例（test_motorcad_bridge_mock.py:101 @cps[8,10]）"
+    },
+    {
+      "id": "CI_DELTA_19_RECOMPUTED",
+      "verdict": "PASS",
+      "detail": "12-22 差值 8 门逐行命中，参数化复算 19 例 = Linux 22 − Windows 3（占 Linux skip 86.36%）"
+    },
+    {
+      "id": "CI_DELTA_PROVENANCE_HONEST",
+      "verdict": "PASS",
+      "detail": "19 条差值来源为未跟踪诊断 §1.6，已入库锚点仅 docs/DAILY_LESSONS.md:920，不冒充当前 CI 实测"
+    },
+    {
+      "id": "DAILY_LESSONS_1222_ANCHORS_VERBATIM",
+      "verdict": "PASS",
+      "detail": "docs/DAILY_LESSONS.md 12-22 段锚点命中 4/4"
+    },
+    {
+      "id": "E61_SKIP_GATE_LINKAGE",
+      "verdict": "PASS",
+      "detail": "E61 verdict=PASS，静态 skip 门 23 处"
+    },
+    {
+      "id": "E60_PATH_HYGIENE_LINKAGE",
+      "verdict": "PASS",
+      "detail": "E60 verdict=PASS，新规后绝对路径 0 处"
+    },
+    {
+      "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
+      "verdict": "PASS",
+      "detail": "只读契约聚合 overall=PASS，counts={'PASS': 16, 'MISSING': 0, 'STALE': 0}"
+    },
+    {
+      "id": "INDEX_SELF_RELATIVE_ONLY",
+      "verdict": "PASS",
+      "detail": "巡检索引逐字段脱敏，自身零机器绝对路径"
+    }
+  ],
+  "gates": [
+    {
+      "path": "tests/conftest.py",
+      "line": 100,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "<module>",
+      "reason": "ANSYS Maxwell (ansysedt) not found in PATH — integration test skipped",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "HOST_AEDT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_CONDITIONAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_capsule_a_full_loss.py",
+      "line": 58,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_gen_proof_single_variable_and_phases",
+      "reason": "外部 401 点 FEA 产物不在 CI 检出中",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_capsule_a_full_loss.py",
+      "line": 90,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_post_evidence_relative_paths_and_criteria",
+      "reason": "E57 真机证据尚未生成",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_e17_bemf_cps.py",
+      "line": 143,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_generated_build_script_embeds_cps7",
+      "reason": "生成脚本未生成（--gen 未跑）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "external_artifact_ref": "RUN_DIR/<generated_script>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_e17_bemf_cps.py",
+      "line": 165,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_check_json_core_objective_and_honesty",
+      "reason": "真机 check JSON 未生成（--check 未跑）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_e18_slot_axis.py",
+      "line": 134,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_generated_script_contains_hs2_and_frozen_rotor",
+      "reason": "未生成真机脚本（--gen 未跑）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "external_artifact_ref": "RUN_DIR/<generated_script>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_e20_cogging_skew.py",
+      "line": 120,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_average_function_no_silent_noop",
+      "reason": "E17 CSV 不在本机",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "RUN_DIR_CSV",
+      "external_artifact_ref": "RUN_DIR/<external_csv>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_e20_cogging_skew.py",
+      "line": 136,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_e20_core_definition",
+      "reason": "真机 check 未跑",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_e21_load_current.py",
+      "line": 99,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_check_json_consistency_if_available",
+      "reason": "真机 3 片 ×401 点尚未完成",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_e38_top1_load_rediagnose.py",
+      "line": 105,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_build_script_geometry_is_e34_arc083",
+      "reason": "真机脚本未生成（非仓库资产）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_SCRIPT",
+      "external_artifact_ref": "RUN_DIR/<generated_script>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_e38_top1_load_rediagnose.py",
+      "line": 119,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_evidence_json_load_pass",
+      "reason": "E38 真机证据未生成",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_e58_winding_plot_fix.py",
+      "line": 72,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_committed_evidence_has_only_repo_relative_paths",
+      "reason": "当日证据尚未生成",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "GENERATED_EVIDENCE",
+      "external_artifact_ref": "RUN_DIR/<generated_evidence_json>",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_dual_track.py",
+      "line": 36,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_trackB_direct_matches_golden",
+      "reason": "原始 CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "RUN_DIR_CSV",
+      "external_artifact_ref": "RUN_DIR/<external_csv>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_dual_track.py",
+      "line": 61,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_trackB_old_script_rerun_reproduces_golden",
+      "reason": "老脚本不存在",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "LEGACY_SCRIPT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_dual_track.py",
+      "line": 76,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_trackB_rerun_restores_baseline_bytes",
+      "reason": "老脚本不存在",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "LEGACY_SCRIPT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_evidence.py",
+      "line": 49,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_real_evidence_passes_audit",
+      "reason": "原始 CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [
+        "case"
+      ],
+      "parametrize_count": 5,
+      "case_count": 5,
+      "dependency_class": "RUN_DIR_CSV",
+      "external_artifact_ref": "RUN_DIR/<external_csv>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_evidence.py",
+      "line": 63,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_real_evidence_has_401_rows",
+      "reason": "CSV 已被清理（TEMP 区，按 FILE_LIFECYCLE 允许）",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [
+        "case"
+      ],
+      "parametrize_count": 5,
+      "case_count": 5,
+      "dependency_class": "RUN_DIR_CSV",
+      "external_artifact_ref": "RUN_DIR/<external_csv>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_matrix.py",
+      "line": 189,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_evidence_csv_has_401_rows",
+      "reason": "CSV 已被清理（TEMP 区）: {expr}",
+      "reason_kind": "F_STRING_TEMPLATE",
+      "parametrize_params": [
+        "cid"
+      ],
+      "parametrize_count": 4,
+      "case_count": 4,
+      "dependency_class": "RUN_DIR_CSV",
+      "external_artifact_ref": "RUN_DIR/<external_csv>",
+      "ci_reachability": "CI_SKIPPED_EXTERNAL",
+      "in_ci_delta_19": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_maxwell_runner.py",
+      "line": 189,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_live_probe_solves",
+      "reason": "ansysedt 未安装",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "HOST_AEDT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_CONDITIONAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_maxwell_runner.py",
+      "line": 190,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_live_probe_solves",
+      "reason": "真机测试需 DSH_MOTORCAD_LIVE=1",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "HOST_AEDT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_CONDITIONAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_maxwell_runner.py",
+      "line": 199,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_live_build_spm",
+      "reason": "ansysedt 未安装",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "HOST_AEDT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_CONDITIONAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_maxwell_runner.py",
+      "line": 200,
+      "gate_type": "MARK_SKIPIF",
+      "api": "pytest.mark.skipif",
+      "enclosing_test": "test_live_build_spm",
+      "reason": "真机测试需 DSH_MOTORCAD_LIVE=1",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [],
+      "parametrize_count": 1,
+      "case_count": 1,
+      "dependency_class": "HOST_AEDT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_CONDITIONAL",
+      "in_ci_delta_19": false
+    },
+    {
+      "path": "tests/test_motorcad_bridge_mock.py",
+      "line": 101,
+      "gate_type": "CALL_SKIP",
+      "api": "pytest.skip",
+      "enclosing_test": "test_mock_matches_old_sizing_script",
+      "reason": "老脚本不存在",
+      "reason_kind": "CONSTANT",
+      "parametrize_params": [
+        "cps"
+      ],
+      "parametrize_count": 2,
+      "case_count": 2,
+      "dependency_class": "LEGACY_SCRIPT",
+      "external_artifact_ref": "",
+      "ci_reachability": "CI_GENERATED_OR_LOCAL",
+      "in_ci_delta_19": false
+    }
+  ],
+  "files": [
+    {
+      "path": "archive/25Nm_maxwell_history/m2_geom_body_run.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m2_run.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m2_verify.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m3_coils.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m3_fix.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m5_bemf.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m5_export.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m5_load_export.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_maxwell_history/m5_post.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/01_build_geometry.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/02_materials_and_excitation.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/03_no_load_bemf.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/04_rated_load.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/05_airgap_flux_density.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/06_overload_capacity.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/07_loss_separation.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/08_mtpa_sweep.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/09_thermal_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/10_structural_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/11_nvh_scan.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/12_pm_eddy_loss.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/13_inductance.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/25Nm_numbered_steps/run_all_simulations.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/maxwell2d.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/maxwell2d_25nm.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/boundary.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/coils.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/geometry.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/materials.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/mesh.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/setup.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/solver.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_industrial/winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/boundary.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/coils.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/geometry.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/materials.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/mesh.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/motion.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_coils.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_pm_arc.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_pm_arc2.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_pm_arc3.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_pm_arc4.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_pm_final.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/rebuild_rotor.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/run_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/setup.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/solver.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "archive/output_scripts_36slot_v2/winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "auto_design.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "capsule_a_full_loss.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "capsule_a_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "closed_loop.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "debug/aedt_parser.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "debug/test_bridge_mcp.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "design_ledger.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "design_spec.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e14_regression_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e17_bemf_cps_diagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e17_cps_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e18_slot_axis_diagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e19_bg_model_recalib.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e20_cogging_skew_diagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e21_load_current_rediagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e22_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e23_run_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e24_prescreen_recalib.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e25_imax_target.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e27_finalize.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e27_validate_top1.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e29_pareto.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e32_p1_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e33_imax_converge.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e34_p2_top1_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e38_top1_load_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e38_top1_load_rediagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e39_e34_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e44_e38_load_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e45_top1_unified.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e47_top1_unified_contract.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e48_load_layer_selection.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e49_top1_full_loss.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e50_param_coverage_index.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e51_solve_duration_index.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e52_contract_health_index.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e55_e49_load_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e58_winding_plot_fix.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e60_evidence_hygiene_index.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e8_post_b1_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/01_8p12s_concentrated.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/02_8p36s_distributed.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/03_fallback_algorithm.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/04_compare_layouts.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/__init__.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "examples/output_8p12s_winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "g4_bg_diagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "g4_bg_dual_diagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "g7_tolerance_bom.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "gap_flux_report.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "i2_integer_m4_start.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "i2_integer_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "i2_integer_plot.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "interface_contract_checker.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "kernel_backtest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "kernel_calibration.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "mcp-maxwell/server.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "motor_kernel.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "plot_field_cloud.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "plot_gap_flux.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "plot_gap_flux_circle.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "plot_slot_balance.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "plot_weekly_torque.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/g4_flux_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/gen_maxwell_model.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/ingest_fea.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/m7_load_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/make_report.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell/export_m4_csv.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell/m4_build_solve.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell/tpl_run.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell/tpl_solve_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/boundary.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/build_25Nm_SPMSM.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/geometry.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/materials.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/mesh.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/prepare_batch.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/setup.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/solve_25Nm_SPMSM.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/solver.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/maxwell_model/winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/nvh_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/pmsm_config.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/sim_analytical.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/skew_multislice.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/skew_slice_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/25Nm_PMSM/thermal_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_build.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_geom.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m1_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m2_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m2_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m3_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m3_load.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m4_plot.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m4_start.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_mesh_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_skew_slices.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/plots_slot_compare.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/slot_hs_sweep.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm3d_build.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_build.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_cogging_diag.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_m2_field_probe.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_m3_load.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_m4_start.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_sizing_calc.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/IPM_8p48s/spm_skew_slices.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/e8e6/e6_demag_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/e8e6/e6_demag_solver.py",
+      "ast_parse_ok": false,
+      "ast_parse_error": "SyntaxError line 34: invalid syntax",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/e8e6/e8_loss_analysis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/e8e6/e8_loss_figure.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/e8e6/e8e6_bridge.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "projects/motorcad_mcp/probe_connection.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "run_motor.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/__init__.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/main.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/maxwell_bridge.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/mcp_connector.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/motor_config.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/param_validator.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/pmsm_winding_builder.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/slot_profile.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/solver_backends.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/test_winding_layouts.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "scripts/winding_layout.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/__init__.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/backends/__init__.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/backends/base.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/backends/mock_backend.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/backends/pymotorcad_backend.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/dual_track.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/evidence_audit.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/guard.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/maxwell_runner.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/maxwell_validator.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/models.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "skills/motorcad_bridge/workflow_manager.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "spm_m4_skew_start.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "sweep_motor.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/__init__.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/conftest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 1,
+      "alias_definitions": 1,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_analyse_window.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_auto_design.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_capsule_a.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_capsule_a_full_loss.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 2,
+      "case_count": 2,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_conductors_knob.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_contract_eol_sha_ci.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_design_ledger.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_design_spec.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e17_bemf_cps.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 2,
+      "case_count": 2,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e17_cps_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e18_slot_axis.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 1,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e19_bg_model_recalib.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e20_cogging_skew.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 2,
+      "case_count": 2,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e21_load_current.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 1,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e22_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e23_run_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e24_prescreen_recalib.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e25_imax_target.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e27_validate_top1.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e29_pareto.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e31_closed_loop.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e33_imax_converge.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e34_p2_top1.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e36_interface_contract.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e37_geometry_linkage.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e38_top1_load_prescreen.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e38_top1_load_rediagnose.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 2,
+      "case_count": 2,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e39_e34_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e40_bg_discrimination.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e41_pareto_linkage.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e42_ingest_migration.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e43_load_four.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e44_e38_load_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e45_top1_unified.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e46_capability_metrics.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e47_top1_unified_contract.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e48_load_layer_selection.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e50_param_coverage.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e51_solve_duration.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e52_contract_health.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e54_full_loss_top1.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e55_e49_load_ingest.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e56_efficiency_bound.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e58_winding_plot_fix.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 1,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e60_evidence_hygiene.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e8e6_bridge.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_g4_bg_dual.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_g4_flux_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_g7_tolerance_bom.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_gap_flux_report.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_gen_maxwell_model.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_i2_integer_m4_start.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_i2_integer_noload.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_ingest_fea.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_ipm_8p48s.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_ipm_m2.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_load_winding.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_m7_load_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_mesh_scale_knob.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_model_depth.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motor_config.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motor_kernel.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_backends.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_dual_track.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 3,
+      "case_count": 3,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_evidence.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 2,
+      "case_count": 10,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_guard.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_matrix.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 4,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_maxwell_runner.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 4,
+      "case_count": 4,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_mock.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 1,
+      "case_count": 2,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_trackB.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_motorcad_bridge_workflow.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_pear_slot.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_pmsm_winding_builder.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_prepare_batch.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_report_deps.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_report_fea.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_rotor_init_deg.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_run_motor.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_skew_multislice.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_skew_slice_check.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_solver_save_fields.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_spm_build.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_sweep_motor.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_template_vs_manual.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_time_step_knob.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_winding_layout_cli.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_winding_layouts.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "weekly_audit_snapshot.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    }
+  ],
+  "missing": [],
+  "stale": []
+}

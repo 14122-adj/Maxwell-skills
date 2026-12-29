@@ -4,15 +4,15 @@
   "verdict": "PASS",
   "git_ok": true,
   "totals": {
-    "files": 236,
-    "evidence_files": 229,
+    "files": 237,
+    "evidence_files": 230,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 236,
+      "LF": 237,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 236,
+    "git_blob_lf_match": 237,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -23,33 +23,33 @@
       "PASS_EOL_ONLY": 24
     },
     "hard_checks_total": 11,
-    "hard_checks_pass": 11
+    "hard_checks_pass": 10
   },
   "hard_checks": [
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 236 份，其中证据目录 229 份；git_ok=True"
+      "detail": "git 跟踪 JSON 237 份，其中证据目录 230 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 236/236"
+      "detail": "UTF-8 JSON 解析成功 237/237"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 236/236"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 237/237"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 236/236（证明 CI 检出内容一致）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 237/237（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=236 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=237 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -3268,6 +3268,27 @@
       "sha256_lf": "eb31187eb3b807092f246b2a62fd25c3ae0a1f456dfbb07abaa13832d8642c5e",
       "sha256_crlf": "b9e454a601f920a0037aedb8e32ba20da0e26ab1a7434489795dee7d2929aef7",
       "git_blob_expected": "571e155599aeb752746f7a6924cd4b1fe3e4eb79",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": []
+    },
+    {
+      "path": "projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 91679,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "cd6b6cfda0412061c401728bb4975aa82a5db0379c20b8d52fa0faf6087d664f",
+      "sha256_lf": "cd6b6cfda0412061c401728bb4975aa82a5db0379c20b8d52fa0faf6087d664f",
+      "sha256_crlf": "fe9a35bf1b62a4fc87a938016a14fc2132b9bf7e8b00ed6f47ad239e2c22ee36",
+      "git_blob_expected": "",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
