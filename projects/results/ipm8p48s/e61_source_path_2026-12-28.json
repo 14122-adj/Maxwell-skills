@@ -33,15 +33,15 @@
     }
   ],
   "totals": {
-    "files": 281,
-    "parse_ok": 280,
+    "files": 283,
+    "parse_ok": 282,
     "parse_errors": 1,
-    "files_with_abs_hits": 79,
-    "abs_hits_total": 214,
+    "files_with_abs_hits": 80,
+    "abs_hits_total": 217,
     "role_counts": {
       "CODE_HOST_BOUND": 134,
       "DOC_MENTION": 30,
-      "GUARD_FIXTURE": 26,
+      "GUARD_FIXTURE": 29,
       "PATTERN_CONSTANT": 19,
       "REGEX_PATTERN": 4,
       "TEXT_MENTION": 1
@@ -50,20 +50,20 @@
       "ANSYS_INSTALL": 16,
       "MCP_SERVER": 6,
       "MOTORCAD_INSTALL": 2,
-      "OTHER_ABS": 69,
+      "OTHER_ABS": 71,
       "REPO_ROOT": 5,
-      "RUN_DIR": 116
+      "RUN_DIR": 117
     },
     "portability_counts": {
-      "GUARD_ONLY": 7,
+      "GUARD_ONLY": 8,
       "NON_PORTABLE": 65,
-      "PORTABLE": 209
+      "PORTABLE": 210
     },
     "run_dir_assignment_files": 14,
     "code_host_bound_hits": 134,
-    "guard_fixture_hits": 26,
-    "skip_gate_calls": 21,
-    "git_blob_lf_match": 281,
+    "guard_fixture_hits": 29,
+    "skip_gate_calls": 23,
+    "git_blob_lf_match": 283,
     "hard_checks_total": 12,
     "hard_checks_pass": 12
   },
@@ -71,27 +71,27 @@
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 281 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 283 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 280/281，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 282/283，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 281/281（CI 检出内容确定）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 283/283（CI 检出内容确定）"
     },
     {
       "id": "ABS_HITS_REDACTED_AND_TAXONOMIZED",
       "verdict": "PASS",
-      "detail": "绝对路径字面量 214 处，角色/类别全登记，命中脱敏 214/214"
+      "detail": "绝对路径字面量 217 处，角色/类别全登记，命中脱敏 217/217"
     },
     {
       "id": "CI_PORTABILITY_CLASSIFIED",
       "verdict": "PASS",
-      "detail": "逐文件 CI 可移植性：NON_PORTABLE=65 / GUARD_ONLY=7 / PORTABLE=209"
+      "detail": "逐文件 CI 可移植性：NON_PORTABLE=65 / GUARD_ONLY=8 / PORTABLE=210"
     },
     {
       "id": "RUN_DIR_HOST_BINDING_ACCOUNTED",
@@ -1391,6 +1391,23 @@
       "git_blob_lf_match": true
     },
     {
+      "path": "capsule_a_full_loss.py",
+      "scope": "root",
+      "frozen_scope": false,
+      "size_bytes": 26125,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [],
+      "role_counts": {},
+      "class_counts": {},
+      "run_dir_assignment_lines": [],
+      "ci_portability": "PORTABLE",
+      "replacement_advice": [],
+      "skip_gates": 0,
+      "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
       "path": "capsule_a_noload.py",
       "scope": "root",
       "frozen_scope": false,
@@ -2440,7 +2457,7 @@
       "path": "gap_flux_report.py",
       "scope": "root",
       "frozen_scope": false,
-      "size_bytes": 10592,
+      "size_bytes": 10422,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [],
@@ -5713,6 +5730,53 @@
       ],
       "skip_gates": 0,
       "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_capsule_a_full_loss.py",
+      "scope": "tests",
+      "frozen_scope": false,
+      "size_bytes": 4373,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 55,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "GUARD_FIXTURE",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 106,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "GUARD_FIXTURE",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 106,
+          "class": "RUN_DIR",
+          "redacted": "RUN_DIR/<basename>",
+          "role": "GUARD_FIXTURE",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "GUARD_FIXTURE": 3
+      },
+      "class_counts": {
+        "OTHER_ABS": 2,
+        "RUN_DIR": 1
+      },
+      "run_dir_assignment_lines": [],
+      "ci_portability": "GUARD_ONLY",
+      "replacement_advice": [],
+      "skip_gates": 2,
+      "skip_reasons": [
+        "外部 ANSYS_Run 产物不在 CI 检出中",
+        "E57 真机证据尚未生成"
+      ],
       "git_blob_lf_match": true
     },
     {
