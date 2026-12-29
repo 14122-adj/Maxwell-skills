@@ -38,15 +38,15 @@ def test_audit_pass_eleven_hard_checks(audit):
 def test_totals_verbatim(audit):
     """LF 归一唯一口径快照（12-27 CI 根因修复后跨平台确定；平台相关的原始工作区行尾仅记 worktree_eol）。"""
     t = audit["totals"]
-    assert t["files"] == 234
-    assert t["evidence_files"] == 227
-    assert t["eol_counts"] == {"CRLF": 0, "LF": 234, "MIXED": 0, "NO_NEWLINE": 0}
-    assert t["git_blob_lf_match"] == 234
+    assert t["files"] == 236
+    assert t["evidence_files"] == 229
+    assert t["eol_counts"] == {"CRLF": 0, "LF": 236, "MIXED": 0, "NO_NEWLINE": 0}
+    assert t["git_blob_lf_match"] == 236
     assert t["files_with_abs_paths"] == 141
     assert t["legacy_abs_hits"] == 618
     assert t["post_cutover_abs_hits"] == 0
-    assert t["sha_claims"] == 82
-    assert t["sha_claim_statuses"] == {"PASS_RAW": 52, "PASS_EOL_ONLY": 24, "UNMAPPED": 6}
+    assert t["sha_claims"] == 84
+    assert t["sha_claim_statuses"] == {"PASS_RAW": 54, "PASS_EOL_ONLY": 24, "UNMAPPED": 6}
     assert t["hard_checks_pass"] == 11
     # 平台无关不变量与工作区诊断分离
     assert sum(t["eol_counts"].values()) == t["files"]
@@ -59,8 +59,8 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["verdict"] == e60.PASS
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
-    assert len(idx["files"]) == 234
-    assert len(idx["sha_claims"]) == 82
+    assert len(idx["files"]) == 236
+    assert len(idx["sha_claims"]) == 84
     # LF 归一 SHA 逐文件跨平台确定（索引与现场重算逐位对账）
     assert [r["sha256_lf"] for r in idx["files"]] == [r["sha256_lf"] for r in audit["files"]]
 
