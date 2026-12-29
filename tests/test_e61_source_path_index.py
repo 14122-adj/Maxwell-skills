@@ -38,25 +38,25 @@ def test_audit_pass_twelve_hard_checks(audit):
 def test_totals_verbatim(audit):
     """LF 归一唯一口径，提交前后与 CI 干净检出逐位一致。"""
     t = audit["totals"]
-    assert t["files"] == 285
-    assert t["parse_ok"] == 284
+    assert t["files"] == 287
+    assert t["parse_ok"] == 286
     assert t["parse_errors"] == 1
-    assert t["files_with_abs_hits"] == 81
-    assert t["abs_hits_total"] == 218
+    assert t["files_with_abs_hits"] == 82
+    assert t["abs_hits_total"] == 220
     assert t["role_counts"] == {
-        "CODE_HOST_BOUND": 134, "DOC_MENTION": 30, "GUARD_FIXTURE": 29,
+        "CODE_HOST_BOUND": 134, "DOC_MENTION": 30, "GUARD_FIXTURE": 31,
         "PATTERN_CONSTANT": 20, "REGEX_PATTERN": 4, "TEXT_MENTION": 1,
     }
     assert t["class_counts"] == {
         "ANSYS_INSTALL": 16, "MCP_SERVER": 6, "MOTORCAD_INSTALL": 2,
-        "OTHER_ABS": 72, "REPO_ROOT": 5, "RUN_DIR": 117,
+        "OTHER_ABS": 73, "REPO_ROOT": 5, "RUN_DIR": 118,
     }
-    assert t["portability_counts"] == {"GUARD_ONLY": 8, "NON_PORTABLE": 65, "PORTABLE": 212}
+    assert t["portability_counts"] == {"GUARD_ONLY": 9, "NON_PORTABLE": 65, "PORTABLE": 213}
     assert t["run_dir_assignment_files"] == 14
     assert t["code_host_bound_hits"] == 134
-    assert t["guard_fixture_hits"] == 29
+    assert t["guard_fixture_hits"] == 31
     assert t["skip_gate_calls"] == 23
-    assert t["git_blob_lf_match"] == 285
+    assert t["git_blob_lf_match"] == 287
     assert t["hard_checks_pass"] == 12
 
 
