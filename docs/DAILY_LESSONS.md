@@ -1236,3 +1236,23 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **§0 指标落地**：人工介入维度新增可重复执行的源码侧门禁（281 份 Python / 214 处命中 / 134 处待替换），与 E60 证据 JSON 侧 233 份 / 新规后绝对路径 0 处形成互补；有效 case 率口径继续隔离 13/19=68.42%（`projects/results/ipm8p48s/e46_capability_metrics_2026-12-22.json`），E61 不把 skip 门算成通过也不修改任何判据。
 - **现有代码零改动**：14 份 RUN_DIR 宿主绑定文件与 65 份 NON_PORTABLE 源码全部只读登记，未改任何源码/测试/冻结资产/判据，未 `--freeze`、零 AEDT。遗留风险：`projects/e8e6/e6_demag_solver.py` 历史 py2 语法错未修（不在本线改动范围）；19 条 skip 差值源自未跟踪诊断，待 E63 用已入库口径逐门核实。
+
+## 2026-12-29（11:30 触发）— 主线 E57 平衡点 A 负载四项 + 全损耗 DONE + CI EOL 哈希语义根治
+
+### 问题
+- 开工 HEAD==origin/main==`caf32d5`（12-28 副线 E61/E60 快照提交），状态列唯一 `NEXT_P0`=E57、副线唯一 `TOOL_NEXT`=E63；`tasklist` 无 ansysedt 进程。CI run `52245434000`（head `caf32d5` 逐位一致）`conclusion=failure`：16 job = 10 success + 4 cancelled（macos py3.10/3.13、windows py3.10/3.11）+ 1 skipped + **0 个 job conclusion=failure**，job log API 403 无 admin 权限。
+- 按「CI 未绿不得宣称全部完成」，用 `git clone` 干净 LF 检出 + CI 等价命令本地复现：`1 failed, 1356 passed, 3 skipped`，失败 `tests/test_gap_flux_report.py::test_pre_run_evidence_sha_recorded`——`src["wave_sha256_before"]=4b35076d…`（CRLF）≠ `src["pre_run_sha256"][wave_json]=c6de77b3…`（LF）。
+
+### 根因
+- `gap_flux_report.py::build_report` 在 `before_sha` 记录运行前原始字节 SHA 后，先调用 `plot_gap_flux.py` / `plot_gap_flux_circle.py` 重写两份不带日期的证据 JSON，再用 `_sha256(wave_json)` 取**运行后**原始 SHA 填 `wave_sha256_before` / `circle_sha256_before`。Windows 工作树按 CRLF 落盘、干净 LF 检出为 LF，同一文件重写前后原始哈希不一致；这正是 12-27 已记录的「运行后取值语义 bug」，本日 LF 克隆把它暴露成真实 CI 层失败。
+- E57 s2 真机复现 12-24 E49 s2 同型故障：沿用 12-28 会话中断留下的 `M3_e57ca_s2.aedt`（留有 `DesktopProcessID=52920` 孤儿锁），确认无 ansysedt 进程清锁后 Analyze 报 `Internal Solver Error: 'Missing data to continue solution process!'`（10.5 s），属于 `.aedt` 中断状态损坏，不是几何/电流/判据问题。
+
+### 突破
+- **CI 根治（1 行语义修复）**：`gap_flux_report.py::build_report` 的 `wave_sha256_before` / `circle_sha256_before` 改为直接取运行前 `before_sha.get(...)`，与 `pre_run_sha256` 同源；LF 克隆复跑 `tests/test_gap_flux_report.py` **13 passed**（修前 1 failed）。不改判据/既有证据数值，E60 不可变护栏零 TAMPER。
+- **E57 DONE（单日唯一三片真机，负载四项 + 全损耗 401 点全 PASS）**：`capsule_a_full_loss.py --retry-slice 2` 换新工程 `M3_e57car_s2.aedt` 干净重跑（建模 `VALIDATE_OK 31.7 s`、求解 `ANALYZE_OK 2171.4 s`、6×401 行），失败日志与导出状态留档 `*.fail_20261229_120126`；s0/s1 复用 12-28 `ANALYZE_OK 2004.5/1874.8 s` PASS 结果。Imax **13.477214626 A** 由 E57 空载 BEMF 137.65490044 V 经冻结 `imax_from_bemf` 反推（非手选）。三片逐点平均独立重算：**T_avg 25.0029 N·m / 峰峰 3.4193% / 主谐波 0.6884% / 跳变 1.3598% 四项全 PASS**；**P_cu 88.9731 W ≤ E49 113.7860 W（−24.8129 W / −21.81%）**、P_fe 52.9373 W、P_pm 0.0000 W、**η 96.5127% 上界 PASS_TARGET**（P_stray NOT_MODELLED、JFE 35JN270 替代 M270-35A `assumption=待验证`）；P_cu 真机 vs 空载铜窗估算 89.02 W 偏差 **−0.0469 W（−0.0527%）**。证据 `projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json`（全仓库相对路径）+ `figures/2026-12-29/e57_capsule_a_full_loss.png`（dpi180 三面板）+ `e57_capsule_a_geometry.png`（ExportModelImageToFile，复用 12-28 同几何建模图）。收工 `tasklist` 无 ansysedt 进程。
+- **每日气隙复用（非新仿真）**：`gap_flux_report.py --case capsule_a_t096a083c7_skew075 --date 2026-12-29` 复用 E57 12-24 三片空载 CSV，3 张 dpi180 图 + 日期化合并证据 `gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-29.json`：**Bg 0.737139743 T / Br_max 0.734164201 T / Bt_max 0.178518790 T / h12 2.2160% / 周长 290.9272 mm / 2896 点**，status=PASS、诊断条目 0；两份不带日期证据还原至 HEAD，`docs/GAP_FLUX_ANALYSIS.md` §13 已记。
+
+### 对 skill 的影响
+- **工程结论**：平衡点 A 圆顶直槽 + 扁线成为第二个「25 N·m 且转矩平直」全链路真机设计点（空载五项 + 负载四项 + P_cu 全 PASS），P_cu 比 E49 Top-1 低 21.81%，η 上界高 0.5975 pt；但 η 仍为上界口径，禁写成已确认实测效率，且与 E49 属不同槽型/铜线设计点，禁把 ΔP_cu 表述为单变量提升。
+- **新口径纪律**：证据 JSON 的 `*_sha256_before` 必须取运行前哈希，不得在子进程重写后重取；所有 SHA 声明统一同源 `before_sha`，避免 Windows CRLF 与 CI LF 检出分叉。
+- **队列推进**：E57 → `DONE`，按 §4 自提 E64/E65/E66 三候选，E64（平衡点 A 0→25 N·m M4 起动曲线）置唯一 `NEXT_P0`；副线 `TOOL_NEXT`=E63 未动；rrule 未改。遗留：I2 负载四项/全损耗 P_cu/η 未真机；E64 起动曲线未跑；E60/E61 快照随本日提交需联动刷新。

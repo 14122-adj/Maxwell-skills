@@ -194,10 +194,8 @@ def build_report(case: str, date: str, avg_dir: str | None = None,
         ),
         source_evidence=dict(wave_json=rel_repo_path(wave_json),
                              circle_json=rel_repo_path(circle_json),
-                             wave_sha256_before=(_sha256(wave_json)
-                                                 if os.path.isfile(wave_json) else None),
-                             circle_sha256_before=(_sha256(circle_json)
-                                                   if os.path.isfile(circle_json) else None),
+                             wave_sha256_before=before_sha.get(wave_json),
+                             circle_sha256_before=before_sha.get(circle_json),
                              pre_run_sha256={rel_repo_path(k): v
                                              for k, v in before_sha.items()}),
         boundaries=[

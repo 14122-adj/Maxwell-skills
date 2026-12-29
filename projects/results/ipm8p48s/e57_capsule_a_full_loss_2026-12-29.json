@@ -1,0 +1,296 @@
+{
+  "case": "E57_capsule_a_full_loss",
+  "date": "2026-12-29",
+  "stage": "E57",
+  "purpose": "平衡点 A 圆顶直槽 + 扁线三片斜槽 0.75 负载四项 + 全损耗 401 点真机",
+  "design": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "n_slices": 3,
+    "imax_a": 13.477214626314026,
+    "imax_source": "capsule_a_noload_check.json BEMF via frozen imax_from_bemf",
+    "imax_formula_a": 13.448131655783548,
+    "bemf_v": 137.65490044384856,
+    "slot": "capsule Bs2=2.9/Rs=1.45/r_step=48.17/Hs2=16.5",
+    "flat_wire": "12.92 × 1.0252 mm 双边"
+  },
+  "geometry_checks": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "槽口齿宽 ≥ b_t_min",
+        "value": 5.0868,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "x1 齿宽 ≥ b_t_min",
+        "value": 5.1523,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "台阶处齿宽 ≥ b_t_min",
+        "value": 3.4054,
+        "limit": 3.3007,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "齿部磁密 B_t ≤ 1.65",
+        "value": 1.5992,
+        "limit": 1.65,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭厚 ≥ yoke_min",
+        "value": 12.0,
+        "limit": 12.0,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "轭部 B_yoke ≤ 1.45",
+        "value": 1.3615,
+        "limit": 1.45,
+        "op": "<=",
+        "status": "PASS"
+      },
+      {
+        "name": "槽面积 ≥ 铜耗所需",
+        "value": 43.975,
+        "limit": 37.776,
+        "op": ">=",
+        "status": "PASS"
+      },
+      {
+        "name": "Rs = Bs2/2 相切",
+        "value": 1.45,
+        "limit": 1.45,
+        "op": "==",
+        "status": "PASS"
+      },
+      {
+        "name": "相邻槽底净距 ≥ 1.0 mm",
+        "value": 5.157,
+        "limit": 1.0,
+        "op": ">=",
+        "status": "PASS"
+      }
+    ],
+    "dims": {
+      "Bs0": 1.0,
+      "Hs0": 0.5,
+      "Bs2": 2.9,
+      "Rs": 1.45,
+      "Hs2": 16.5,
+      "r_step": 48.17
+    },
+    "areas": {
+      "slot_analytic": 43.975,
+      "slot_effective": 43.775
+    }
+  },
+  "flat_wire": {
+    "shape": "矩形扁线双边（关于 y=0 对称，顶部半圆留空）",
+    "radial_length_mm": 12.92,
+    "tangential_width_mm": 1.0252,
+    "x_range": [
+      48.4,
+      61.32
+    ],
+    "y_outer": 1.2252,
+    "wall_mm": 0.2248,
+    "gap_mm": 0.4,
+    "area_one_side_mm2": 13.246,
+    "copper_window_two_sides_mm2": 26.492,
+    "window_ratio_pct": 60.24,
+    "imax_a": 13.481053957738446,
+    "cps": 7,
+    "J_peak_A_per_mm2": 1.0177,
+    "J_peak_baseline": 1.3009,
+    "P_cu_baseline_W": 113.786,
+    "P_cu_est_W": 89.02,
+    "P_cu_delta_W": -24.77,
+    "assumption": "P_cu 估算按铜窗面积反比于 E49 实测 113.7860 W；叠长/端部长度不变，须 401 点真机确认；扁线绝缘/BOM 待验证。"
+  },
+  "single_variable": {
+    "proof": "RUN_DIR/e57ca_gen_proof.json",
+    "changed_only": "load CURRENTS amplitude + E14 full-loss export expressions + SetCoreLoss flag",
+    "coreloss_side_effect": "ConsiderCoreLossEffectOnField=True"
+  },
+  "exports": [
+    {
+      "slice": 0,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    },
+    {
+      "slice": 1,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    },
+    {
+      "slice": 2,
+      "status": "PASS",
+      "analyze_ok": true,
+      "report_category": "Transient",
+      "rows": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    }
+  ],
+  "avg_csv_rows": {
+    "tq_load.csv": 401,
+    "stranded_loss.csv": 401,
+    "solid_loss.csv": 401,
+    "core_loss_total.csv": 401,
+    "core_loss_stator.csv": 401,
+    "core_loss_rotor.csv": 401
+  },
+  "torque_four": {
+    "t_avg_nm": 25.0029,
+    "pp_nm": 0.8549,
+    "pp_pct": 3.4193,
+    "main_harmonic_order": 12,
+    "main_harmonic_nm": 0.1721,
+    "main_harmonic_pct": 0.6884,
+    "jump_max_nm": 0.34,
+    "jump_max_pct": 1.3598,
+    "checks": [
+      {
+        "name": "T_avg ∈ 22.5–27.5",
+        "value": 25.0029,
+        "status": "PASS"
+      },
+      {
+        "name": "pp ≤ 10% T_avg",
+        "value": 3.4193,
+        "status": "PASS"
+      },
+      {
+        "name": "主谐波 ≤ 5% T_avg",
+        "value": 0.6884,
+        "status": "PASS"
+      },
+      {
+        "name": "跳变 ≤ 15% T_avg",
+        "value": 1.3598,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "losses_w": {
+    "P_cu": 88.97307,
+    "P_fe": 52.93733,
+    "P_pm": 0.0,
+    "P_stray": 0.0,
+    "P_fe_split": {
+      "P_fe_stator": 52.8864,
+      "P_fe_rotor": 0.05092
+    },
+    "P_fe_designlevel_crosscheck": 52.93733
+  },
+  "efficiency": {
+    "eta_pct": 96.5127,
+    "upper_bound": true,
+    "reason": "P_stray NOT_MODELLED；铁损曲线 JFE 35JN270 库替代 M270-35A，assumption=待验证"
+  },
+  "copper_estimate_crosscheck": {
+    "estimated_w": 89.02,
+    "measured_w": 88.97307,
+    "delta_w": -0.0469,
+    "note": "E57 空载按铜窗面积反比估算 89.02 W，本轮 401 点真机实测 88.9731 W，偏差 -0.0527%；端部/集肤/铁耗场反作用净效应小于估算不确定度，assumption=待验证"
+  },
+  "checks": [
+    {
+      "name": "6 份 CSV × 3 片 ≥400 行",
+      "status": "PASS",
+      "value": {
+        "tq_load.csv": 401,
+        "stranded_loss.csv": 401,
+        "solid_loss.csv": 401,
+        "core_loss_total.csv": 401,
+        "core_loss_stator.csv": 401,
+        "core_loss_rotor.csv": 401
+      }
+    },
+    {
+      "name": "报告类别 Transient",
+      "status": "PASS",
+      "value": "Transient"
+    },
+    {
+      "name": "T_avg ∈ 22.5–27.5 N·m",
+      "status": "PASS",
+      "value": 25.0029
+    },
+    {
+      "name": "峰峰 ≤10%",
+      "status": "PASS",
+      "value": 3.4193
+    },
+    {
+      "name": "主谐波 ≤5%",
+      "status": "PASS",
+      "value": 0.6884
+    },
+    {
+      "name": "跳变 ≤15%",
+      "status": "PASS",
+      "value": 1.3598
+    },
+    {
+      "name": "P_cu ≤ E49 113.7860 W",
+      "status": "PASS",
+      "value": 88.97307
+    },
+    {
+      "name": "η ≥93.8% (上界 PASS_TARGET)",
+      "status": "PASS",
+      "value": 96.5127
+    }
+  ],
+  "verdict": "PASS",
+  "boundaries": [
+    "E57 空载五项与 E49 Top-1 全损耗属不同槽型/铜线设计点，禁混比",
+    "η 仍为上界口径（P_stray NOT_MODELLED；材质曲线替代 assumption=待验证）",
+    "6 条导出全部 Transient、csv_rows≥400；失败留档不删、判据不改",
+    "AEDT 单实例顺序求解，未同时启动第二个进程"
+  ],
+  "evidence": {
+    "avg_dir": "RUN_DIR/csv_e57ca_avg",
+    "geometry_image": "projects/results/figures/2026-12-29/e57_capsule_a_geometry.png",
+    "figure": "projects/results/figures/2026-12-29/e57_capsule_a_full_loss.png",
+    "noload": "projects/results/ipm8p48s/capsule_a_noload_check.json"
+  }
+}
