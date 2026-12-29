@@ -4,22 +4,22 @@
   "verdict": "PASS",
   "git_ok": true,
   "totals": {
-    "files": 234,
-    "evidence_files": 227,
+    "files": 236,
+    "evidence_files": 229,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 234,
+      "LF": 236,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 234,
+    "git_blob_lf_match": 236,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
-    "sha_claims": 82,
+    "sha_claims": 84,
     "sha_claim_statuses": {
       "UNMAPPED": 6,
-      "PASS_RAW": 52,
+      "PASS_RAW": 54,
       "PASS_EOL_ONLY": 24
     },
     "hard_checks_total": 11,
@@ -29,27 +29,27 @@
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 234 份，其中证据目录 227 份；git_ok=True"
+      "detail": "git 跟踪 JSON 236 份，其中证据目录 229 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 234/234"
+      "detail": "UTF-8 JSON 解析成功 236/236"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 234/234"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 236/236"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 234/234（证明 CI 检出内容一致）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 236/236（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=234 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=236 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -64,7 +64,7 @@
     {
       "id": "SHA_CLAIMS_EOL_VARIANT_RECONCILED",
       "verdict": "PASS",
-      "detail": "携带 SHA 声明 82 项：PASS_RAW=52 / PASS_EOL_ONLY=24 / TAMPER=0 / MISSING_TARGET=0 / UNMAPPED=6"
+      "detail": "携带 SHA 声明 84 项：PASS_RAW=54 / PASS_EOL_ONLY=24 / TAMPER=0 / MISSING_TARGET=0 / UNMAPPED=6"
     },
     {
       "id": "EOL_ONLY_DRIFT_SEPARATED_FROM_TAMPER",
@@ -3216,6 +3216,27 @@
       ]
     },
     {
+      "path": "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 7289,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31",
+      "sha256_lf": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31",
+      "sha256_crlf": "603cf5bc6735f1627ea7e41f921dba7eca461c061cf047faa7fa83d234099b58",
+      "git_blob_expected": "702bcbbedeb3943946243cb13c47fd771b22ac9e",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": []
+    },
+    {
       "path": "projects/results/ipm8p48s/e58_winding_plot_fix_2026-12-25.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
@@ -3240,13 +3261,13 @@
       "path": "projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 232454,
+      "size_bytes": 234251,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "65aac570c891b2cb229f7f6944b129822ffd0d00850c3b649d6b104f0eaa4bc7",
-      "sha256_lf": "65aac570c891b2cb229f7f6944b129822ffd0d00850c3b649d6b104f0eaa4bc7",
-      "sha256_crlf": "cc34ab780943f965be031a1cb4128e8fdc17906cbddfa26ed97fa9a74896e94e",
-      "git_blob_expected": "ffd21911a959e7d36b16705072f35afd7febcbbe",
+      "sha256_raw": "8ad42e74b2e76ba43b615063f02b1bd045a2aad714a8d42ee8f94e447ca15620",
+      "sha256_lf": "8ad42e74b2e76ba43b615063f02b1bd045a2aad714a8d42ee8f94e447ca15620",
+      "sha256_crlf": "61ae0427fa9aec6b91693a5fe5ca90d1676fe818eaab51d7f90bade628be11fd",
+      "git_blob_expected": "ca14bc93a6c255d7e0433d1c1e283997893b7e67",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
@@ -3639,6 +3660,40 @@
       "sha_claim_statuses": {},
       "abs_hits": [],
       "sha_claims": []
+    },
+    {
+      "path": "projects/results/ipm8p48s/gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-29.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 3192,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "b1b8da7793d6802829cb25c898bc3733c7317b5a8a8b6ea6296fafc2e59f545b",
+      "sha256_lf": "b1b8da7793d6802829cb25c898bc3733c7317b5a8a8b6ea6296fafc2e59f545b",
+      "sha256_crlf": "1a73b60e02fd618780a9e822b1c6b2a761457bfab5fd322ef96e169ca347622d",
+      "git_blob_expected": "afbd615bb6588b52373319e8eec96cbef833b77b",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 2,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": [
+        {
+          "field": "source_evidence.wave_sha256_before",
+          "key": "wave_sha256_before",
+          "claimed": "e9d9f840aa91f1fc6fcb1b110f1844236a1b90270327ad2623e40f9973fa33d9",
+          "target": "projects/results/ipm8p48s/gap_flux_capsule_a_t096a083c7_skew075.json"
+        },
+        {
+          "field": "source_evidence.circle_sha256_before",
+          "key": "circle_sha256_before",
+          "claimed": "7a551248ae6bf96ebe547529d26e879d2e69b2978968481fd3673d84ccd427ef",
+          "target": "projects/results/ipm8p48s/gap_circle_capsule_a_t096a083c7_skew075.json"
+        }
+      ]
     },
     {
       "path": "projects/results/ipm8p48s/gap_flux_report_e34_t096a083c7_skew075_2026-12-24.json",
@@ -10624,6 +10679,28 @@
       "field": "e13.sha256_lf",
       "target": "projects/results/e8e6/e8_post_b1_pad1248.json",
       "claimed": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-29.json",
+      "field": "source_evidence.wave_sha256_before",
+      "target": "projects/results/ipm8p48s/gap_flux_capsule_a_t096a083c7_skew075.json",
+      "claimed": "e9d9f840aa91f1fc6fcb1b110f1844236a1b90270327ad2623e40f9973fa33d9",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-29.json",
+      "field": "source_evidence.circle_sha256_before",
+      "target": "projects/results/ipm8p48s/gap_circle_capsule_a_t096a083c7_skew075.json",
+      "claimed": "7a551248ae6bf96ebe547529d26e879d2e69b2978968481fd3673d84ccd427ef",
       "target_exists": true,
       "raw_match": true,
       "lf_match": true,
