@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "policy_cutover_date": "2026-12-25",
-  "verdict": "STALE",
+  "verdict": "PASS",
   "git_ok": true,
   "totals": {
     "files": 238,
@@ -12,7 +12,7 @@
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 237,
+    "git_blob_lf_match": 238,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -23,7 +23,7 @@
       "PASS_EOL_ONLY": 26
     },
     "hard_checks_total": 11,
-    "hard_checks_pass": 10
+    "hard_checks_pass": 11
   },
   "hard_checks": [
     {
@@ -43,8 +43,8 @@
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
-      "verdict": "STALE",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 237/238（证明 CI 检出内容一致）"
+      "verdict": "PASS",
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 238/238（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
@@ -3267,8 +3267,8 @@
       "sha256_raw": "c7a61f72d6f0d956fa9a7f17bbe968b8519f5a2827450fe5607765f9c99255e3",
       "sha256_lf": "c7a61f72d6f0d956fa9a7f17bbe968b8519f5a2827450fe5607765f9c99255e3",
       "sha256_crlf": "7461d8577b6892b0ce83cfc06f23cca909574af59390f823d982d06d1619354b",
-      "git_blob_expected": "74938f83688b207e8495b65c14de624ca219829d",
-      "git_blob_lf_match": false,
+      "git_blob_expected": "86693f2369b7d8ec866e6ea3db1f83a8b2920ac4",
+      "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
       "abs_hit_classes": {},
@@ -3282,13 +3282,13 @@
       "path": "projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 92267,
+      "size_bytes": 92164,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "6559138c62cd270521f1c0df8d1172d741e7e912eefb5d14b100e38b66d28189",
-      "sha256_lf": "6559138c62cd270521f1c0df8d1172d741e7e912eefb5d14b100e38b66d28189",
-      "sha256_crlf": "176ea1dd926a823ad63263673871fcb7167659f758c2e70bcdf3118b3116119f",
-      "git_blob_expected": "93b41908619d6ff549b64e1bff7df57e75474b53",
+      "sha256_raw": "7de3e312b2d34a775036fd0c9731411f229faf1278e1d211184ff58814a71946",
+      "sha256_lf": "7de3e312b2d34a775036fd0c9731411f229faf1278e1d211184ff58814a71946",
+      "sha256_crlf": "7e4642f8409e060e682e2a83052de66c272d0d5333d27eb0965092f500b9b892",
+      "git_blob_expected": "53328259330904fbbca24780ccd63f28ee53ac92",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
@@ -10852,7 +10852,5 @@
     }
   ],
   "missing": [],
-  "stale": [
-    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e61_source_path_2026-12-28.json"
-  ]
+  "stale": []
 }
