@@ -55,7 +55,7 @@ def test_rel_repo_path_and_absolute_rejection(tmp_path):
         cal._rel("D:/somewhere/else/file.json")
 
 
-@pytest.mark.skipif(not HAS_EXT, reason="外部 ANSYS_Run 产物不在 CI 检出中")
+@pytest.mark.skipif(not HAS_EXT, reason="外部 401 点 FEA 产物不在 CI 检出中")
 def test_gen_proof_single_variable_and_phases():
     proof = cal._read(cal.GEN_PROOF)
     assert proof["verdict"] == "PASS"
@@ -102,6 +102,7 @@ def test_post_evidence_relative_paths_and_criteria():
     assert d["torque_four"]["status"] == "PASS"
     assert d["efficiency"]["upper_bound"] is True
     assert d["losses_w"]["P_cu"] <= cal.E49_P_CU_W
-    raw = open(cal.OUT_JSON, encoding="utf-8").read()
+    with open(cal.OUT_JSON, encoding="utf-8") as fh:
+        raw = fh.read()
     assert "D:/桌面" not in raw and "D:/ANSYS_Run" not in raw
     assert json.loads(raw)["evidence"]["figure"].startswith("projects/results/figures/")
