@@ -66,7 +66,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
     assert idx["ci_root_cause"] == audit["ci_root_cause"]
-    assert len(idx["files"]) == 285
+    assert len(idx["files"]) == 287
     assert [r["path"] for r in idx["files"]] == [r["path"] for r in audit["files"]]
 
 

@@ -74,7 +74,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["ci_coverage_gap"] == audit["ci_coverage_gap"]
     assert idx["ci_delta_recomputed"] == audit["ci_delta_recomputed"]
     assert idx["gates"] == audit["gates"]
-    assert len(idx["files"]) == 283
+    assert len(idx["files"]) == 285
     assert FIG.is_file() and FIG.stat().st_size > 0
 
 
