@@ -1275,3 +1275,15 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **§0 指标落地**：人工介入维度新增可重复执行的 skip 门台账门禁（`python e63_skip_gate_index.py --check`），明确「CI 绿 ≠ 全检查过」的量化边界（19/22 = 86.36% Linux skip 来自 `RUN_DIR` 外部真机产物），与 E60 证据路径规范、E61 源码绝对路径索引形成三件套；不把 skip 门算成通过，也不修改任何判据。
 - **现有代码零改动**：既有源码/测试/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：19 条差值来源仍是未跟踪诊断（仅逐行锚点经 AST 复算，未在当前 CI runner 重跑 Linux 22 vs Windows 3 实测）；`projects/e8e6/e6_demag_solver.py` 历史 py2 语法错仍在 E61/E63 中逐条登记未修（不在本线改动范围）。
+
+## 2026-12-29（15:40 主线遗留收口）— Band 对齐 PM 外径脚本入库 + E53 12-28 气隙图补提交
+
+### 问题
+- 12-28 主线用户要求「Band 直径应与永磁体外径相同、AirgapRing 吃满整气隙」后写出 `band_pm_align.py`（--gen/--build/--solve/--post）与 `tests/test_band_pm_align.py`，但既未跑真机也未入库；12-28 复出的 E53 气隙三图与合并证据 `gap_flux_report_capsule_a_..._2026-12-28.json` 也在工作树未跟踪，而 `docs/GAP_FLUX_ANALYSIS.md` 已引用它们。
+### 根因
+- 12-28/12-29 主线会话在真机与报告后中断收尾，后续副线按纪律不替主线 add，导致主线产物连续遗留；未跟踪文件不计入 E60/E61 索引计数（237 JSON / 285 Python），一旦提交会改变计数，需同步刷新快照钉值。
+### 突破
+- 补提交 12-28 遗留：`band_pm_align.py`、`tests/test_band_pm_align.py`（11 passed）、12-28 气隙 4 图 + `gap_flux_report_capsule_a_2026-12-28.json`；BACKLOG 新增 E67 `TODO`（Band 对齐真机验证，未占两线唯一锚点 E64/E65）；同步刷新 E52/E60/E61/E63 索引快照并复核测试全绿。
+- 单变量口径：Band 半径与 AirgapRing 内半径 46.1625→45.825 mm（Band 直径=PM 外径 91.65 mm，AirgapRing 厚 0.3375→0.675 mm 全气隙），材料均为 vacuum，理论电磁解不变，须 M1 Validate + 401 点空载对照确认无 intersect。
+### 对 skill 的影响
+- 主线工作树清零（除长期 CRLF 残留 `skew_slice_check.json`、`.miora`、PATCH_GUIDE、`.coverage`/`coverage.xml` 不入库）；E60/E61/E63/E52 快照与测试钉值随本次新增文件同步，判据/冻结资产/共享 store 零改动、未 `--freeze`、零 AEDT。
