@@ -1305,3 +1305,21 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 
 ### 对 skill 的影响
 - **§0 指标落地**：case/天本日 1 个设计 case（E64：1 单片诊断 + 3 片斜槽补救 = 4 次 401 点，净求解 1121.9 + 1147.4/1013.3/1087.9 s），单实例顺序求解、无并行；`T_soft=20 ms` 仍标 `assumption=待验证`。**「先单片真实 FAIL 留档、再单变量斜槽补救」**固化为 M4 起动曲线标准路径，判据/冻结资产/共享 store 零改动、未 `--freeze`、未 merge；收工 `tasklist` 无 ansysedt 进程、内存已释放。BACKLOG：E64→DONE、E66→唯一 `NEXT_P0`、E65 仍唯一 `TOOL_NEXT`；rrule 未改。遗留：E65（副线 14:00）、E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）；CI 40 min 缓解后 macOS 抢占风险仍在。
+
+## 2026-12-30（14:00 触发）— 工具线 E65 E57 负载四项 + 全损耗 P_cu 契约维度 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写；HEAD=`7715e18`（主线 12-30 E64 已提交，本地 ahead 6 / behind 0），BACKLOG 状态列唯一 `TOOL_NEXT`=E65，主线唯一 `NEXT_P0`=E66 未动。工作区主线遗留（`.coverage`、`coverage.xml`、多个 `.miora`、PATCH_GUIDE、`skew_slice_check.json`、`ci_red_diagnosis_2026-12-22.json`）一律未覆盖、未 add、未替主线收口。
+- **E57 DONE（单日唯一三片真机，负载四项 + 全损耗 401 点全 PASS）** 的真机数字此前只存在于证据 JSON 与 BACKLOG/DAILY_LESSONS 文字中，契约校验器只覆盖 E49 Top-1（E54）与 E49 vs E13 效率上界（E56），无法拦截「解析铜窗估算 89.02 W 或 E49 P_cu 113.786 W 冒充 E57 全损耗」「抹除上界口径」「手选 Imax」三类漂移。
+
+### 根因
+- E57 与 E49 属不同槽型/铜线设计点（平衡点 A 圆顶直槽 + 扁线 vs Top-1 圆角梯形槽 + 圆线），ΔP_cu −24.81293 W 与 Δη +0.5975 pt 是**两个设计点之差**，不能当单变量提升；η 96.5127% 依赖 `P_stray NOT_MODELLED` 与 JFE 35JN270 库替代 M270-35A（`assumption=待验证`），不是实测总效率。
+- E57 的 `losses_w` 把铁损拆分嵌在 `P_fe_split` 子字典，而 E65 索引按平铺键 `P_fe_stator`/`P_fe_rotor` 记录；首轮校验因此触发 `TypeError`，按磁盘真值改为映射子字典后消除。测试侧三处口径修正：Δη 浮点尾差用 `1e-9` 容差、`no_analytic_ok` 增补 `upper_bound is True` 护栏、overall 提升测试显式传 `contract_path` 以免临时根缺 E36 契约索引。
+
+### 突破
+- **E65 DONE**：扩展 `interface_contract_checker.py` 加 `check_e57_capsule_a_full_loss()` 独立维度（**11 项硬校验全 PASS**）+ 证据 `projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json`（LF、全相对路径）+ `tests/test_e65_e57_full_loss_contract.py` **23 passed** + 图 `projects/results/figures/2026-12-30/e65_e57_full_loss_contract.png`（dpi180 三面板带单位）。独立重算 E57 **3 片 × 6 条 Transient × 401 行**、负载四项 `T_avg 25.0029 N·m / 峰峰 3.4193% / 主谐波 0.6884% / 跳变 1.3598%`、`P_cu 88.97307 W ≤ E49 113.786 W` / `P_fe 52.93733 W`（拆分 52.8864+0.05092）、`η 96.5127%`（公式重算 96.51271%，上界 `P_stray NOT_MODELLED`）；Imax **13.477214626 A** 由冻结 `imax_from_bemf` 对 E57 空载 BEMF 137.65490044384856 V 独立复算逐位一致；ΔP_cu **−24.81293 W（−21.8067%）** / Δη **+0.5975 pt** 独立重算，锚定 E49 不同设计点禁混比；铜窗估算 89.02 W vs 真机 88.97307 W 偏差 −0.0469 W 仅交叉校验。三态护栏覆盖数值/上界/Imax/冻结表/E49 冒充/解析估算冒充/5 点凑数/绝对路径/文档锚点漂移 → STALE，索引或证据缺失 → MISSING；E36 16/0/0、overall=PASS 不污染。
+- 依据 §4 自提 **E68（E64 M4 起动四项 + 单片 FAIL 留档 → 单变量斜槽补救路径接入契约校验器）** 置副线唯一 `TOOL_NEXT`；主线 `NEXT_P0`=E66 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：人工介入维度新增可重复执行的 E57 全损耗契约门禁，把 12-29 唯一三片真机（空载五项 + 负载四项 + P_cu）从文字声明固化为机器可判定约束；E52 反射维度由 11→12、硬校验总数 83→94，快照与测试钉值同步联动，避免维度漏接入或 counts 污染。
+- **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：E57 η 上界中的 JFE 35JN270 材质替代与 `P_stray NOT_MODELLED` 仍为 `assumption=待验证`，本维度只固化边界不消除物理不确定性；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E68（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。

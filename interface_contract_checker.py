@@ -2853,6 +2853,315 @@ def check_efficiency_bound(root: Path = _HERE) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# E65：E57 平衡点 A 负载四项 + 全损耗 P_cu 接入契约校验器独立维度（只读）
+# ---------------------------------------------------------------------------
+E65_INDEX_JSON = "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json"
+E65_E57_JSON = "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json"
+E65_E49_JSON = E54_E49_JSON
+E65_NOLOAD_JSON = "projects/results/ipm8p48s/capsule_a_noload_check.json"
+E65_BACKLOG = "docs/BACKLOG.md"
+E65_DAILY = "docs/DAILY_LESSONS.md"
+E65_BACKLOG_ANCHOR = "P_cu 88.9731 W ≤ E49 113.7860 W（−24.8129 W / −21.81%）"
+E65_DAILY_ANCHOR = "E57 DONE（单日唯一三片真机，负载四项 + 全损耗 401 点全 PASS）"
+E65_IMAX_TABLE = ((118.0, 15.688), (125.0, 14.810),
+                  (132.0, 14.024), (145.0, 12.767))
+E65_OMEGA = 157.079633
+E65_T_AVG_NM = 25.0029
+E65_PP_PCT = 3.4193
+E65_HARM_PCT = 0.6884
+E65_JUMP_PCT = 1.3598
+E65_P_CU_W = 88.97307
+E65_P_FE_W = 52.93733
+E65_ETA_PCT = 96.5127
+E65_P_CU_LIMIT_W = 113.786
+E65_ETA_TARGET_PCT = 93.8
+E65_BEMF_V = 137.65490044384856
+E65_IMAX_A = 13.477214626314026
+E65_ROWS = 401
+E65_TOL = 1e-4
+E65_PCT_TOL = 2e-4
+E65_FLOAT_TOL = 1e-9
+E65_HARD_IDS = (
+    "EXPORTS_3X6_401_TRANSIENT", "TORQUE_FOUR_VERBATIM_AND_CRITERIA",
+    "LOSSES_VERBATIM_AND_PCU_LIMIT", "ETA_UPPER_BOUND_FORMULA_RECOMPUTED",
+    "IMAX_FROM_NOLOAD_BEMF", "E49_DESIGN_POINT_NOT_MIXED",
+    "COPPER_ESTIMATE_CROSSCHECK_BOUNDARY", "NO_ANALYTIC_PRESCREEN_AS_FEA",
+    "NO_5PT_PADDING", "CHECKS_ALL_PASS", "E36_16_LEVEL_COUNTS_UNPOLLUTED",
+)
+
+
+def e65_close(a: object, b: float, tol: float = E65_TOL) -> bool:
+    v = e51_num(a)
+    return v is not None and abs(v - b) <= tol
+
+
+def e65_imax_from_bemf(e_rms: object) -> float | None:
+    """冻结 projects/IPM_8p48s/ipm_m3_load.py::imax_from_bemf 的线性插值（只读复制常量）。"""
+    e = e51_num(e_rms)
+    if e is None:
+        return None
+    if e <= E65_IMAX_TABLE[0][0]:
+        return E65_IMAX_TABLE[0][1]
+    if e >= E65_IMAX_TABLE[-1][0]:
+        return E65_IMAX_TABLE[-1][1]
+    for (e0, i0), (e1, i1) in zip(E65_IMAX_TABLE, E65_IMAX_TABLE[1:]):
+        if e0 <= e <= e1:
+            return i0 + (i1 - i0) * (e - e0) / (e1 - e0)
+    return None
+
+
+def e65_eta_recompute(t_avg_nm: object, losses: dict,
+                      omega: float = E65_OMEGA) -> float | None:
+    t = e51_num(t_avg_nm)
+    if t is None or not isinstance(losses, dict):
+        return None
+    total_loss = sum(e51_num(losses.get(k)) or 0.0
+                     for k in ("P_cu", "P_fe", "P_pm", "P_stray"))
+    p_mech = t * omega
+    return round(p_mech / (p_mech + total_loss) * 100.0, 5) if p_mech > 0 else None
+
+
+def e65_rows_ok(e57: dict) -> bool:
+    """3 片 × 6 条 Transient × 401 行 + avg_csv_rows 6 键全 401。"""
+    exports = e57.get("exports")
+    avg = e57.get("avg_csv_rows")
+    if not isinstance(exports, list) or len(exports) != 3 or not isinstance(avg, dict):
+        return False
+    if len(avg) != 6 or any(v != E65_ROWS for v in avg.values()):
+        return False
+    for i, e in enumerate(exports):
+        if not isinstance(e, dict):
+            return False
+        if e.get("slice") != i or e.get("status") != "PASS" or e.get("analyze_ok") is not True:
+            return False
+        if e.get("report_category") != "Transient":
+            return False
+        rows = e.get("rows")
+        if not isinstance(rows, list) or len(rows) != 6 or any(r != E65_ROWS for r in rows):
+            return False
+    return True
+
+
+def check_e57_capsule_a_full_loss(root: Path = _HERE) -> dict:
+    """E65 E57 负载四项 + 全损耗维度：三态 PASS/MISSING/STALE，独立于 E36 16 级 counts。"""
+    p = root / E65_INDEX_JSON
+    if not p.is_file():
+        return {"verdict": MISSING, "index": E65_INDEX_JSON,
+                "issues": [f"E65 索引不存在: {E65_INDEX_JSON}"], "hard_checks": []}
+    raw_idx = p.read_text(encoding="utf-8")
+    idx = json.loads(raw_idx)
+    src = idx.get("source_evidence", {})
+    paths = {k: (v or {}).get("path") for k, v in src.items()}
+    if any(not q for q in paths.values()) or "torque_four" not in idx or "exports" not in idx:
+        return {"verdict": MISSING, "index": E65_INDEX_JSON,
+                "issues": ["E65 索引缺 source_evidence.path / torque_four / exports"],
+                "hard_checks": []}
+    blobs = {}
+    for k, rel in paths.items():
+        fp = root / str(rel)
+        if not fp.is_file():
+            return {"verdict": MISSING, "index": E65_INDEX_JSON,
+                    "issues": [f"E65 证据缺失: {rel}"], "hard_checks": []}
+        blobs[k] = fp.read_bytes()
+    e57 = json.loads(blobs["e57"].decode("utf-8"))
+    e49 = json.loads(blobs["e49"].decode("utf-8"))
+    noload = json.loads(blobs["noload"].decode("utf-8"))
+    tf = e57.get("torque_four")
+    ls = e57.get("losses_w")
+    ef = e57.get("efficiency")
+    if not all(isinstance(d, dict) for d in (tf, ls, ef)):
+        return {"verdict": MISSING, "index": E65_INDEX_JSON,
+                "issues": ["E57 证据缺 torque_four/losses_w/efficiency"],
+                "hard_checks": []}
+
+    sha_ok = all(
+        (v or {}).get("sha256_raw") in _sha256_eol_variants(blobs[k])
+        and hashlib.sha256(blobs[k].replace(b"\r\n", b"\n")).hexdigest() == (v or {}).get("sha256_lf")
+        for k, v in src.items()
+    )
+    rows_ok = e65_rows_ok(e57)
+    exp = idx.get("exports", {})
+    idx_rows_ok = (exp.get("n_slices") == 3 and exp.get("n_exports_per_slice") == 6
+                   and exp.get("report_category") == "Transient"
+                   and exp.get("rows_per_export") == E65_ROWS
+                   and exp.get("analyze_ok") == [True, True, True]
+                   and exp.get("status") == ["PASS", "PASS", "PASS"]
+                   and exp.get("avg_csv_rows") == e57.get("avg_csv_rows"))
+    idxtf = idx.get("torque_four", {})
+    crit = idxtf.get("criteria", {})
+    t_avg = e51_num(tf.get("t_avg_nm"))
+    torque_ok = (
+        t_avg is not None and crit.get("t_avg_range_nm") == [22.5, 27.5]
+        and crit.get("pp_max_pct") == 10.0 and crit.get("main_harmonic_max_pct") == 5.0
+        and crit.get("jump_max_pct") == 15.0
+        and all(e65_close(idxtf.get(k), tf.get(k)) for k in
+                ("t_avg_nm", "pp_nm", "pp_pct", "main_harmonic_nm",
+                 "main_harmonic_pct", "jump_max_nm", "jump_max_pct"))
+        and e65_close(tf.get("t_avg_nm"), E65_T_AVG_NM)
+        and e65_close(tf.get("pp_pct"), E65_PP_PCT)
+        and e65_close(tf.get("main_harmonic_pct"), E65_HARM_PCT)
+        and e65_close(tf.get("jump_max_pct"), E65_JUMP_PCT)
+        and tf.get("status") == "PASS"
+        and 22.5 <= t_avg <= 27.5
+        and e65_close(tf.get("pp_pct"), e51_num(tf.get("pp_nm")) / t_avg * 100.0, E65_PCT_TOL)
+        and e65_close(tf.get("main_harmonic_pct"),
+                      e51_num(tf.get("main_harmonic_nm")) / t_avg * 100.0, E65_PCT_TOL)
+        and e65_close(tf.get("jump_max_pct"),
+                      e51_num(tf.get("jump_max_nm")) / t_avg * 100.0, E65_PCT_TOL)
+    )
+    idxls = idx.get("losses_w", {})
+    fe_split_obj = ls.get("P_fe_split") or {}
+    fe_split = e51_num(fe_split_obj.get("P_fe_stator")) or 0.0
+    fe_rotor = e51_num(fe_split_obj.get("P_fe_rotor")) or 0.0
+    losses_ok = (
+        all(e65_close(idxls.get(k), ls.get(k)) for k in
+            ("P_cu", "P_fe", "P_pm", "P_stray", "P_fe_designlevel_crosscheck"))
+        and e65_close(idxls.get("P_fe_stator"), fe_split_obj.get("P_fe_stator"))
+        and e65_close(idxls.get("P_fe_rotor"), fe_split_obj.get("P_fe_rotor"))
+        and e65_close(ls.get("P_cu"), E65_P_CU_W)
+        and e65_close(ls.get("P_fe"), E65_P_FE_W)
+        and e51_num(ls.get("P_cu")) <= E65_P_CU_LIMIT_W
+        and idxls.get("p_cu_limit_w") == E65_P_CU_LIMIT_W
+        and abs(fe_split + fe_rotor - E65_P_FE_W) <= 1e-4
+        and e65_close(ls.get("P_fe_designlevel_crosscheck"), ls.get("P_fe"))
+    )
+    eta_rc = e65_eta_recompute(tf.get("t_avg_nm"), ls)
+    idxef = idx.get("efficiency", {})
+    eta_ok = (
+        eta_rc is not None and abs(eta_rc - E65_ETA_PCT) <= E65_TOL
+        and e65_close(ef.get("eta_pct"), E65_ETA_PCT, E65_TOL)
+        and e65_close(idxef.get("eta_pct"), E65_ETA_PCT, E65_TOL)
+        and e65_close(idxef.get("eta_recomputed_pct"), eta_rc, E65_TOL)
+        and idxef.get("omega_rad_s") == E65_OMEGA
+        and idxef.get("upper_bound") is True and ef.get("upper_bound") is True
+        and e65_close(idxef.get("target_min_pct"), E65_ETA_TARGET_PCT)
+        and e51_num(ef.get("eta_pct")) >= E65_ETA_TARGET_PCT
+        and all(tok in str(ef.get("reason", "")) + str(idxef.get("reason", ""))
+                for tok in ("NOT_MODELLED", "JFE 35JN270", "待验证"))
+        and "上界" in str(idxef.get("forbidden_claim", ""))
+    )
+    design = idx.get("design_e57", {})
+    noload_checks = noload.get("checks", [])
+    bemf_meas = next((c.get("value") for c in noload_checks
+                      if isinstance(c, dict) and "BEMF" in str(c.get("name", ""))), None)
+    imax_rc = e65_imax_from_bemf(bemf_meas)
+    frozen = idx.get("frozen_imax_source", {})
+    imax_ok = (
+        imax_rc is not None and abs(imax_rc - E65_IMAX_A) <= E65_FLOAT_TOL
+        and e65_close(design.get("bemf_v"), E65_BEMF_V, E65_TOL)
+        and e65_close(design.get("imax_a"), E65_IMAX_A, E65_FLOAT_TOL)
+        and e65_close(design.get("imax_recomputed"), imax_rc, E65_FLOAT_TOL)
+        and e65_close((e57.get("design") or {}).get("imax_a"), E65_IMAX_A, E65_FLOAT_TOL)
+        and e65_close((e57.get("design") or {}).get("bemf_v"), E65_BEMF_V, E65_TOL)
+        and "imax_from_bemf" in str(design.get("imax_source", ""))
+        and frozen.get("path") == "projects/IPM_8p48s/ipm_m3_load.py"
+        and frozen.get("function") == "imax_from_bemf"
+        and [list(t) for t in E65_IMAX_TABLE] == frozen.get("table")
+    )
+    e49_ref = idx.get("e49_reference", {})
+    p49 = e51_num((e49.get("losses_w") or {}).get("P_cu"))
+    cu57 = e51_num(ls.get("P_cu"))
+    d_pcu = None if p49 is None or cu57 is None else round(cu57 - p49, 5)
+    d_pcu_pct = None if d_pcu is None or not p49 else round(d_pcu / p49 * 100.0, 4)
+    d_eta = e51_num(ef.get("eta_pct")) - e51_num((e49.get("efficiency") or {}).get("eta_pct")) \
+        if e51_num((e49.get("efficiency") or {}).get("eta_pct")) is not None else None
+    e49_ok = (
+        p49 is not None and e65_close(p49, E65_P_CU_LIMIT_W)
+        and e65_close((e49.get("losses_w") or {}).get("P_fe"), E54_P_FE_W)
+        and e65_close((e49.get("efficiency") or {}).get("eta_pct"), E54_ETA_PCT)
+        and e65_close((e49.get("torque_four") or {}).get("t_avg_nm"), E54_T_AVG_NM)
+        and d_pcu is not None and e65_close(e49_ref.get("delta_p_cu_w"), d_pcu)
+        and e65_close(e49_ref.get("delta_p_cu_pct"), d_pcu_pct)
+        and e65_close(e49_ref.get("delta_eta_percentage_points"), d_eta)
+        and e49_ref.get("different_design_point_verdict") == "MIXING_FORBIDDEN"
+        and "单变量" in str(e49_ref.get("interpretation", ""))
+        and "禁混比" in str(e49_ref.get("interpretation", ""))
+        and sha_ok
+    )
+    cc = idx.get("copper_estimate_crosscheck", {})
+    est = e51_num(cc.get("estimated_w"))
+    meas = e51_num(cc.get("measured_w"))
+    cc_d = None if est is None or meas is None else round(meas - est, 5)
+    cc_dpct = None if cc_d is None or not est else round(cc_d / est * 100.0, 4)
+    cc_ok = (
+        e65_close(est, 89.02) and e65_close(meas, E65_P_CU_W)
+        and e65_close(cc.get("delta_w"), cc_d)
+        and e65_close(cc.get("delta_pct"), cc_dpct, 1e-3)
+        and cc.get("assumption") == "待验证"
+        and "禁冒充" in str(cc.get("boundary", ""))
+        and e65_close((e57.get("copper_estimate_crosscheck") or {}).get("estimated_w"), 89.02)
+        and e65_close((e57.get("copper_estimate_crosscheck") or {}).get("measured_w"), E65_P_CU_W)
+    )
+    reason = str(ef.get("reason", "")) + str(idxef.get("reason", ""))
+    forbidden = [str(s) for s in idx.get("forbidden_sources", [])]
+    no_analytic_ok = (
+        e57.get("verdict") == "PASS" and idxtf.get("status") == "PASS"
+        and ef.get("upper_bound") is True
+        and all(tok not in reason for tok in ("prescreen", "PREDICTED"))
+        and any("解析铜窗估算" in s and "冒充" in s for s in forbidden)
+        and any("E49" in s and "冒充" in s for s in forbidden)
+        and any("单变量提升" in s for s in forbidden)
+        and any("P_stray NOT_MODELLED" in s for s in e57.get("boundaries", []))
+        and any("禁混比" in s for s in e57.get("boundaries", []))
+    )
+    first_check = (e57.get("checks") or [{}])[0]
+    no_5pt_ok = rows_ok and idx_rows_ok and first_check.get("value") == e57.get("avg_csv_rows")
+    checks_ok = (
+        isinstance(e57.get("checks"), list) and len(e57["checks"]) == 8
+        and all(c.get("status") == "PASS" for c in e57["checks"])
+        and e57.get("verdict") == "PASS"
+        and (e57.get("geometry_checks") or {}).get("status") == "PASS"
+        and len((e57.get("geometry_checks") or {}).get("checks", [])) == 9
+        and all(c.get("status") == "PASS"
+                for c in (e57.get("geometry_checks") or {}).get("checks", []))
+    )
+    anchors = idx.get("doc_anchors", [])
+    counts_ok = (
+        list(idx.get("hard_checks_expected", [])) == list(E65_HARD_IDS)
+        and "D:/" not in raw_idx and "D:\\" not in raw_idx
+        and len(anchors) == 2
+        and all((root / str(a.get("path", ""))).is_file()
+                and str(a.get("text", "")) in
+                (root / str(a["path"])).read_text(encoding="utf-8")
+                for a in anchors)
+        and E65_BACKLOG_ANCHOR in (root / E65_BACKLOG).read_text(encoding="utf-8")
+        and E65_DAILY_ANCHOR in (root / E65_DAILY).read_text(encoding="utf-8")
+    )
+    hard = [
+        ("EXPORTS_3X6_401_TRANSIENT", rows_ok and idx_rows_ok and sha_ok),
+        ("TORQUE_FOUR_VERBATIM_AND_CRITERIA", torque_ok),
+        ("LOSSES_VERBATIM_AND_PCU_LIMIT", losses_ok),
+        ("ETA_UPPER_BOUND_FORMULA_RECOMPUTED", eta_ok),
+        ("IMAX_FROM_NOLOAD_BEMF", imax_ok),
+        ("E49_DESIGN_POINT_NOT_MIXED", e49_ok),
+        ("COPPER_ESTIMATE_CROSSCHECK_BOUNDARY", cc_ok),
+        ("NO_ANALYTIC_PRESCREEN_AS_FEA", no_analytic_ok),
+        ("NO_5PT_PADDING", no_5pt_ok),
+        ("CHECKS_ALL_PASS", checks_ok),
+        ("E36_16_LEVEL_COUNTS_UNPOLLUTED", counts_ok),
+    ]
+    hard_checks = [{"id": hid, "verdict": PASS if ok else STALE,
+                    "issues": [] if ok else [f"{hid} 护栏破坏"]}
+                   for hid, ok in hard]
+    return {
+        "verdict": PASS if all(h["verdict"] == PASS for h in hard_checks) else STALE,
+        "index": E65_INDEX_JSON,
+        "values_recomputed": {
+            "t_avg_nm": tf.get("t_avg_nm"), "pp_pct": tf.get("pp_pct"),
+            "main_harmonic_pct": tf.get("main_harmonic_pct"),
+            "jump_max_pct": tf.get("jump_max_pct"),
+            "P_cu": ls.get("P_cu"), "P_fe": ls.get("P_fe"),
+            "eta_pct": ef.get("eta_pct"), "eta_recomputed_pct": eta_rc,
+            "imax_a": imax_rc, "delta_p_cu_vs_e49_w": d_pcu,
+            "delta_p_cu_vs_e49_pct": d_pcu_pct, "delta_eta_vs_e49_pt": d_eta,
+        },
+        "sha256_disk": {k: hashlib.sha256(v).hexdigest() for k, v in blobs.items()},
+        "hard_checks": hard_checks,
+        "issues": [i for h in hard_checks for i in h["issues"]],
+    }
+
+
 def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> dict:
     """主入口：返回完整 report dict（不写盘）。"""
     cp = contract_path or latest_contract(root / "projects/results/ipm8p48s")
@@ -2871,6 +3180,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     solve_duration = check_solve_duration_ledger(root)
     full_loss_top1 = check_full_loss_top1(root)
     efficiency_bound = check_efficiency_bound(root)
+    e57_full_loss = check_e57_capsule_a_full_loss(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -2916,6 +3226,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E56 效率上界口径对照维度独立承载，不污染 E36 counts；异常时提升 overall。
     if efficiency_bound["verdict"] != PASS:
         overall = STALE if efficiency_bound["verdict"] == STALE else MISSING
+    # E65 E57 负载四项 + 全损耗维度独立承载，不污染 E36 counts；异常时提升 overall。
+    if e57_full_loss["verdict"] != PASS:
+        overall = STALE if e57_full_loss["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -2934,6 +3247,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "solve_duration": solve_duration,
         "full_loss_top1": full_loss_top1,
         "efficiency_bound": efficiency_bound,
+        "e57_full_loss": e57_full_loss,
     }
 
 
@@ -3155,6 +3469,26 @@ def format_table(report: dict) -> str:
         for h in eb.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in eb.get("issues", []):
+            lines.append(f"  ! {issue}")
+    e57 = report.get("e57_full_loss")
+    if e57:
+        v = e57.get("values_recomputed", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E65 E57 全损耗维度: {e57['verdict']} — "
+            f"T_avg={v.get('t_avg_nm')} N·m / pp={v.get('pp_pct')}% / "
+            f"主谐波={v.get('main_harmonic_pct')}% / 跳变={v.get('jump_max_pct')}%, "
+            f"P_cu={v.get('P_cu')} W (≤ E49 {E65_P_CU_LIMIT_W} W, "
+            f"Δ={v.get('delta_p_cu_vs_e49_w')} W), "
+            f"P_fe={v.get('P_fe')} W, η={v.get('eta_pct')}% (上界)"
+        )
+        lines.append(
+            f"  Imax={v.get('imax_a')} A (冻结 imax_from_bemf 反推自 E57 空载 BEMF "
+            f"{E65_BEMF_V} V), 3 片 × 6 条 Transient × 401 行；不同槽型/铜线设计点禁混比"
+        )
+        for h in e57.get("hard_checks", []):
+            lines.append(f"  {h['id']:<36}{h['verdict']}")
+        for issue in e57.get("issues", []):
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

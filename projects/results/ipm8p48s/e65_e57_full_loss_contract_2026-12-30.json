@@ -1,0 +1,147 @@
+{
+  "case": "E65_e57_full_loss_contract",
+  "stage": "E65",
+  "date": "2026-12-30",
+  "purpose": "E57 平衡点 A 圆顶直槽 + 扁线负载四项 + 全损耗 P_cu 接入 E36 契约校验器独立维度 check_e57_capsule_a_full_loss()；纯解析零 AEDT、只读，既有证据/判据/共享 store 零改动",
+  "source_evidence": {
+    "e57": {
+      "path": "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json",
+      "sha256_raw": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31",
+      "sha256_lf": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31"
+    },
+    "e49": {
+      "path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "sha256_raw": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "sha256_lf": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83"
+    },
+    "noload": {
+      "path": "projects/results/ipm8p48s/capsule_a_noload_check.json",
+      "sha256_raw": "c8b716b5d2a996e1d71c9e0f9f84e7657486effe56e02718baccb4967d15d169",
+      "sha256_lf": "2c00a49e7d048d3780f11c94f135c7bbe5ce5aa66a676b1e2dbc7c7245c4d6f0"
+    }
+  },
+  "frozen_imax_source": {
+    "path": "projects/IPM_8p48s/ipm_m3_load.py",
+    "function": "imax_from_bemf",
+    "table": [[118.0, 15.688], [125.0, 14.810], [132.0, 14.024], [145.0, 12.767]],
+    "note": "冻结线性插值表，只读复制常量，不 import 冻结目录脚本"
+  },
+  "design_e57": {
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "skew_slot": 0.75,
+    "n_slices": 3,
+    "slot": "capsule Bs2=2.9/Rs=1.45/r_step=48.17/Hs2=16.5",
+    "flat_wire": "12.92 × 1.0252 mm 双边",
+    "bemf_v": 137.65490044384856,
+    "imax_a": 13.477214626314026,
+    "imax_formula_a": 13.448131655783548,
+    "imax_source": "capsule_a_noload_check.json BEMF via frozen imax_from_bemf",
+    "imax_recomputed": 13.477214626314026
+  },
+  "exports": {
+    "n_slices": 3,
+    "n_exports_per_slice": 6,
+    "report_category": "Transient",
+    "rows_per_export": 401,
+    "analyze_ok": [true, true, true],
+    "status": ["PASS", "PASS", "PASS"],
+    "slices": [0, 1, 2],
+    "avg_csv_rows": {
+      "tq_load.csv": 401,
+      "stranded_loss.csv": 401,
+      "solid_loss.csv": 401,
+      "core_loss_total.csv": 401,
+      "core_loss_stator.csv": 401,
+      "core_loss_rotor.csv": 401
+    }
+  },
+  "torque_four": {
+    "t_avg_nm": 25.0029,
+    "pp_nm": 0.8549,
+    "pp_pct": 3.4193,
+    "main_harmonic_order": 12,
+    "main_harmonic_nm": 0.1721,
+    "main_harmonic_pct": 0.6884,
+    "jump_max_nm": 0.34,
+    "jump_max_pct": 1.3598,
+    "status": "PASS",
+    "criteria": {
+      "t_avg_range_nm": [22.5, 27.5],
+      "pp_max_pct": 10.0,
+      "main_harmonic_max_pct": 5.0,
+      "jump_max_pct": 15.0
+    }
+  },
+  "losses_w": {
+    "P_cu": 88.97307,
+    "P_fe": 52.93733,
+    "P_pm": 0.0,
+    "P_stray": 0.0,
+    "P_fe_stator": 52.8864,
+    "P_fe_rotor": 0.05092,
+    "P_fe_designlevel_crosscheck": 52.93733,
+    "p_cu_limit_w": 113.786
+  },
+  "efficiency": {
+    "eta_pct": 96.5127,
+    "eta_recomputed_pct": 96.51271,
+    "omega_rad_s": 157.079633,
+    "target_min_pct": 93.8,
+    "upper_bound": true,
+    "status": "PASS_TARGET",
+    "reason": "P_stray NOT_MODELLED；铁损曲线 JFE 35JN270 库替代 M270-35A，assumption=待验证",
+    "forbidden_claim": "不得把上界当实测总效率或把 P_stray=0.0 当已建模为零损耗"
+  },
+  "copper_estimate_crosscheck": {
+    "estimated_w": 89.02,
+    "measured_w": 88.97307,
+    "delta_w": -0.0469,
+    "delta_pct": -0.0527,
+    "assumption": "待验证",
+    "boundary": "解析铜窗估算仅作交叉校验，禁冒充 401 点真机实测"
+  },
+  "e49_reference": {
+    "p_cu_w": 113.786,
+    "p_fe_w": 53.38777,
+    "t_avg_nm": 24.9898,
+    "eta_pct": 95.9152,
+    "design": "cps=7 三片斜槽 Top-1（圆角梯形槽 + 圆线）",
+    "delta_p_cu_w": -24.81293,
+    "delta_p_cu_pct": -21.8067,
+    "delta_eta_percentage_points": 0.5975,
+    "different_design_point_verdict": "MIXING_FORBIDDEN",
+    "interpretation": "E49 与 E57 槽型/铜线不同（圆角梯形槽+圆线 vs 圆顶直槽+扁线），ΔP_cu 与 Δη 不得表述为单变量提升，禁混比"
+  },
+  "doc_anchors": [
+    {
+      "path": "docs/BACKLOG.md",
+      "text": "P_cu 88.9731 W ≤ E49 113.7860 W（−24.8129 W / −21.81%）"
+    },
+    {
+      "path": "docs/DAILY_LESSONS.md",
+      "text": "E57 DONE（单日唯一三片真机，负载四项 + 全损耗 401 点全 PASS）"
+    }
+  ],
+  "forbidden_sources": [
+    "解析铜窗估算 89.02 W 或预筛/代理模型数值冒充 401 点真机",
+    "5 点凑数或 csv_rows < 400",
+    "E49 95.9152% / 113.7860 W 数字冒充 E57 负载四项与全损耗 P_cu",
+    "把不同槽型/铜线设计点的 ΔP_cu 表述为单变量提升"
+  ],
+  "hard_checks_expected": [
+    "EXPORTS_3X6_401_TRANSIENT",
+    "TORQUE_FOUR_VERBATIM_AND_CRITERIA",
+    "LOSSES_VERBATIM_AND_PCU_LIMIT",
+    "ETA_UPPER_BOUND_FORMULA_RECOMPUTED",
+    "IMAX_FROM_NOLOAD_BEMF",
+    "E49_DESIGN_POINT_NOT_MIXED",
+    "COPPER_ESTIMATE_CROSSCHECK_BOUNDARY",
+    "NO_ANALYTIC_PRESCREEN_AS_FEA",
+    "NO_5PT_PADDING",
+    "CHECKS_ALL_PASS",
+    "E36_16_LEVEL_COUNTS_UNPOLLUTED"
+  ],
+  "note": "所有证据路径均为仓库相对 POSIX；E57/E49/空载原件只读、SHA 逐位核验；不写盘既有证据、不改判据、不碰共享 store、未 --freeze、零 AEDT。"
+}

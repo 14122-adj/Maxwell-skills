@@ -50,7 +50,7 @@ def test_reflected_dimensions_from_ast_not_handwritten(ref):
                       and n.name.startswith("check_")
                       and n.name not in e52.BASE_CHECKS)
     assert [d["function"] for d in ref["dimensions"]] == expected
-    assert len(expected) == 11
+    assert len(expected) == 12
     assert ref["counts_expr"]["rows_only"] is True
 
 
@@ -76,11 +76,11 @@ def test_health_pass_and_ten_hard_checks(health):
 
 def test_totals_verbatim(health):
     t = health["totals"]
-    assert t["dimensions"] == 11
-    assert t["hard_checks_total"] == 83
+    assert t["dimensions"] == 12
+    assert t["hard_checks_total"] == 94
     assert t["geometry_linkage_anchors"] == 4
-    assert t["evidence_refs"] == 21
-    assert t["sha_claims_checked"] == 14
+    assert t["evidence_refs"] == 22
+    assert t["sha_claims_checked"] == 20
     assert t["hard_checks_pass"] == 10
 
 
@@ -88,7 +88,7 @@ def test_index_verdict_and_reflected_keys_match_disk():
     idx = _read_index()
     assert idx["verdict"] == e52.PASS
     assert idx["counts"] == e52.EXPECTED_STAGE_COUNTS
-    assert len(idx["reflected"]["dimensions"]) == 11
+    assert len(idx["reflected"]["dimensions"]) == 12
     assert len(idx["hard_checks"]) == 10
     assert all(c["ok"] for c in idx["sha_audit"])
 
@@ -106,7 +106,7 @@ def test_e36_16_level_counts_unpolluted(report, health):
 
 
 def test_sha_claims_all_verbatim(health):
-    assert health["totals"]["sha_claims_checked"] == 14
+    assert health["totals"]["sha_claims_checked"] == 20
     assert all(c["ok"] for c in health["sha_audit"])
     for c in health["sha_audit"]:
         assert e52.e52_evidence_sha_ok(c["path"], c["claimed"], ROOT)
