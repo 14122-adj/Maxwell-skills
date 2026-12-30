@@ -41,8 +41,8 @@ def test_audit_pass_fourteen_hard_checks(audit):
 def test_totals_verbatim(audit):
     """E61 skip 门 23 处与 19 条 CI 差值逐门对账，提交前后确定。"""
     t = audit["totals"]
-    assert t["files"] == 285
-    assert t["parse_ok"] == 284
+    assert t["files"] == 287
+    assert t["parse_ok"] == 286
     assert t["parse_errors"] == 1
     assert t["gates_total"] == 23
     assert t["files_with_gates"] == 13
@@ -60,7 +60,7 @@ def test_totals_verbatim(audit):
     assert t["ci_delta_cases"] == 19
     assert t["requires_maxwell_definitions"] == 1
     assert t["requires_maxwell_usages"] == 0
-    assert t["git_blob_lf_match"] == 285
+    assert t["git_blob_lf_match"] == 287
     assert t["hard_checks_total"] == 14
     assert t["hard_checks_pass"] == 14
     assert [e["path"] for e in audit["ast_parse_errors"]] == ["projects/e8e6/e6_demag_solver.py"]
@@ -74,7 +74,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["ci_coverage_gap"] == audit["ci_coverage_gap"]
     assert idx["ci_delta_recomputed"] == audit["ci_delta_recomputed"]
     assert idx["gates"] == audit["gates"]
-    assert len(idx["files"]) == 285
+    assert len(idx["files"]) == 287
     assert FIG.is_file() and FIG.stat().st_size > 0
 
 
