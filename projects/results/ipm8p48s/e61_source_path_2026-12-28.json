@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "verdict": "STALE",
+  "verdict": "PASS",
   "git_ok": true,
   "self_excluded": [
     "e61_source_path_index.py",
@@ -65,7 +65,7 @@
     "skip_gate_calls": 23,
     "git_blob_lf_match": 290,
     "hard_checks_total": 12,
-    "hard_checks_pass": 11
+    "hard_checks_pass": 12
   },
   "hard_checks": [
     {
@@ -115,8 +115,8 @@
     },
     {
       "id": "E60_COMPLEMENT_LINKAGE",
-      "verdict": "STALE",
-      "detail": "E60 证据 JSON 巡检 verdict=STALE，新规后绝对路径 0 处"
+      "verdict": "PASS",
+      "detail": "E60 证据 JSON 巡检 verdict=PASS，新规后绝对路径 0 处"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -7936,7 +7936,5 @@
     }
   ],
   "missing": [],
-  "stale": [
-    "E60 证据 JSON 巡检非 PASS: STALE"
-  ]
+  "stale": []
 }
