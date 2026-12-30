@@ -1,0 +1,146 @@
+{
+  "case": "e64_capsule_a_m4_start_skew075",
+  "date": "2026-12-30",
+  "stage": "E64 平衡点 A 0→25 N·m 起动曲线真机（M4 稳态 1500 rpm + 电流软启动，401 点）",
+  "design_point": {
+    "slot_type": "capsule",
+    "slot_Bs2": 2.9,
+    "slot_Rs": 1.45,
+    "slot_r_step": 48.17,
+    "slot_Hs2": 16.5,
+    "yoke_min": 12.0,
+    "t_pm": 0.96,
+    "pole_arc": 0.83,
+    "cps": 7,
+    "flat_wire_double_mm": [
+      12.92,
+      1.0252
+    ],
+    "skew_slot": 0.75,
+    "skew_slices": 3,
+    "note": "三片机械角 [-2.8125,0,+2.8125]°、电流 φ_abs 补偿 Δ_elec=Δ_mech×4、逐点平均"
+  },
+  "excitation": {
+    "imax_a": 13.477214626314026,
+    "source": "E57 真机 BEMF -> 冻结 ipm_m3_load.imax_from_bemf",
+    "bemf_rms_v": 137.65490044384856,
+    "phase_abs_deg": 90.0,
+    "sign": -1,
+    "f_hz": 100.0,
+    "soft_start_s": 0.02,
+    "formula": "i(t) = -Imax * min(t/T_soft,1) * sin(2*pi*100*t + phi_abs)",
+    "phase_compensation": "Δ_elec = Δ_mech × 4",
+    "imax_formula_crosscheck_a": 13.448131655783548
+  },
+  "motion": {
+    "consider_mechanical_transient": false,
+    "rpm": 1500,
+    "note": "恒转速稳态口径（1500 rpm 恒定）；曲线描述电流环建立导致的 0→25 N·m"
+  },
+  "timing": {
+    "stop_time": "0.2s",
+    "time_step": "0.0005s",
+    "n_steps": 400,
+    "n_points": 401,
+    "time_unit": "ms",
+    "save_fields_type": "None"
+  },
+  "per_slice": [
+    {
+      "slice": 0,
+      "angle_deg": -2.8125,
+      "t_avg_full_nm": 23.9699,
+      "t_avg_plateau_nm": 25.2629,
+      "plateau_pp_pct": 10.0965
+    },
+    {
+      "slice": 1,
+      "angle_deg": 0.0,
+      "t_avg_full_nm": 23.9749,
+      "t_avg_plateau_nm": 25.2644,
+      "plateau_pp_pct": 10.9548
+    },
+    {
+      "slice": 2,
+      "angle_deg": 2.8125,
+      "t_avg_full_nm": 23.9368,
+      "t_avg_plateau_nm": 25.2263,
+      "plateau_pp_pct": 11.4938
+    }
+  ],
+  "torque": {
+    "n_points": 401,
+    "t_span_ms": [
+      0.0,
+      200.0
+    ],
+    "t_start_nm": -0.002605,
+    "t_peak_nm": 25.5871,
+    "t_peak_ms": 57.0,
+    "t_min_nm": -0.002605,
+    "t_avg_nm": 25.2512,
+    "t_avg_plateau_nm": 25.2511,
+    "plateau_window_ms": [
+      160.5,
+      200.0
+    ],
+    "plateau_n_points": 80,
+    "plateau_pp_nm": 0.6799,
+    "plateau_pp_pct": 2.6926,
+    "t_settle_90pct_ms": 18.5,
+    "t_settle_95pct_ms": 19.0,
+    "overshoot_pct": 1.3303,
+    "speed_rpm": {
+      "n": 401,
+      "mean": 1500.0,
+      "min": 1500.0,
+      "max": 1500.0,
+      "pp": 0.0
+    }
+  },
+  "criteria": {
+    "start_near_zero": true,
+    "t_avg_in_band_22p5_27p5": true,
+    "settle_at_soft_start_15_30ms": true,
+    "plateau_pp_le_10pct": true
+  },
+  "criteria_source": "docs/DAILY_LESSONS.md 2026-12-05 M4 起动判据固化（四项，未改）；第五项「与冻结 baseline 对照 ≤0.5 N·m」因平衡点 A 无同口径单片 M4 基线 → not_applicable，仅记 E57/E62 参考差",
+  "precursor_single_slice": {
+    "case": "e64_capsule_a_m4_start",
+    "verdict": "FAIL",
+    "plateau_pp_pct": 10.9573,
+    "evidence": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+    "note": "单片无斜槽 48 槽齿谐波导致平台峰峰超限，失败留档未删、判据未改；本轮唯一补救变量=斜槽 0.75（与 E57 设计点一致）"
+  },
+  "baseline_reference": {
+    "e57_skew_three_slice": null,
+    "e62_i2_m4_different_geom": {
+      "case": "E62 I2 设计点 M4（不同几何，仅参考）",
+      "t_avg_nm": 25.2297,
+      "evidence": "projects/results/ipm8p48s/i2_integer_m4_steady_soft_2026-12-27.json"
+    },
+    "note": "参考差不作判据"
+  },
+  "verdict": "PASS",
+  "figure": "projects/results/figures/2026-12-30/e64_capsule_a_m4_start_skew075_401pt.png",
+  "evidence_paths": {
+    "gen_proof": "RUN_DIR/e64_capsule_a_m4_start_skew075_gen_proof.json",
+    "e57_noload_json": "projects/results/ipm8p48s/capsule_a_noload_check.json",
+    "source_build": "RUN_DIR/spm_m1_capsule_a_t096a083c7_skew075_s1_build.py",
+    "slice0_csvdir": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s0",
+    "slice0_tq_csv": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s0/tq_start.csv",
+    "slice0_aedt": "RUN_DIR/SPM_8p48s_M4_e64_capsule_a_m4_start_skew075_s0.aedt",
+    "slice1_csvdir": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s1",
+    "slice1_tq_csv": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s1/tq_start.csv",
+    "slice1_aedt": "RUN_DIR/SPM_8p48s_M4_e64_capsule_a_m4_start_skew075_s1.aedt",
+    "slice2_csvdir": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s2",
+    "slice2_tq_csv": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s2/tq_start.csv",
+    "slice2_aedt": "RUN_DIR/SPM_8p48s_M4_e64_capsule_a_m4_start_skew075_s2.aedt"
+  },
+  "assumptions": [
+    "T_soft=20 ms 取伺服驱动器电流环建立时间典型值（assumption=待验证）",
+    "三片斜槽 0.75 逐点平均（与 E57 设计点一致）",
+    "本曲线描述三片斜槽 0° 设计点电流软启动响应"
+  ],
+  "note": "证据 JSON 只记仓库相对路径；判据未改、冻结资产零改动、未删失败数据；建模图沿用 E57 同几何（projects/results/figures/2026-12-29/e57_capsule_a_geometry.png）"
+}

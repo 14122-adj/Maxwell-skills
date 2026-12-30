@@ -1287,3 +1287,21 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - 单变量口径：Band 半径与 AirgapRing 内半径 46.1625→45.825 mm（Band 直径=PM 外径 91.65 mm，AirgapRing 厚 0.3375→0.675 mm 全气隙），材料均为 vacuum，理论电磁解不变，须 M1 Validate + 401 点空载对照确认无 intersect。
 ### 对 skill 的影响
 - 主线工作树清零（除长期 CRLF 残留 `skew_slice_check.json`、`.miora`、PATCH_GUIDE、`.coverage`/`coverage.xml` 不入库）；E60/E61/E63/E52 快照与测试钉值随本次新增文件同步，判据/冻结资产/共享 store 零改动、未 `--freeze`、零 AEDT。
+
+## 2026-12-30（11:30 主线）— CI 超时/取消排查 + E64 平衡点 A 0→25 N·m 起动曲线（单片 FAIL 留档 → 三片斜槽四项 PASS）
+
+### 问题
+- 开工 HEAD==origin/main==`b8113b0`；唯一 `NEXT_P0`=E64、唯一 `TOOL_NEXT`=E65；`tasklist` 无 ansysedt 进程/孤儿锁。CI run `52477317349`（head `b8113b05fe` 逐位一致）`conclusion=failure`：16 job = **10 success + 4 cancelled + 1 skipped + 0 个 conclusion=failure job**。4 个取消 job = `Test (macos-latest · py3.10/3.11/3.12)`（均 901 s）与 `Test (windows-latest · py3.11)`（1512 s，命中 `.github/workflows/ci.yml` `timeout-minutes: 25`）；无新 run 取代（排除 `cancel-in-progress`），非测试断言失败。对照上一成功 run `52453600951`（head `ef04f01`，16/16 success、windows py3.11 1218 s、ubuntu py3.10 1449 s），判定为 runner 超时/容量波动而非代码回归；GitHub job log API 403 无 admin 权限。
+- E64 首轮单片 0°（复用 E57 M1 s1 几何，仅加软启动电流 `min(t/0.02,1)`、稳态 1500 rpm、401 点）：M1 `VALIDATE_OK 38.2 s`、M4 `ANALYZE_OK 1121.9 s`，四项判据 **3 PASS / 1 FAIL**：`T_start 0.005988 N·m`、`T_avg 25.2644 N·m`、`t_settle(90%) 18.5 ms` 全 PASS，**稳态峰峰 10.9573% > 10% FAIL**（`plateau_pp_nm 2.7683`）。失败证据 `projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json` 原样保留，图 `figures/2026-12-30/e64_capsule_a_m4_start_401pt.png`。
+
+### 根因
+- CI：`.github/workflows/ci.yml` 25 min 上限对当前 **1365+ 条测试**的慢 windows py3.11 偶发不足（1512 s 被取消）；macOS 901 s 取消发生在 25 min 上限之前，属 runner 侧抢占，配置无法根治。代码层 0 个失败断言。
+- E64 单片纹波：末 20 点单周期 DFT（100 Hz 基波、0.5 ms 步长）得 **h=8 分量 1.2093 N·m 主导**，对应 48 槽 × 25 Hz 机械 = 1200 Hz 槽谐波（在 1000 Hz Nyquist 下混叠到 800 Hz）；E57 同设计点三片斜槽 0.75 负载四项峰峰 3.4193% 已证该谐波可由斜槽空间平均抵消。故单片超限属口径（无斜槽）而非几何/电流定源错误。
+
+### 突破
+- **CI 缓解**：`.github/workflows/ci.yml` test matrix `timeout-minutes: 25→40`（仅放宽超时，未改判据/测试/并发策略）；macOS 901 s 抢占记为遗留风险，下次 CI 仍需按 API 终态核验，不宣称全绿。
+- **E64 DONE（单变量斜槽补救，失败证据不删）**：新增非冻结 `capsule_a_m4_start.py`（`--gen/--build/--solve/--check`，`--skew` opt-in）+ `tests/test_capsule_a_m4_start.py` **6 passed**。Imax **13.477214626 A** 由 E57 空载 BEMF `137.65490044384856 V` 经冻结 `imax_from_bemf` 反推（非手选），φ_abs=90°、f=100 Hz、T_soft=20 ms、0.2 s/0.5 ms/401 点、1500 rpm 恒定、`SaveFieldsType=None`。三片机械角 `[-2.8125, 0, +2.8125]°`、电流相位补偿 `Δ_elec=Δ_mech×4`（[78.75, 90, 101.25]°），单片 M1 全 `VALIDATE_OK`（36.2/39.9/43.3 s）、M4 全 `ANALYZE_OK`（**1147.4/1013.3/1087.9 s**），各 `tq_start.csv`/`speed.csv`/`position.csv` 401 点。三片逐点平均独立重算四项全 PASS：**T_start −0.002605 N·m（≤0.05）**、**T_avg（末 80 点）25.2512 N·m（∈[22.5,27.5]）**、**稳态峰峰 0.6799 N·m = 2.6926%（≤10%，较单片 10.9573% 降 8.2647 pt）**、**t_settle(90%) 18.5 ms（∈[15,30]）**；峰值 25.5871 N·m @57 ms、超调 1.3303%、转速 1500.000 rpm 恒定。单片峰峰 10.0965/10.9548/11.4938%、平台均值 25.2629/25.2644/25.2263 N·m。证据 `projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json`（全仓库相对路径，`precursor_single_slice` 记 FAIL 原委）+ 图 `figures/2026-12-30/e64_capsule_a_m4_start_skew075_401pt.png`（dpi180 双面板带单位）。建模图沿用 E57 同几何 `figures/2026-12-29/e57_capsule_a_geometry.png`（`ExportModelImageToFile`，非整屏截图）。
+- **每日气隙复用（非新仿真）**：`gap_flux_report.py --case capsule_a_t096a083c7_skew075 --date 2026-12-30` 复用 E57 12-24 既有三片 401 点空载 CSV，3 张 dpi180 图 + 合并证据 `gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-30.json`：Bg 0.737139743 T / Br_max 0.734164201 T / Bt_max 0.178518790 T / h12 2.2160% / 周长 290.9272 mm / 2896 点，status=PASS、诊断 0；两份不带日期单脚本证据还原至 HEAD，运行前 SHA 逐位一致。
+
+### 对 skill 的影响
+- **§0 指标落地**：case/天本日 1 个设计 case（E64：1 单片诊断 + 3 片斜槽补救 = 4 次 401 点，净求解 1121.9 + 1147.4/1013.3/1087.9 s），单实例顺序求解、无并行；`T_soft=20 ms` 仍标 `assumption=待验证`。**「先单片真实 FAIL 留档、再单变量斜槽补救」**固化为 M4 起动曲线标准路径，判据/冻结资产/共享 store 零改动、未 `--freeze`、未 merge；收工 `tasklist` 无 ansysedt 进程、内存已释放。BACKLOG：E64→DONE、E66→唯一 `NEXT_P0`、E65 仍唯一 `TOOL_NEXT`；rrule 未改。遗留：E65（副线 14:00）、E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）；CI 40 min 缓解后 macOS 抢占风险仍在。

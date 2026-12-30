@@ -183,3 +183,20 @@ Br(0°) 0.486156073 T / h12 2.2160%（各片 1.6522/1.431/3.467%）/
 在干净 LF 克隆失败（1 failed/1356 passed/3 skipped）；改为直接取运行前 `before_sha`，
 LF 克隆复验 13 passed。两份不带日期单脚本证据已还原至 HEAD，合并证据记 `reuse_note`；
 判据/共享 store/既有数值零改动。
+
+## 14. 2026-12-30 每日复用（无新空载真机，非新仿真）
+
+当日主线真机为 E64 平衡点 A M4 起动曲线（单片 0°，仅导 `tq_start.csv`/`speed.csv`/
+`position.csv`，不导场快照）；按每日纪律复用 E57 12-24 既有三片 401 点空载 CSV
+（**复用既有 CSV，非新仿真**），单命令
+`python gap_flux_report.py --case capsule_a_t096a083c7_skew075 --date 2026-12-30`
+复出 3 张 dpi180 图 `figures/2026-12-30/gap_{flux,circle_br_bt,circle_br}_capsule_a_t096a083c7_skew075.png`
+与合并证据 `projects/results/ipm8p48s/gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-30.json`：
+**Bg 0.737139743 T / Br_max 0.734164201 T / Bt_max 0.178518790 T /
+Br(0°) 0.486156 T / h12 2.2160%（各片 1.6522/1.431/3.467%）/
+周长 290.9272 mm / 极距 36.3659 mm / 2896 点**，与 12-28/12-29 逐位一致，
+status=PASS、诊断条目 0。子进程重写的两份不带日期单脚本证据
+`gap_flux_capsule_a_t096a083c7_skew075.json` /
+`gap_circle_capsule_a_t096a083c7_skew075.json` 已还原至 HEAD（运行前 `pre_run_sha256`
+逐位一致）；h12 三片局部同相、平均不削弱局部空间谐波，不据此论证斜槽有效；
+判据/共享 store/既有数值零改动。
