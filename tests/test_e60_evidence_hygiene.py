@@ -40,8 +40,8 @@ def test_totals_verbatim(audit):
     t = audit["totals"]
     assert t["files"] == 242
     assert t["evidence_files"] == 235
-    assert t["eol_counts"] == {"CRLF": 0, "LF": 241, "MIXED": 0, "NO_NEWLINE": 0}
-    assert t["git_blob_lf_match"] == 241
+    assert t["eol_counts"] == {"CRLF": 0, "LF": 242, "MIXED": 0, "NO_NEWLINE": 0}
+    assert t["git_blob_lf_match"] == 242
     assert t["files_with_abs_paths"] == 141
     assert t["legacy_abs_hits"] == 618
     assert t["post_cutover_abs_hits"] == 0
