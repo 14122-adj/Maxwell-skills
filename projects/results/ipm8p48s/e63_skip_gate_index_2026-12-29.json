@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "verdict": "PASS",
+  "verdict": "STALE",
   "git_ok": true,
   "self_excluded": [
     "e63_skip_gate_index.py",
@@ -106,8 +106,8 @@
     }
   ],
   "totals": {
-    "files": 287,
-    "parse_ok": 286,
+    "files": 288,
+    "parse_ok": 287,
     "parse_errors": 1,
     "gates_total": 23,
     "static_case_count": 35,
@@ -133,25 +133,25 @@
     "ci_delta_cases": 19,
     "requires_maxwell_definitions": 1,
     "requires_maxwell_usages": 0,
-    "git_blob_lf_match": 287,
+    "git_blob_lf_match": 288,
     "hard_checks_total": 14,
-    "hard_checks_pass": 14
+    "hard_checks_pass": 12
   },
   "hard_checks": [
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 287 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 288 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 287/287"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 288/288"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 286/287，失败 1 份逐条登记不静默跳过：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 287/288，失败 1 份逐条登记不静默跳过：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "SKIP_GATE_LEDGER_COMPLETE",
@@ -190,13 +190,13 @@
     },
     {
       "id": "E61_SKIP_GATE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E61 verdict=PASS，静态 skip 门 23 处"
+      "verdict": "STALE",
+      "detail": "E61 verdict=STALE，静态 skip 门 23 处"
     },
     {
       "id": "E60_PATH_HYGIENE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E60 verdict=PASS，新规后绝对路径 0 处"
+      "verdict": "STALE",
+      "detail": "E60 verdict=STALE，新规后绝对路径 0 处"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -3029,6 +3029,16 @@
       "git_blob_lf_match": true
     },
     {
+      "path": "tests/test_e65_e57_full_loss_contract.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
       "path": "tests/test_e8e6_bridge.py",
       "ast_parse_ok": true,
       "ast_parse_error": "",
@@ -3460,5 +3470,8 @@
     }
   ],
   "missing": [],
-  "stale": []
+  "stale": [
+    "E61 源码绝对路径巡检非 PASS: STALE",
+    "E60 证据 JSON 巡检非 PASS: STALE"
+  ]
 }

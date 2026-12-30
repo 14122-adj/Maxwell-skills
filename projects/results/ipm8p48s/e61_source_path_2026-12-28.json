@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "verdict": "PASS",
+  "verdict": "STALE",
   "git_ok": true,
   "self_excluded": [
     "e61_source_path_index.py",
@@ -33,16 +33,16 @@
     }
   ],
   "totals": {
-    "files": 289,
-    "parse_ok": 288,
+    "files": 290,
+    "parse_ok": 289,
     "parse_errors": 1,
-    "files_with_abs_hits": 83,
-    "abs_hits_total": 221,
+    "files_with_abs_hits": 84,
+    "abs_hits_total": 226,
     "role_counts": {
       "CODE_HOST_BOUND": 134,
       "DOC_MENTION": 30,
-      "GUARD_FIXTURE": 32,
-      "PATTERN_CONSTANT": 20,
+      "GUARD_FIXTURE": 33,
+      "PATTERN_CONSTANT": 24,
       "REGEX_PATTERN": 4,
       "TEXT_MENTION": 1
     },
@@ -50,48 +50,48 @@
       "ANSYS_INSTALL": 16,
       "MCP_SERVER": 6,
       "MOTORCAD_INSTALL": 2,
-      "OTHER_ABS": 74,
+      "OTHER_ABS": 78,
       "REPO_ROOT": 5,
-      "RUN_DIR": 118
+      "RUN_DIR": 119
     },
     "portability_counts": {
-      "GUARD_ONLY": 10,
+      "GUARD_ONLY": 11,
       "NON_PORTABLE": 65,
       "PORTABLE": 214
     },
     "run_dir_assignment_files": 14,
     "code_host_bound_hits": 134,
-    "guard_fixture_hits": 32,
+    "guard_fixture_hits": 33,
     "skip_gate_calls": 23,
-    "git_blob_lf_match": 289,
+    "git_blob_lf_match": 290,
     "hard_checks_total": 12,
-    "hard_checks_pass": 12
+    "hard_checks_pass": 11
   },
   "hard_checks": [
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 289 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 290 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 288/289，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 289/290，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 289/289（CI 检出内容确定）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 290/290（CI 检出内容确定）"
     },
     {
       "id": "ABS_HITS_REDACTED_AND_TAXONOMIZED",
       "verdict": "PASS",
-      "detail": "绝对路径字面量 221 处，角色/类别全登记，命中脱敏 221/221"
+      "detail": "绝对路径字面量 226 处，角色/类别全登记，命中脱敏 226/226"
     },
     {
       "id": "CI_PORTABILITY_CLASSIFIED",
       "verdict": "PASS",
-      "detail": "逐文件 CI 可移植性：NON_PORTABLE=65 / GUARD_ONLY=10 / PORTABLE=214"
+      "detail": "逐文件 CI 可移植性：NON_PORTABLE=65 / GUARD_ONLY=11 / PORTABLE=214"
     },
     {
       "id": "RUN_DIR_HOST_BINDING_ACCOUNTED",
@@ -115,8 +115,8 @@
     },
     {
       "id": "E60_COMPLEMENT_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E60 证据 JSON 巡检 verdict=PASS，新规后绝对路径 0 处"
+      "verdict": "STALE",
+      "detail": "E60 证据 JSON 巡检 verdict=STALE，新规后绝对路径 0 处"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -2576,7 +2576,7 @@
       "path": "interface_contract_checker.py",
       "scope": "root",
       "frozen_scope": false,
-      "size_bytes": 157368,
+      "size_bytes": 174141,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [
@@ -2635,13 +2635,27 @@
           "redacted": "OTHER_ABS/<redacted>",
           "role": "PATTERN_CONSTANT",
           "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 3122,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 3122,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
         }
       ],
       "role_counts": {
-        "PATTERN_CONSTANT": 8
+        "PATTERN_CONSTANT": 10
       },
       "class_counts": {
-        "OTHER_ABS": 8
+        "OTHER_ABS": 10
       },
       "run_dir_assignment_lines": [],
       "ci_portability": "PORTABLE",
@@ -6894,6 +6908,51 @@
       "git_blob_lf_match": true
     },
     {
+      "path": "tests/test_e65_e57_full_loss_contract.py",
+      "scope": "tests",
+      "frozen_scope": false,
+      "size_bytes": 9801,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 133,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 133,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 230,
+          "class": "RUN_DIR",
+          "redacted": "RUN_DIR/<basename>",
+          "role": "GUARD_FIXTURE",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "GUARD_FIXTURE": 1,
+        "PATTERN_CONSTANT": 2
+      },
+      "class_counts": {
+        "OTHER_ABS": 2,
+        "RUN_DIR": 1
+      },
+      "run_dir_assignment_lines": [],
+      "ci_portability": "GUARD_ONLY",
+      "replacement_advice": [],
+      "skip_gates": 0,
+      "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
       "path": "tests/test_e8e6_bridge.py",
       "scope": "tests",
       "frozen_scope": false,
@@ -7877,5 +7936,7 @@
     }
   ],
   "missing": [],
-  "stale": []
+  "stale": [
+    "E60 证据 JSON 巡检非 PASS: STALE"
+  ]
 }
