@@ -45,8 +45,8 @@ def test_totals_verbatim(audit):
     assert t["files_with_abs_paths"] == 141
     assert t["legacy_abs_hits"] == 618
     assert t["post_cutover_abs_hits"] == 0
-    assert t["sha_claims"] == 94
-    assert t["sha_claim_statuses"] == {"PASS_RAW": 61, "PASS_EOL_ONLY": 27, "UNMAPPED": 6}
+    assert t["sha_claims"] == 96
+    assert t["sha_claim_statuses"] == {"PASS_RAW": 63, "PASS_EOL_ONLY": 27, "UNMAPPED": 6}
     assert t["hard_checks_pass"] == 11
     # 平台无关不变量与工作区诊断分离
     assert sum(t["eol_counts"].values()) == t["files"]
@@ -60,7 +60,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
     assert len(idx["files"]) == 242
-    assert len(idx["sha_claims"]) == 94
+    assert len(idx["sha_claims"]) == 96
     # LF 归一 SHA 逐文件跨平台确定（索引与现场重算逐位对账）
     assert [r["sha256_lf"] for r in idx["files"]] == [r["sha256_lf"] for r in audit["files"]]
 
