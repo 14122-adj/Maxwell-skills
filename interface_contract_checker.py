@@ -3162,6 +3162,289 @@ def check_e57_capsule_a_full_loss(root: Path = _HERE) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# E68：E64 M4 起动四项 + 「单片 FAIL 留档 → 单变量斜槽补救」路径（只读）
+# ---------------------------------------------------------------------------
+E68_INDEX_JSON = "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json"
+E68_SINGLE_JSON = "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
+E68_SKEW_JSON = "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json"
+E68_FROZEN_IMAX_PY = "projects/IPM_8p48s/ipm_m3_load.py"
+E68_BACKLOG = "docs/BACKLOG.md"
+E68_DAILY = "docs/DAILY_LESSONS.md"
+E68_T_AVG_NM = 25.2512
+E68_T_START_NM = -0.002605
+E68_PP_NM = 0.6799
+E68_PP_PCT = 2.6926
+E68_T_SETTLE_MS = 18.5
+E68_SINGLE_PP_PCT = 10.9573
+E68_SINGLE_T_START_NM = 0.005988
+E68_SINGLE_T_AVG_NM = 25.2644
+E68_SINGLE_PP_NM = 2.7683
+E68_SINGLE_T_SETTLE_MS = 18.5
+E68_BEMF_V = 137.65490044384856
+E68_IMAX_A = 13.477214626314026
+E68_SLICE_ANGLES = [-2.8125, 0.0, 2.8125]
+E68_SLICE_PP_PCT = [10.0965, 10.9548, 11.4938]
+E68_CRITERIA_KEYS = ("start_near_zero", "t_avg_in_band_22p5_27p5",
+                     "settle_at_soft_start_15_30ms", "plateau_pp_le_10pct")
+E68_TOL = 1e-4
+E68_PCT_TOL = 2e-4
+E68_FLOAT_TOL = 1e-9
+E68_HARD_IDS = (
+    "EVIDENCE_SHA_AND_RELATIVE_PATHS",
+    "SKEW_3SLICE_401_SAMPLES_AND_SINGLE_401",
+    "FOUR_CRITERIA_VERBATIM_AND_RECOMPUTED",
+    "SINGLE_SLICE_FAIL_ARCHIVED_UNDELETED",
+    "SINGLE_VARIABLE_SKEW_ONLY",
+    "NO_SINGLE_SLICE_REMEDY_IMPERSONATION",
+    "CRITERIA_SOURCE_2026_12_05_UNCHANGED",
+    "IMAX_FROM_FROZEN_BEMF_TABLE",
+    "SKEW_REMEDY_DELTA_RECOMPUTED",
+    "REFERENCE_BASELINE_NOT_A_CRITERION",
+    "E36_16_LEVEL_COUNTS_UNPOLLUTED_AND_ANCHORS",
+)
+
+
+def e68_four_criteria(torque: dict) -> dict:
+    """12-05 固化四项 M4 起动判据独立重算（阈值与 capsule_a_m4_start.py 逐字一致）。"""
+    if not isinstance(torque, dict):
+        return {}
+    t_start = e51_num(torque.get("t_start_nm"))
+    t_avg = e51_num(torque.get("t_avg_nm"))
+    t_settle = e51_num(torque.get("t_settle_90pct_ms"))
+    pp = e51_num(torque.get("plateau_pp_pct"))
+    return {
+        "start_near_zero": t_start is not None and abs(t_start) <= 0.05,
+        "t_avg_in_band_22p5_27p5": t_avg is not None and 22.5 <= t_avg <= 27.5,
+        "settle_at_soft_start_15_30ms": t_settle is not None and 15.0 <= t_settle <= 30.0,
+        "plateau_pp_le_10pct": pp is not None and pp <= 10.0,
+    }
+
+
+def check_e64_m4_start_path(root: Path = _HERE) -> dict:
+    """E68 E64 起动四项 + 单片 FAIL 留档/单变量斜槽补救维度：三态，独立于 E36 16 级 counts。"""
+    p = root / E68_INDEX_JSON
+    if not p.is_file():
+        return {"verdict": MISSING, "index": E68_INDEX_JSON,
+                "issues": [f"E68 索引不存在: {E68_INDEX_JSON}"], "hard_checks": []}
+    raw_idx = p.read_text(encoding="utf-8")
+    idx = json.loads(raw_idx)
+    src = idx.get("source_evidence", {})
+    paths = {k: (v or {}).get("path") for k, v in src.items()}
+    required = ("single_slice_fail", "skew075_pass", "frozen_imax_source")
+    if any(not paths.get(k) for k in required):
+        return {"verdict": MISSING, "index": E68_INDEX_JSON,
+                "issues": ["E68 索引缺 source_evidence.path"], "hard_checks": []}
+    blobs = {}
+    docs = {}
+    for rel in sorted(set(paths.values()) | {E68_BACKLOG, E68_DAILY}):
+        fp = root / str(rel)
+        if not fp.is_file():
+            return {"verdict": MISSING, "index": E68_INDEX_JSON,
+                    "issues": [f"E68 证据缺失: {rel}"], "hard_checks": []}
+        blobs[rel] = fp.read_bytes()
+    a = json.loads(blobs[paths["single_slice_fail"]].decode("utf-8"))
+    b = json.loads(blobs[paths["skew075_pass"]].decode("utf-8"))
+    need_dicts = ("design_point", "excitation", "motion", "timing", "torque",
+                  "criteria", "evidence_paths", "baseline_reference")
+    if (not all(isinstance(obj.get(k), dict) for obj in (a, b) for k in need_dicts)
+            or not isinstance(b.get("per_slice"), list)
+            or not isinstance(b.get("precursor_single_slice"), dict)):
+        return {"verdict": MISSING, "index": E68_INDEX_JSON,
+                "issues": ["E68 证据缺关键字段"], "hard_checks": []}
+
+    sha_ok = all(
+        (v or {}).get("sha256_raw") in _sha256_eol_variants(blobs[str(rel)])
+        and hashlib.sha256(blobs[str(rel)].replace(b"\r\n", b"\n")).hexdigest() == (v or {}).get("sha256_lf")
+        for k, v in src.items() for rel in [paths[k]]
+    ) and "D:/" not in raw_idx and "D:\\" not in raw_idx \
+        and all("D:/" not in blobs[str(rel)].decode("utf-8")
+                and "D:\\" not in blobs[str(rel)].decode("utf-8")
+                for rel in (paths["single_slice_fail"], paths["skew075_pass"]))
+
+    timing_need = {"stop_time": "0.2s", "time_step": "0.0005s", "n_steps": 400,
+                   "n_points": 401, "save_fields_type": "None"}
+    sample_ok = (
+        all(obj["timing"].get(k) == v for obj in (a, b) for k, v in timing_need.items())
+        and all(obj["torque"].get("n_points") == 401
+                and obj["torque"].get("plateau_n_points") == 80
+                and obj["torque"].get("plateau_window_ms") == [160.5, 200.0]
+                and (obj["torque"].get("speed_rpm") or {}).get("n") == 401
+                for obj in (a, b))
+        and len(b["per_slice"]) == 3
+        and all(s.get("slice") == i and s.get("angle_deg") == E68_SLICE_ANGLES[i]
+                and e65_close(s.get("plateau_pp_pct"), E68_SLICE_PP_PCT[i])
+                for i, s in enumerate(b["per_slice"]))
+        and all(str(v).startswith("RUN_DIR/") or str(v).startswith("projects/results/")
+                for obj in (a, b) for v in obj["evidence_paths"].values())
+        and (idx.get("samples") or {}).get("single_slice_csv") == ["tq_start.csv", "speed.csv"]
+        and (idx.get("samples") or {}).get("skew075_csv_per_slice") == ["tq_start.csv"]
+        and {"tq_csv", "speed_csv"} <= set(a["evidence_paths"])
+        and sum(1 for k in b["evidence_paths"] if k.endswith("_tq_csv")) == 3
+        and (idx.get("samples") or {}).get("n_points") == 401
+        and (idx.get("samples") or {}).get("skew_slices") == 3
+        and (idx.get("samples") or {}).get("slice_angles_deg") == E68_SLICE_ANGLES
+    )
+    bt = b["torque"]
+    ip = idx.get("four_criteria_skew075_pass", {})
+    crit_recompute = e68_four_criteria(bt)
+    four_ok = (
+        all(e65_close(ip.get(k), bt.get(k)) for k in
+            ("t_start_nm", "t_avg_nm", "plateau_pp_nm", "plateau_pp_pct", "t_settle_90pct_ms"))
+        and e65_close(bt.get("t_start_nm"), E68_T_START_NM)
+        and e65_close(bt.get("t_avg_nm"), E68_T_AVG_NM)
+        and e65_close(bt.get("plateau_pp_nm"), E68_PP_NM)
+        and e65_close(bt.get("plateau_pp_pct"), E68_PP_PCT)
+        and e65_close(bt.get("t_settle_90pct_ms"), E68_T_SETTLE_MS)
+        and b["criteria"] == ip.get("criteria") == crit_recompute
+        and all(b["criteria"].get(k) is True for k in E68_CRITERIA_KEYS)
+        and b.get("verdict") == ip.get("verdict") == "PASS"
+        and abs(e51_num(bt.get("plateau_pp_pct")) -
+                e51_num(bt.get("plateau_pp_nm")) / e51_num(bt.get("t_avg_plateau_nm")) * 100.0) <= 0.01
+    )
+    at = a["torque"]
+    isf = idx.get("four_criteria_single_slice_fail", {})
+    prec = b["precursor_single_slice"]
+    fail_ok = (
+        paths["single_slice_fail"] == E68_SINGLE_JSON
+        and a.get("verdict") == "FAIL" and isf.get("verdict") == "FAIL"
+        and a["criteria"] == isf.get("criteria") == e68_four_criteria(at)
+        and a["criteria"].get("plateau_pp_le_10pct") is False
+        and all(a["criteria"].get(k) is True for k in E68_CRITERIA_KEYS[:3])
+        and e65_close(at.get("t_start_nm"), E68_SINGLE_T_START_NM)
+        and e65_close(at.get("t_avg_nm"), E68_SINGLE_T_AVG_NM)
+        and e65_close(at.get("plateau_pp_nm"), E68_SINGLE_PP_NM)
+        and e65_close(at.get("plateau_pp_pct"), E68_SINGLE_PP_PCT)
+        and e65_close(at.get("t_settle_90pct_ms"), E68_SINGLE_T_SETTLE_MS)
+        and e65_close(isf.get("plateau_pp_pct"), E68_SINGLE_PP_PCT)
+        and isf.get("archived_not_deleted") is True
+        and prec.get("case") == a.get("case") == "e64_capsule_a_m4_start"
+        and prec.get("verdict") == "FAIL"
+        and e65_close(prec.get("plateau_pp_pct"), E68_SINGLE_PP_PCT)
+        and prec.get("evidence") == paths["single_slice_fail"]
+    )
+    da, db = a["design_point"], b["design_point"]
+    common_design = set(da) & set(db)
+    design_diff = {k for k in common_design if da[k] != db[k]} | (set(db) - set(da)) | (set(da) - set(db))
+    common_exc = set(a["excitation"]) & set(b["excitation"])
+    exc_diff = {k for k in common_exc if a["excitation"][k] != b["excitation"][k]}
+    sv = idx.get("single_variable_delta", {})
+    single_var_ok = (
+        da.get("skew_slices") == 1 and db.get("skew_slices") == 3
+        and db.get("skew_slot") == 0.75
+        and design_diff == {"skew_slices", "skew_slot", "note"}
+        and exc_diff == set()
+        and set(b["excitation"]) - set(a["excitation"]) == {"phase_compensation"}
+        and a["motion"] == b["motion"] and a["timing"] == b["timing"]
+        and "Δ_elec = Δ_mech × 4" in str(b["excitation"].get("phase_compensation", ""))
+        and sv.get("verdict") == "SINGLE_VARIABLE_SKEW_ONLY"
+        and "skew_slices 1 -> 3" in str(sv.get("only_design_change", ""))
+        and "0.75" in str(sv.get("only_design_change", ""))
+        and set(sv.get("unchanged_fields", [])) <= (common_design | common_exc
+                                                    | (set(a["timing"]) & set(b["timing"]))
+                                                    | {"rpm", "consider_mechanical_transient"})
+    )
+    forbidden = [str(s) for s in idx.get("forbidden_sources", [])]
+    no_impersonation_ok = (
+        a.get("verdict") == "FAIL" and b.get("verdict") == "PASS"
+        and isinstance(b.get("precursor_single_slice"), dict)
+        and any("删除" in s and "FAIL" in s for s in forbidden)
+        and any("单片 0°" in s and "冒充" in s for s in forbidden)
+        and any("判据" in s for s in forbidden)
+        and any("5 点凑数" in s for s in forbidden)
+    )
+    frozen = idx.get("criteria_frozen", {})
+    crit_src = str(a.get("criteria_source", ""))
+    crit_ok = (
+        crit_src == str(b.get("criteria_source", ""))
+        and "2026-12-05 M4 起动判据固化（四项，未改）" in crit_src
+        and set(a["criteria"]) == set(b["criteria"]) == set(E68_CRITERIA_KEYS)
+        and crit_src.startswith(str(frozen.get("source", "")))
+        and frozen.get("start_near_zero_abs_t_start_le_nm") == 0.05
+        and frozen.get("t_avg_range_nm") == [22.5, 27.5]
+        and frozen.get("t_settle_90pct_range_ms") == [15.0, 30.0]
+        and frozen.get("plateau_pp_max_pct") == 10.0
+        and frozen.get("plateau_window_ms") == [160.5, 200.0]
+        and frozen.get("plateau_n_points") == 80
+        and "not_applicable" in str(frozen.get("fifth_baseline_criterion", ""))
+    )
+    imax_rc = e65_imax_from_bemf(E68_BEMF_V)
+    imax_idx = idx.get("imax_from_frozen_table", {})
+    imax_ok = (
+        imax_rc is not None and abs(imax_rc - E68_IMAX_A) <= E68_FLOAT_TOL
+        and e65_close(imax_idx.get("imax_a_recomputed"), imax_rc, E68_FLOAT_TOL)
+        and e65_close(imax_idx.get("bemf_rms_v"), E68_BEMF_V, E68_TOL)
+        and all(e65_close(obj["excitation"].get("imax_a"), E68_IMAX_A, E68_FLOAT_TOL)
+                and e65_close(obj["excitation"].get("bemf_rms_v"), E68_BEMF_V, E68_TOL)
+                for obj in (a, b))
+        and imax_idx.get("path") == paths["frozen_imax_source"] == E68_FROZEN_IMAX_PY
+        and imax_idx.get("function") == "imax_from_bemf"
+        and [list(t) for t in E65_IMAX_TABLE] == imax_idx.get("table")
+    )
+    before = e51_num(at.get("plateau_pp_pct"))
+    after = e51_num(bt.get("plateau_pp_pct"))
+    d_pp = None if before is None or after is None else round(after - before, 4)
+    d_pp_rel = None if d_pp is None or not before else round(d_pp / before * 100.0, 4)
+    rd = idx.get("remedy_delta_recomputed", {})
+    delta_ok = (
+        e65_close(rd.get("plateau_pp_pct_before"), E68_SINGLE_PP_PCT)
+        and e65_close(rd.get("plateau_pp_pct_after"), E68_PP_PCT)
+        and e65_close(rd.get("delta_pp_percentage_points"), d_pp)
+        and e65_close(rd.get("delta_pp_relative_pct"), d_pp_rel, 1e-3)
+        and "唯一变量" in str(rd.get("interpretation", ""))
+        and "禁删除失败证据" in str(rd.get("interpretation", ""))
+    )
+    ref = idx.get("baseline_reference_boundary", {})
+    ref_ok = (
+        ref.get("e57_skew_three_slice") is None
+        and ref.get("not_a_criterion") is True
+        and e65_close((ref.get("e62_i2_m4_different_geom") or {}).get("t_avg_nm"), 25.2297)
+        and all(obj["baseline_reference"].get("e57_skew_three_slice") is None
+                and e65_close((obj["baseline_reference"].get("e62_i2_m4_different_geom") or {}).get("t_avg_nm"), 25.2297)
+                and "不作判据" in str(obj["baseline_reference"].get("note", ""))
+                for obj in (a, b))
+        and any("E62/I2" in s and "冒充" in s for s in forbidden)
+    )
+    anchors = idx.get("doc_anchors", [])
+    counts_ok = (
+        list(idx.get("hard_checks_expected", [])) == list(E68_HARD_IDS)
+        and len(anchors) == 3
+        and all((root / str(an.get("path", ""))).is_file()
+                and str(an.get("text", "")) in
+                (root / str(an["path"])).read_text(encoding="utf-8")
+                for an in anchors)
+    )
+    hard = [
+        ("EVIDENCE_SHA_AND_RELATIVE_PATHS", sha_ok),
+        ("SKEW_3SLICE_401_SAMPLES_AND_SINGLE_401", sample_ok),
+        ("FOUR_CRITERIA_VERBATIM_AND_RECOMPUTED", four_ok),
+        ("SINGLE_SLICE_FAIL_ARCHIVED_UNDELETED", fail_ok),
+        ("SINGLE_VARIABLE_SKEW_ONLY", single_var_ok),
+        ("NO_SINGLE_SLICE_REMEDY_IMPERSONATION", no_impersonation_ok),
+        ("CRITERIA_SOURCE_2026_12_05_UNCHANGED", crit_ok),
+        ("IMAX_FROM_FROZEN_BEMF_TABLE", imax_ok),
+        ("SKEW_REMEDY_DELTA_RECOMPUTED", delta_ok),
+        ("REFERENCE_BASELINE_NOT_A_CRITERION", ref_ok),
+        ("E36_16_LEVEL_COUNTS_UNPOLLUTED_AND_ANCHORS", counts_ok),
+    ]
+    hard_checks = [{"id": hid, "verdict": PASS if ok else STALE,
+                    "issues": [] if ok else [f"{hid} 护栏破坏"]}
+                   for hid, ok in hard]
+    return {
+        "verdict": PASS if all(h["verdict"] == PASS for h in hard_checks) else STALE,
+        "index": E68_INDEX_JSON,
+        "values_recomputed": {
+            "single_slice_fail_pp_pct": before, "skew075_pass_pp_pct": after,
+            "delta_pp_percentage_points": d_pp, "delta_pp_relative_pct": d_pp_rel,
+            "four_criteria_recomputed": crit_recompute,
+            "imax_a": imax_rc,
+        },
+        "sha256_disk": {k: hashlib.sha256(v).hexdigest() for k, v in blobs.items()},
+        "hard_checks": hard_checks,
+        "issues": [i for h in hard_checks for i in h["issues"]],
+    }
+
+
 def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> dict:
     """主入口：返回完整 report dict（不写盘）。"""
     cp = contract_path or latest_contract(root / "projects/results/ipm8p48s")
@@ -3181,6 +3464,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     full_loss_top1 = check_full_loss_top1(root)
     efficiency_bound = check_efficiency_bound(root)
     e57_full_loss = check_e57_capsule_a_full_loss(root)
+    e64_m4_start = check_e64_m4_start_path(root)
     counts = {
         PASS: sum(r["verdict"] == PASS for r in rows),
         MISSING: sum(r["verdict"] == MISSING for r in rows),
@@ -3229,6 +3513,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     # E65 E57 负载四项 + 全损耗维度独立承载，不污染 E36 counts；异常时提升 overall。
     if e57_full_loss["verdict"] != PASS:
         overall = STALE if e57_full_loss["verdict"] == STALE else MISSING
+    # E68 E64 M4 起动四项 + 单片 FAIL 留档/单变量斜槽补救维度独立承载，不污染 E36 counts。
+    if e64_m4_start["verdict"] != PASS:
+        overall = STALE if e64_m4_start["verdict"] == STALE else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
@@ -3248,6 +3535,7 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
         "full_loss_top1": full_loss_top1,
         "efficiency_bound": efficiency_bound,
         "e57_full_loss": e57_full_loss,
+        "e64_m4_start": e64_m4_start,
     }
 
 
@@ -3489,6 +3777,23 @@ def format_table(report: dict) -> str:
         for h in e57.get("hard_checks", []):
             lines.append(f"  {h['id']:<36}{h['verdict']}")
         for issue in e57.get("issues", []):
+            lines.append(f"  ! {issue}")
+    m4 = report.get("e64_m4_start")
+    if m4:
+        v = m4.get("values_recomputed", {})
+        lines.append("-" * 78)
+        lines.append(
+            f"E68 E64 M4 起动维度: {m4['verdict']} — "
+            f"单片 FAIL {v.get('single_slice_fail_pp_pct')}% 留档 → 三片斜槽 0.75 PASS "
+            f"{v.get('skew075_pass_pp_pct')}% (Δ={v.get('delta_pp_percentage_points')} pt), "
+            f"T_start={E68_T_START_NM} N·m / T_avg={E68_T_AVG_NM} N·m / t_settle(90%)={E68_T_SETTLE_MS} ms"
+        )
+        lines.append(
+            "  四项固化判据 12-05 未改；单片 401 点与三片 ×3×401 点真机；禁删失败留档/禁单片冒充补救"
+        )
+        for h in m4.get("hard_checks", []):
+            lines.append(f"  {h['id']:<48}{h['verdict']}")
+        for issue in m4.get("issues", []):
             lines.append(f"  ! {issue}")
     return "\n".join(lines)
 

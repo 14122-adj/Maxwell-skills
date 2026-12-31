@@ -1,55 +1,55 @@
 {
   "date": "2026-12-27",
   "policy_cutover_date": "2026-12-25",
-  "verdict": "PASS",
+  "verdict": "STALE",
   "git_ok": true,
   "totals": {
-    "files": 242,
-    "evidence_files": 235,
+    "files": 243,
+    "evidence_files": 236,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 242,
+      "LF": 243,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 242,
+    "git_blob_lf_match": 239,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
-    "sha_claims": 96,
+    "sha_claims": 106,
     "sha_claim_statuses": {
-      "UNMAPPED": 6,
-      "PASS_RAW": 63,
-      "PASS_EOL_ONLY": 27
+      "UNMAPPED": 8,
+      "PASS_RAW": 68,
+      "PASS_EOL_ONLY": 30
     },
     "hard_checks_total": 11,
-    "hard_checks_pass": 11
+    "hard_checks_pass": 10
   },
   "hard_checks": [
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 242 份，其中证据目录 235 份；git_ok=True"
+      "detail": "git 跟踪 JSON 243 份，其中证据目录 236 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 242/242"
+      "detail": "UTF-8 JSON 解析成功 243/243"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 242/242"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 243/243"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
-      "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 242/242（证明 CI 检出内容一致）"
+      "verdict": "STALE",
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 239/243（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=242 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=243 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -64,12 +64,12 @@
     {
       "id": "SHA_CLAIMS_EOL_VARIANT_RECONCILED",
       "verdict": "PASS",
-      "detail": "携带 SHA 声明 96 项：PASS_RAW=63 / PASS_EOL_ONLY=27 / TAMPER=0 / MISSING_TARGET=0 / UNMAPPED=6"
+      "detail": "携带 SHA 声明 106 项：PASS_RAW=68 / PASS_EOL_ONLY=30 / TAMPER=0 / MISSING_TARGET=0 / UNMAPPED=8"
     },
     {
       "id": "EOL_ONLY_DRIFT_SEPARATED_FROM_TAMPER",
       "verdict": "PASS",
-      "detail": "纯 CRLF/LF 行尾差异 27 项与内容篡改 0 项分离（12-25/12-26 CI 根因量化）"
+      "detail": "纯 CRLF/LF 行尾差异 30 项与内容篡改 0 项分离（12-25/12-26 CI 根因量化）"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -2807,19 +2807,19 @@
       "path": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 31586,
+      "size_bytes": 35624,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "4ceb056743bdc1cfb398646b349dcff20cd4befa93d310ffc7dbeedfed7520ea",
-      "sha256_lf": "4ceb056743bdc1cfb398646b349dcff20cd4befa93d310ffc7dbeedfed7520ea",
-      "sha256_crlf": "94a61ea0d3e807a09284d3b3c166586bfc092240a116efe6f936135825ab31be",
+      "sha256_raw": "4fa518a8cb0130c1f584a0f4289c4fd22f43c64a3285b210578b6acb9faed0df",
+      "sha256_lf": "4fa518a8cb0130c1f584a0f4289c4fd22f43c64a3285b210578b6acb9faed0df",
+      "sha256_crlf": "7a7aecbe2e4839a6566e1f478353d8832842df411a4efe1a60730918a1f224a5",
       "git_blob_expected": "0f6b07d3bdd117c1dedb29ee70f83ec268deb9e7",
-      "git_blob_lf_match": true,
+      "git_blob_lf_match": false,
       "json_valid": true,
       "abs_hit_count": 0,
       "abs_hit_classes": {},
       "abs_field_paths": [],
-      "sha_claim_count": 42,
+      "sha_claim_count": 46,
       "sha_claim_statuses": {},
       "abs_hits": [],
       "sha_claims": [
@@ -3018,59 +3018,83 @@
         {
           "field": "evidence_audit[17].sha256_raw",
           "key": "sha256_raw",
-          "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
-          "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json"
+          "claimed": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
         },
         {
           "field": "evidence_audit[17].sha256_lf",
           "key": "sha256_lf",
-          "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
-          "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json"
+          "claimed": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
         },
         {
           "field": "evidence_audit[18].sha256_raw",
           "key": "sha256_raw",
-          "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
-          "target": "projects/results/ipm8p48s/param_baseline.json"
+          "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+          "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json"
         },
         {
           "field": "evidence_audit[18].sha256_lf",
           "key": "sha256_lf",
-          "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
-          "target": "projects/results/ipm8p48s/param_baseline.json"
+          "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+          "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json"
         },
         {
           "field": "evidence_audit[19].sha256_raw",
           "key": "sha256_raw",
+          "claimed": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+          "target": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json"
+        },
+        {
+          "field": "evidence_audit[19].sha256_lf",
+          "key": "sha256_lf",
+          "claimed": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+          "target": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json"
+        },
+        {
+          "field": "evidence_audit[20].sha256_raw",
+          "key": "sha256_raw",
+          "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+          "target": "projects/results/ipm8p48s/param_baseline.json"
+        },
+        {
+          "field": "evidence_audit[20].sha256_lf",
+          "key": "sha256_lf",
+          "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+          "target": "projects/results/ipm8p48s/param_baseline.json"
+        },
+        {
+          "field": "evidence_audit[21].sha256_raw",
+          "key": "sha256_raw",
           "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
           "target": "projects/results/ipm8p48s/param_legal_bs30.json"
         },
         {
-          "field": "evidence_audit[19].sha256_lf",
+          "field": "evidence_audit[21].sha256_lf",
           "key": "sha256_lf",
           "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
           "target": "projects/results/ipm8p48s/param_legal_bs30.json"
         },
         {
-          "field": "evidence_audit[20].sha256_raw",
+          "field": "evidence_audit[22].sha256_raw",
           "key": "sha256_raw",
           "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
           "target": "projects/results/ipm8p48s/param_reject_report.json"
         },
         {
-          "field": "evidence_audit[20].sha256_lf",
+          "field": "evidence_audit[22].sha256_lf",
           "key": "sha256_lf",
           "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
           "target": "projects/results/ipm8p48s/param_reject_report.json"
         },
         {
-          "field": "evidence_audit[21].sha256_raw",
+          "field": "evidence_audit[23].sha256_raw",
           "key": "sha256_raw",
           "claimed": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
           "target": "projects/results/ipm8p48s/sweep_b4x.json"
         },
         {
-          "field": "evidence_audit[21].sha256_lf",
+          "field": "evidence_audit[23].sha256_lf",
           "key": "sha256_lf",
           "claimed": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
           "target": "projects/results/ipm8p48s/sweep_b4x.json"
@@ -3273,14 +3297,14 @@
       "path": "projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 239903,
+      "size_bytes": 242818,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "6f901d8394c888c90a140176d452e119e3a804e80ad691fd35fd0091cd35576b",
-      "sha256_lf": "6f901d8394c888c90a140176d452e119e3a804e80ad691fd35fd0091cd35576b",
-      "sha256_crlf": "cfaf3e024cc120c870c476e5de5cc8fee8c13a2dbdd2dded7aeb5e5c266baaeb",
+      "sha256_raw": "8f064b232bbfb866d7770fb41c13997c37d3e261392d2f64429cae104a5bdfbb",
+      "sha256_lf": "8f064b232bbfb866d7770fb41c13997c37d3e261392d2f64429cae104a5bdfbb",
+      "sha256_crlf": "03ddc4907e9aeb0d82be1cc3a346e5cfb69d995c16347a8de1ee0c80d34a3929",
       "git_blob_expected": "693d71c0409764237152661fff296173d15dcf4f",
-      "git_blob_lf_match": true,
+      "git_blob_lf_match": false,
       "json_valid": true,
       "abs_hit_count": 0,
       "abs_hit_classes": {},
@@ -3294,14 +3318,14 @@
       "path": "projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 92920,
+      "size_bytes": 93454,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "ba6ab94614bb0ea61a59101b7f3dbe6072b290b1e578a2c7b352d4a4c4e525e1",
-      "sha256_lf": "ba6ab94614bb0ea61a59101b7f3dbe6072b290b1e578a2c7b352d4a4c4e525e1",
-      "sha256_crlf": "42c2e3ab1adfe399993d5a211ebbf5834c8361c94d6a1108aa1e308d00cdba14",
+      "sha256_raw": "3e1bc79040ed0f01781f88d6da49306c81e7eb4d37e863c80f62d6b443044e60",
+      "sha256_lf": "3e1bc79040ed0f01781f88d6da49306c81e7eb4d37e863c80f62d6b443044e60",
+      "sha256_crlf": "aab30067df477c2a9ae5f9213899f1b78aaa366889e00c2eba3b7c45d5455bca",
       "git_blob_expected": "e8078f9295a0d2a3fff5057936c595169d908323",
-      "git_blob_lf_match": true,
+      "git_blob_lf_match": false,
       "json_valid": true,
       "abs_hit_count": 0,
       "abs_hit_classes": {},
@@ -3408,6 +3432,64 @@
           "key": "sha256_lf",
           "claimed": "2c00a49e7d048d3780f11c94f135c7bbe5ce5aa66a676b1e2dbc7c7245c4d6f0",
           "target": "projects/results/ipm8p48s/capsule_a_noload_check.json"
+        }
+      ]
+    },
+    {
+      "path": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 6608,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "sha256_lf": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "sha256_crlf": "236a27cb6d9c72a20f8f92ea0cc22b4d1c9960c8cb737a06c952a1f846951715",
+      "git_blob_expected": "",
+      "git_blob_lf_match": false,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 6,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": [
+        {
+          "field": "source_evidence.single_slice_fail.sha256_raw",
+          "key": "sha256_raw",
+          "claimed": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
+        },
+        {
+          "field": "source_evidence.single_slice_fail.sha256_lf",
+          "key": "sha256_lf",
+          "claimed": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
+        },
+        {
+          "field": "source_evidence.skew075_pass.sha256_raw",
+          "key": "sha256_raw",
+          "claimed": "766705cc7e00d0179af7ba59f70034845de3c2859d005208675ee983e5f5c8b8",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json"
+        },
+        {
+          "field": "source_evidence.skew075_pass.sha256_lf",
+          "key": "sha256_lf",
+          "claimed": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0",
+          "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json"
+        },
+        {
+          "field": "source_evidence.frozen_imax_source.sha256_raw",
+          "key": "sha256_raw",
+          "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+          "target": null
+        },
+        {
+          "field": "source_evidence.frozen_imax_source.sha256_lf",
+          "key": "sha256_lf",
+          "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+          "target": null
         }
       ]
     },
@@ -10647,19 +10729,19 @@
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[17].sha256_raw",
-      "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
-      "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "claimed": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
       "target_exists": true,
-      "raw_match": true,
-      "lf_match": true,
+      "raw_match": false,
+      "lf_match": false,
       "eol_variant_match": true,
-      "status": "PASS_RAW"
+      "status": "PASS_EOL_ONLY"
     },
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[17].sha256_lf",
-      "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
-      "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "claimed": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
       "target_exists": true,
       "raw_match": true,
       "lf_match": true,
@@ -10669,8 +10751,8 @@
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[18].sha256_raw",
-      "target": "projects/results/ipm8p48s/param_baseline.json",
-      "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
+      "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
+      "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
       "target_exists": true,
       "raw_match": true,
       "lf_match": true,
@@ -10680,6 +10762,39 @@
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[18].sha256_lf",
+      "target": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
+      "claimed": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[19].sha256_raw",
+      "target": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "claimed": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[19].sha256_lf",
+      "target": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "claimed": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[20].sha256_raw",
       "target": "projects/results/ipm8p48s/param_baseline.json",
       "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
       "target_exists": true,
@@ -10690,42 +10805,9 @@
     },
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
-      "field": "evidence_audit[19].sha256_raw",
-      "target": "projects/results/ipm8p48s/param_legal_bs30.json",
-      "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
-      "target_exists": true,
-      "raw_match": true,
-      "lf_match": true,
-      "eol_variant_match": true,
-      "status": "PASS_RAW"
-    },
-    {
-      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
-      "field": "evidence_audit[19].sha256_lf",
-      "target": "projects/results/ipm8p48s/param_legal_bs30.json",
-      "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
-      "target_exists": true,
-      "raw_match": true,
-      "lf_match": true,
-      "eol_variant_match": true,
-      "status": "PASS_RAW"
-    },
-    {
-      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
-      "field": "evidence_audit[20].sha256_raw",
-      "target": "projects/results/ipm8p48s/param_reject_report.json",
-      "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
-      "target_exists": true,
-      "raw_match": true,
-      "lf_match": true,
-      "eol_variant_match": true,
-      "status": "PASS_RAW"
-    },
-    {
-      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[20].sha256_lf",
-      "target": "projects/results/ipm8p48s/param_reject_report.json",
-      "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+      "target": "projects/results/ipm8p48s/param_baseline.json",
+      "claimed": "d4cce80abefe6592e944e22b67638cc585eb1899a60c37705041bc855b5cecad",
       "target_exists": true,
       "raw_match": true,
       "lf_match": true,
@@ -10735,6 +10817,50 @@
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
       "field": "evidence_audit[21].sha256_raw",
+      "target": "projects/results/ipm8p48s/param_legal_bs30.json",
+      "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[21].sha256_lf",
+      "target": "projects/results/ipm8p48s/param_legal_bs30.json",
+      "claimed": "201d326d2b216872ba31c5610b2096312fd212024939e101c76dafc6d1d85677",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[22].sha256_raw",
+      "target": "projects/results/ipm8p48s/param_reject_report.json",
+      "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[22].sha256_lf",
+      "target": "projects/results/ipm8p48s/param_reject_report.json",
+      "claimed": "e226f55787192588779c18bc5db35d0de33f7b02f98c22c71c487b82d971f2f8",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+      "field": "evidence_audit[23].sha256_raw",
       "target": "projects/results/ipm8p48s/sweep_b4x.json",
       "claimed": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
       "target_exists": true,
@@ -10745,7 +10871,7 @@
     },
     {
       "source": "projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
-      "field": "evidence_audit[21].sha256_lf",
+      "field": "evidence_audit[23].sha256_lf",
       "target": "projects/results/ipm8p48s/sweep_b4x.json",
       "claimed": "67197938ca1f9fcd06931c013de6b576f49b9de5e96052cc2fb4c95261be7135",
       "target_exists": true,
@@ -10975,6 +11101,72 @@
       "status": "PASS_RAW"
     },
     {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.single_slice_fail.sha256_raw",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "claimed": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+      "target_exists": true,
+      "raw_match": false,
+      "lf_match": false,
+      "eol_variant_match": true,
+      "status": "PASS_EOL_ONLY"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.single_slice_fail.sha256_lf",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "claimed": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.skew075_pass.sha256_raw",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "claimed": "766705cc7e00d0179af7ba59f70034845de3c2859d005208675ee983e5f5c8b8",
+      "target_exists": true,
+      "raw_match": false,
+      "lf_match": false,
+      "eol_variant_match": true,
+      "status": "PASS_EOL_ONLY"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.skew075_pass.sha256_lf",
+      "target": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "claimed": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0",
+      "target_exists": true,
+      "raw_match": true,
+      "lf_match": true,
+      "eol_variant_match": true,
+      "status": "PASS_RAW"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.frozen_imax_source.sha256_raw",
+      "target": "",
+      "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+      "target_exists": false,
+      "raw_match": false,
+      "lf_match": false,
+      "eol_variant_match": false,
+      "status": "UNMAPPED"
+    },
+    {
+      "source": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "field": "source_evidence.frozen_imax_source.sha256_lf",
+      "target": "",
+      "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+      "target_exists": false,
+      "raw_match": false,
+      "lf_match": false,
+      "eol_variant_match": false,
+      "status": "UNMAPPED"
+    },
+    {
       "source": "projects/results/ipm8p48s/gap_flux_report_capsule_a_t096a083c7_skew075_2026-12-28.json",
       "field": "source_evidence.wave_sha256_before",
       "target": "projects/results/ipm8p48s/gap_flux_capsule_a_t096a083c7_skew075.json",
@@ -11108,5 +11300,10 @@
     }
   ],
   "missing": [],
-  "stale": []
+  "stale": [
+    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e52_contract_health_2026-12-26.json",
+    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
+    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json",
+    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json"
+  ]
 }

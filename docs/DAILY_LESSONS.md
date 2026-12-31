@@ -1323,3 +1323,22 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **§0 指标落地**：人工介入维度新增可重复执行的 E57 全损耗契约门禁，把 12-29 唯一三片真机（空载五项 + 负载四项 + P_cu）从文字声明固化为机器可判定约束；E52 反射维度由 11→12、硬校验总数 83→94，快照与测试钉值同步联动，避免维度漏接入或 counts 污染。
 - **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：E57 η 上界中的 JFE 35JN270 材质替代与 `P_stray NOT_MODELLED` 仍为 `assumption=待验证`，本维度只固化边界不消除物理不确定性；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E68（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
+
+## 2026-12-31（14:00 触发）— 工具线 E68 E64 M4 起动四项 + 单片 FAIL 留档/单变量斜槽补救契约维度 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写；HEAD=`62dab06`（与 origin/main 一致），BACKLOG 状态列唯一 `TOOL_NEXT`=E68，分担 E54/E56 均 DONE，主线唯一 `NEXT_P0`=E66 未动。工作区主线 12-31 未提交产物（`i2_integer_full_loss.py`、`tests/test_i2_integer_full_loss.py`、`gap_flux_report_i2_integer_t15a083c7_skew075_2026-12-31.json`、`docs/GAP_FLUX_ANALYSIS.md`、4 张 12-31 气隙/几何图、`skew_slice_check.json` CRLF、多个 `.miora`、PATCH_GUIDE、`.coverage`/`coverage.xml`）一律未覆盖、未 add、未替主线收口。
+- E64 真机四项与「单片 FAIL 留档 → 单变量斜槽 0.75 补救」路径只存在于 `projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json`（FAIL）与 `projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json`（PASS）及文字记录中，契约校验器此前无独立维度，无法拦截「删 10.9573% FAIL 留档」「单片 401 点冒充三片补救」「放宽 12-05 四项判据」三类漂移。
+
+### 根因
+- 单片 0° 与三片斜槽 0.75 同属平衡点 A 设计点、唯一变量为斜槽，但单片平台峰峰 `10.9573% > 10%` FAIL 与三片 `2.6926%` PASS 是**两个求解口径**：单片仅描述电流软启动响应，三片才是 M4 四项验收结果。删掉失败留档会把「先暴露谐波、再单变量补救」的工程证据链抹平，并使 `Δ = −8.2647 pt / −75.4264%` 失去分母。
+- 实现期三处口径纠错：① `per_slice` 是 list 而非 dict，初版字段检查误返 `MISSING`；② 两份证据 `evidence_paths` 含 `e57_noload_json`（`projects/results/...`），不可按 `RUN_DIR/` 一刀切；③ 冻结 `projects/IPM_8p48s/ipm_m3_load.py` 与 `docs/` 含历史绝对路径，绝对路径护栏只覆盖新证据 JSON 与索引自身；④ 索引 `samples.single_slice_csv` / `skew075_csv_per_slice` 按证据 JSON 实际点名收敛为 `["tq_start.csv","speed.csv"]` / `["tq_start.csv"]`，不虚报未逐片点名的 CSV。测试侧 `_fake_root` 冻结 `.py` 文件误走 `json.loads` 已修。
+
+### 突破
+- **E68 DONE**：扩展 `interface_contract_checker.py` 加 `check_e64_m4_start_path()` 独立维度（**11 项硬校验全 PASS**）+ 证据 `projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json`（LF、全相对路径、三项源证据 SHA 逐位对账）+ `tests/test_e68_e64_m4_start_contract.py` **23 passed** + 图 `projects/results/figures/2026-12-31/e68_e64_m4_start_contract.png`（dpi180 三面板带单位）。
+- 独立重算四项 12-05 固化判据（未改）：三片斜槽 0.75 `T_start −0.002605 N·m`（≤0.05）、`T_avg 25.2512 N·m`（∈[22.5,27.5]）、`t_settle(90%) 18.5 ms`（∈[15,30]）、稳态峰峰 `0.6799 N·m = 2.6926%`（≤10%）四项全 PASS；首轮单片 `10.9573%`（`2.7683 N·m`）FAIL 留档未删，`precursor_single_slice` 逐字指向单片证据，补救降幅 `−8.2647 pt / −75.4264%` 独立复算。401 点样本、三片角 `[-2.8125,0,+2.8125]°`、单片峰峰 `10.0965/10.9548/11.4938%`、Imax `13.477214626 A`（冻结 `imax_from_bemf` 对 E57 空载 BEMF `137.65490044384856 V` 反推）逐位核验。
+- 三态护栏覆盖删失败留档/单片冒充补救/判据放宽/数值漂移/5 点凑数/单变量破坏/手选 Imax/绝对路径注入/文档锚点漂移 → STALE，索引或证据缺失 → MISSING；E36 16/0/0 与 overall=PASS 不污染。依据 §4 自提 **E69（E64 401 点求解时长与 E51 时长台账覆盖缺口只读核对）** 置副线唯一 `TOOL_NEXT`；主线 `NEXT_P0`=E66 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：人工介入维度新增可重复执行的 E64 M4 起动契约门禁，把「失败留档不删 + 单变量补救 + 401 点真机」从叙述固化为机器可判定约束；E52 反射维度由 12→13、硬校验总数 94→105，联动刷新 E52/E60/E61/E63 快照与测试钉值。
+- **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：`T_soft=20 ms` 仍标 `assumption=待验证`；E51 12-25 时长快照（26 条）对 E64 4 次 401 点求解（`1121.9 / 1147.4/1013.3/1087.9 s`）存在覆盖缺口，留待 E69 只读核对；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E69（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。

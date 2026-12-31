@@ -9,7 +9,7 @@
     "STALE": 0
   },
   "reflected": {
-    "n_dimensions": 12,
+    "n_dimensions": 13,
     "base_checks_called": [
       "check_doc_anchors",
       "check_hard_checks",
@@ -176,6 +176,49 @@
           "NO_5PT_PADDING",
           "CHECKS_ALL_PASS",
           "E36_16_LEVEL_COUNTS_UNPOLLUTED"
+        ],
+        "issues": []
+      },
+      {
+        "function": "check_e64_m4_start_path",
+        "aggregate_key": "e64_m4_start_path",
+        "aggregate_var": "e64_m4_start",
+        "report_key": "e64_m4_start",
+        "called_in_check_contracts": true,
+        "in_return_dict": true,
+        "in_overall_promotion": true,
+        "in_format_table": true,
+        "evidence_constants": [
+          "E68_INDEX_JSON",
+          "E68_SINGLE_JSON"
+        ],
+        "evidence_paths": [
+          "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+          "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
+        ],
+        "helper_functions": [
+          "e51_num",
+          "e65_close",
+          "e65_imax_from_bemf",
+          "e68_four_criteria"
+        ],
+        "verdict": "PASS",
+        "hard_checks_present": true,
+        "anchors_count": 0,
+        "hard_checks_count": 11,
+        "hard_checks_all_pass": true,
+        "hard_check_ids": [
+          "EVIDENCE_SHA_AND_RELATIVE_PATHS",
+          "SKEW_3SLICE_401_SAMPLES_AND_SINGLE_401",
+          "FOUR_CRITERIA_VERBATIM_AND_RECOMPUTED",
+          "SINGLE_SLICE_FAIL_ARCHIVED_UNDELETED",
+          "SINGLE_VARIABLE_SKEW_ONLY",
+          "NO_SINGLE_SLICE_REMEDY_IMPERSONATION",
+          "CRITERIA_SOURCE_2026_12_05_UNCHANGED",
+          "IMAX_FROM_FROZEN_BEMF_TABLE",
+          "SKEW_REMEDY_DELTA_RECOMPUTED",
+          "REFERENCE_BASELINE_NOT_A_CRITERION",
+          "E36_16_LEVEL_COUNTS_UNPOLLUTED_AND_ANCHORS"
         ],
         "issues": []
       },
@@ -527,38 +570,38 @@
     ]
   },
   "totals": {
-    "dimensions": 12,
-    "hard_checks_total": 94,
+    "dimensions": 13,
+    "hard_checks_total": 105,
     "geometry_linkage_anchors": 4,
-    "evidence_refs": 22,
-    "sha_claims_checked": 20,
+    "evidence_refs": 24,
+    "sha_claims_checked": 26,
     "hard_checks_pass": 10
   },
   "hard_checks": [
     {
       "id": "DIMENSIONS_REFLECTED_NONEMPTY",
       "verdict": "PASS",
-      "detail": "AST 反射独立维度 12 个（排除 4 个基础设施 check_*）"
+      "detail": "AST 反射独立维度 13 个（排除 4 个基础设施 check_*）"
     },
     {
       "id": "ALL_DIMENSIONS_CALLED_IN_AGGREGATE",
       "verdict": "PASS",
-      "detail": "check_contracts() 调用 12/12"
+      "detail": "check_contracts() 调用 13/13"
     },
     {
       "id": "ALL_DIMENSIONS_IN_RETURN_DICT",
       "verdict": "PASS",
-      "detail": "返回字典含 12/12 维度键"
+      "detail": "返回字典含 13/13 维度键"
     },
     {
       "id": "ALL_DIMENSIONS_PROMOTE_OVERALL",
       "verdict": "PASS",
-      "detail": "overall 提升逻辑覆盖 12/12"
+      "detail": "overall 提升逻辑覆盖 13/13"
     },
     {
       "id": "ALL_DIMENSIONS_IN_FORMAT_TABLE",
       "verdict": "PASS",
-      "detail": "format_table() 呈现 12/12"
+      "detail": "format_table() 呈现 13/13"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -568,22 +611,22 @@
     {
       "id": "ALL_DIMENSIONS_VERDICT_PASS",
       "verdict": "PASS",
-      "detail": "overall=PASS；12/12 维度 PASS"
+      "detail": "overall=PASS；13/13 维度 PASS"
     },
     {
       "id": "HARD_CHECKS_COUNTS_VERBATIM",
       "verdict": "PASS",
-      "detail": "独立维度硬校验合计 94 项（10 维度 hard_checks + E37 geometry_linkage anchors 4 项）"
+      "detail": "独立维度硬校验合计 105 项（10 维度 hard_checks + E37 geometry_linkage anchors 4 项）"
     },
     {
       "id": "EVIDENCE_PATHS_ALL_RELATIVE_AND_PRESENT",
       "verdict": "PASS",
-      "detail": "反射证据引用 22 项，磁盘逐项存在且无机器绝对路径"
+      "detail": "反射证据引用 24 项，磁盘逐项存在且无机器绝对路径"
     },
     {
       "id": "EVIDENCE_SHA_CLAIMS_VERBATIM",
       "verdict": "PASS",
-      "detail": "证据 SHA 声明核对 20/20 项（CRLF/LF 行尾变体）"
+      "detail": "证据 SHA 声明核对 26/26 项（CRLF/LF 行尾变体）"
     }
   ],
   "evidence_audit": [
@@ -724,11 +767,27 @@
       "json_valid": true
     },
     {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "kind": "json",
+      "size_bytes": 3993,
+      "sha256_raw": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+      "sha256_lf": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+      "json_valid": true
+    },
+    {
       "path": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
       "kind": "json",
       "size_bytes": 5396,
       "sha256_raw": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
       "sha256_lf": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+      "json_valid": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "kind": "json",
+      "size_bytes": 6608,
+      "sha256_raw": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "sha256_lf": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
       "json_valid": true
     },
     {
@@ -875,6 +934,48 @@
       "field": "sha256_lf",
       "claimed": "2c00a49e7d048d3780f11c94f135c7bbe5ce5aa66a676b1e2dbc7c7245c4d6f0",
       "owner": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "field": "sha256_raw",
+      "claimed": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "field": "sha256_lf",
+      "claimed": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "field": "sha256_raw",
+      "claimed": "766705cc7e00d0179af7ba59f70034845de3c2859d005208675ee983e5f5c8b8",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "ok": true
+    },
+    {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "field": "sha256_lf",
+      "claimed": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "ok": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m3_load.py",
+      "field": "sha256_raw",
+      "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "ok": true
+    },
+    {
+      "path": "projects/IPM_8p48s/ipm_m3_load.py",
+      "field": "sha256_lf",
+      "claimed": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+      "owner": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
       "ok": true
     },
     {

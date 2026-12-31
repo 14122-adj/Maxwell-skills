@@ -1,0 +1,149 @@
+{
+  "case": "E68_e64_m4_start_contract",
+  "stage": "E68",
+  "date": "2026-12-31",
+  "purpose": "E64 M4 起动四项判据与「单片 FAIL 留档 → 单变量斜槽补救」路径接入 E36 契约校验器独立维度 check_e64_m4_start_path()；纯解析零 AEDT、只读，既有证据/判据/共享 store 零改动",
+  "source_evidence": {
+    "single_slice_fail": {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "sha256_raw": "2c3299a88945f4fb65bba52f7cca43710cc90e46baad4ea670908f95c1faf6c5",
+      "sha256_lf": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740"
+    },
+    "skew075_pass": {
+      "path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "sha256_raw": "766705cc7e00d0179af7ba59f70034845de3c2859d005208675ee983e5f5c8b8",
+      "sha256_lf": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0"
+    },
+    "frozen_imax_source": {
+      "path": "projects/IPM_8p48s/ipm_m3_load.py",
+      "sha256_raw": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59",
+      "sha256_lf": "e7d3f2cb8b03262d38ab5499d3cfc63a0ecb1e3ee45686f6b028e61e145bdc59"
+    }
+  },
+  "criteria_frozen": {
+    "source": "docs/DAILY_LESSONS.md 2026-12-05 M4 起动判据固化（四项，未改）",
+    "start_near_zero_abs_t_start_le_nm": 0.05,
+    "t_avg_range_nm": [22.5, 27.5],
+    "t_settle_90pct_range_ms": [15.0, 30.0],
+    "plateau_pp_max_pct": 10.0,
+    "fifth_baseline_criterion": "not_applicable（平衡点 A 无同口径单片 M4 基线；E57/E62 仅参考，不作判据）",
+    "plateau_window_ms": [160.5, 200.0],
+    "plateau_n_points": 80
+  },
+  "samples": {
+    "n_points": 401,
+    "n_steps": 400,
+    "stop_time": "0.2s",
+    "time_step": "0.0005s",
+    "save_fields_type": "None",
+    "rpm": 1500,
+    "single_slice_csv": ["tq_start.csv", "speed.csv"],
+    "skew075_csv_per_slice": ["tq_start.csv"],
+    "csv_dir_note": "证据 JSON 逐片点名 tq_start.csv；三片 CSV 目录另含 speed.csv/position.csv 各 401 点（见 docs/DAILY_LESSONS.md 2026-12-30 E64 段）",
+    "skew_slices": 3,
+    "slice_angles_deg": [-2.8125, 0.0, 2.8125],
+    "phase_compensation": "Δ_elec = Δ_mech × 4",
+    "speed_rpm_n": 401
+  },
+  "single_variable_delta": {
+    "only_design_change": "skew_slices 1 -> 3, skew_slot 0 -> 0.75（机械角 [-2.8125,0,+2.8125]°、电流相位补偿 Δ_elec=Δ_mech×4）",
+    "unchanged_fields": ["slot_type", "slot_Bs2", "slot_Rs", "slot_r_step", "slot_Hs2", "yoke_min", "t_pm", "pole_arc", "cps", "flat_wire_double_mm", "imax_a", "bemf_rms_v", "phase_abs_deg", "sign", "f_hz", "soft_start_s", "rpm", "consider_mechanical_transient", "stop_time", "time_step", "n_points", "save_fields_type"],
+    "verdict": "SINGLE_VARIABLE_SKEW_ONLY"
+  },
+  "four_criteria_single_slice_fail": {
+    "case": "e64_capsule_a_m4_start",
+    "verdict": "FAIL",
+    "t_start_nm": 0.005988,
+    "t_avg_nm": 25.2644,
+    "plateau_pp_nm": 2.7683,
+    "plateau_pp_pct": 10.9573,
+    "t_settle_90pct_ms": 18.5,
+    "criteria": {
+      "start_near_zero": true,
+      "t_avg_in_band_22p5_27p5": true,
+      "settle_at_soft_start_15_30ms": true,
+      "plateau_pp_le_10pct": false
+    },
+    "archived_not_deleted": true
+  },
+  "four_criteria_skew075_pass": {
+    "case": "e64_capsule_a_m4_start_skew075",
+    "verdict": "PASS",
+    "t_start_nm": -0.002605,
+    "t_avg_nm": 25.2512,
+    "plateau_pp_nm": 0.6799,
+    "plateau_pp_pct": 2.6926,
+    "t_settle_90pct_ms": 18.5,
+    "criteria": {
+      "start_near_zero": true,
+      "t_avg_in_band_22p5_27p5": true,
+      "settle_at_soft_start_15_30ms": true,
+      "plateau_pp_le_10pct": true
+    },
+    "precursor_single_slice": {
+      "case": "e64_capsule_a_m4_start",
+      "verdict": "FAIL",
+      "plateau_pp_pct": 10.9573,
+      "evidence": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json"
+    }
+  },
+  "remedy_delta_recomputed": {
+    "plateau_pp_pct_before": 10.9573,
+    "plateau_pp_pct_after": 2.6926,
+    "delta_pp_percentage_points": -8.2647,
+    "delta_pp_relative_pct": -75.4264,
+    "interpretation": "同一平衡点 A 设计点、唯一变量斜槽 0.75 单片→三片补救对照；单片 FAIL 留档与三片 PASS 均 401 点真机，禁删除失败证据、禁单片冒充补救结果"
+  },
+  "imax_from_frozen_table": {
+    "path": "projects/IPM_8p48s/ipm_m3_load.py",
+    "function": "imax_from_bemf",
+    "table": [[118.0, 15.688], [125.0, 14.810], [132.0, 14.024], [145.0, 12.767]],
+    "bemf_rms_v": 137.65490044384856,
+    "imax_a_recomputed": 13.477214626314026,
+    "note": "冻结线性插值表只读复制常量，不 import 冻结目录脚本；两份 E64 证据 excitation.imax_a 逐位一致"
+  },
+  "baseline_reference_boundary": {
+    "e57_skew_three_slice": null,
+    "e62_i2_m4_different_geom": {
+      "case": "E62 I2 设计点 M4（不同几何，仅参考）",
+      "t_avg_nm": 25.2297,
+      "evidence": "projects/results/ipm8p48s/i2_integer_m4_steady_soft_2026-12-27.json"
+    },
+    "not_a_criterion": true
+  },
+  "doc_anchors": [
+    {
+      "path": "docs/BACKLOG.md",
+      "text": "较单片 −8.2647 pt"
+    },
+    {
+      "path": "docs/DAILY_LESSONS.md",
+      "text": "E64 DONE（单变量斜槽补救，失败证据不删）"
+    },
+    {
+      "path": "docs/DAILY_LESSONS.md",
+      "text": "失败证据 `projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json` 原样保留"
+    }
+  ],
+  "forbidden_sources": [
+    "删除或覆盖首轮单片 10.9573% FAIL 留档证据",
+    "把单片 0° 401 点曲线冒充三片斜槽 0.75 补救结果或四项全 PASS",
+    "放宽 12-05 固化四项 M4 起动判据（峰峰 ≤10%、T_avg∈[22.5,27.5]、t_settle∈[15,30] ms、abs(T_start)≤0.05）",
+    "5 点凑数、解析/代理值冒充 401 点真机",
+    "以 E62/I2 不同几何 T_avg 25.2297 N·m 冒充同口径基线判据"
+  ],
+  "hard_checks_expected": [
+    "EVIDENCE_SHA_AND_RELATIVE_PATHS",
+    "SKEW_3SLICE_401_SAMPLES_AND_SINGLE_401",
+    "FOUR_CRITERIA_VERBATIM_AND_RECOMPUTED",
+    "SINGLE_SLICE_FAIL_ARCHIVED_UNDELETED",
+    "SINGLE_VARIABLE_SKEW_ONLY",
+    "NO_SINGLE_SLICE_REMEDY_IMPERSONATION",
+    "CRITERIA_SOURCE_2026_12_05_UNCHANGED",
+    "IMAX_FROM_FROZEN_BEMF_TABLE",
+    "SKEW_REMEDY_DELTA_RECOMPUTED",
+    "REFERENCE_BASELINE_NOT_A_CRITERION",
+    "E36_16_LEVEL_COUNTS_UNPOLLUTED_AND_ANCHORS"
+  ],
+  "note": "所有证据路径均为仓库相对 POSIX；E64 两份原件与冻结 imax_from_bemf 文件只读、SHA 逐位核验；不写盘既有证据、不改判据、不碰共享 store、未 --freeze、零 AEDT。"
+}
