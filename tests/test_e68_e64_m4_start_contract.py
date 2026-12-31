@@ -253,3 +253,13 @@ def test_stale_reference_baseline_misused(tmp_path):
         idx["baseline_reference_boundary"]["not_a_criterion"] = False
     fake = _fake_root(tmp_path, index_mutate=mutate)
     assert "REFERENCE_BASELINE_NOT_A_CRITERION" in _failed(icc.check_e64_m4_start_path(fake))
+
+
+def test_stale_dimension_promotes_overall_without_polluting_counts(monkeypatch):
+    def stale_dimension(root=ROOT):
+        return {"verdict": icc.STALE, "index": icc.E68_INDEX_JSON,
+                "issues": ["E68 维度人工注入 STALE"], "hard_checks": []}
+    monkeypatch.setattr(icc, "check_e64_m4_start_path", stale_dimension)
+    r = icc.check_contracts(root=ROOT)
+    assert r["overall"] == icc.STALE
+    assert r["counts"] == {"PASS": 16, "MISSING": 0, "STALE": 0}

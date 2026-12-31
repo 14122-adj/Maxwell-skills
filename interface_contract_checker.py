@@ -3514,8 +3514,9 @@ def check_contracts(contract_path: Path | None = None, root: Path = _HERE) -> di
     if e57_full_loss["verdict"] != PASS:
         overall = STALE if e57_full_loss["verdict"] == STALE else MISSING
     # E68 E64 M4 起动四项 + 单片 FAIL 留档/单变量斜槽补救维度独立承载，不污染 E36 counts。
+    # 与 §0 主判定同口径：STALE 优先于 MISSING，后接入维度不得冲淡已判定的 STALE。
     if e64_m4_start["verdict"] != PASS:
-        overall = STALE if e64_m4_start["verdict"] == STALE else MISSING
+        overall = STALE if (e64_m4_start["verdict"] == STALE or overall == STALE) else MISSING
     return {
         "contract": str(cp),
         "overall": overall,
