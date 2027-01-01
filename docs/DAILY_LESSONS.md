@@ -1342,3 +1342,24 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **§0 指标落地**：人工介入维度新增可重复执行的 E64 M4 起动契约门禁，把「失败留档不删 + 单变量补救 + 401 点真机」从叙述固化为机器可判定约束；E52 反射维度由 12→13、硬校验总数 94→105，联动刷新 E52/E60/E61/E63 快照与测试钉值。
 - **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：`T_soft=20 ms` 仍标 `assumption=待验证`；E51 12-25 时长快照（26 条）对 E64 4 次 401 点求解（`1121.9 / 1147.4/1013.3/1087.9 s`）存在覆盖缺口，留待 E69 只读核对；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E69（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
+
+## 2027-01-01（14:00 触发）— 工具线 E69 E64 401 点时长与 E51 台账覆盖缺口只读核对 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`，主线未跑可写；HEAD=`35a4217`（与 origin/main 一致），BACKLOG 状态列唯一 `TOOL_NEXT`=E69，分担 E54/E56 均 DONE，主线唯一 `NEXT_P0`=E66 未动。工作区主线遗留（`docs/GAP_FLUX_ANALYSIS.md`、`skew_slice_check.json` CRLF、2026-12-31/2027-01-01 气隙与几何图、`gap_flux_report_i2_integer...json`、`i2_integer_full_loss.py`、`tests/test_i2_integer_full_loss.py`、多个 `.miora`、PATCH_GUIDE、`.coverage`/`coverage.xml`）一律未覆盖、未 add、未替主线收口。
+- E51 12-25 时长快照（`projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json`，26 条）建立于 E64 12-30 之前，对 E64 单片 `1121.9 s`、三片斜槽 `1147.4/1013.3/1087.9 s` 及对应 4 次 M1 `VALIDATE_OK`（`38.2、36.2/39.9/43.3 s`）存在覆盖缺口；§0「单次 17–30 min / 24h 理论 39」口径在补录后是否自洽需量化，不得口头声称。
+
+### 根因
+- E64 两份证据 JSON（`projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json`、`e64_capsule_a_m4_start_skew075_2026-12-30.json`）的 `timing` 只记 `stop_time=0.2s` / `time_step=0.0005s` / `n_points=401`，**不含任何墙钟时长数字**；E64 时长仅存于 `docs/BACKLOG.md` E64 行与 `docs/DAILY_LESSONS.md` 12-30 段文本锚点，外部 RUN_DIR 求解日志 basename 未逐字入库，故不编造 `log_ref`，全部标 `DOC_ANCHOR_ONLY` / `log_ref_verified=False`。
+- E51 `E57_build_s1=40.7 s` 与 E64 单片 `38.2 s` 均源自 E57 M1 s1 几何但属两次独立 M1 build 运行，禁止去重合并；`1013.3 s = 16.8883 min` 低于 17 min 带下界，不能因其余 3 次带内而笼统写「E64 全在带内」。
+- 实现期三处口径纠错：① 锚点来源按文档分组（BACKLOG 4 项 + DAILY 4 项 + §0 双文档 2 项 = 10/10），初版把 DAILY 专属锚点误挂 BACKLOG 触发 STALE；② `86400/3368.0 = 25.6532`（非手算 25.6538），以脚本重算为准；③ 硬校验原未汇入 `stale` 列表，导致 checker counts 污染时单项 STALE 而 overall=PASS，已修为「非 PASS 硬校验汇入 stale」，并补 `E36 16 级 counts 漂移` 明细。
+
+### 突破
+- **E69 DONE**：新增根目录 `e69_duration_coverage_index.py`（纯 stdlib、只读）+ 证据 `projects/results/ipm8p48s/e69_duration_coverage_2027-01-01.json`（LF、全相对路径）+ `tests/test_e69_duration_coverage.py` **18 passed** + 图 `projects/results/figures/2027-01-01/e69_duration_coverage.png`（dpi180 三面板带单位）。**12 项硬校验全 PASS**：E51 26 条（16 SOLVE_401 / 9 BUILD_VALIDATE / 1 ANALYZE_FAIL，均值 1331.1562 s，LF-SHA256 `f4ffe980a3e196c0`）重算自洽零改动；E64 缺口 **8 条（4 求解 + 4 建模）**与 E51 零交集；E51 覆盖 solve **16/20 = 80.00%** / build **9/13 = 69.2308%** / 全部 **26/34 = 76.4706%**；合并 20 次净求解 **943.5–2115.9 s / 均值 1283.45 s**，带内 12 / 不足 5 / 超带 3。
+- **分母与 §0 口径影响**：E64 单片 FAIL 诊断 1121.9+38.2=**1160.1 s** 不计达标设计 case；三片斜槽 PASS 3248.6+119.4=**3368.0 s = 56.1333 min**，24h 理论 **25.6532 设计 case/天**（仅理论换算不作实测达标）；本日 4 次 401 点切片求解 = **1 个达标设计 case**，与 `docs/DAILY_LESSONS.md` 12-30 段逐字一致。§0「17–30 min / 39」隐含 **36.9231 min/次** 超出声明带，E64 补录后 20 次切片仍不自洽；E64 三片设计 case 56.1333 min >30 min，与 E51 4 个设计 case 53.3117–102.2767 min 同量级。
+- 三态护栏覆盖 E51 条目篡改/缺口混入/文档锚点漂移/E64 证据注入时长/FAIL 留档篡改/checker counts 污染/绝对路径注入 → STALE、缺文件 → MISSING；E36 16/0/0、overall=PASS 不污染；既有证据/判据/共享 store 零改动、未 `--freeze`、零 AEDT。依据 §4 自提 **E71（全仓 401 点样本量与时步口径一致性巡检索引）** 置副线唯一 `TOOL_NEXT`（E70 编号留给主线 Band 对齐重写文档）；主线 `NEXT_P0`=E66 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：case/天维度新增可重复执行的「快照覆盖缺口 + 分母分离」机器门禁，把 E51 12-25 快照与 E64 12-30 四次 401 点求解之间的 8 条缺口从遗留风险固化为机器可判定台账；理论换算 25.6532 设计 case/天明确不作实测达标，防止「39 case/天」被误读为已达成。
+- **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：E64 外部 RUN_DIR 求解日志 basename 未入库，时长仅靠文档锚点支撑（新增真机时应在证据 JSON 同步墙钟时长与日志引用）；`T_soft=20 ms` 仍标 `assumption=待验证`；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E71（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
+

@@ -1,0 +1,416 @@
+{
+  "case": "E69_duration_coverage_gap",
+  "date": "2027-01-01",
+  "stage": "E69",
+  "verdict": "PASS",
+  "purpose": "E64 12-30 401 点求解时长与 E51 12-25 快照（26 条）覆盖缺口只读核对；量化设计 case vs 斜槽切片求解分母与 §0 case/天口径影响",
+  "source_files": {
+    "e51_index": "projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json",
+    "e64_fail": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+    "e64_pass": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+    "backlog": "docs/BACKLOG.md",
+    "daily_lessons": "docs/DAILY_LESSONS.md"
+  },
+  "lf_sha256": {
+    "projects/results/ipm8p48s/e51_solve_duration_2026-12-25.json": "f4ffe980a3e196c07ed5696393a7dfbd52b71c9b59af21f0edd5226282943dbb",
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0"
+  },
+  "denominator_definitions": {
+    "skew_slice_solve": "1 次 401 点 M4 求解（单片诊断或三片斜槽中的 1 片）；§0 的 17–30 min / 39 以此为单位",
+    "build_validate": "1 次 M1 建模 + 几何校验 VALIDATE_OK（非 401 点求解）",
+    "design_case": "1 个完整设计点（3 片斜槽切片 + build + 求解 + 逐点平均 + 判据对照）；E64 单片 FAIL 诊断属失败留档，不计达标设计 case",
+    "e51_e57_build_vs_e64_single_build": "E51 E57_build_s1=40.7 s 与 E64 单片 38.2 s 是两次独立 M1 运行（同几何来源、不同 build 脚本），禁止去重合并"
+  },
+  "anchor_hits": {
+    "BACKLOG:single_build": true,
+    "BACKLOG:single_solve": true,
+    "BACKLOG:skew_build": true,
+    "BACKLOG:skew_solve": true,
+    "DAILY:single_build": true,
+    "DAILY:single_solve": true,
+    "DAILY:daily_4_solves": true,
+    "DAILY:daily_case_per_day": true,
+    "BACKLOG:section0": true,
+    "DAILY:section0": true
+  },
+  "e51_e49_design_case_min": 102.2767,
+  "e64_evidence_checks": {
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json": {
+      "timing_n_points": 401,
+      "torque_n_points": 401,
+      "verdict": "FAIL",
+      "has_duration_tokens": [],
+      "gen_proof": "RUN_DIR/e64_capsule_a_m4_start_gen_proof.json"
+    },
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json": {
+      "timing_n_points": 401,
+      "torque_n_points": 401,
+      "verdict": "PASS",
+      "has_duration_tokens": [],
+      "gen_proof": "RUN_DIR/e64_capsule_a_m4_start_skew075_gen_proof.json"
+    }
+  },
+  "e51_snapshot_recomputed": {
+    "n_entries": 26,
+    "phase_counts": {
+      "SOLVE_401": 16,
+      "BUILD_VALIDATE": 9,
+      "ANALYZE_FAIL": 1
+    },
+    "analyze_ok_mean_s": 1331.1562
+  },
+  "pool": {
+    "e51": {
+      "n_entries": 26,
+      "n_solve_401": 16,
+      "n_build_validate": 9,
+      "n_analyze_fail": 1,
+      "analyze_ok_mean_s": 1331.1562,
+      "n_within_17_30_min": 9,
+      "n_under_17_min": 4,
+      "n_over_30_min": 3
+    },
+    "e64_gap": {
+      "n_entries": 8,
+      "n_solve_401": 4,
+      "n_build_validate": 4,
+      "solve_durations_s": [
+        1121.9,
+        1147.4,
+        1013.3,
+        1087.9
+      ],
+      "build_durations_s": [
+        38.2,
+        36.2,
+        39.9,
+        43.3
+      ],
+      "n_within_17_30_min": 3,
+      "n_under_17_min": 1,
+      "n_over_30_min": 0
+    },
+    "coverage": {
+      "solve_401_e51": 16,
+      "solve_401_e64_gap": 4,
+      "solve_401_union": 20,
+      "solve_401_e51_share": 0.8,
+      "solve_401_gap_share": 0.2,
+      "build_validate_e51": 9,
+      "build_validate_e64_gap": 4,
+      "build_validate_union": 13,
+      "build_validate_e51_share": 0.692308,
+      "all_e51": 26,
+      "all_e64_gap": 8,
+      "all_union": 34,
+      "all_e51_share": 0.764706
+    },
+    "union_solve_401": {
+      "n": 20,
+      "min_s": 943.5,
+      "max_s": 2115.9,
+      "mean_s": 1283.45,
+      "n_within_17_30_min": 12,
+      "n_under_17_min": 5,
+      "n_over_30_min": 3
+    },
+    "e64_design_cases": {
+      "single_slice_failed_diagnosis": {
+        "name": "E64_single_slice_M4_fail",
+        "verdict": "FAIL",
+        "countable_design_case": false,
+        "n_slices": 1,
+        "solve_sum_s": 1121.9,
+        "build_sum_s": 38.2,
+        "design_case_s": 1160.1,
+        "design_case_min": 19.335,
+        "theoretical_24h_design_cases": 74.4763,
+        "theory_is_measured_achievement": false
+      },
+      "skew075_three_slice_pass": {
+        "name": "E64_skew075_M4_pass",
+        "verdict": "PASS",
+        "countable_design_case": true,
+        "n_slices": 3,
+        "solve_sum_s": 3248.6,
+        "build_sum_s": 119.4,
+        "design_case_s": 3368.0,
+        "design_case_min": 56.1333,
+        "theoretical_24h_design_cases": 25.6532,
+        "theory_is_measured_achievement": false
+      },
+      "day_total": {
+        "n_solve_401": 4,
+        "n_build_validate": 4,
+        "solve_sum_s": 4370.5,
+        "build_sum_s": 157.6,
+        "total_s": 4528.1,
+        "total_min": 75.4683,
+        "equivalent_three_slice_design_cases": 1.3333,
+        "countable_design_cases": 1,
+        "daily_lessons_claim": "case/天本日 1 个设计 case（1 单片诊断 + 3 片斜槽补救 = 4 次 401 点）",
+        "claim_matches_recompute": true
+      }
+    },
+    "section0_impact": {
+      "anchor": "AEDT 单实例，单次 401 点 17–30 min；24h 连续理论 39",
+      "anchor_path": "docs/BACKLOG.md",
+      "declared_band_min": 17.0,
+      "declared_band_max": 30.0,
+      "declared_theoretical_cases_per_day": 39,
+      "implied_minutes_per_case": 36.9231,
+      "implied_outside_band": true,
+      "band_implied_slices_per_day": [
+        48.0,
+        84.7059
+      ],
+      "slices_per_design_case": 3,
+      "e64_solve_max_min": 19.1233,
+      "e64_solve_min_min": 16.8883,
+      "e64_skew_design_case_min": 56.1333,
+      "e64_skew_design_case_exceeds_30_min": true,
+      "e64_skew_design_case_exceeds_s0_target_max_16": true,
+      "gap_does_not_resolve_s0_inconsistency": true,
+      "theory_not_measured_achievement": true,
+      "verdict": "DENOMINATOR_MIX_PERSISTS_AFTER_E64_INGEST"
+    }
+  },
+  "gap_entries": [
+    {
+      "entry_id": "E64_single_build_s1",
+      "case_id": "E64_single_failed",
+      "phase": "BUILD_VALIDATE",
+      "slice": 1,
+      "duration_s": 38.2,
+      "denominator_class": "build_validate",
+      "within_17_30_min": null,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "single_build",
+      "anchor_text": "`VALIDATE_OK 38.2 s`",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "单片 M1 VALIDATE_OK；复用 E57 M1 s1 几何但为独立 build 运行，与 E51 E57_build_s1=40.7 s 不可去重合并"
+    },
+    {
+      "entry_id": "E64_single_solve_s0",
+      "case_id": "E64_single_failed",
+      "phase": "SOLVE_401",
+      "slice": 0,
+      "duration_s": 1121.9,
+      "denominator_class": "skew_slice_solve",
+      "within_17_30_min": true,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "single_solve",
+      "anchor_text": "`ANALYZE_OK 1121.9 s`",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "单片 0° M4 401 点诊断，稳态峰峰 10.9573% FAIL 留档，不计达标设计 case"
+    },
+    {
+      "entry_id": "E64_skew075_build_s0",
+      "case_id": "E64_skew075",
+      "phase": "BUILD_VALIDATE",
+      "slice": 0,
+      "duration_s": 36.2,
+      "denominator_class": "build_validate",
+      "within_17_30_min": null,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_build",
+      "anchor_text": "`VALIDATE_OK`（36.2/39.9/43.3 s）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M1 VALIDATE_OK 第 1 片"
+    },
+    {
+      "entry_id": "E64_skew075_build_s1",
+      "case_id": "E64_skew075",
+      "phase": "BUILD_VALIDATE",
+      "slice": 1,
+      "duration_s": 39.9,
+      "denominator_class": "build_validate",
+      "within_17_30_min": null,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_build",
+      "anchor_text": "`VALIDATE_OK`（36.2/39.9/43.3 s）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M1 VALIDATE_OK 第 2 片"
+    },
+    {
+      "entry_id": "E64_skew075_build_s2",
+      "case_id": "E64_skew075",
+      "phase": "BUILD_VALIDATE",
+      "slice": 2,
+      "duration_s": 43.3,
+      "denominator_class": "build_validate",
+      "within_17_30_min": null,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_build",
+      "anchor_text": "`VALIDATE_OK`（36.2/39.9/43.3 s）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M1 VALIDATE_OK 第 3 片"
+    },
+    {
+      "entry_id": "E64_skew075_solve_s0",
+      "case_id": "E64_skew075",
+      "phase": "SOLVE_401",
+      "slice": 0,
+      "duration_s": 1147.4,
+      "denominator_class": "skew_slice_solve",
+      "within_17_30_min": true,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_solve",
+      "anchor_text": "`ANALYZE_OK`（**1147.4/1013.3/1087.9 s**）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M4 401 点第 1 片（−2.8125°），四项全 PASS"
+    },
+    {
+      "entry_id": "E64_skew075_solve_s1",
+      "case_id": "E64_skew075",
+      "phase": "SOLVE_401",
+      "slice": 1,
+      "duration_s": 1013.3,
+      "denominator_class": "skew_slice_solve",
+      "within_17_30_min": false,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_solve",
+      "anchor_text": "`ANALYZE_OK`（**1147.4/1013.3/1087.9 s**）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M4 401 点第 2 片（0°），16.8883 min < 17 min 带下界"
+    },
+    {
+      "entry_id": "E64_skew075_solve_s2",
+      "case_id": "E64_skew075",
+      "phase": "SOLVE_401",
+      "slice": 2,
+      "duration_s": 1087.9,
+      "denominator_class": "skew_slice_solve",
+      "within_17_30_min": true,
+      "duration_source": "DOC_ANCHOR_ONLY",
+      "anchor_key": "skew_solve",
+      "anchor_text": "`ANALYZE_OK`（**1147.4/1013.3/1087.9 s**）",
+      "anchor_paths": [
+        "docs/BACKLOG.md",
+        "docs/DAILY_LESSONS.md"
+      ],
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "log_ref": null,
+      "log_ref_verified": false,
+      "log_ref_note": "RUN_DIR 求解日志 basename 未在已入库 E64 证据逐字登记，不编造；时长仅由文档锚点支撑",
+      "note": "三片斜槽 0.75 M4 401 点第 3 片（+2.8125°）"
+    }
+  ],
+  "hard_checks": [
+    {
+      "id": "E51_SNAPSHOT_26_UNMODIFIED",
+      "verdict": "PASS",
+      "detail": "E51 12-25 快照 26 条（16 SOLVE_401 / 9 BUILD_VALIDATE / 1 ANALYZE_FAIL），净求解均值 1331.1562 s，LF-SHA256=f4ffe980a3e196c0"
+    },
+    {
+      "id": "E64_DURATION_ANCHORS_VERBATIM",
+      "verdict": "PASS",
+      "detail": "BACKLOG E64 行 + DAILY 12-30 段锚点命中 10/10，单片 38.2/1121.9 s，三片 36.2/39.9/43.3 与 1147.4/1013.3/1087.9 s"
+    },
+    {
+      "id": "E64_EVIDENCE_JSON_401PT_VERIFIED",
+      "verdict": "PASS",
+      "detail": "两份 E64 证据 timing/torque 均 401 点，单片 FAIL 留档 + 三片斜槽 PASS 逐字核验"
+    },
+    {
+      "id": "E64_EVIDENCE_NO_DURATION_FIELDS",
+      "verdict": "PASS",
+      "detail": "两份 E64 证据 JSON 均不记时长数字；时长仅来自 DOC_ANCHOR_ONLY + 外部 RUN_DIR 日志，日志 basename 未登记不编造"
+    },
+    {
+      "id": "GAP_ENTRIES_COMPLETE_AND_E51_FREE",
+      "verdict": "PASS",
+      "detail": "8 条缺口（4 SOLVE_401 + 4 BUILD_VALIDATE）与 E51 26 条零交集；E51 不含 E64 case_id"
+    },
+    {
+      "id": "COVERAGE_RATIOS_RECOMPUTED",
+      "verdict": "PASS",
+      "detail": "E51 覆盖 solve 16/20=0.8 / build 9/13=0.692308 / 全部 26/34=0.764706"
+    },
+    {
+      "id": "POOL_STATS_RECOMPUTED",
+      "verdict": "PASS",
+      "detail": "合并 20 次净求解 943.5–2115.9 s / 均值 1283.45 s；带内 12 / 不足 5 / 超带 3"
+    },
+    {
+      "id": "E64_DESIGN_CASE_SPLIT",
+      "verdict": "PASS",
+      "detail": "单片 FAIL 诊断 1160.1 s 不计达标；三片斜槽 PASS 3368.0 s=56.1333 min；4 次切片≠4 设计 case，本日 1 个设计 case"
+    },
+    {
+      "id": "SECTION0_DENOMINATOR_INCONSISTENCY_PERSISTS",
+      "verdict": "PASS",
+      "detail": "39 隐含 36.9231 min 超 17–30 min 带；E64 补录后 20 次切片仍与 39 不自洽，三片设计 case 56.1333 min >30 min；理论换算 25.6532 设计 case/天不作实测达标"
+    },
+    {
+      "id": "DAILY_LESSONS_1230_ANCHOR_VERBATIM",
+      "verdict": "PASS",
+      "detail": "DAILY_LESSONS 12-30 段「1 个设计 case（1 单片诊断 + 3 片斜槽补救 = 4 次 401 点）」逐字命中"
+    },
+    {
+      "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
+      "verdict": "PASS",
+      "detail": "只读契约聚合 overall=PASS，counts={'PASS': 16, 'MISSING': 0, 'STALE': 0}"
+    },
+    {
+      "id": "INDEX_SELF_RELATIVE_ONLY",
+      "verdict": "PASS",
+      "detail": "E69 索引逐字段脱敏且证据 JSON 全仓库相对路径，自身零机器绝对路径"
+    }
+  ],
+  "hard_checks_total": 12,
+  "hard_checks_pass": 12,
+  "missing": [],
+  "stale": [],
+  "note": "纯解析零 AEDT、只读；E51 既有证据 JSON/判据/冻结资产/共享 store 零改动、未 --freeze；E64 时长日志 basename 未入库故不编造；不把理论换算当实测达标、不污染 E36 16 级 counts。"
+}
