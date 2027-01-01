@@ -4,15 +4,15 @@
   "verdict": "PASS",
   "git_ok": true,
   "totals": {
-    "files": 243,
-    "evidence_files": 236,
+    "files": 244,
+    "evidence_files": 237,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 243,
+      "LF": 244,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 243,
+    "git_blob_lf_match": 244,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -29,27 +29,27 @@
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 243 份，其中证据目录 236 份；git_ok=True"
+      "detail": "git 跟踪 JSON 244 份，其中证据目录 237 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 243/243"
+      "detail": "UTF-8 JSON 解析成功 244/244"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 243/243"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 244/244"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 243/243（证明 CI 检出内容一致）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 244/244（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=243 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=244 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -3492,6 +3492,27 @@
           "target": null
         }
       ]
+    },
+    {
+      "path": "projects/results/ipm8p48s/e69_duration_coverage_2027-01-01.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 16034,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "17caea72dac00b0386a27c37d512b65fd74a61d6dcb63422f26c3ebc3d6a1248",
+      "sha256_lf": "17caea72dac00b0386a27c37d512b65fd74a61d6dcb63422f26c3ebc3d6a1248",
+      "sha256_crlf": "6cc4d807892d4d1d52e124a6016040a676301cbcbf52176a9a78c88bf4297d2f",
+      "git_blob_expected": "c39af96074e67bf431be572f4287c7b82cec7de7",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": []
     },
     {
       "path": "projects/results/ipm8p48s/feas_field_cloud_e34_t096a083c7_skew075_s1.json",
