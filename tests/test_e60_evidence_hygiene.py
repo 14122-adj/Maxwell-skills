@@ -38,10 +38,10 @@ def test_audit_pass_eleven_hard_checks(audit):
 def test_totals_verbatim(audit):
     """LF 归一唯一口径快照（12-27 CI 根因修复后跨平台确定；平台相关的原始工作区行尾仅记 worktree_eol）。"""
     t = audit["totals"]
-    assert t["files"] == 249
-    assert t["evidence_files"] == 242
-    assert t["eol_counts"] == {"CRLF": 0, "LF": 249, "MIXED": 0, "NO_NEWLINE": 0}
-    assert t["git_blob_lf_match"] == 249
+    assert t["files"] == 250
+    assert t["evidence_files"] == 243
+    assert t["eol_counts"] == {"CRLF": 0, "LF": 250, "MIXED": 0, "NO_NEWLINE": 0}
+    assert t["git_blob_lf_match"] == 250
     assert t["files_with_abs_paths"] == 141
     assert t["legacy_abs_hits"] == 618
     assert t["post_cutover_abs_hits"] == 0
@@ -59,7 +59,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["verdict"] == e60.PASS
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
-    assert len(idx["files"]) == 249
+    assert len(idx["files"]) == 250
     assert len(idx["sha_claims"]) == 123
     # LF 归一 SHA 逐文件跨平台确定（索引与现场重算逐位对账）
     assert [r["sha256_lf"] for r in idx["files"]] == [r["sha256_lf"] for r in audit["files"]]
