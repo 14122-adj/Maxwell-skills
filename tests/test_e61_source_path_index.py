@@ -38,8 +38,8 @@ def test_audit_pass_twelve_hard_checks(audit):
 def test_totals_verbatim(audit):
     """LF 归一唯一口径，提交前后与 CI 干净检出逐位一致。"""
     t = audit["totals"]
-    assert t["files"] == 293
-    assert t["parse_ok"] == 292
+    assert t["files"] == 294
+    assert t["parse_ok"] == 293
     assert t["parse_errors"] == 1
     assert t["files_with_abs_hits"] == 86
     assert t["abs_hits_total"] == 237
@@ -51,12 +51,12 @@ def test_totals_verbatim(audit):
         "ANSYS_INSTALL": 16, "MCP_SERVER": 6, "MOTORCAD_INSTALL": 2,
         "OTHER_ABS": 88, "REPO_ROOT": 5, "RUN_DIR": 120,
     }
-    assert t["portability_counts"] == {"GUARD_ONLY": 13, "NON_PORTABLE": 65, "PORTABLE": 215}
+    assert t["portability_counts"] == {"GUARD_ONLY": 13, "NON_PORTABLE": 65, "PORTABLE": 216}
     assert t["run_dir_assignment_files"] == 14
     assert t["code_host_bound_hits"] == 134
     assert t["guard_fixture_hits"] == 35
     assert t["skip_gate_calls"] == 23
-    assert t["git_blob_lf_match"] == 293
+    assert t["git_blob_lf_match"] == 294
     assert t["hard_checks_pass"] == 12
 
 
@@ -66,7 +66,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
     assert idx["ci_root_cause"] == audit["ci_root_cause"]
-    assert len(idx["files"]) == 293
+    assert len(idx["files"]) == 294
     assert [r["path"] for r in idx["files"]] == [r["path"] for r in audit["files"]]
 
 
