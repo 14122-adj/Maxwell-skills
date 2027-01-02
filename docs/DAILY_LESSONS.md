@@ -1435,3 +1435,21 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 
 ### 对 skill 的影响
 - 更正此前「AEDT 21.1 脚本无法出 Mesh 线图」结论：网格线图可自动化（CreateFieldPlot 正确参数 + ExportPlotImageToFile + FitAll）；判据/冻结资产零改动、未 --freeze；后续网格剖分交付同时给统计面板图 + MeshPlot 网格线图。
+
+
+## 2027-01-02（16:20 用户确认）— 平衡点 A capsule 槽台阶 直角→45° 斜肩（B 方案）+ MeshPlot 已存入 Maxwell 工程
+
+### 问题
+- 用户指出槽型台阶是 90° 直角，冲片模具内凹尖角难加工；选 B（45° 斜肩）。同时要求网格剖分必须在 Maxwell 工程里做出（Field Overlays > MeshPlots），不是渲染图。
+
+### 根因
+- capsule 拓扑原为"窄颈→垂直台阶→直身"，`capsule_key_points` 在 `r_step` 处直接 ±0.5→±1.45 竖直跳变（直角）；网格图此前只导出统计图/`.aedtplt` 重渲染，未写入工程 MeshPlot。
+
+### 突破
+- `scripts/slot_profile.py` capsule 系列加 `slot_taper_deg`（默认 45°，90° 退化旧直角回归）：`r_a = r_step − (Bs2−Bs0)/(2·tanθ)`，45° 时 `h=0.95`、`r_a=47.22`；槽面积 43.9746→44.8771 mm²（+0.9025），铜窗 26.492 不变（60.24%→59.03%），最窄齿 3.405/解析 B_t 1.5865 不变；11 点拓扑与半圆 Arc 索引 4 不变。
+- 测试同步：`test_capsule_a.py`（面积 44.8771、stator expect 8734.053961、新增 h_taper/r_a/45° 断言）+ `test_i2_integer_noload.py`（面积 45.234、窗 59.52%）；`guard --freeze` 同步；17 passed。
+- 真机：新 case `capsule_a_taper45_t096a083c7_skew075` 三片 M1 全部 `VALIDATE_OK`（43.6~47.5 s，stator 8734.0062 vs expect 8734.053961、AirgapRing 195.7821）；建模图 `projects/results/figures/2027-01-02/e73_capsule_a_taper45_geometry.png`；预演对比图 `slot_taper45_preview.png`；几何证据 `capsule_a_taper45_geom_2027-01-02.json`。
+- MeshPlot 进工程：在 E70 band-v2 已求解副本 `D:/ANSYS_Run/mp_e70.aedt`（带 mp_e70.aedtresults）上用文档结构 CreateFieldPlot(Mesh)+`prj.Save()`，重开验证 `GetMeshPlotNames()==['Mesh1']`、.aedt 文本含 MeshPlots —— Maxwell 里可直接看到 Field Overlays > MeshPlots > Mesh1。
+
+### 对 skill 的影响
+- 新槽型口径（45° 斜肩）入库待真机 401 点验证（BACKLOG E74 TODO，不占 E66/E73 锚点）；E57/E70 旧直角证据保留不重算；提示词需写入 E74 与 MeshPlot 必做（在工程内保存）。

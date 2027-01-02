@@ -43,7 +43,7 @@
     "scripts/motor_config.py": "6a9c79a5ff031a786fe96e23e75688b988de1803a030477fd8767b5a04158106",
     "scripts/param_validator.py": "194f4b9b01c051d3922fca854330eac44672877b62e80a5b1780cb3f0e86442d",
     "scripts/pmsm_winding_builder.py": "227fcb82679cade16abaf42ebc7c88bee8764815386f36ce1a8d5e0e555652a8",
-    "scripts/slot_profile.py": "8f67bb3c7de4bc9dee05072a4d721ec857a14979c9d5329670758fb54d27e3b1",
+    "scripts/slot_profile.py": "5259fa8ea19dfdb974e1927150485dc7ecfcb3c5b17f9d6023b0ea15b0e6bd62",
     "scripts/solver_backends.py": "c7db9738419b78f00071033323d94031edf4e37a62ba17a58441f1c86a3c9524",
     "scripts/test_winding_layouts.py": "afe60dbb5834a2bc92099898f941deca3a602661b73362807a57b3db984e10eb",
     "scripts/winding_layout.py": "0891fb5c979242d1af69801f35b209b147bb26adffa80ee10828e9cbb8f1e711"

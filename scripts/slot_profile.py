@@ -192,15 +192,25 @@ def slot_area_from_stator_face(cfg, face_area: float) -> float:
 # 仅 opt-in（cfg.slot_type == "capsule"）；梨形路径逐位不变。
 # ────────────────────────────────────────────────────────────────────
 def capsule_radii(cfg) -> dict[str, float]:
-    """圆顶直槽径向基准线（mm）。`r_step` = 台阶半径（BS0 → Bs2 扩张处）。"""
+    """圆顶直槽径向基准线（mm）。
+
+    `r_step` = 斜肩终点（Bs2 满宽起点）；`r_a` = 斜肩起点。
+    2027-01-02 用户 B 方案（直角台阶改 45° 斜肩，h=(Bs2−Bs0)/2）：
+    斜肩角 `slot_taper_deg` 缺省 45°；取 90° 时退化为旧直角台阶（h=0，回归护栏）。
+    """
     r_bore = float(cfg.stator_id) / 2.0
     rs = float(cfg.slot_Rs)
     r_step = float(getattr(cfg, "slot_r_step", r_bore + float(cfg.slot_Hs0) + 0.2))
+    b0, b2 = float(cfg.slot_Bs0), float(cfg.slot_Bs2)
+    taper_deg = float(getattr(cfg, "slot_taper_deg", 45.0))
+    h_taper = (b2 - b0) / 2.0 / math.tan(math.radians(taper_deg))
     return {
         "r_bore": r_bore,
         "x0": r_bore - BORE_OVERLAP_MM,
         "x1": r_bore + float(cfg.slot_Hs0),
         "r_step": r_step,
+        "r_a": r_step - h_taper,                   # 斜肩起点（45° 时 48.17→47.22）
+        "h_taper": h_taper,
         "x3": r_bore + float(cfg.slot_Hs2) - rs,   # 半圆顶圆心
         "x4": r_bore + float(cfg.slot_Hs2),        # 槽底最深处
         "rs": rs,
@@ -210,21 +220,21 @@ def capsule_radii(cfg) -> dict[str, float]:
 def capsule_key_points(cfg) -> list:
     """圆顶直槽 11 点轮廓（逆时针，mm，不含闭合重复点）。
 
-    0 颈下缘 → 1 颈末 → 2 台阶前 → 3 台阶后 → 4 直身末 → 5 半圆顶 → 6..10 镜像。
-    底部半圆是 Arc（起点索引 4，3 点），与 pear 段表同构。
+    0 颈下缘 → 1 颈末 → 2 斜肩起点 → 3 斜肩终点(满宽) → 4 直身末 →
+    5 半圆顶 → 6..10 镜像；半圆 Arc 仍以索引 4 为起点（与 pear 段表同构）。
     """
     r = capsule_radii(cfg)
     b0, b2 = float(cfg.slot_Bs0), float(cfg.slot_Bs2)
     return [
         (r["x0"], -b0 / 2.0),
         (r["x1"], -b0 / 2.0),
-        (r["r_step"], -b0 / 2.0),
+        (r["r_a"], -b0 / 2.0),
         (r["r_step"], -b2 / 2.0),
         (r["x3"], -b2 / 2.0),
         (r["x4"], 0.0),
         (r["x3"], b2 / 2.0),
         (r["r_step"], b2 / 2.0),
-        (r["r_step"], b0 / 2.0),
+        (r["r_a"], b0 / 2.0),
         (r["x1"], b0 / 2.0),
         (r["x0"], b0 / 2.0),
     ]
@@ -242,13 +252,13 @@ def capsule_outline(cfg, n_arc: int = ARC_SEGMENTS) -> list:
     pts = [
         (r["x0"], -b0 / 2.0),
         (r["x1"], -b0 / 2.0),
-        (r["r_step"], -b0 / 2.0),
+        (r["r_a"], -b0 / 2.0),
         (r["r_step"], -b2 / 2.0),
     ]
     pts += arc_points(r["x3"], r["rs"], n_arc)
     pts += [
         (r["r_step"], b2 / 2.0),
-        (r["r_step"], b0 / 2.0),
+        (r["r_a"], b0 / 2.0),
         (r["x1"], b0 / 2.0),
         (r["x0"], b0 / 2.0),
     ]
@@ -256,10 +266,11 @@ def capsule_outline(cfg, n_arc: int = ARC_SEGMENTS) -> list:
 
 
 def capsule_area_analytic(cfg) -> float:
-    """解析槽面积（mm²）：窄颈 + 等宽直身 + 半圆顶。"""
+    """解析槽面积（mm²）：窄颈 + 斜肩梯形 + 等宽直身 + 半圆顶。"""
     r = capsule_radii(cfg)
     b0, b2 = float(cfg.slot_Bs0), float(cfg.slot_Bs2)
-    return (b0 * (r["r_step"] - r["x0"])
+    return (b0 * (r["r_a"] - r["x0"])
+            + (b0 + b2) / 2.0 * (r["r_step"] - r["r_a"])
             + b2 * (r["x3"] - r["r_step"])
             + math.pi * r["rs"] ** 2 / 2.0)
 

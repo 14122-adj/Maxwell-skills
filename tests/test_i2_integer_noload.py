@@ -40,7 +40,7 @@ def test_i2_nine_geometry_checks_pass():
     assert len(g["checks"]) == 9
     assert all(c["status"] == "PASS" for c in g["checks"])
     by_name = {c["name"]: c for c in g["checks"]}
-    assert by_name["槽面积 ≥ 铜耗所需"]["value"] == 44.234
+    assert by_name["槽面积 ≥ 铜耗所需"]["value"] == 45.234
     assert by_name["齿部磁密 B_t ≤ 1.65"]["value"] <= 1.65
     assert by_name["相邻槽底净距 ≥ 1.0 mm"]["value"] == 5.05
 
@@ -53,7 +53,7 @@ def test_i2_flat_wire_exact_window():
     assert w["wall_mm"] == 0.2248
     assert w["area_one_side_mm2"] == 13.4615
     assert w["copper_window_two_sides_mm2"] == 26.923
-    assert w["window_ratio_pct"] == 60.86
+    assert w["window_ratio_pct"] == 59.52
     assert "assumption=待验证" in w["assumption"]
 
 

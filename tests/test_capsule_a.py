@@ -64,6 +64,10 @@ def test_capsule_tangency_and_key_points():
     # 窄颈 1.0 mm → 台阶 2.9 mm
     assert abs(pts[2][1] - (-0.5)) < 1e-12
     assert abs(pts[3][1] - (-1.45)) < 1e-12
+    # 2027-01-02 B 方案 45° 斜肩：r_a=47.22（斜肩起点），斜率 45°
+    assert abs(r["h_taper"] - 0.95) < 1e-12
+    assert abs(r["r_a"] - 47.22) < 1e-9
+    assert abs((pts[3][0] - pts[2][0]) - (abs(pts[3][1]) - abs(pts[2][1]))) < 1e-9
 
 
 def test_capsule_outline_monotone():
@@ -78,7 +82,7 @@ def test_capsule_outline_monotone():
 def test_capsule_area_and_nine_checks():
     cfg = ca.trial_cfg()
     area = ipm_geom.slot_area_analytic(ipm_geom.slot_only(cfg))
-    assert abs(area - 43.97459927708626) < 1e-6
+    assert abs(area - 44.87709927708626) < 1e-6
     g = ca.validate_capsule(cfg)
     assert g["status"] == "PASS"
     assert len(g["checks"]) == 9
@@ -106,7 +110,7 @@ def test_build_script_emits_capsule_arc():
                                   case_tag="TEST_CAPSULE")
     compile(text, "test_capsule.py", "exec")
     assert '"SegmentType:=", "Arc"' in text
-    assert "expect 8777.349961" in text
+    assert "expect 8734.053961" in text
 
 
 def test_illegal_capsule_step_rejected():
