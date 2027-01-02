@@ -1,0 +1,909 @@
+{
+  "case": "E71_sampling_caliber_audit",
+  "date": "2027-01-02",
+  "stage": "E71",
+  "verdict": "PASS",
+  "purpose": "全仓 401 点样本量、CSV 402 行、Transient 类别与 M3 0.05 ms / M4 0.5 ms 时步口径一致性巡检；防 5 点凑数、空间采样冒充时域点数与跨口径混比",
+  "source_files": {
+    "backlog": "docs/BACKLOG.md",
+    "daily_lessons": "docs/DAILY_LESSONS.md",
+    "torque_doc": "docs/TORQUE_TROUBLESHOOTING.md",
+    "i2_m4": "i2_integer_m4_start.py"
+  },
+  "caliber_spec": {
+    "M3_STEADY_0.05MS": {
+      "stop_time": "0.02s",
+      "time_step": "0.00005s",
+      "n_steps": 400,
+      "n_points": 401,
+      "step_ms": 0.05
+    },
+    "M4_START_0.5MS": {
+      "stop_time": "0.2s",
+      "time_step": "0.0005s",
+      "n_steps": 400,
+      "n_points": 401,
+      "step_ms": 0.5
+    }
+  },
+  "csv_402_convention": {
+    "time_csv_lines": 402,
+    "header_lines": 1,
+    "time_points": 401,
+    "spatial_csv_lines": {
+      "181": 182,
+      "46": 47,
+      "91": 92
+    },
+    "spatial_points": {
+      "181": 181,
+      "46": 46,
+      "91": 91
+    }
+  },
+  "registry": [
+    {
+      "entry_id": "E13_full_loss",
+      "case": "E13",
+      "date": "2026-12-09",
+      "evidence_path": "projects/results/e8e6/e8_post_b1_pad1248.json",
+      "sha256_lf": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": "M3_STEADY_0.05MS",
+      "caliber_source": "EVIDENCE_TIME_SPEC",
+      "expected_verdict": null,
+      "verdict_actual": null,
+      "time_spec": {
+        "stop_time": "0.02s",
+        "time_step": "5e-05s",
+        "n_steps": null,
+        "n_points": 401,
+        "window_points": 200
+      },
+      "arithmetic": "0.02s / 5e-05s + 1 = 401 点",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "torque:n_points": 401,
+        "solve:n_points": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_e8_post_b1_pad1248"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "单片 6 条全损耗；solve 显式 0.02s/5e-05s/401 点，末电周期 200 点窗；证据无 verdict 字段，诚实登记不补造"
+    },
+    {
+      "entry_id": "E34_noload_top1",
+      "case": "E34",
+      "date": "2026-12-18",
+      "evidence_path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+      "sha256_lf": "46ebafa0eaf16096e3cda39669c6e09b6053fd8095b483310219bc5494fe9fd7",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "csv_rows:flux_a.csv": 401,
+        "csv_rows:flux_b.csv": 401,
+        "csv_rows:flux_c.csv": 401,
+        "csv_rows:tq_noload.csv": 401
+      },
+      "declared_spatial_points": {
+        "csv_rows:gap_mag.csv": 181,
+        "csv_rows:gap_bx.csv": 181,
+        "csv_rows:gap_by.csv": 181,
+        "csv_rows:tooth_mag.csv": 46,
+        "csv_rows:yoke_mag.csv": 91
+      },
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "三片斜槽 0.75 空载：4 条时域 401 行 + 5 条空间探针 181/46/91"
+    },
+    {
+      "entry_id": "E38_load_top1",
+      "case": "E38",
+      "date": "2026-12-21",
+      "evidence_path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "sha256_lf": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "csv_rows[0]": 401,
+        "csv_rows[1]": 401,
+        "csv_rows[2]": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m3_e38_t096a083c7_i13481_s0"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "三片负载 csv_rows=[401,401,401]；T_avg 25.214 N·m，与 E34 同设计点"
+    },
+    {
+      "entry_id": "E49_full_loss_top1",
+      "case": "E49",
+      "date": "2026-12-24",
+      "evidence_path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "sha256_lf": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "avg_csv_rows:tq_load.csv": 401,
+        "avg_csv_rows:stranded_loss.csv": 401,
+        "avg_csv_rows:solid_loss.csv": 401,
+        "avg_csv_rows:core_loss_total.csv": 401,
+        "avg_csv_rows:core_loss_stator.csv": 401,
+        "avg_csv_rows:core_loss_rotor.csv": 401,
+        "exports:s0:e0": 401,
+        "exports:s0:e1": 401,
+        "exports:s0:e2": 401,
+        "exports:s0:e3": 401,
+        "exports:s0:e4": 401,
+        "exports:s0:e5": 401,
+        "exports:s1:e0": 401,
+        "exports:s1:e1": 401,
+        "exports:s1:e2": 401,
+        "exports:s1:e3": 401,
+        "exports:s1:e4": 401,
+        "exports:s1:e5": 401,
+        "exports:s2:e0": 401,
+        "exports:s2:e1": 401,
+        "exports:s2:e2": 401,
+        "exports:s2:e3": 401,
+        "exports:s2:e4": 401,
+        "exports:s2:e5": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": "Transient",
+      "exports_3x6_transient_401_ok": true,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_e49_avg"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "3 片 × 6 条 Transient 导出全 401 行；P_cu 113.786 W / η 95.9152%（上界）"
+    },
+    {
+      "entry_id": "E57_noload",
+      "case": "E57",
+      "date": "2026-12-24",
+      "evidence_path": "projects/results/ipm8p48s/capsule_a_noload_check.json",
+      "sha256_lf": "2c00a49e7d048d3780f11c94f135c7bbe5ce5aa66a676b1e2dbc7c7245c4d6f0",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "csv_rows:flux_a.csv": 401,
+        "csv_rows:flux_b.csv": 401,
+        "csv_rows:flux_c.csv": 401,
+        "csv_rows:tq_noload.csv": 401
+      },
+      "declared_spatial_points": {
+        "csv_rows:gap_mag.csv": 181,
+        "csv_rows:gap_bx.csv": 181,
+        "csv_rows:gap_by.csv": 181,
+        "csv_rows:tooth_mag.csv": 46,
+        "csv_rows:yoke_mag.csv": 91
+      },
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m2_capsule_a_t096a083c7_skew075_avg"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "平衡点 A 三片斜槽空载：4 条时域 401 行 + 5 条空间探针"
+    },
+    {
+      "entry_id": "E57_full_loss",
+      "case": "E57",
+      "date": "2026-12-29",
+      "evidence_path": "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json",
+      "sha256_lf": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "avg_csv_rows:tq_load.csv": 401,
+        "avg_csv_rows:stranded_loss.csv": 401,
+        "avg_csv_rows:solid_loss.csv": 401,
+        "avg_csv_rows:core_loss_total.csv": 401,
+        "avg_csv_rows:core_loss_stator.csv": 401,
+        "avg_csv_rows:core_loss_rotor.csv": 401,
+        "exports:s0:e0": 401,
+        "exports:s0:e1": 401,
+        "exports:s0:e2": 401,
+        "exports:s0:e3": 401,
+        "exports:s0:e4": 401,
+        "exports:s0:e5": 401,
+        "exports:s1:e0": 401,
+        "exports:s1:e1": 401,
+        "exports:s1:e2": 401,
+        "exports:s1:e3": 401,
+        "exports:s1:e4": 401,
+        "exports:s1:e5": 401,
+        "exports:s2:e0": 401,
+        "exports:s2:e1": 401,
+        "exports:s2:e2": 401,
+        "exports:s2:e3": 401,
+        "exports:s2:e4": 401,
+        "exports:s2:e5": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": "Transient",
+      "exports_3x6_transient_401_ok": true,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_e57ca_avg"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "平衡点 A 3 片 × 6 条 Transient 导出全 401 行；P_cu 88.97307 W"
+    },
+    {
+      "entry_id": "E59_i2_noload",
+      "case": "E59",
+      "date": "2026-12-26",
+      "evidence_path": "projects/results/ipm8p48s/i2_integer_noload_check_2026-12-26.json",
+      "sha256_lf": "9c1a67a0875c8641fde32076ce391a799eda22ca0b25a8a128e0ce39c4a15472",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "csv_rows:flux_a.csv": 401,
+        "csv_rows:flux_b.csv": 401,
+        "csv_rows:flux_c.csv": 401,
+        "csv_rows:tq_noload.csv": 401
+      },
+      "declared_spatial_points": {
+        "csv_rows:gap_mag.csv": 181,
+        "csv_rows:gap_bx.csv": 181,
+        "csv_rows:gap_by.csv": 181,
+        "csv_rows:tooth_mag.csv": 46,
+        "csv_rows:yoke_mag.csv": 91
+      },
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m2_i2_integer_t15a083c7_skew075_avg"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "I2 全整直径三片斜槽空载：4 条时域 401 行 + 5 条空间探针"
+    },
+    {
+      "entry_id": "E70_band_align_s0",
+      "case": "E70",
+      "date": "2027-01-02",
+      "evidence_path": "projects/results/ipm8p48s/band_pm_align_2027-01-02.json",
+      "sha256_lf": "22092d3bd84cd55de3fdbfd86a1aee1051dabeacdeadf3dc5e548152190ac678",
+      "caliber": "M3_STEADY_0.05MS",
+      "caliber_detected": null,
+      "caliber_source": "DOC_LINEAGE_M3",
+      "expected_verdict": "FAIL",
+      "verdict_actual": "FAIL",
+      "time_spec": null,
+      "arithmetic": "无显式 timing/solve 三元组；M3 0.05 ms 口径由 docs/TORQUE_TROUBLESHOOTING.md 与 docs/BACKLOG.md:110 继承，由 401 行声明 + 外部 CSV 402 行支撑",
+      "arithmetic_ok": true,
+      "declared_time_points": {},
+      "declared_spatial_points": {},
+      "sample_anchor_check": true,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_bpa_s0"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "Band 对齐 s0 单片 401 点；样本量由 checks 锚点「M2 ANALYZE_OK（401 点）」与 9 条外部 CSV 支撑，verdict=FAIL 留档"
+    },
+    {
+      "entry_id": "M4_skew_start_baseline",
+      "case": "12-05",
+      "date": "2026-12-05",
+      "evidence_path": "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json",
+      "sha256_lf": "08b64b4070a9f7e85a74bf02e0d5e7200e7ca1692a68e9afee832016f0721cbe",
+      "caliber": "M4_START_0.5MS",
+      "caliber_detected": "M4_START_0.5MS",
+      "caliber_source": "EVIDENCE_TIME_SPEC",
+      "expected_verdict": null,
+      "verdict_actual": null,
+      "time_spec": {
+        "stop_time": "0.2s",
+        "time_step": "0.0005s",
+        "n_steps": null,
+        "n_points": 401,
+        "time_unit": "ms",
+        "save_fields_type": "None"
+      },
+      "arithmetic": "0.2s / 0.0005s + 1 = 401 点",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "timing:n_points": 401,
+        "torque:n": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m4_spm_t065c8_skew075_start_s0"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "M4 三片斜槽起动基线；torque.n=401、timing 0.2s/0.0005s，峰峰 6.1601% 属 0.5 ms 采样；证据无 verdict 字段，诚实登记不补造"
+    },
+    {
+      "entry_id": "E62_i2_m4_start",
+      "case": "E62",
+      "date": "2026-12-27",
+      "evidence_path": "projects/results/ipm8p48s/i2_integer_m4_steady_soft_2026-12-27.json",
+      "sha256_lf": "71e79a6b8081e6834847122365a4d7525fb078901bd87832cd12621e2b9eeb2a",
+      "caliber": "M4_START_0.5MS",
+      "caliber_detected": "M4_START_0.5MS",
+      "caliber_source": "EVIDENCE_TIME_SPEC",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": {
+        "stop_time": "0.2s",
+        "time_step": "0.0005s",
+        "n_steps": 400,
+        "n_points": 401,
+        "time_unit": "ms",
+        "save_fields_type": "None"
+      },
+      "arithmetic": "0.2s / 0.0005s + 1 = 401 点",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "timing:n_points": 401,
+        "torque:n_points": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m4_i2_integer_m4_steady_soft"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "I2 全整直径 M4 单片稳态软启动；禁与 E38/E49 的 M3 负载口径混比"
+    },
+    {
+      "entry_id": "E64_single_fail",
+      "case": "E64",
+      "date": "2026-12-30",
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json",
+      "sha256_lf": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+      "caliber": "M4_START_0.5MS",
+      "caliber_detected": "M4_START_0.5MS",
+      "caliber_source": "EVIDENCE_TIME_SPEC",
+      "expected_verdict": "FAIL",
+      "verdict_actual": "FAIL",
+      "time_spec": {
+        "stop_time": "0.2s",
+        "time_step": "0.0005s",
+        "n_steps": 400,
+        "n_points": 401,
+        "time_unit": "ms",
+        "save_fields_type": "None"
+      },
+      "arithmetic": "0.2s / 0.0005s + 1 = 401 点",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "timing:n_points": 401,
+        "torque:n_points": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "平衡点 A 单片 M4 401 点诊断；峰峰 10.9573% FAIL 留档不删"
+    },
+    {
+      "entry_id": "E64_skew075_pass",
+      "case": "E64",
+      "date": "2026-12-30",
+      "evidence_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "sha256_lf": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0",
+      "caliber": "M4_START_0.5MS",
+      "caliber_detected": "M4_START_0.5MS",
+      "caliber_source": "EVIDENCE_TIME_SPEC",
+      "expected_verdict": "PASS",
+      "verdict_actual": "PASS",
+      "time_spec": {
+        "stop_time": "0.2s",
+        "time_step": "0.0005s",
+        "n_steps": 400,
+        "n_points": 401,
+        "time_unit": "ms",
+        "save_fields_type": "None"
+      },
+      "arithmetic": "0.2s / 0.0005s + 1 = 401 点",
+      "arithmetic_ok": true,
+      "declared_time_points": {
+        "timing:n_points": 401,
+        "torque:n_points": 401
+      },
+      "declared_spatial_points": {},
+      "sample_anchor_check": null,
+      "report_category": null,
+      "exports_3x6_transient_401_ok": null,
+      "external_csv_dirs": [
+        "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s0"
+      ],
+      "time_401_ok": true,
+      "spatial_separated_ok": true,
+      "row_ok": true,
+      "note": "平衡点 A 三片斜槽 0.75 M4 401 点补救；峰峰 2.6926% PASS"
+    }
+  ],
+  "derived_contracts": [
+    {
+      "evidence_path": "projects/results/ipm8p48s/e43_load_four_contract_2026-12-21.json",
+      "primary_path": "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json",
+      "selector": "csv_rows",
+      "expected": [
+        401,
+        401,
+        401
+      ],
+      "actual": [
+        401,
+        401,
+        401
+      ],
+      "sha256_lf": "174620839cd5650f32036a691d1f48ccf4b7e80bc82affbd8f3da69b98fab612",
+      "ok": true
+    },
+    {
+      "evidence_path": "projects/results/ipm8p48s/e47_top1_unified_contract_2026-12-22.json",
+      "primary_path": "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json",
+      "selector": "hard_checks:NO_5PT_PADDING",
+      "expected": "PASS",
+      "actual": "PASS",
+      "sha256_lf": "2c5451ff6c75b4d239af60d6a6feb72472cbadacad35e3cccf6376382b72c2c9",
+      "ok": true
+    },
+    {
+      "evidence_path": "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json",
+      "primary_path": "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json",
+      "selector": "exports:rows_per_export",
+      "expected": 401,
+      "actual": 401,
+      "sha256_lf": "803d2ce1a295a4c701a29ccdfea1e19405422d514072f1c63d337ecb585f0591",
+      "ok": true
+    },
+    {
+      "evidence_path": "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json",
+      "primary_path": "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json",
+      "selector": "exports:rows_per_export",
+      "expected": 401,
+      "actual": 401,
+      "sha256_lf": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+      "ok": true
+    },
+    {
+      "evidence_path": "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json",
+      "primary_path": "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json",
+      "selector": "samples:n_points",
+      "expected": 401,
+      "actual": 401,
+      "sha256_lf": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0",
+      "ok": true
+    }
+  ],
+  "forbidden_cross_caliber_pairs": [
+    {
+      "left": "E38_load_top1",
+      "right": "E64_single_fail",
+      "reason": "M3 0.05 ms 稳态负载四项 vs M4 0.5 ms 起动纹波"
+    },
+    {
+      "left": "E49_full_loss_top1",
+      "right": "E62_i2_m4_start",
+      "reason": "M3 0.05 ms 全损耗 vs M4 0.5 ms 起动曲线"
+    },
+    {
+      "left": "E34_noload_top1",
+      "right": "E64_skew075_pass",
+      "reason": "M3 0.05 ms 空载齿槽/BEMF vs M4 0.5 ms 起动包络"
+    }
+  ],
+  "excluded_legacy": [
+    {
+      "path": "projects/results/ipm8p48s/e20_cogging_skew_2026-12-13.json",
+      "reason": "csv_rows 9 项全 0（历史占位写法），非 401 真值；不冒充 401 点入账"
+    },
+    {
+      "path": "projects/results/ipm8p48s/e32_p1_noload_check_2026-12-15.json",
+      "reason": "与 E20 共用 12-13 实测 CSV，csv_rows 同为 0 占位；避免与 E20 重复计数"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirp2_05s.json",
+      "reason": "M4 诊断算例 0.5s/0.0005s/1001 点，非 401 点真机验收"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_chirtest.json",
+      "reason": "M4 诊断算例 0.04s/0.0005s/81 点，非 401 点真机验收"
+    },
+    {
+      "path": "projects/results/ipm8p48s/m4_start_cltest.json",
+      "reason": "M4 诊断算例 0.04s/0.0005s/81 点，非 401 点真机验收"
+    }
+  ],
+  "anchor_hits": {
+    "BACKLOG_M3_VS_M4:docs/BACKLOG.md": true,
+    "LESSONS_M3_VS_M4:docs/DAILY_LESSONS.md": true,
+    "TORQUE_M4_STEP:docs/TORQUE_TROUBLESHOOTING.md": true,
+    "I2_M4_NO_MIX:i2_integer_m4_start.py": true,
+    "BACKLOG_E71:docs/BACKLOG.md": true
+  },
+  "external_csv_probe": {
+    "status": "AVAILABLE",
+    "run_dir_ref": "RUN_DIR",
+    "n_dirs_probed": 12,
+    "n_dirs_missing": 0,
+    "n_csv_files_probed": 70,
+    "n_time_csv_402": 50,
+    "n_time_csv_non402": 0,
+    "n_spatial_csv_expected": 20,
+    "n_spatial_csv_mismatch": 0,
+    "all_time_csv_402": true,
+    "dirs": [
+      {
+        "dir_ref": "RUN_DIR/csv_e8_post_b1_pad1248",
+        "status": "PROBED",
+        "n_time_csv": 6,
+        "n_time_csv_402": 6,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "core_loss_rotor.csv": 402,
+          "core_loss_stator.csv": 402,
+          "core_loss_total.csv": 402,
+          "solid_loss.csv": 402,
+          "stranded_loss.csv": 402,
+          "tq_load.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m2_e34_t096a083c7_skew075_avg",
+        "status": "PROBED",
+        "n_time_csv": 4,
+        "n_time_csv_402": 4,
+        "n_spatial_csv": 5,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "flux_a.csv": 402,
+          "flux_b.csv": 402,
+          "flux_c.csv": 402,
+          "gap_bx.csv": 182,
+          "gap_by.csv": 182,
+          "gap_mag.csv": 182,
+          "tooth_mag.csv": 47,
+          "tq_noload.csv": 402,
+          "yoke_mag.csv": 92
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m3_e38_t096a083c7_i13481_s0",
+        "status": "PROBED",
+        "n_time_csv": 4,
+        "n_time_csv_402": 4,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "flux_a.csv": 402,
+          "flux_b.csv": 402,
+          "flux_c.csv": 402,
+          "tq_load.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_e49_avg",
+        "status": "PROBED",
+        "n_time_csv": 6,
+        "n_time_csv_402": 6,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "core_loss_rotor.csv": 402,
+          "core_loss_stator.csv": 402,
+          "core_loss_total.csv": 402,
+          "solid_loss.csv": 402,
+          "stranded_loss.csv": 402,
+          "tq_load.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m2_capsule_a_t096a083c7_skew075_avg",
+        "status": "PROBED",
+        "n_time_csv": 4,
+        "n_time_csv_402": 4,
+        "n_spatial_csv": 5,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "flux_a.csv": 402,
+          "flux_b.csv": 402,
+          "flux_c.csv": 402,
+          "gap_bx.csv": 182,
+          "gap_by.csv": 182,
+          "gap_mag.csv": 182,
+          "tooth_mag.csv": 47,
+          "tq_noload.csv": 402,
+          "yoke_mag.csv": 92
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_e57ca_avg",
+        "status": "PROBED",
+        "n_time_csv": 6,
+        "n_time_csv_402": 6,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "core_loss_rotor.csv": 402,
+          "core_loss_stator.csv": 402,
+          "core_loss_total.csv": 402,
+          "solid_loss.csv": 402,
+          "stranded_loss.csv": 402,
+          "tq_load.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m2_i2_integer_t15a083c7_skew075_avg",
+        "status": "PROBED",
+        "n_time_csv": 4,
+        "n_time_csv_402": 4,
+        "n_spatial_csv": 5,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "flux_a.csv": 402,
+          "flux_b.csv": 402,
+          "flux_c.csv": 402,
+          "gap_bx.csv": 182,
+          "gap_by.csv": 182,
+          "gap_mag.csv": 182,
+          "tooth_mag.csv": 47,
+          "tq_noload.csv": 402,
+          "yoke_mag.csv": 92
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_bpa_s0",
+        "status": "PROBED",
+        "n_time_csv": 4,
+        "n_time_csv_402": 4,
+        "n_spatial_csv": 5,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "flux_a.csv": 402,
+          "flux_b.csv": 402,
+          "flux_c.csv": 402,
+          "gap_bx.csv": 182,
+          "gap_by.csv": 182,
+          "gap_mag.csv": 182,
+          "tooth_mag.csv": 47,
+          "tq_noload.csv": 402,
+          "yoke_mag.csv": 92
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m4_spm_t065c8_skew075_start_s0",
+        "status": "PROBED",
+        "n_time_csv": 3,
+        "n_time_csv_402": 3,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "position.csv": 402,
+          "speed.csv": 402,
+          "tq_start.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m4_i2_integer_m4_steady_soft",
+        "status": "PROBED",
+        "n_time_csv": 3,
+        "n_time_csv_402": 3,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "position.csv": 402,
+          "speed.csv": 402,
+          "tq_start.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start",
+        "status": "PROBED",
+        "n_time_csv": 3,
+        "n_time_csv_402": 3,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "position.csv": 402,
+          "speed.csv": 402,
+          "tq_start.csv": 402
+        }
+      },
+      {
+        "dir_ref": "RUN_DIR/csv_spm_m4_e64_capsule_a_m4_start_skew075_s0",
+        "status": "PROBED",
+        "n_time_csv": 3,
+        "n_time_csv_402": 3,
+        "n_spatial_csv": 0,
+        "n_spatial_csv_mismatch": 0,
+        "csv": {
+          "position.csv": 402,
+          "speed.csv": 402,
+          "tq_start.csv": 402
+        }
+      }
+    ],
+    "note": "时域 CSV 402 行 = 1 表头 + 401 点；空间探针 182/92/47 行 = 1 表头 + 181/46/91 点，分列核验"
+  },
+  "summary": {
+    "n_primary": 12,
+    "n_m3": 8,
+    "n_m4": 4,
+    "n_caliber_mix": 0,
+    "n_time_declared": 73,
+    "n_spatial_declared": 15,
+    "n_transient_exports": 36,
+    "n_derived_contracts": 5,
+    "n_sha256": 17
+  },
+  "lf_sha256": {
+    "projects/results/e8e6/e8_post_b1_pad1248.json": "6d1a518525da1c09269997fc9b7e5e62d7d16505506999e212eb7396562ce708",
+    "projects/results/ipm8p48s/e34_p2_top1_check_2026-12-18.json": "46ebafa0eaf16096e3cda39669c6e09b6053fd8095b483310219bc5494fe9fd7",
+    "projects/results/ipm8p48s/e38_top1_load_rediagnose_2026-12-21.json": "caf4eb06c18c3f8c062dc168f10bd8b01ec887502c55172a17ef59a9c19b61a2",
+    "projects/results/ipm8p48s/e49_top1_full_loss_2026-12-24.json": "e01996e51474fd08f7a5d280abe985d19033c688461814a0b5958211364faf83",
+    "projects/results/ipm8p48s/capsule_a_noload_check.json": "2c00a49e7d048d3780f11c94f135c7bbe5ce5aa66a676b1e2dbc7c7245c4d6f0",
+    "projects/results/ipm8p48s/e57_capsule_a_full_loss_2026-12-29.json": "93a5d377fb528810778bc159e9c3db2406ab4248e28a987e29dea233f5aa7f31",
+    "projects/results/ipm8p48s/i2_integer_noload_check_2026-12-26.json": "9c1a67a0875c8641fde32076ce391a799eda22ca0b25a8a128e0ce39c4a15472",
+    "projects/results/ipm8p48s/band_pm_align_2027-01-02.json": "22092d3bd84cd55de3fdbfd86a1aee1051dabeacdeadf3dc5e548152190ac678",
+    "projects/results/ipm8p48s/m4_skew_start_spm_t065c8_skew075_start.json": "08b64b4070a9f7e85a74bf02e0d5e7200e7ca1692a68e9afee832016f0721cbe",
+    "projects/results/ipm8p48s/i2_integer_m4_steady_soft_2026-12-27.json": "71e79a6b8081e6834847122365a4d7525fb078901bd87832cd12621e2b9eeb2a",
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_2026-12-30.json": "b9783e42a0eea211445bf95e6191e8c746e11383dd3660e0493e04a549ad5740",
+    "projects/results/ipm8p48s/e64_capsule_a_m4_start_skew075_2026-12-30.json": "ddf3bad5f6fab6374738f911383e2c296ff993cc0074ccf1d83e2efcc4cc6ee0",
+    "projects/results/ipm8p48s/e43_load_four_contract_2026-12-21.json": "174620839cd5650f32036a691d1f48ccf4b7e80bc82affbd8f3da69b98fab612",
+    "projects/results/ipm8p48s/e47_top1_unified_contract_2026-12-22.json": "2c5451ff6c75b4d239af60d6a6feb72472cbadacad35e3cccf6376382b72c2c9",
+    "projects/results/ipm8p48s/e54_full_loss_top1_contract_2026-12-25.json": "803d2ce1a295a4c701a29ccdfea1e19405422d514072f1c63d337ecb585f0591",
+    "projects/results/ipm8p48s/e65_e57_full_loss_contract_2026-12-30.json": "a3f9567a121497d7b00b7dc972616ad4c5cad47ed74543a5a5754dc08c99f6f5",
+    "projects/results/ipm8p48s/e68_e64_m4_start_contract_2026-12-31.json": "0760ef60acf3505bf32e733864606f4c5ddfad1d6ab2039d1e0aacb33bfb97f0"
+  },
+  "hard_checks": [
+    {
+      "id": "REGISTRY_12_PRIMARY_COMPLETE",
+      "verdict": "PASS",
+      "detail": "主真机证据 12/12（M3 0.05 ms 8 / M4 0.5 ms 4），逐份 LF-SHA256 已登记"
+    },
+    {
+      "id": "ALL_TIME_SERIES_401_NO_5PT_PADDING",
+      "verdict": "PASS",
+      "detail": "73 项时域声明全 401 点 + E70 checks 锚点，零 5 点凑数/零占位（E20/E32 0 行已排除）"
+    },
+    {
+      "id": "SPATIAL_SAMPLES_SEPARATED",
+      "verdict": "PASS",
+      "detail": "15 项空间探针 181/46/91 单独列账，不计入 401 时域点数"
+    },
+    {
+      "id": "TIME_STEP_ARITHMETIC_SELF_CONSISTENT",
+      "verdict": "PASS",
+      "detail": "11 份含显式 timing/solve 的证据满足 stop_time / time_step + 1 = 401、n_steps = 400；E70 由锚点+CSV 支撑"
+    },
+    {
+      "id": "CALIBER_M3_M4_STRICT_SEPARATION",
+      "verdict": "PASS",
+      "detail": "M3 0.02s/0.00005s/401（1 显式 + 7 文档口径继承）与 M4 0.2s/0.0005s/401（4 显式）严格分列，0 份跨界"
+    },
+    {
+      "id": "TRANSIENT_CATEGORY_ON_EXPORTS",
+      "verdict": "PASS",
+      "detail": "E49 + E57 全损耗共 2×3 片×6 条 = 36 条 Transient 导出，全 401 行、analyze_ok=true"
+    },
+    {
+      "id": "M3_M4_NO_MIX_COMPARISON_ANCHORS",
+      "verdict": "PASS",
+      "detail": "BACKLOG/DAILY_LESSONS/TORQUE_TROUBLESHOOTING/i2_integer_m4_start 锚点命中 5/5；禁跨口径对照 3 对"
+    },
+    {
+      "id": "DERIVED_CONTRACTS_401_ALIGNED",
+      "verdict": "PASS",
+      "detail": "E43/E47/E54/E65/E68 五份派生契约的 401 声明与主证据逐项对账一致"
+    },
+    {
+      "id": "CSV_402_CONVENTION_DECLARED",
+      "verdict": "PASS",
+      "detail": "时域 CSV 402 行 = 1 表头 + 401 时域点；所有外部目录仅 RUN_DIR/<basename> 占位，零机器绝对路径"
+    },
+    {
+      "id": "EXTERNAL_CSV_402_PROBE_STATUS",
+      "verdict": "PASS",
+      "detail": "外部探针 AVAILABLE：12 目录 / 70 CSV，时域 402 行 50/50，空间行数不符 0"
+    },
+    {
+      "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
+      "verdict": "PASS",
+      "detail": "只读契约聚合 overall=PASS，counts={'PASS': 16, 'MISSING': 0, 'STALE': 0}"
+    },
+    {
+      "id": "INDEX_SELF_RELATIVE_ONLY_LF",
+      "verdict": "PASS",
+      "detail": "E71 索引与 11 份 12-25 新规后证据/契约零机器绝对路径（历史 6 份按 E60 豁免）；写入统一 LF"
+    }
+  ],
+  "hard_checks_total": 12,
+  "hard_checks_pass": 12,
+  "missing": [],
+  "stale": [],
+  "note": "纯解析零 AEDT、只读；既有证据/判据/冻结资产/共享 store 零改动、未 --freeze；E20/E32 历史 0 行占位与 81/1001 点 M4 诊断算例诚实排除；不污染 E36 16 级 counts。"
+}

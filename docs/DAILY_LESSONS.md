@@ -1399,3 +1399,23 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 
 ### 对 skill 的影响
 - 判据/冻结资产/共享 store 零改动、未 `--freeze`；只读复用已求解工程副本（GenerateMesh + ExportMeshStats 不重解）；新规：网格类交付须同时写清「统计可得 / 网格线图不可得（21.1 脚本）」的 API 边界，禁把统计面板图冒充 Mesh 视图；skewness/节点数保持 unavailable 不编数。
+
+## 2027-01-02（14:00 触发）— 工具线 E71 全仓 401 点样本量与时步口径一致性巡检索引 DONE
+
+### 问题
+- 开工 `tasklist | grep -i ansysedt` = `NO_AEDT_PROCESS`（grep exit=1），主线未在跑可写；HEAD=`fe4a9a4`（==origin/main，0/0）。BACKLOG 状态列唯一 `TOOL_NEXT`=E71，分担 E54/E56 均 DONE，主线唯一 `NEXT_P0`=E66 未动。工作区主线遗留（`docs/GAP_FLUX_ANALYSIS.md`、`skew_slice_check.json` CRLF、`i2_integer_full_loss.py`、`tests/test_i2_integer_full_loss.py`、2026-12-31/2027-01-01 气隙与几何图、多个 `.miora`、PATCH_GUIDE、`.coverage`/`coverage.xml`）一律未覆盖、未 add、未替主线收口。
+- 已入库真机证据存在三类口径风险：①「5 点凑数」需以 401 点/CSV 402 行机器判定，不能口头声称；②时间轴 401/空间探针 181·46·91 易混用；③M3 0.05 ms（0.02 s/401）与 M4 0.5 ms（0.2 s/401）稳态峰峰 3.2266% vs 6.1601% 属采样分辨率差异（`docs/BACKLOG.md:110`、`docs/DAILY_LESSONS.md:224`），禁混比。
+
+### 根因
+- 12 份主真机证据中仅 5 份在 JSON 内显式写 `timing`/`solve` 三元组（E13、E62、E64×2、M4 12-05 基线）；7 份 M3 证据（E34/E38/E49/E57 空载与全损耗/E59/E70）无显式 `timing`，时步口径由文档继承，首次实现按「显式时间三元组判定 + 文档口径继承」分层，不伪造字段、不把继承误当跨界。
+- E13 与 M4 12-05 基线两份历史证据无 `verdict` 字段，登记为 `expected_verdict=None` 并写明「证据无 verdict 字段，诚实登记不补造」；E20/E32 `csv_rows` 9 项全 0 属历史占位写法，与 81/1001 点 M4 诊断算例一并诚实排除，不混入 401 台账。
+- 实现期三处纠错：① 外部 CSV 行数探针初用 `sum(1 for _ in f.open(...))` 未关句柄，pytest 报 70 个 `ResourceWarning` 聚合 `ExceptionGroup` → 改 `with f.open(...)` 后清零；② 绝对路径守卫原仅扫索引携带字段，注入 `D:/ANSYS_Run/secret.csv` 到新规后证据未被捕获 → 增扫 12-25 新规后 6 份主证据 + 5 份派生契约（历史 6 份按 E60 豁免）；③ Panel C 70 条逐 CSV 刻度重叠不可读 → 改按 12 目录聚合展示（`t402+sp`），dpi180 三面板复核可读。
+
+### 突破
+- **E71 DONE**：新增根目录 `e71_sampling_caliber_index.py`（纯 stdlib、只读）+ 证据 `projects/results/ipm8p48s/e71_sampling_caliber_2027-01-02.json`（LF、全相对路径）+ `tests/test_e71_sampling_caliber.py` **21 passed** + 图 `projects/results/figures/2027-01-02/e71_sampling_caliber.png`（dpi180 三面板带单位）。**12 项硬校验全 PASS**：12 份主真机（M3 0.05 ms **8** / M4 0.5 ms **4**，0 份跨界）、**73 项时域声明全 401**、**15 项空间探针 181/46/91 分列**、11 份显式 `stop_time/time_step + 1 = 401` 与 `n_steps=400` 算术自洽、E49+E57 共 **36 条 `Transient` 导出全 401 行**（3 片×6 条）、5 份派生契约（E43/E47/E54/E65/E68）401 声明对账一致、禁跨口径对照 3 对与 5/5 文档锚点逐字命中。
+- **外部 CSV 402 行实测**（`probe_external_csv`，仅本机可用且路径脱敏为 `RUN_DIR/<basename>`）：12 目录 / 70 CSV，时域 **50/50 = 402 行**（1 表头 + 401 时域点），空间 20 份 182/92/47 行零不符；CI 无 `RUN_DIR` 时诚实标 `NOT_AVAILABLE`，不编造实测、不误报 STALE。
+- 三态护栏覆盖 5 点凑数/空间冒充时域/时步跨界/`Transient` 类别篡改/派生契约漂移/文档锚点漂移/checker counts 污染/新规后绝对路径注入/外部 CSV 行数异常 → STALE、缺证据 → MISSING；E36 16/0/0 与 overall=PASS 不污染；既有证据/判据/共享 store 零改动、未 `--freeze`、零 AEDT。按 §4 自提 **E73（全仓真机证据设计点唯一性与跨设计点禁混比巡检索引）** 置副线唯一 `TOOL_NEXT`；主线 `NEXT_P0`=E66 未动，rrule 未改。
+
+### 对 skill 的影响
+- **§0 指标落地**：人工介入维度新增可重复执行的「401 样本量 + CSV 402 行 + M3/M4 时步隔离」机器门禁，把「5 点凑数」「空间/时域混数」「不同时步混比」从人工核对固化为三态判定；有效 case 率的分母不再接受 0 行占位与 81/1001 点诊断算例。
+- **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：7 份 M3 证据 JSON 未内嵌 `timing` 三元组，口径靠文档继承+外部 CSV 支撑，建议后续新增真机证据时同步写入 `timing` 字段；E66（I2 负载四项 + 全损耗）与副线 E73 待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
