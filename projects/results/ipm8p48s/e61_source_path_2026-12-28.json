@@ -6959,7 +6959,7 @@
       "path": "tests/test_e60_evidence_hygiene.py",
       "scope": "tests",
       "frozen_scope": false,
-      "size_bytes": 9076,
+      "size_bytes": 9077,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [
