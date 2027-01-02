@@ -38,25 +38,25 @@ def test_audit_pass_twelve_hard_checks(audit):
 def test_totals_verbatim(audit):
     """LF 归一唯一口径，提交前后与 CI 干净检出逐位一致。"""
     t = audit["totals"]
-    assert t["files"] == 294
-    assert t["parse_ok"] == 293
+    assert t["files"] == 296
+    assert t["parse_ok"] == 295
     assert t["parse_errors"] == 1
-    assert t["files_with_abs_hits"] == 86
-    assert t["abs_hits_total"] == 237
+    assert t["files_with_abs_hits"] == 88
+    assert t["abs_hits_total"] == 244
     assert t["role_counts"] == {
-        "CODE_HOST_BOUND": 134, "DOC_MENTION": 30, "GUARD_FIXTURE": 35,
-        "PATTERN_CONSTANT": 33, "REGEX_PATTERN": 4, "TEXT_MENTION": 1,
+        "CODE_HOST_BOUND": 135, "DOC_MENTION": 31, "GUARD_FIXTURE": 35,
+        "PATTERN_CONSTANT": 34, "REGEX_PATTERN": 8, "TEXT_MENTION": 1,
     }
     assert t["class_counts"] == {
         "ANSYS_INSTALL": 16, "MCP_SERVER": 6, "MOTORCAD_INSTALL": 2,
-        "OTHER_ABS": 88, "REPO_ROOT": 5, "RUN_DIR": 120,
+        "OTHER_ABS": 94, "REPO_ROOT": 5, "RUN_DIR": 121,
     }
-    assert t["portability_counts"] == {"GUARD_ONLY": 13, "NON_PORTABLE": 65, "PORTABLE": 216}
-    assert t["run_dir_assignment_files"] == 14
-    assert t["code_host_bound_hits"] == 134
+    assert t["portability_counts"] == {"GUARD_ONLY": 13, "NON_PORTABLE": 66, "PORTABLE": 217}
+    assert t["run_dir_assignment_files"] == 15
+    assert t["code_host_bound_hits"] == 135
     assert t["guard_fixture_hits"] == 35
-    assert t["skip_gate_calls"] == 23
-    assert t["git_blob_lf_match"] == 294
+    assert t["skip_gate_calls"] == 24
+    assert t["git_blob_lf_match"] == 296
     assert t["hard_checks_pass"] == 12
 
 
@@ -66,7 +66,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["totals"] == audit["totals"]
     assert idx["hard_checks"] == audit["hard_checks"]
     assert idx["ci_root_cause"] == audit["ci_root_cause"]
-    assert len(idx["files"]) == 294
+    assert len(idx["files"]) == 296
     assert [r["path"] for r in idx["files"]] == [r["path"] for r in audit["files"]]
 
 
@@ -110,7 +110,7 @@ def test_ast_parse_accounted_and_blob_match(audit):
 
 def test_run_dir_host_binding_files_are_non_portable(audit):
     run_dir = [r for r in audit["files"] if r["run_dir_assignment_lines"]]
-    assert len(run_dir) == 14
+    assert len(run_dir) == 15
     assert all(r["ci_portability"] == "NON_PORTABLE" for r in run_dir)
     assert all(r["class_counts"].get("RUN_DIR", 0) >= 1 for r in run_dir)
     assert all(len(r["replacement_advice"]) == r["role_counts"].get("CODE_HOST_BOUND", 0) for r in audit["files"])

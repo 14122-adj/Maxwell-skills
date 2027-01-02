@@ -41,26 +41,26 @@ def test_audit_pass_fourteen_hard_checks(audit):
 def test_totals_verbatim(audit):
     """E61 skip 门 23 处与 19 条 CI 差值逐门对账，提交前后确定。"""
     t = audit["totals"]
-    assert t["files"] == 292
-    assert t["parse_ok"] == 291
+    assert t["files"] == 294
+    assert t["parse_ok"] == 293
     assert t["parse_errors"] == 1
-    assert t["gates_total"] == 23
-    assert t["files_with_gates"] == 13
-    assert t["static_case_count"] == 35
+    assert t["gates_total"] == 24
+    assert t["files_with_gates"] == 14
+    assert t["static_case_count"] == 36
     assert t["parametrized_case_count"] == 16
-    assert t["gate_type_counts"] == {"CALL_SKIP": 16, "MARK_SKIPIF": 7}
+    assert t["gate_type_counts"] == {"CALL_SKIP": 17, "MARK_SKIPIF": 7}
     assert t["dependency_counts"] == {
-        "GENERATED_EVIDENCE": 7, "GENERATED_SCRIPT": 3, "HOST_AEDT": 5,
+        "GENERATED_EVIDENCE": 8, "GENERATED_SCRIPT": 3, "HOST_AEDT": 5,
         "LEGACY_SCRIPT": 3, "RUN_DIR_CSV": 5,
     }
     assert t["ci_reachability_counts"] == {
-        "CI_CONDITIONAL": 5, "CI_GENERATED_OR_LOCAL": 10, "CI_SKIPPED_EXTERNAL": 8,
+        "CI_CONDITIONAL": 5, "CI_GENERATED_OR_LOCAL": 11, "CI_SKIPPED_EXTERNAL": 8,
     }
     assert t["ci_delta_gate_lines"] == 8
     assert t["ci_delta_cases"] == 19
     assert t["requires_maxwell_definitions"] == 1
     assert t["requires_maxwell_usages"] == 0
-    assert t["git_blob_lf_match"] == 292
+    assert t["git_blob_lf_match"] == 294
     assert t["hard_checks_total"] == 14
     assert t["hard_checks_pass"] == 14
     assert [e["path"] for e in audit["ast_parse_errors"]] == ["projects/e8e6/e6_demag_solver.py"]
@@ -74,7 +74,7 @@ def test_index_on_disk_matches_live_audit(audit):
     assert idx["ci_coverage_gap"] == audit["ci_coverage_gap"]
     assert idx["ci_delta_recomputed"] == audit["ci_delta_recomputed"]
     assert idx["gates"] == audit["gates"]
-    assert len(idx["files"]) == 292
+    assert len(idx["files"]) == 294
     assert FIG.is_file() and FIG.stat().st_size > 0
 
 
