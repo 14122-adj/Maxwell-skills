@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "policy_cutover_date": "2026-12-25",
-  "verdict": "STALE",
+  "verdict": "PASS",
   "git_ok": true,
   "totals": {
     "files": 248,
@@ -12,7 +12,7 @@
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 247,
+    "git_blob_lf_match": 248,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -23,7 +23,7 @@
       "PASS_EOL_ONLY": 30
     },
     "hard_checks_total": 11,
-    "hard_checks_pass": 10
+    "hard_checks_pass": 11
   },
   "hard_checks": [
     {
@@ -43,8 +43,8 @@
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
-      "verdict": "STALE",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 247/248（证明 CI 检出内容一致）"
+      "verdict": "PASS",
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 248/248（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
@@ -3318,13 +3318,13 @@
       "path": "projects/results/ipm8p48s/e61_source_path_2026-12-28.json",
       "policy": "POST_CUTOVER",
       "evidence_scope": true,
-      "size_bytes": 247693,
+      "size_bytes": 247743,
       "eol": "LF",
       "worktree_eol": "LF",
-      "sha256_raw": "4dc4f7c4ad3f9baedf322183f14ba26526a613bcb6adbbc4926eadf4ec039c4d",
-      "sha256_lf": "4dc4f7c4ad3f9baedf322183f14ba26526a613bcb6adbbc4926eadf4ec039c4d",
-      "sha256_crlf": "9a91692e21e4996c7d4a6d16f65856341a5e4768bc6b2687dd9dfe368b2b2ce5",
-      "git_blob_expected": "df6535120e8e2618c49efe9f210bdb308a131a77",
+      "sha256_raw": "219f6770ac97fd42954861c375aaf7ed46ec3c2c7e62cad7f0d1211cf84d45df",
+      "sha256_lf": "219f6770ac97fd42954861c375aaf7ed46ec3c2c7e62cad7f0d1211cf84d45df",
+      "sha256_crlf": "6c663c3194f661015db8c4e4710ce5e4683b5d771e33753a8aa222a8da7c67b4",
+      "git_blob_expected": "3bae45535e98f02f7592fa94917313a6dda11a53",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
@@ -3345,8 +3345,8 @@
       "sha256_raw": "c7d16de5a10b263c9752b9855fb05d8dd03f6c6c2718813d35d9472b004b8951",
       "sha256_lf": "c7d16de5a10b263c9752b9855fb05d8dd03f6c6c2718813d35d9472b004b8951",
       "sha256_crlf": "ce997d03a48f72011b6bb84cf5411082f5ae1f76c9913c2b7c469f6488393bab",
-      "git_blob_expected": "3b88cfaa1e2fd3a0274bfb2e27dcacf2caa9cb35",
-      "git_blob_lf_match": false,
+      "git_blob_expected": "ebb2c286296d2d540844123081c46f023fda5202",
+      "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 0,
       "abs_hit_classes": {},
@@ -11405,7 +11405,5 @@
     }
   ],
   "missing": [],
-  "stale": [
-    "LF 归一化内容与 git blob 不一致: projects/results/ipm8p48s/e63_skip_gate_index_2026-12-29.json"
-  ]
+  "stale": []
 }
