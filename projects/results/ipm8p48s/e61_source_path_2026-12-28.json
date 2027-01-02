@@ -5467,7 +5467,7 @@
       "path": "scripts/slot_profile.py",
       "scope": "scripts",
       "frozen_scope": true,
-      "size_bytes": 10930,
+      "size_bytes": 11516,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [],
@@ -5969,12 +5969,12 @@
       "path": "tests/test_capsule_a.py",
       "scope": "tests",
       "frozen_scope": false,
-      "size_bytes": 3878,
+      "size_bytes": 4127,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [
         {
-          "line": 105,
+          "line": 109,
           "class": "RUN_DIR",
           "redacted": "RUN_DIR/<basename>",
           "role": "CODE_HOST_BOUND",
@@ -5991,7 +5991,7 @@
       "ci_portability": "NON_PORTABLE",
       "replacement_advice": [
         {
-          "line": 105,
+          "line": 109,
           "class": "RUN_DIR",
           "advice": "改用 os.environ.get('MAXWELL_RUN_DIR', tempfile.gettempdir())；测试中优先 tmp_path + monkeypatch.setattr(mod, 'RUN_DIR', str(tmp_path))"
         }
