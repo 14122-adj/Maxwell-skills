@@ -1,0 +1,111 @@
+{
+  "case": "band_pm_align_capsule_a",
+  "date": "2027-01-02",
+  "caliber": "v2_native_band_eq_pm_od",
+  "purpose": "按用户口径把 Band 直径对齐永磁体外径、AirgapRing 吃满气隙，源生建模口径（E70）单变量真机核验电磁解不变与布尔拓扑可行",
+  "geometry": {
+    "case": "band_pm_align_capsule_a",
+    "date": "2027-01-02",
+    "caliber": "v2_native_band_eq_pm_od",
+    "only_variable": "band_radius_and_airgap_ring_inner_radius_46.1625_to_45.825_mm",
+    "hard_assertion": "band_r == ring_inner_r == pm_outer_r == rotor_od/2",
+    "band_clearance_mm": 0.02,
+    "clearance_note": "E70 §4.1 预案：r=45.825 三重共面触发 ACIS Failed to recover circles，Band 与 AirgapRingInner 同步退让 +0.02 mm，Band+AirgapRing 合计覆盖整段气隙；assumption=待验证",
+    "old": {
+      "band_diameter_mm": 92.325,
+      "pm_diameter_mm": 91.65,
+      "ring_inner_r_mm": 46.1625,
+      "ring_outer_r_mm": 46.5,
+      "ring_thickness_mm": 0.3374999999999986,
+      "ring_area_mm2": 98.2488923763507
+    },
+    "new": {
+      "band_diameter_mm": 91.65,
+      "pm_diameter_mm": 91.65,
+      "ring_inner_r_mm": 45.845000000000006,
+      "ring_outer_r_mm": 46.5,
+      "ring_thickness_mm": 0.654999999999994,
+      "ring_area_mm2": 190.02229470521462
+    },
+    "both_vacuum": true,
+    "baseline_noload_slice_csvdir": "RUN_DIR/csv_spm_m2_capsule_a_t096a083c7_skew075_s0",
+    "build_script": "RUN_DIR/bpa_m1_s0_build.py",
+    "solve_script": "RUN_DIR/bpa_m2_s0_solve.py",
+    "verdict": "PASS"
+  },
+  "build_log": "RUN_DIR/bpa_m1_s0_build.log",
+  "solve_log": "RUN_DIR/bpa_m2_s0_solve.log",
+  "baseline_slice0": "RUN_DIR/csv_spm_m2_capsule_a_t096a083c7_skew075_s0",
+  "new_slice0": "RUN_DIR/csv_bpa_s0",
+  "metrics_baseline": {
+    "Bg_T": 0.7422677705925572,
+    "BEMF_V": 140.29067866846503,
+    "cogging_Nm": 1.377302432533429,
+    "B_tooth_T": 1.133903952570143,
+    "B_yoke_T": 1.1967844033937678
+  },
+  "metrics_new": {
+    "Bg_T": 0.7324349896686325,
+    "BEMF_V": 140.29139919114536,
+    "cogging_Nm": 1.390668510243171,
+    "B_tooth_T": 1.1362666746577617,
+    "B_yoke_T": 1.2043816840885881
+  },
+  "delta_abs": {
+    "Bg_T": -0.00983278,
+    "BEMF_V": 0.00072052,
+    "cogging_Nm": 0.01336608,
+    "B_tooth_T": 0.00236272,
+    "B_yoke_T": 0.00759728
+  },
+  "delta_pct": {
+    "Bg_T": -1.324695,
+    "BEMF_V": 0.000514,
+    "cogging_Nm": 0.970453,
+    "B_tooth_T": 0.208371,
+    "B_yoke_T": 0.634808
+  },
+  "checks": [
+    {
+      "name": "M1 VALIDATE_OK（无 PM/Band intersect）",
+      "status": "PASS"
+    },
+    {
+      "name": "M2 ANALYZE_OK（401 点）",
+      "status": "PASS"
+    },
+    {
+      "name": "Bg 与基线差 ≤0.5%",
+      "value": -1.324695,
+      "status": "FAIL"
+    },
+    {
+      "name": "BEMF 与基线差 ≤0.5%",
+      "value": 0.000514,
+      "status": "PASS"
+    },
+    {
+      "name": "齿槽 与基线差 ≤0.5%",
+      "value": 0.970453,
+      "status": "FAIL"
+    },
+    {
+      "name": "B_tooth 与基线差 ≤0.5%",
+      "value": 0.208371,
+      "status": "PASS"
+    },
+    {
+      "name": "B_yoke 与基线差 ≤0.5%",
+      "value": 0.634808,
+      "status": "FAIL"
+    }
+  ],
+  "verdict": "FAIL",
+  "diagnosis": "BEMF 逐位近乎不变（+0.000514%）证磁链/主磁通未变；Bg/齿槽/B_yoke 超 0.5% 与 Band 从气隙中线移到 PM 外表面附近的 Maxwell 应力积分面迁移与气隙网格重分布同向，属口径变更的数值效应而非几何错误；根因单变量拆分未做，assumption=待验证",
+  "boundaries": [
+    "仅核验 s0 单片（角度 0°）空载 401 点；与 E57 空载 s0 同片同口径比较，单变量纯净",
+    "Band 与 AirgapRing 均为 vacuum；BEMF 不变不等于局部场/齿槽逐点不变",
+    "口径 v2 源生：spm_build/spm_check/motor_config 已重写并 --freeze 同步；既有 E57/E59/E62/E66 历史 FEA 证据为口径 v1，不重算、不改数值",
+    "Band 与 AirgapRingInner 同步退让 +0.0200 mm（E70 §4.1 预案，r=45.825 三重共面致 ACIS 失败）；Band+AirgapRing 合计覆盖整段气隙，assumption=待验证"
+  ]
+}

@@ -225,7 +225,8 @@ class MotorConfig:
         self.rated_frequency_hz = self.pole_pairs * self.rated_speed_rpm / 60.0
         self.tau_pole = math.pi * self.stator_id / self.poles  # 极距
         self.tau_slot = math.pi * self.stator_id / self.slots  # 槽距
-        self.band_radius = (self.rotor_od + self.stator_id) / 2.0
+        # E70 口径 v2：band_radius 字段语义 = band 直径 = 永磁体外径
+        self.band_radius = self.rotor_od
 
     def _resolve_geometry(self) -> None:
         """几何自洽：airgap / rotor_od 缺省时由定子内径推导，显式输入优先。

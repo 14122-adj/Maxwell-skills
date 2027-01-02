@@ -3,7 +3,8 @@
 """SPM 贴片平行充磁建模护栏（2026-11-26）
 
 钉住三件在 SPM_DESIGN.md 里写错会静默出错的事：
-  1. 贴片外表面必须回到 rotor_od/2=45.825 ⇒ 气隙仍 0.675、Band 仍 46.1625；
+  1. 贴片外表面必须回到 rotor_od/2=45.825 ⇒ 气隙仍 0.675、Band 半径 45.825
+     (=PM 外径半径，E70 口径 v2)、AirgapRing 吃满整气隙；
      若按 SPM_DESIGN.md §2 的 43.7825 会把 Band 切进磁钢。
   2. 8 块磁钢极性 NSNSNSNS；平行充磁矢量 = sign·u(k·45°)，不是辐射状。
   3. 定子/绕组/网格与 IPM 同源，只有转子段变化（sheet=109=5+8+96）。
@@ -35,10 +36,13 @@ def test_spm_geometry_selfconsistent():
     assert snap["glue_gap"] == pytest.approx(0.02, abs=1e-9)
     assert snap["pm_inner_r"] - snap["iron_r"] == pytest.approx(0.02, abs=1e-9)
     assert snap["airgap"] == pytest.approx(0.675, abs=1e-9)
-    # Band 与 AirgapRing 沿用 IPM（不重复扣气隙）
-    assert snap["band_r"] == pytest.approx(46.1625, abs=1e-9)
-    assert snap["ring_inner_r"] == pytest.approx(46.1625, abs=1e-9)
-    assert snap["ring_area"] == pytest.approx(math.pi * (46.5 ** 2 - 46.1625 ** 2), rel=1e-9)
+    # E70 口径 v2：Band 直径 = 永磁体外径；AirgapRing 吃满整气隙
+    assert snap["band_r"] == pytest.approx(45.825, abs=1e-9)
+    assert snap["ring_inner_r"] == pytest.approx(45.825, abs=1e-9)
+    assert snap["band_diameter"] == pytest.approx(91.65, abs=1e-9)
+    assert snap["ring_thickness"] == pytest.approx(0.675, abs=1e-9)
+    assert snap["band_r"] == snap["ring_inner_r"] == snap["pm_outer_r"]
+    assert snap["ring_area"] == pytest.approx(math.pi * (46.5 ** 2 - 45.825 ** 2), rel=1e-9)
     assert snap["n_sheets"] == 109
 
 
@@ -80,7 +84,7 @@ def test_spm_build_script_has_required_blocks():
     assert '"DirComp1:=", "1", "DirComp2:=", "0"' in text
     assert '"DirComp1:=", "-0.707107", "DirComp2:=", "-0.707107"' in text
     assert 'Mesh_Airgap' in text and '"MaxLength:=", "0.15mm"' in text
-    assert 'band_r = (91.65 + 93) / 4.0' in text
+    assert 'band_r = 91.65 / 2.0  # = 永磁体外径 r=45.8250 mm' in text
     assert text.count("CPS = 10") == 1
     assert "CURRENTS = " in text and '"A": "0A"' in text
 
@@ -92,8 +96,8 @@ def test_spm_core_od_single_variable_scan():
         cfg.spm_core_od = core
         snap = spm_build.spm_snapshot(cfg)
         assert snap["airgap"] == pytest.approx(0.675, abs=1e-9)
-        assert snap["band_r"] == pytest.approx(46.1625, abs=1e-9)
-        assert snap["ring_area"] == pytest.approx(98.248892, rel=1e-5)
+        assert snap["band_r"] == pytest.approx(45.825, abs=1e-9)
+        assert snap["ring_area"] == pytest.approx(195.782090676, rel=1e-9)
 
 
 def test_spm_rotor_init_deg_identity():
@@ -129,7 +133,7 @@ def test_spm_rotor_init_deg_rotates_geometry_and_vectors():
             assert math.hypot(x1, y1) == pytest.approx(math.hypot(x0, y0), abs=1e-9)
     snap = spm_build.spm_snapshot(rc)
     assert snap["airgap"] == pytest.approx(0.675, abs=1e-9)
-    assert snap["band_r"] == pytest.approx(46.1625, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(45.825, abs=1e-9)
 
 
 def test_spm_cps_knob_writes_conductor_number_only():
@@ -146,7 +150,7 @@ def test_spm_cps_knob_writes_conductor_number_only():
     snap = spm_build.spm_snapshot(c8)
     assert snap["pm_t"] == pytest.approx(0.65, abs=1e-9)
     assert snap["airgap"] == pytest.approx(0.675, abs=1e-9)
-    assert snap["band_r"] == pytest.approx(46.1625, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(45.825, abs=1e-9)
     # 与 cps=10 同几何对比：除 CPS 行外生成脚本逐字一致
     c10 = replace(c8, conductors_per_slot=10)
     text10 = spm_build.build_script(c10, log_path="D:/ANSYS_Run/spm_c8.log")
@@ -222,8 +226,8 @@ def test_od120_scaled_geometry_selfconsistent():
     assert cfg.stack_length == pytest.approx(200.0, abs=1e-9)
     assert cfg.rotor_id == pytest.approx(12.0 * 2, abs=1e-9)
     assert snap["pm_t"] == pytest.approx(0.52, abs=1e-9)
-    assert snap["band_r"] == pytest.approx(36.93, abs=1e-9)
-    assert snap["ring_inner_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(36.66, abs=1e-9)
+    assert snap["ring_inner_r"] == pytest.approx(36.66, abs=1e-9)
     assert snap["airgap"] == pytest.approx(0.54, abs=1e-9)
     assert snap["n_sheets"] == 109
     assert (0.52 / 0.54) == pytest.approx(0.65 / 0.675, rel=1e-12)
@@ -283,7 +287,8 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
 
     哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
-    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）后由 596932762444214e → 7078942b4f6fb8a1。
+    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）→ 7078942b4f6fb8a1；
+    E70 口径 v2（Band=PM 外径、AirgapRing 吃满气隙）→ b8b001b17e1335fb。
     本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
     （槽型由 test_ipm_8p48s 钉）。
     """
@@ -291,7 +296,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "7078942b4f6fb8a1"
+    assert h == "b8b001b17e1335fb"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)
@@ -313,8 +318,8 @@ def test_od120_scaled_geometry_selfconsistent():
     assert cfg.stack_length == pytest.approx(200.0, abs=1e-9)
     assert cfg.rotor_id == pytest.approx(12.0 * 2, abs=1e-9)
     assert snap["pm_t"] == pytest.approx(0.52, abs=1e-9)
-    assert snap["band_r"] == pytest.approx(36.93, abs=1e-9)
-    assert snap["ring_inner_r"] == pytest.approx(36.93, abs=1e-9)
+    assert snap["band_r"] == pytest.approx(36.66, abs=1e-9)
+    assert snap["ring_inner_r"] == pytest.approx(36.66, abs=1e-9)
     assert snap["airgap"] == pytest.approx(0.54, abs=1e-9)
     assert snap["n_sheets"] == 109
     assert (0.52 / 0.54) == pytest.approx(0.65 / 0.675, rel=1e-12)
@@ -324,7 +329,8 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     """OD120 参数化不得改 OD150 默认 build_script 一字节（缩放域只在 scale<1 生效）。
 
     哈希随槽型演进：2026-11-29 A 方案（Bs1 1.5→1.0 消台阶 / Hs2 13.5→16.5 /
-    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）后由 596932762444214e → 7078942b4f6fb8a1。
+    yoke 15→12、2026-12-04 y_pad 0.14→0.1248）→ 7078942b4f6fb8a1；
+    E70 口径 v2（Band=PM 外径、AirgapRing 吃满气隙）→ b8b001b17e1335fb。
     本测试钉的是「OD120 缩放不得影响 OD150」，不是钉死槽型尺寸
     （槽型由 test_ipm_8p48s 钉）。
     """
@@ -332,7 +338,7 @@ def test_od150_build_script_unchanged_by_od120_scaling():
     cfg = spm_build.SPMConfig()
     text = spm_build.build_script(cfg)
     h = hashlib.sha256(text.encode()).hexdigest()[:16]
-    assert h == "7078942b4f6fb8a1"
+    assert h == "b8b001b17e1335fb"
     # 绕组扫描域 scale=1 与不传参逐位一致
     import ipm_geom
     a = ipm_geom.coil_layers(cfg, scale=1.0)

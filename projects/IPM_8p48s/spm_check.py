@@ -6,7 +6,7 @@
 关键新增判据（相对 ipm_m1_check）：
   - 8 块贴片（非 16 块 V），极性 N/S 交替
   - 平行充磁每极矢量与极轴符号一致（相邻极轴差 45°）
-  - 气隙 0.675、Band 46.1625、AirgapRing 46.5/46.1625（贴片外表面不侵入气隙）
+  - E70 口径 v2：气隙 0.675、Band=PM 外径（r=45.825）、AirgapRing 46.5/45.825（厚 0.675 吃满气隙）
   - 无 intersect（真机 ValidateDesign OK）
 不写任何 FEA 性能结论。
 
@@ -84,7 +84,7 @@ def check(cfg, log: dict, aedt_path: str, vectors_read: list | None = None) -> d
                        value=round(d_rt, 5), limit=0.05,
                        status="PASS" if d_rt <= 0.05 else "FAIL"))
     d_ring = rel(log["areas"].get("AirgapRing", 0.0), snap["ring_area"])
-    checks.append(dict(name="气隙环面积 = π(46.5²−46.1625²)（偏差%）",
+    checks.append(dict(name="气隙环面积 = π((stator_id/2)²−(rotor_od/2)²)（偏差%）",
                        value=round(d_ring, 5), limit=0.05,
                        status="PASS" if d_ring <= 0.05 else "FAIL"))
 
@@ -112,15 +112,15 @@ def check(cfg, log: dict, aedt_path: str, vectors_read: list | None = None) -> d
                        status="PASS" if vec_ok else "FAIL"))
 
     # 气隙自洽：贴片外表面 = rotor_od/2，气隙 = (stator_id−rotor_od)/2。
-    # 判据从 cfg 推导而非写死 0.675/46.1625，使 OD120 缩放版复用同一自检
-    # （OD150 默认 cfg 仍得 0.675 / 46.1625，逐位不变）。
+    # E70 口径 v2：Band 直径 = 永磁体外径（band_r = rotor_od/2），
+    # AirgapRing 吃满整段气隙；判据从 cfg 推导使 OD120 缩放版复用同一自检。
     gap = snap["airgap"]
     gap_want = (cfg.stator_id - cfg.rotor_od) / 2.0
-    band_want = (cfg.rotor_od + cfg.stator_id) / 4.0
+    band_want = cfg.rotor_od / 2.0
     checks.append(dict(name="气隙 = (stator_id−rotor_od)/2 mm", value=round(gap, 6),
                        limit=round(gap_want, 6),
                        status="PASS" if abs(gap - gap_want) < 1e-6 else "FAIL"))
-    checks.append(dict(name="Band 半径 = 气隙中线", value=round(snap["band_r"], 6),
+    checks.append(dict(name="Band 半径 = 永磁体外径半径", value=round(snap["band_r"], 6),
                        limit=round(band_want, 6),
                        status="PASS" if abs(snap["band_r"] - band_want) < 1e-6 else "FAIL"))
 

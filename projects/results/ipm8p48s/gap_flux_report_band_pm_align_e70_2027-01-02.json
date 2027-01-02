@@ -1,0 +1,26 @@
+{
+  "case": "band_pm_align_e70",
+  "date": "2027-01-02",
+  "stage": "E70",
+  "scope": "s0 单片（0°）空载 401 点（非三片斜槽平均）",
+  "source_avg_csvdir": "RUN_DIR/csv_bpa_s0",
+  "Bg_b_max_T": 0.7324349896686325,
+  "Br_max_T": 0.7265620159091596,
+  "Bt_max_T": 0.17636037174919061,
+  "h12_pct_avg": 1.5671,
+  "r_gap_mm": 46.30250000001774,
+  "circumference_mm": 290.92718768579425,
+  "n_points_half_pole": 181,
+  "n_points_full_circle": 2896,
+  "images": {
+    "wave": "projects/results/figures/2027-01-02/gap_flux_band_pm_align_e70.png",
+    "circle_br_bt": "projects/results/figures/2027-01-02/gap_circle_br_bt_band_pm_align_e70.png",
+    "circle_br": "projects/results/figures/2027-01-02/gap_circle_br_band_pm_align_e70.png",
+    "dpi": 180
+  },
+  "boundaries": [
+    "Bg 用 |B| 弧峰，不得与 Br_max 混比",
+    "单片局部 h=12 空间谐波不代表三片斜槽平均效果",
+    "纯解析出图零新 AEDT；8 极对称延拓属构造恒等，非独立实测校验"
+  ]
+}

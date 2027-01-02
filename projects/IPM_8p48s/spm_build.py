@@ -8,14 +8,16 @@ SPM_DESIGN.md §4 要求"只改转子，定子/绕组/气隙/电流不动"，且
 （斜槽 0.75 T_avg 27.0286 / 峰峰 3.2855% PASS）。改 ipm_build.py 会打断 IPM 证据链。
 本文件**只 import** ipm_geom / ipm_winding 的定子与绕组几何，转子段独立重写。
 
-几何自洽（关键，与 SPM_DESIGN.md §2 的口径差异已写账本 I31）
+几何自洽（关键，与 SPM_DESIGN.md §2 的口径差异已写账本 I31；E70 口径 v2）
 -------------------------------------------------------------
 转子铁芯 OD 86.89 (r=43.445)，贴片厚 2.38 ⇒ 磁钢外表面 r=45.825，
-恰好等于 IPM 转子 OD 半径 (91.65/2)。故气隙 0.675、Band=46.1625、
-AirgapRing 46.5/46.1625（厚 0.3375）、Mesh_Airgap 0.15mm（2.58 层）
-**全部沿用 IPM，一字不改**。SPM_DESIGN.md 里"Band=43.7825 / 环厚 2.7175"
-把贴片占据的空间重复扣成气隙，会导致 Band 切过磁钢 (43.445–45.825)，
-物理不成立；本实现取自洽值，FEA 用气隙场探针实测复核（assumption=待验证）。
+恰好等于 IPM 转子 OD 半径 (91.65/2)。E70 起 Band 直径 = 永磁体外径
+（band_r = rotor_od/2 = 45.825，与 PM 外圆共面），AirgapRing 吃满整段
+气隙（内半径 45.825 / 外半径 46.5 / 厚 0.675 = airgap），Mesh_Airgap
+0.15mm 覆盖全气隙（0.675/0.15 = 4.5 层；OD120 缩放版 0.54/0.15 = 3.6 层）。
+SPM_DESIGN.md 里"Band=43.7825 / 环厚 2.7175"把贴片占据的空间重复扣成气隙，
+会导致 Band 切过磁钢 (43.445–45.825)，物理不成立；本实现取自洽值，
+FEA 用气隙场探针实测复核（assumption=待验证）。
 
 平行充磁：每极一恒定矢量沿自身极轴 θ=k·45°，N(+)/S(−) 靠符号翻转，
 相邻极轴差 45°（不是相邻矢量严格反号）——与 scripts/pm_builder.py 2026-11-25
@@ -68,7 +70,7 @@ class SPMConfig(ipm_geom.IPMConfig):
     # 2026-11-26 I32：贴片内表面与铁芯外表面严格共面时，Maxwell 求解器报
     # "Parts PM_01..08 and RotorOuter intersect"（ValidateDesign 不报，Analyze 才报）。
     # 留 0.02 mm 装配胶缝（机械上合理的贴片胶层），铁芯 OD 缩小该量，
-    # 磁钢内外半径与气隙 0.675 / Band 46.1625 一律不变。assumption=待验证。
+    # 磁钢内外半径与气隙 0.675 / Band 45.825(=PM 外半径) 一律不变。assumption=待验证。
     pm_glue_gap: float = 0.02
 
     @property
@@ -181,14 +183,20 @@ def spm_snapshot(cfg: SPMConfig) -> dict:
     r_out = cfg.rotor_od / 2.0
     # 铁芯外半径缩装配胶缝（I32）；贴片内表面仍在 r_core，二者不共面
     rotor_area = math.pi * (cfg.spm_iron_r ** 2 - (cfg.rotor_id / 2.0) ** 2)
-    ring_area = math.pi * ((cfg.stator_id / 2) ** 2 -
-                           (cfg.rotor_od / 2 + cfg.airgap / 2) ** 2)
+    # E70 口径 v2：Band 直径 = 永磁体外径；AirgapRing 吃满整段气隙。
+    ring_area = math.pi * ((cfg.stator_id / 2) ** 2 - r_out ** 2)
+    band_r = cfg.rotor_od / 2.0
+    ring_inner_r = cfg.rotor_od / 2.0
+    if abs(band_r - r_out) > 1e-9 or abs(ring_inner_r - band_r) > 1e-9:
+        raise AssertionError("E70: band_r == ring_inner_r == pm_outer_r")
     return dict(
         core_od=cfg.spm_core_od, iron_r=cfg.spm_iron_r, glue_gap=cfg.pm_glue_gap,
         pm_t=cfg.spm_pm_t, pm_inner_r=r_core, pm_outer_r=r_out,
         airgap=cfg.stator_id / 2 - r_out,
-        band_r=(cfg.rotor_od + cfg.stator_id) / 4.0,
-        ring_inner_r=cfg.rotor_od / 2 + cfg.airgap / 2,
+        band_r=band_r,
+        ring_inner_r=ring_inner_r,
+        band_diameter=cfg.rotor_od,
+        ring_thickness=cfg.airgap,
         ring_area=ring_area, rotor_area=rotor_area,
         magnet_area_each=[round(m["area"], 4) for m in mags],
         magnet_total=round(sum(m["area"] for m in mags), 4),
@@ -412,8 +420,8 @@ def build_script(cfg: SPMConfig, aedt_out: str = AEDT_OUT, currents=None,
 
     # ----------------------------------------------------------------- band
     A("")
-    A("# Band 整圆包住转子铁芯 + 贴片（R=46.1625 = 气隙中线），同 IPM")
-    A("band_r = (%g + %g) / 4.0" % (cfg.rotor_od, cfg.stator_id))
+    A("# Band 直径 = 永磁体外径（对齐 PM 外圆，r=PM 外半径）；AirgapRing 吃满整气隙")
+    A("band_r = %g / 2.0  # = 永磁体外径 r=%.4f mm" % (cfg.rotor_od, cfg.rotor_od / 2.0))
     A("oEditor.CreateCircle(")
     A('    ["NAME:CircleParameters", "XCenter:=", "0mm", "YCenter:=", "0mm",')
     A('     "ZCenter:=", "0mm", "Radius:=", str(band_r) + "mm", "WhichAxis:=", "Z"],')

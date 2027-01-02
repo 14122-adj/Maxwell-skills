@@ -163,13 +163,14 @@ def test_parser_exposes_all_six_groups():
 # 6 组各取一个代表 case，锁住 generate() 产出的建模脚本 SHA-256。
 # E14 只改 solve 模板（根目录非冻结文件）；冻结的 spm_build/ipm_geom/slot_profile
 # 不动，因此这 6 份脚本必须逐字不变。哈希来自 12-07 开工前基线。
+# E70 口径 v2（Band=PM 外径、AirgapRing 吃满气隙）同步更新 6 组锁定哈希
 LOCKED_BUILD_SHA = {
-    "baseline": "171cc4a9fafa56e14960e6dadf3ae52d248e76ac53e139a04ca4095c0b886553",
-    "stator": "9ae0c1e613bddf35c8ce76501295e8ff52826979a3cbd214c3c26fe712e43fbc",
-    "slot": "f986d35bb6b1b17f0b46982bae6581fa3d95310afb2d7a06a2784adadd1c9a67",
-    "winding": "be933b7e05c141f7592eeddf5239b43903ab43198ce3ee53ab7f78b8c1207373",
-    "rotor": "1f6c1b014ca438e66e13c05fa76618d9e97c64f006816cf8a2dd1a51ef1f9d61",
-    "execute": "9d5d07190f0c1bec5c9769eb766a28f6565f6d2da4db2995c4ed743de4ec7c90",
+    "baseline": "d5204d843eeebe7418f045e9e319e3c97e9d3f87408b185af87526615d50db5f",
+    "stator": "cd3974294d683ac882da87f960c36a1dc7df98c421f5870ac8921be0be4e0d20",
+    "slot": "844c68e1d6b9c7b30831c0dc88c4390b224534b91b62af6db51c536f6f417d56",
+    "winding": "5c7adb9ce1aa61b34b0a1d968a773814422dfb6b3a42d60fbb211b30f26b6efd",
+    "rotor": "da5b028dbc61c7ec0ab8043a0320fbfe45fbad6fc83eeacadb0452286ae30c77",
+    "execute": "c23754807a5fe253bcd0349251096c63816eb66a6c6f3561106ba87fb159c87c",
 }
 GROUP_OVERRIDES = {
     "baseline": {}, "stator": {"stator-od": 160.0},

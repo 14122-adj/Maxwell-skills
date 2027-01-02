@@ -62,7 +62,7 @@ def test_i2_probe_matches_brief():
     assert p["matches_brief"] is True
     assert p["gap_r_mm"] == 46.64
     assert p["yoke_r_mm"] == 64.0
-    assert p["band_r_mm"] == 46.5
+    assert p["band_r_mm"] == 46.0
     assert p["n_sheets_expect"] == 109
 
 

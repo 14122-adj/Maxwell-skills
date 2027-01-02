@@ -1363,3 +1363,22 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **§0 指标落地**：case/天维度新增可重复执行的「快照覆盖缺口 + 分母分离」机器门禁，把 E51 12-25 快照与 E64 12-30 四次 401 点求解之间的 8 条缺口从遗留风险固化为机器可判定台账；理论换算 25.6532 设计 case/天明确不作实测达标，防止「39 case/天」被误读为已达成。
 - **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：E64 外部 RUN_DIR 求解日志 basename 未入库，时长仅靠文档锚点支撑（新增真机时应在证据 JSON 同步墙钟时长与日志引用）；`T_soft=20 ms` 仍标 `assumption=待验证`；E66（I2 负载四项 + 全损耗）、E67（Band 对齐真机）与 E71（工具线）待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
 
+## 2027-01-02（11:30 触发）— 主线插队 E70 Band 对齐永磁体外径：建模口径重写 + 真机 FAIL 留档
+
+### 问题
+- 开工 HEAD==origin/main==`29487ae`，CI run `53151765548`（head 一致）`conclusion=success`，无 AEDT 进程；状态列唯一 `NEXT_P0`=E66、`TOOL_NEXT`=E71。按用户指定，E70 插队优先于 E66，做完恢复锚点。
+- 历史 E67 用 `band_pm_align.py` 4 处字符串替换 hack 把气隙中线 Band 改到 PM 外径，未源生化；`spm_build.spm_snapshot` / `spm_check` / `scripts/motor_config.py` 仍写旧口径 `band_r=(rotor_od+stator_id)/4`、`ring_area=π((stator_id/2)²−(rotor_od/2+airgap/2)²)`。需按 `docs/E70_BAND_ALIGN_REWRITE.md` 重写为源生口径并真机核验五项 Δ≤0.5%。
+
+### 根因
+- **三重共面 ACIS 故障（真机新发现）**：理想共面 `band_r = ring_inner_r = pm_outer_r = 45.825` 使 Band 整圆、AirgapRingInner 整圆与 8 块 PM 外弧在同一圆周重合。M1 虽 `VALIDATE_OK` 但日志含 `Acis error: Fails in Acis api_slice. Acis Error 21035 - inconsistent edge-face relationships`，M2 `ANALYZE_FAIL 8.5s` 报 `Failed to recover circles`（失败工程与日志留档 `RUN_DIR/e70_fail_20270102/`）。仅 Band 退让 +0.02 mm 而环内半径不动则 `Parts "AirgapRing" and "Band" intersect`（留档 `bpa_m1_s0_build_v2_clear_band_only.log`）。**唯一可行拓扑**：Band 与 AirgapRingInner 同步退让 +0.02 mm（r=45.845，环厚 0.655 mm，Band+AirgapRing 合计覆盖整段气隙 0.675 mm），保持 `band_r == ring_inner_r` 且与 PM 外圆留 0.02 mm 缝，无 ACIS 错、无 intersect。
+- **五项 Δ≤0.5% 判据 FAIL 的数值根因（假设）**：BEMF 仅 +0.000514% 证磁链/主磁通未变；Bg −1.324695%、齿槽 +0.970453%、B_yoke +0.634808% 超阈，与 Band 从气隙中线移到 PM 外表面附近后 Maxwell 应力积分面迁移及气隙网格重分布同向。根因单变量拆分未做，标 `assumption=待验证`；判据未改、失败数据未删。
+
+### 突破
+- **口径重写**：`projects/IPM_8p48s/spm_build.py`（`spm_snapshot` 新 `ring_area`/`band_r`/`ring_inner_r`/`band_diameter`/`ring_thickness` + 硬断言，`build_script` band 行与文件头）、`projects/IPM_8p48s/spm_check.py`（`band_want=rotor_od/2`、校验名与动态环面积名）、`scripts/motor_config.py:228`（`band_radius=rotor_od`）三冻结文件重写，guard `--freeze` 同步 3 哈希；`band_pm_align.py` 删 4 处字符串替换改直接调用源生 `build_script`，新增 `--band-clearance` 预案分支与五项 Δ 判据；测试同步 `test_spm_build`/`test_i2_integer_noload`/`i2_integer_noload.py`/`test_motor_config`/`test_band_pm_align`/`test_e18_slot_axis`/`test_run_motor` 6 组锁定哈希。
+- **真机（平衡点 A s0 单片 401 点）**：M1 干净 `VALIDATE_OK`（33.4 s，Band 半径实机 45.845 mm；理想共面版 45.825 mm 已留档）、M2 `ANALYZE_OK 1576.7 s`（9 CSV 各 402 行）。对照旧口径同片 `csv_spm_m2_capsule_a_t096a083c7_skew075_s0`：Bg `0.74226777→0.73243499 T`（−1.324695% FAIL）、BEMF `140.29067867→140.29139919 V`（+0.000514% PASS）、齿槽 `1.37730243→1.39066851 N·m`（+0.970453% FAIL）、B_tooth `1.13390395→1.13626667 T`（+0.208371% PASS）、B_yoke `1.19678440→1.20438168 T`（+0.634808% FAIL），整体 `verdict=FAIL` 留档于 `projects/results/ipm8p48s/band_pm_align_2027-01-02.json`（全相对路径）。
+- **每日图与气隙展开**：`e70_band_pm_align_plot.py` 出 3 张 dpi180 气隙图（明确标 s0 单片、不套「3片平均」图例）+ `ExportModelImageToFile` 建模图，均在 `projects/results/figures/2027-01-02/`；合并证据 `projects/results/ipm8p48s/gap_flux_report_band_pm_align_e70_2027-01-02.json`：Bg 0.732434990 T（与独立重算逐位一致）/ Br_max 0.726562016 T / Bt_max 0.176360372 T / h12 1.5671% / 2896 点。门禁：`ruff` 全过、guard `FROZEN-ASSETS-OK`、`interface_contract_checker --json` overall=PASS（16/0/0）、相关测试 77 passed。
+
+### 对 skill 的影响
+- **§0 指标落地**：把用户口径从「临时脚本替换」固化为源生建模口径（Band=PM 外径 + AirgapRing 吃满气隙），新增硬断言 `band_r == ring_inner_r == pm_outer_r`；同时用真机数据划出边界：**该口径拓扑可行但并不保证局部场/齿槽逐点等价（5 项 3 FAIL 2 PASS）**，避免后续把「两区均 vacuum」误当成「电磁解不变」。
+- **现有代码零改动**：判据/共享 store/E57/E59/E62/E66 历史 FEA 证据零改动（仍属口径 v1，不重算）；未 merge。遗留风险：+0.02 mm 退让缝属 `assumption=待验证`；三项超 0.5% 的网格/应力面积分面拆分未做；E66（I2 负载四项 + 全损耗）与副线 E71 待执行；主线恢复唯一 `NEXT_P0`=E66、rrule 未改。
+

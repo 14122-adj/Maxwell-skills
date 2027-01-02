@@ -46,7 +46,7 @@ class TestDerivedGeometry:
         assert cfg.airgap == pytest.approx(0.675)
         assert cfg.rotor_od == pytest.approx(91.65)
         assert cfg.rotor_od / 2 == pytest.approx(45.825)  # 生成物 RotorOuter
-        assert cfg.band_radius == pytest.approx((91.65 + 93.0) / 2)
+        assert cfg.band_radius == pytest.approx(91.65)  # E70: band 直径 = PM 外径
         assert not [i for i in cfg.validate() if i.startswith("ERROR")]
 
     def test_large_machine_dsi_gt_135_6(self) -> None:

@@ -219,7 +219,7 @@ def probe_audit(cfg) -> dict:
         rotor_area_expect_mm2=snap["rotor_area"],
         n_sheets_expect=snap["n_sheets"],
         matches_brief=(abs(gap_r - 46.64) < 1e-9 and abs(yoke_r - 64.0) < 1e-9
-                       and abs(snap["band_r"] - 46.5) < 1e-9),
+                       and abs(snap["band_r"] - 46.0) < 1e-9),
     )
 
 

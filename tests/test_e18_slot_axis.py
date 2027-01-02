@@ -138,5 +138,5 @@ def test_generated_script_contains_hs2_and_frozen_rotor():
     assert "(61.35, 0)" in text  # Hs2=14.85 ⇒ 槽底 x4 = 46.5 + 14.85
     assert "(59.6, -1.75)" in text  # Rs=1.75 相切点随槽深下移
     assert "5611.117036" in text  # 转子铁芯面积与 E17 逐位一致（转子侧零动）
-    assert "98.248892" in text  # 气隙环面积逐位一致
+    assert "195.782091" in text  # E70 口径 v2：气隙环吃满整气隙，面积逐位一致
     assert "CPS = 7" in text
