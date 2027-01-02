@@ -33,16 +33,16 @@
     }
   ],
   "totals": {
-    "files": 296,
-    "parse_ok": 295,
+    "files": 298,
+    "parse_ok": 297,
     "parse_errors": 1,
-    "files_with_abs_hits": 88,
-    "abs_hits_total": 244,
+    "files_with_abs_hits": 90,
+    "abs_hits_total": 247,
     "role_counts": {
       "CODE_HOST_BOUND": 135,
-      "DOC_MENTION": 31,
-      "GUARD_FIXTURE": 35,
-      "PATTERN_CONSTANT": 34,
+      "DOC_MENTION": 32,
+      "GUARD_FIXTURE": 36,
+      "PATTERN_CONSTANT": 35,
       "REGEX_PATTERN": 8,
       "TEXT_MENTION": 1
     },
@@ -50,20 +50,20 @@
       "ANSYS_INSTALL": 16,
       "MCP_SERVER": 6,
       "MOTORCAD_INSTALL": 2,
-      "OTHER_ABS": 94,
+      "OTHER_ABS": 96,
       "REPO_ROOT": 5,
-      "RUN_DIR": 121
+      "RUN_DIR": 122
     },
     "portability_counts": {
-      "GUARD_ONLY": 13,
+      "GUARD_ONLY": 14,
       "NON_PORTABLE": 66,
-      "PORTABLE": 217
+      "PORTABLE": 218
     },
     "run_dir_assignment_files": 15,
     "code_host_bound_hits": 135,
-    "guard_fixture_hits": 35,
+    "guard_fixture_hits": 36,
     "skip_gate_calls": 24,
-    "git_blob_lf_match": 296,
+    "git_blob_lf_match": 298,
     "hard_checks_total": 12,
     "hard_checks_pass": 12
   },
@@ -71,27 +71,27 @@
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 296 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 298 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 295/296，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 297/298，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 296/296（CI 检出内容确定）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 298/298（CI 检出内容确定）"
     },
     {
       "id": "ABS_HITS_REDACTED_AND_TAXONOMIZED",
       "verdict": "PASS",
-      "detail": "绝对路径字面量 244 处，角色/类别全登记，命中脱敏 244/244"
+      "detail": "绝对路径字面量 247 处，角色/类别全登记，命中脱敏 247/247"
     },
     {
       "id": "CI_PORTABILITY_CLASSIFIED",
       "verdict": "PASS",
-      "detail": "逐文件 CI 可移植性：NON_PORTABLE=66 / GUARD_ONLY=13 / PORTABLE=217"
+      "detail": "逐文件 CI 可移植性：NON_PORTABLE=66 / GUARD_ONLY=14 / PORTABLE=218"
     },
     {
       "id": "RUN_DIR_HOST_BINDING_ACCOUNTED",
@@ -2303,6 +2303,35 @@
       "abs_hits": [],
       "role_counts": {},
       "class_counts": {},
+      "run_dir_assignment_lines": [],
+      "ci_portability": "PORTABLE",
+      "replacement_advice": [],
+      "skip_gates": 0,
+      "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e71_sampling_caliber_index.py",
+      "scope": "root",
+      "frozen_scope": false,
+      "size_bytes": 37369,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 3,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "DOC_MENTION",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "DOC_MENTION": 1
+      },
+      "class_counts": {
+        "OTHER_ABS": 1
+      },
       "run_dir_assignment_lines": [],
       "ci_portability": "PORTABLE",
       "replacement_advice": [],
@@ -7164,6 +7193,44 @@
         },
         {
           "line": 238,
+          "class": "RUN_DIR",
+          "redacted": "RUN_DIR/<basename>",
+          "role": "GUARD_FIXTURE",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "GUARD_FIXTURE": 1,
+        "PATTERN_CONSTANT": 1
+      },
+      "class_counts": {
+        "OTHER_ABS": 1,
+        "RUN_DIR": 1
+      },
+      "run_dir_assignment_lines": [],
+      "ci_portability": "GUARD_ONLY",
+      "replacement_advice": [],
+      "skip_gates": 0,
+      "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_e71_sampling_caliber.py",
+      "scope": "tests",
+      "frozen_scope": false,
+      "size_bytes": 11418,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 104,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 267,
           "class": "RUN_DIR",
           "redacted": "RUN_DIR/<basename>",
           "role": "GUARD_FIXTURE",
