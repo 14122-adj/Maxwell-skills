@@ -1,0 +1,1199 @@
+{
+  "case": "bpa_e70_s0",
+  "date": "2027-01-02",
+  "stage": "周检目标④ 网格剖分（真机 ExportMeshStats 统计 + 判定 + 面板图）",
+  "source": {
+    "stats_txt": "RUN_DIR/meshstats_bpa_probe.txt",
+    "aedt": "RUN_DIR/M2_bpa_s0.aedt",
+    "generator": "AEDT 2021.1 oDesign.GenerateMesh + ExportMeshStats（docs/MAXWELL_INTERNALS.md §18）"
+  },
+  "mesh": {
+    "total_elements": 65124,
+    "n_objects": 109,
+    "groups": {
+      "Region": {
+        "n_objects": 1,
+        "num_elements": 11161,
+        "num_elements_pct": 17.14,
+        "rms_edge_weighted_mm": 1.61239,
+        "max_edge_mm": 13.0964,
+        "min_edge_mm": 0.052272
+      },
+      "Stator": {
+        "n_objects": 1,
+        "num_elements": 19022,
+        "num_elements_pct": 29.21,
+        "rms_edge_weighted_mm": 1.08703,
+        "max_edge_mm": 6.26093,
+        "min_edge_mm": 0.061466
+      },
+      "Rotor": {
+        "n_objects": 1,
+        "num_elements": 3781,
+        "num_elements_pct": 5.81,
+        "rms_edge_weighted_mm": 1.91892,
+        "max_edge_mm": 11.5523,
+        "min_edge_mm": 0.193455
+      },
+      "PM": {
+        "n_objects": 8,
+        "num_elements": 4587,
+        "num_elements_pct": 7.04,
+        "rms_edge_weighted_mm": 0.371685,
+        "max_edge_mm": 0.975732,
+        "min_edge_mm": 0.042258
+      },
+      "Band": {
+        "n_objects": 1,
+        "num_elements": 8256,
+        "num_elements_pct": 12.68,
+        "rms_edge_weighted_mm": 0.468401,
+        "max_edge_mm": 7.5,
+        "min_edge_mm": 0.00029
+      },
+      "AirgapRing": {
+        "n_objects": 1,
+        "num_elements": 16090,
+        "num_elements_pct": 24.71,
+        "rms_edge_weighted_mm": 0.166334,
+        "max_edge_mm": 0.363083,
+        "min_edge_mm": 0.00029
+      },
+      "Coil": {
+        "n_objects": 96,
+        "num_elements": 2227,
+        "num_elements_pct": 3.42,
+        "rms_edge_weighted_mm": 1.242027,
+        "max_edge_mm": 3.54853,
+        "min_edge_mm": 0.356401
+      }
+    },
+    "per_object": [
+      {
+        "object": "Region",
+        "group": "Region",
+        "num_elements": 11161,
+        "min_edge_mm": 0.052272,
+        "max_edge_mm": 13.0964,
+        "rms_edge_mm": 1.61239,
+        "mean_elem_area_mm2": 1.02999
+      },
+      {
+        "object": "StatorOuter",
+        "group": "Stator",
+        "num_elements": 19022,
+        "min_edge_mm": 0.061466,
+        "max_edge_mm": 6.26093,
+        "rms_edge_mm": 1.08703,
+        "mean_elem_area_mm2": 0.460413
+      },
+      {
+        "object": "RotorOuter",
+        "group": "Rotor",
+        "num_elements": 3781,
+        "min_edge_mm": 0.193455,
+        "max_edge_mm": 11.5523,
+        "rms_edge_mm": 1.91892,
+        "mean_elem_area_mm2": 1.48596
+      },
+      {
+        "object": "PM_01",
+        "group": "PM",
+        "num_elements": 545,
+        "min_edge_mm": 0.069367,
+        "max_edge_mm": 0.975731,
+        "rms_edge_mm": 0.376089,
+        "mean_elem_area_mm2": 0.0520313
+      },
+      {
+        "object": "PM_02",
+        "group": "PM",
+        "num_elements": 590,
+        "min_edge_mm": 0.047332,
+        "max_edge_mm": 0.975732,
+        "rms_edge_mm": 0.367597,
+        "mean_elem_area_mm2": 0.0480628
+      },
+      {
+        "object": "PM_03",
+        "group": "PM",
+        "num_elements": 563,
+        "min_edge_mm": 0.042258,
+        "max_edge_mm": 0.975731,
+        "rms_edge_mm": 0.374662,
+        "mean_elem_area_mm2": 0.0503678
+      },
+      {
+        "object": "PM_04",
+        "group": "PM",
+        "num_elements": 595,
+        "min_edge_mm": 0.047332,
+        "max_edge_mm": 0.964245,
+        "rms_edge_mm": 0.368659,
+        "mean_elem_area_mm2": 0.0476589
+      },
+      {
+        "object": "PM_05",
+        "group": "PM",
+        "num_elements": 543,
+        "min_edge_mm": 0.069367,
+        "max_edge_mm": 0.975731,
+        "rms_edge_mm": 0.376792,
+        "mean_elem_area_mm2": 0.0522229
+      },
+      {
+        "object": "PM_06",
+        "group": "PM",
+        "num_elements": 601,
+        "min_edge_mm": 0.047332,
+        "max_edge_mm": 0.975732,
+        "rms_edge_mm": 0.36444,
+        "mean_elem_area_mm2": 0.0471831
+      },
+      {
+        "object": "PM_07",
+        "group": "PM",
+        "num_elements": 563,
+        "min_edge_mm": 0.042258,
+        "max_edge_mm": 0.975731,
+        "rms_edge_mm": 0.374646,
+        "mean_elem_area_mm2": 0.0503678
+      },
+      {
+        "object": "PM_08",
+        "group": "PM",
+        "num_elements": 587,
+        "min_edge_mm": 0.047332,
+        "max_edge_mm": 0.975732,
+        "rms_edge_mm": 0.371772,
+        "mean_elem_area_mm2": 0.0483084
+      },
+      {
+        "object": "Band",
+        "group": "Band",
+        "num_elements": 8256,
+        "min_edge_mm": 0.00029,
+        "max_edge_mm": 7.5,
+        "rms_edge_mm": 0.468401,
+        "mean_elem_area_mm2": 0.0916031
+      },
+      {
+        "object": "AirgapRing",
+        "group": "AirgapRing",
+        "num_elements": 16090,
+        "min_edge_mm": 0.00029,
+        "max_edge_mm": 0.363083,
+        "rms_edge_mm": 0.166334,
+        "mean_elem_area_mm2": 0.0118145
+      },
+      {
+        "object": "Coil_T01",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.475937,
+        "max_edge_mm": 3.54853,
+        "rms_edge_mm": 1.38497,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_B01",
+        "group": "Coil",
+        "num_elements": 23,
+        "min_edge_mm": 0.420474,
+        "max_edge_mm": 3.54853,
+        "rms_edge_mm": 1.24817,
+        "mean_elem_area_mm2": 0.575895
+      },
+      {
+        "object": "Coil_T02",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.653543,
+        "max_edge_mm": 3.37334,
+        "rms_edge_mm": 1.44975,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B02",
+        "group": "Coil",
+        "num_elements": 16,
+        "min_edge_mm": 0.470943,
+        "max_edge_mm": 3.37334,
+        "rms_edge_mm": 1.55076,
+        "mean_elem_area_mm2": 0.827849
+      },
+      {
+        "object": "Coil_T03",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.3996,
+        "max_edge_mm": 2.82906,
+        "rms_edge_mm": 1.02497,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B03",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.581722,
+        "max_edge_mm": 2.82906,
+        "rms_edge_mm": 1.44963,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T04",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.428998,
+        "max_edge_mm": 3.41323,
+        "rms_edge_mm": 1.36425,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_B04",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.372609,
+        "max_edge_mm": 3.41323,
+        "rms_edge_mm": 1.16083,
+        "mean_elem_area_mm2": 0.551899
+      },
+      {
+        "object": "Coil_T05",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.405199,
+        "max_edge_mm": 3.3104,
+        "rms_edge_mm": 1.10207,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B05",
+        "group": "Coil",
+        "num_elements": 32,
+        "min_edge_mm": 0.405193,
+        "max_edge_mm": 2.37466,
+        "rms_edge_mm": 1.0556,
+        "mean_elem_area_mm2": 0.413924
+      },
+      {
+        "object": "Coil_T06",
+        "group": "Coil",
+        "num_elements": 19,
+        "min_edge_mm": 0.701511,
+        "max_edge_mm": 3.415,
+        "rms_edge_mm": 1.58054,
+        "mean_elem_area_mm2": 0.697136
+      },
+      {
+        "object": "Coil_B06",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.601988,
+        "max_edge_mm": 3.415,
+        "rms_edge_mm": 1.49792,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T07",
+        "group": "Coil",
+        "num_elements": 28,
+        "min_edge_mm": 0.388406,
+        "max_edge_mm": 2.82865,
+        "rms_edge_mm": 1.13873,
+        "mean_elem_area_mm2": 0.473056
+      },
+      {
+        "object": "Coil_B07",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.43373,
+        "max_edge_mm": 3.39864,
+        "rms_edge_mm": 1.2964,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_T08",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.491929,
+        "max_edge_mm": 1.80546,
+        "rms_edge_mm": 1.05592,
+        "mean_elem_area_mm2": 0.44152
+      },
+      {
+        "object": "Coil_B08",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.535419,
+        "max_edge_mm": 3.37355,
+        "rms_edge_mm": 1.29248,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T09",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.475934,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.6741,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_B09",
+        "group": "Coil",
+        "num_elements": 15,
+        "min_edge_mm": 0.672741,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.52252,
+        "mean_elem_area_mm2": 0.883039
+      },
+      {
+        "object": "Coil_T10",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.391931,
+        "max_edge_mm": 3.35846,
+        "rms_edge_mm": 1.47143,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B10",
+        "group": "Coil",
+        "num_elements": 28,
+        "min_edge_mm": 0.35643,
+        "max_edge_mm": 2.69206,
+        "rms_edge_mm": 1.11325,
+        "mean_elem_area_mm2": 0.473056
+      },
+      {
+        "object": "Coil_T11",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.397293,
+        "max_edge_mm": 2.82882,
+        "rms_edge_mm": 1.02563,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B11",
+        "group": "Coil",
+        "num_elements": 18,
+        "min_edge_mm": 0.780754,
+        "max_edge_mm": 2.82882,
+        "rms_edge_mm": 1.38179,
+        "mean_elem_area_mm2": 0.735866
+      },
+      {
+        "object": "Coil_T12",
+        "group": "Coil",
+        "num_elements": 38,
+        "min_edge_mm": 0.416921,
+        "max_edge_mm": 1.82673,
+        "rms_edge_mm": 0.939628,
+        "mean_elem_area_mm2": 0.348568
+      },
+      {
+        "object": "Coil_B12",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.869451,
+        "max_edge_mm": 3.29416,
+        "rms_edge_mm": 1.4766,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T13",
+        "group": "Coil",
+        "num_elements": 28,
+        "min_edge_mm": 0.453848,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.06836,
+        "mean_elem_area_mm2": 0.473057
+      },
+      {
+        "object": "Coil_B13",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.3935,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.28752,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T14",
+        "group": "Coil",
+        "num_elements": 19,
+        "min_edge_mm": 0.701499,
+        "max_edge_mm": 3.4149,
+        "rms_edge_mm": 1.50243,
+        "mean_elem_area_mm2": 0.697136
+      },
+      {
+        "object": "Coil_B14",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.601996,
+        "max_edge_mm": 3.4149,
+        "rms_edge_mm": 1.49792,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T15",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.386705,
+        "max_edge_mm": 3.41148,
+        "rms_edge_mm": 1.232,
+        "mean_elem_area_mm2": 0.5519
+      },
+      {
+        "object": "Coil_B15",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.433765,
+        "max_edge_mm": 3.41148,
+        "rms_edge_mm": 1.29675,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_T16",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.491166,
+        "max_edge_mm": 3.36008,
+        "rms_edge_mm": 1.24091,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_B16",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.535363,
+        "max_edge_mm": 3.36008,
+        "rms_edge_mm": 1.29189,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T17",
+        "group": "Coil",
+        "num_elements": 25,
+        "min_edge_mm": 0.475894,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.26617,
+        "mean_elem_area_mm2": 0.529823
+      },
+      {
+        "object": "Coil_B17",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.420509,
+        "max_edge_mm": 1.78192,
+        "rms_edge_mm": 1.03162,
+        "mean_elem_area_mm2": 0.441519
+      },
+      {
+        "object": "Coil_T18",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.392124,
+        "max_edge_mm": 3.37345,
+        "rms_edge_mm": 1.47388,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B18",
+        "group": "Coil",
+        "num_elements": 16,
+        "min_edge_mm": 0.470943,
+        "max_edge_mm": 3.37345,
+        "rms_edge_mm": 1.53249,
+        "mean_elem_area_mm2": 0.827849
+      },
+      {
+        "object": "Coil_T19",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.397696,
+        "max_edge_mm": 2.82872,
+        "rms_edge_mm": 1.04249,
+        "mean_elem_area_mm2": 0.441519
+      },
+      {
+        "object": "Coil_B19",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.526187,
+        "max_edge_mm": 2.82872,
+        "rms_edge_mm": 1.31088,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T20",
+        "group": "Coil",
+        "num_elements": 38,
+        "min_edge_mm": 0.416936,
+        "max_edge_mm": 1.82672,
+        "rms_edge_mm": 0.939629,
+        "mean_elem_area_mm2": 0.348568
+      },
+      {
+        "object": "Coil_B20",
+        "group": "Coil",
+        "num_elements": 25,
+        "min_edge_mm": 0.369357,
+        "max_edge_mm": 3.29408,
+        "rms_edge_mm": 1.12639,
+        "mean_elem_area_mm2": 0.529823
+      },
+      {
+        "object": "Coil_T21",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.627613,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.25651,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B21",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.3935,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.28752,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T22",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.700464,
+        "max_edge_mm": 3.41395,
+        "rms_edge_mm": 1.51822,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B22",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.425869,
+        "max_edge_mm": 1.84566,
+        "rms_edge_mm": 1.04169,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_T23",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.622437,
+        "max_edge_mm": 3.39648,
+        "rms_edge_mm": 1.27619,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_B23",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.433219,
+        "max_edge_mm": 3.39648,
+        "rms_edge_mm": 1.29632,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_T24",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.491963,
+        "max_edge_mm": 1.80546,
+        "rms_edge_mm": 1.05591,
+        "mean_elem_area_mm2": 0.441519
+      },
+      {
+        "object": "Coil_B24",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.535419,
+        "max_edge_mm": 3.37335,
+        "rms_edge_mm": 1.28512,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T25",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.475937,
+        "max_edge_mm": 3.54853,
+        "rms_edge_mm": 1.3282,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_B25",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.56509,
+        "max_edge_mm": 3.48177,
+        "rms_edge_mm": 1.32728,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_T26",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.653543,
+        "max_edge_mm": 3.37334,
+        "rms_edge_mm": 1.44975,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B26",
+        "group": "Coil",
+        "num_elements": 16,
+        "min_edge_mm": 0.470943,
+        "max_edge_mm": 3.37334,
+        "rms_edge_mm": 1.55076,
+        "mean_elem_area_mm2": 0.827849
+      },
+      {
+        "object": "Coil_T27",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.3996,
+        "max_edge_mm": 2.82906,
+        "rms_edge_mm": 1.02497,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B27",
+        "group": "Coil",
+        "num_elements": 18,
+        "min_edge_mm": 0.775629,
+        "max_edge_mm": 2.82906,
+        "rms_edge_mm": 1.38362,
+        "mean_elem_area_mm2": 0.735866
+      },
+      {
+        "object": "Coil_T28",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.428998,
+        "max_edge_mm": 3.41323,
+        "rms_edge_mm": 1.36425,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_B28",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.372609,
+        "max_edge_mm": 3.41323,
+        "rms_edge_mm": 1.16083,
+        "mean_elem_area_mm2": 0.551899
+      },
+      {
+        "object": "Coil_T29",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.405199,
+        "max_edge_mm": 3.3104,
+        "rms_edge_mm": 1.10207,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B29",
+        "group": "Coil",
+        "num_elements": 33,
+        "min_edge_mm": 0.405193,
+        "max_edge_mm": 3.3104,
+        "rms_edge_mm": 1.05898,
+        "mean_elem_area_mm2": 0.401381
+      },
+      {
+        "object": "Coil_T30",
+        "group": "Coil",
+        "num_elements": 19,
+        "min_edge_mm": 0.701511,
+        "max_edge_mm": 3.415,
+        "rms_edge_mm": 1.58054,
+        "mean_elem_area_mm2": 0.697136
+      },
+      {
+        "object": "Coil_B30",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.601988,
+        "max_edge_mm": 3.415,
+        "rms_edge_mm": 1.49792,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T31",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.388406,
+        "max_edge_mm": 3.39864,
+        "rms_edge_mm": 1.23452,
+        "mean_elem_area_mm2": 0.551899
+      },
+      {
+        "object": "Coil_B31",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.56573,
+        "max_edge_mm": 2.32062,
+        "rms_edge_mm": 1.17733,
+        "mean_elem_area_mm2": 0.551899
+      },
+      {
+        "object": "Coil_T32",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.491921,
+        "max_edge_mm": 1.80546,
+        "rms_edge_mm": 1.05592,
+        "mean_elem_area_mm2": 0.44152
+      },
+      {
+        "object": "Coil_B32",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.535419,
+        "max_edge_mm": 3.37354,
+        "rms_edge_mm": 1.28336,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T33",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.475934,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.6741,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_B33",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.565077,
+        "max_edge_mm": 3.48158,
+        "rms_edge_mm": 1.32176,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_T34",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.391931,
+        "max_edge_mm": 3.35847,
+        "rms_edge_mm": 1.47143,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B34",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.356401,
+        "max_edge_mm": 2.45582,
+        "rms_edge_mm": 1.05113,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_T35",
+        "group": "Coil",
+        "num_elements": 31,
+        "min_edge_mm": 0.397298,
+        "max_edge_mm": 2.82882,
+        "rms_edge_mm": 1.02563,
+        "mean_elem_area_mm2": 0.427277
+      },
+      {
+        "object": "Coil_B35",
+        "group": "Coil",
+        "num_elements": 18,
+        "min_edge_mm": 0.780754,
+        "max_edge_mm": 2.82882,
+        "rms_edge_mm": 1.38179,
+        "mean_elem_area_mm2": 0.735866
+      },
+      {
+        "object": "Coil_T36",
+        "group": "Coil",
+        "num_elements": 38,
+        "min_edge_mm": 0.416921,
+        "max_edge_mm": 1.82673,
+        "rms_edge_mm": 0.939628,
+        "mean_elem_area_mm2": 0.348568
+      },
+      {
+        "object": "Coil_B36",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.869451,
+        "max_edge_mm": 3.29416,
+        "rms_edge_mm": 1.4766,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T37",
+        "group": "Coil",
+        "num_elements": 26,
+        "min_edge_mm": 0.453848,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.11658,
+        "mean_elem_area_mm2": 0.509446
+      },
+      {
+        "object": "Coil_B37",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.3935,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.28752,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T38",
+        "group": "Coil",
+        "num_elements": 19,
+        "min_edge_mm": 0.701499,
+        "max_edge_mm": 3.4149,
+        "rms_edge_mm": 1.50243,
+        "mean_elem_area_mm2": 0.697136
+      },
+      {
+        "object": "Coil_B38",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.601996,
+        "max_edge_mm": 3.4149,
+        "rms_edge_mm": 1.49792,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T39",
+        "group": "Coil",
+        "num_elements": 24,
+        "min_edge_mm": 0.386705,
+        "max_edge_mm": 3.41148,
+        "rms_edge_mm": 1.232,
+        "mean_elem_area_mm2": 0.5519
+      },
+      {
+        "object": "Coil_B39",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.433765,
+        "max_edge_mm": 3.41148,
+        "rms_edge_mm": 1.29675,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_T40",
+        "group": "Coil",
+        "num_elements": 18,
+        "min_edge_mm": 0.585176,
+        "max_edge_mm": 3.36008,
+        "rms_edge_mm": 1.37472,
+        "mean_elem_area_mm2": 0.735866
+      },
+      {
+        "object": "Coil_B40",
+        "group": "Coil",
+        "num_elements": 28,
+        "min_edge_mm": 0.413155,
+        "max_edge_mm": 3.36008,
+        "rms_edge_mm": 1.11065,
+        "mean_elem_area_mm2": 0.473056
+      },
+      {
+        "object": "Coil_T41",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.475894,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.35025,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_B41",
+        "group": "Coil",
+        "num_elements": 17,
+        "min_edge_mm": 0.672722,
+        "max_edge_mm": 3.54852,
+        "rms_edge_mm": 1.54602,
+        "mean_elem_area_mm2": 0.779152
+      },
+      {
+        "object": "Coil_T42",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.392124,
+        "max_edge_mm": 3.37353,
+        "rms_edge_mm": 1.47389,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B42",
+        "group": "Coil",
+        "num_elements": 16,
+        "min_edge_mm": 0.470943,
+        "max_edge_mm": 3.37353,
+        "rms_edge_mm": 1.53256,
+        "mean_elem_area_mm2": 0.827849
+      },
+      {
+        "object": "Coil_T43",
+        "group": "Coil",
+        "num_elements": 27,
+        "min_edge_mm": 0.398603,
+        "max_edge_mm": 2.82877,
+        "rms_edge_mm": 1.16683,
+        "mean_elem_area_mm2": 0.490577
+      },
+      {
+        "object": "Coil_B43",
+        "group": "Coil",
+        "num_elements": 28,
+        "min_edge_mm": 0.468333,
+        "max_edge_mm": 2.82877,
+        "rms_edge_mm": 1.12629,
+        "mean_elem_area_mm2": 0.473056
+      },
+      {
+        "object": "Coil_T44",
+        "group": "Coil",
+        "num_elements": 38,
+        "min_edge_mm": 0.416923,
+        "max_edge_mm": 1.82672,
+        "rms_edge_mm": 0.939627,
+        "mean_elem_area_mm2": 0.348568
+      },
+      {
+        "object": "Coil_B44",
+        "group": "Coil",
+        "num_elements": 25,
+        "min_edge_mm": 0.369356,
+        "max_edge_mm": 3.29408,
+        "rms_edge_mm": 1.12639,
+        "mean_elem_area_mm2": 0.529823
+      },
+      {
+        "object": "Coil_T45",
+        "group": "Coil",
+        "num_elements": 19,
+        "min_edge_mm": 0.627613,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.29597,
+        "mean_elem_area_mm2": 0.697136
+      },
+      {
+        "object": "Coil_B45",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.3935,
+        "max_edge_mm": 3.31037,
+        "rms_edge_mm": 1.28752,
+        "mean_elem_area_mm2": 0.630742
+      },
+      {
+        "object": "Coil_T46",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.700464,
+        "max_edge_mm": 3.41395,
+        "rms_edge_mm": 1.51822,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_B46",
+        "group": "Coil",
+        "num_elements": 25,
+        "min_edge_mm": 0.425869,
+        "max_edge_mm": 3.41395,
+        "rms_edge_mm": 1.165,
+        "mean_elem_area_mm2": 0.529823
+      },
+      {
+        "object": "Coil_T47",
+        "group": "Coil",
+        "num_elements": 22,
+        "min_edge_mm": 0.622437,
+        "max_edge_mm": 3.39648,
+        "rms_edge_mm": 1.27619,
+        "mean_elem_area_mm2": 0.602072
+      },
+      {
+        "object": "Coil_B47",
+        "group": "Coil",
+        "num_elements": 20,
+        "min_edge_mm": 0.433219,
+        "max_edge_mm": 3.39648,
+        "rms_edge_mm": 1.29632,
+        "mean_elem_area_mm2": 0.662279
+      },
+      {
+        "object": "Coil_T48",
+        "group": "Coil",
+        "num_elements": 30,
+        "min_edge_mm": 0.491963,
+        "max_edge_mm": 1.80546,
+        "rms_edge_mm": 1.05591,
+        "mean_elem_area_mm2": 0.441519
+      },
+      {
+        "object": "Coil_B48",
+        "group": "Coil",
+        "num_elements": 21,
+        "min_edge_mm": 0.535419,
+        "max_edge_mm": 3.37335,
+        "rms_edge_mm": 1.28512,
+        "mean_elem_area_mm2": 0.630742
+      }
+    ]
+  },
+  "length_ops": {
+    "Mesh_Band": {
+      "enabled": true,
+      "max_length_mm": 0.25,
+      "expected_max_length_mm": 0.25,
+      "objects": "Band"
+    },
+    "Mesh_Stator": {
+      "enabled": true,
+      "max_length_mm": 0.9,
+      "expected_max_length_mm": 0.9,
+      "objects": "StatorOuter"
+    },
+    "Mesh_Rotor": {
+      "enabled": true,
+      "max_length_mm": 1.2,
+      "expected_max_length_mm": 1.2,
+      "objects": "RotorOuter"
+    },
+    "Mesh_PM": {
+      "enabled": true,
+      "max_length_mm": 0.5,
+      "expected_max_length_mm": 0.5,
+      "objects": "PM"
+    },
+    "Mesh_Airgap": {
+      "enabled": true,
+      "max_length_mm": 0.15,
+      "expected_max_length_mm": 0.15,
+      "objects": "AirgapRing"
+    }
+  },
+  "airgap_layers": {
+    "ring_thickness_mm": 0.655,
+    "rms_edge_mm": 0.166334,
+    "layers": 3.9379
+  },
+  "checks": [
+    {
+      "name": "LengthOp Mesh_Band Enabled+MaxLength",
+      "status": "PASS",
+      "value": 0.25,
+      "limit": 0.25,
+      "enabled": true
+    },
+    {
+      "name": "LengthOp Mesh_Stator Enabled+MaxLength",
+      "status": "PASS",
+      "value": 0.9,
+      "limit": 0.9,
+      "enabled": true
+    },
+    {
+      "name": "LengthOp Mesh_Rotor Enabled+MaxLength",
+      "status": "PASS",
+      "value": 1.2,
+      "limit": 1.2,
+      "enabled": true
+    },
+    {
+      "name": "LengthOp Mesh_PM Enabled+MaxLength",
+      "status": "PASS",
+      "value": 0.5,
+      "limit": 0.5,
+      "enabled": true
+    },
+    {
+      "name": "LengthOp Mesh_Airgap Enabled+MaxLength",
+      "status": "PASS",
+      "value": 0.15,
+      "limit": 0.15,
+      "enabled": true
+    },
+    {
+      "name": "Band MaxLength ≤ 0.25 mm",
+      "status": "PASS",
+      "value": 0.25,
+      "limit": 0.25
+    },
+    {
+      "name": "Band 单元数 > 0",
+      "status": "PASS",
+      "value": 8256
+    },
+    {
+      "name": "Stator 单元数 > 0",
+      "status": "PASS",
+      "value": 19022
+    },
+    {
+      "name": "Rotor 单元数 > 0",
+      "status": "PASS",
+      "value": 3781
+    },
+    {
+      "name": "PM 单元数 > 0",
+      "status": "PASS",
+      "value": 4587
+    },
+    {
+      "name": "AirgapRing 单元数 > 0",
+      "status": "PASS",
+      "value": 16090
+    },
+    {
+      "name": "Coil 单元数 > 0",
+      "status": "PASS",
+      "value": 2227
+    },
+    {
+      "name": "AirgapRing 径向层数 ≥ 2.0",
+      "status": "PASS",
+      "value": 3.9379,
+      "ring_thickness_mm": 0.655,
+      "rms_edge_mm": 0.166334,
+      "limit": 2.0,
+      "assumption": "rms_edge 作径向层厚代理（指导书 §3.4 口径）；周向拉长使其偏低"
+    },
+    {
+      "name": "质量指标 skewness/aspect/orthogonal",
+      "status": "unavailable",
+      "reason": "2021.1 ExportMeshStats 只导 8 列单元统计，dir(oDesign) 无质量 getter（§18.3）"
+    },
+    {
+      "name": "节点数",
+      "status": "unavailable",
+      "reason": "ExportMeshStats 不导出节点数；2021.1 无可读节点统计 API（§18.3）"
+    },
+    {
+      "name": "网格线渲染图",
+      "status": "unavailable",
+      "reason": "2021.1 CreateFieldPlot(Quantity='Mesh') 静默无产出（GetMeshPlotNames()==[]），Solutions 无 ExportMesh → 仅出统计图，不出网格线图"
+    }
+  ],
+  "verdict": "PASS",
+  "figure": "projects/results/figures/2027-01-02/mesh_bpa_e70_s0.png",
+  "figure_dpi": 180,
+  "boundaries": [
+    "网格由已求解工程副本跑 GenerateMesh + ExportMeshStats 得到，不重解（零 Solve）",
+    "ExportMeshStats 只导 8 列单元统计：无 skewness/aspect 质量指标、无节点数（§18.3）",
+    "AEDT 2021.1 脚本无法创建 Mesh Plot 图像：FieldsReporter.CreateFieldPlot(Quantity='Mesh') 静默无产出（GetMeshPlotNames()==[]）、Solutions 无 ExportMesh；本图为统计面板图，非网格线渲染",
+    "统计长度按 SI(m) 读 ×1000→mm（§18.4 assumption=待验证，Band rms≈气隙厚交叉验证）",
+    "判据全引用既有契约 §8.3/§9.2 未改；AirgapRing 厚度随 Band 对齐口径变（0.3375→0.655，E70），不拿旧值判新 mesh"
+  ]
+}

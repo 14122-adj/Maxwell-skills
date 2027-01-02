@@ -1382,3 +1382,20 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 - **§0 指标落地**：把用户口径从「临时脚本替换」固化为源生建模口径（Band=PM 外径 + AirgapRing 吃满气隙），新增硬断言 `band_r == ring_inner_r == pm_outer_r`；同时用真机数据划出边界：**该口径拓扑可行但并不保证局部场/齿槽逐点等价（5 项 3 FAIL 2 PASS）**，避免后续把「两区均 vacuum」误当成「电磁解不变」。
 - **现有代码零改动**：判据/共享 store/E57/E59/E62/E66 历史 FEA 证据零改动（仍属口径 v1，不重算）；未 merge。遗留风险：+0.02 mm 退让缝属 `assumption=待验证`；三项超 0.5% 的网格/应力面积分面拆分未做；E66（I2 负载四项 + 全损耗）与副线 E71 待执行；主线恢复唯一 `NEXT_P0`=E66、rrule 未改。
 
+
+
+## 2027-01-02（13:20 主线 E70 收尾后，用户指定）— 周检目标④ 网格剖分：真机 ExportMeshStats 统计 + 判定 + 面板图
+
+### 问题
+- 周检目标④「网格剖分」长期 `PENDING_DATA`：没有 capsule / band-v2 设计的真机网格统计与图；`ipm_mesh_check.py` 的判据常量写死 IPM 环厚 0.3375 与旧几何，直接套 capsule 会错。
+
+### 根因
+- AEDT 2021.1 网格数据只有 `oDesign.GenerateMesh` + `oDesign.ExportMeshStats` 两条真机 API（§18）；`Solutions` 模块无 `ExportMesh`（AttributeError）；`FieldsReporter.CreateFieldPlot(Quantity='Mesh')` 静默无产出（`GetMeshPlotNames()==[]`，完整参数版 call failed）→ 无法脚本导出 Mesh 线图，只能出「统计面板图」，边界必须写明。
+
+### 突破
+- 新增根目录 `mesh_report.py`（纯解析：meshstats 文本 + .aedt LengthOp → 判定 + dpi180 面板图 + 证据 JSON，全仓库相对路径）与 `tests/test_mesh_report.py` 5 passed。
+- 两设计点真机统计（均 PASS）：E57 平衡点 A s0 **58,922 单元**（Stator 18,427 / Band 9,949 / AirgapRing 9,926 / PM 3,556 / Rotor 3,759 / Coil 2,202 / Region 11,103），AirgapRing rms 0.151369 mm / 环厚 0.3375 mm → **2.2297 层**；E70 band-v2（+0.02 缝，环厚 0.655）**65,124 单元（+10.5%）**，rms 0.166334 mm → **3.9379 层**。5 组 LengthOp（Band 0.25 / Stator 0.9 / Rotor 1.2 / PM 0.5 / Airgap 0.15 mm）全 Enabled 一致。
+- 证据 `projects/results/ipm8p48s/mesh_report_capsule_a_s0_2027-01-02.json`、`mesh_report_bpa_e70_s0_2027-01-02.json` + `figures/2027-01-02/mesh_{capsule_a_s0,bpa_e70_s0}.png`；`weekly_audit.json` goal 4 → `PARTIAL_PASS`（boundary 写明无网格线图）、goal 1 → `PASS`（E64/E62）。
+
+### 对 skill 的影响
+- 判据/冻结资产/共享 store 零改动、未 `--freeze`；只读复用已求解工程副本（GenerateMesh + ExportMeshStats 不重解）；新规：网格类交付须同时写清「统计可得 / 网格线图不可得（21.1 脚本）」的 API 边界，禁把统计面板图冒充 Mesh 视图；skewness/节点数保持 unavailable 不编数。
