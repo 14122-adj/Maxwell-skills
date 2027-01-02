@@ -1419,3 +1419,19 @@ B5 响应面（斜槽 0.75 + A 方案 5 组 401 点）只存 T_avg/pp 对 t_pm/c
 ### 对 skill 的影响
 - **§0 指标落地**：人工介入维度新增可重复执行的「401 样本量 + CSV 402 行 + M3/M4 时步隔离」机器门禁，把「5 点凑数」「空间/时域混数」「不同时步混比」从人工核对固化为三态判定；有效 case 率的分母不再接受 0 行占位与 81/1001 点诊断算例。
 - **现有代码零改动**：既有证据 JSON/判据/冻结资产/共享 store 零改动，未 `--freeze`、零 AEDT。遗留风险：7 份 M3 证据 JSON 未内嵌 `timing` 三元组，口径靠文档继承+外部 CSV 支撑，建议后续新增真机证据时同步写入 `timing` 字段；E66（I2 负载四项 + 全损耗）与副线 E73 待执行；CI 40 min 缓解后 macOS runner 抢占风险仍在。
+
+
+## 2027-01-02（15:45 更正）— Maxwell MeshPlot 网格线图实测打通（推翻「脚本不可用」判断）
+
+### 问题
+- 上午 14:00 版「网格剖分」判断 AEDT 21.1 脚本无法出 Mesh 线图（CreateFieldPlot(Quantity='Mesh') 静默无产出），只交了统计面板图；用户指出 Maxwell 里 Field Overlays > MeshPlots 是存在的（书本仿制工程截图 Mesh1/Mesh2），要求出真正的 MeshPlot。
+
+### 根因
+- 之前 CreateFieldPlot 参数结构不对（缺 MeshSettings/FieldType/Real time mode，PlotFolder 写成 'Mesh Plots'，SolutionName 用了 LastAdaptive 且缺 FacesList），故静默失败；Ansys 帮助文档 CreateFieldPlot 的「Maxwell Plot with Skew Slice」示例给出正确结构：plotType="Field"，SolutionName="Setup1 : Transient"，IntrinsicVar="Time='0.02s'"，PlotGeomInfo=[1,"Surface","FacesList",n,<faceIDs>]，FilterBoxes=[0]，"Real time mode:=",True，[NAME:MeshSettings,...]，QuantityName="Mesh"，PlotFolder="MeshPlots"。faceIDs 用 `oEditor.GetFaceIDs(objName)`（每个 sheet 1 个）；导出用 `FieldsReporter.ExportPlotImageToFile(pngPath, "MeshPlots", plotName)`（签名 sFilename,folderName,plotItemname）。`ExportPlotImageToFile` 单独存在但无 plot 时静默；`ExportFieldPlot(Mesh)` 只出 aedtplt 桩。
+
+### 突破
+- 在副本 `mc_plot_ca.aedt`(E57 s0) / `mc_plot_bpa.aedt`(E70 band-v2 s0) 上实测建出 MeshPlot 并导出：`projects/results/figures/2027-01-02/meshplot_capsule_a_s0.png`（全模型）+ `meshplot_capsule_a_s0_detail.png`（局部网格线可读）+ `meshplot_bpa_e70_s0.png`（全模型）；脚本 `D:/ANSYS_Run/mesh_plot_run.py`（CreateFieldPlot）/`mesh_plot_run4.py`（FitAll + 导出）。`ed.FitAll()` 后才全模型视野。
+- `mesh_report.py` 边界文案与两份证据 JSON 同步更正；`weekly_audit.json` goal 4 → PASS（boundary 记「此前 unavailable 判断作废」）。
+
+### 对 skill 的影响
+- 更正此前「AEDT 21.1 脚本无法出 Mesh 线图」结论：网格线图可自动化（CreateFieldPlot 正确参数 + ExportPlotImageToFile + FitAll）；判据/冻结资产零改动、未 --freeze；后续网格剖分交付同时给统计面板图 + MeshPlot 网格线图。

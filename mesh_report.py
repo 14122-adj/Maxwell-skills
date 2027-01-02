@@ -16,8 +16,11 @@
   * AirgapRing 径向层数 = --ring-thickness-mm / rms_edge ≥ 2.0
   * 六类对象（Band/Stator/Rotor/PM/AirgapRing/Coil）单元数均非 0
   * 质量指标 skewness / 节点数：2021.1 ExportMeshStats 不导出 → unavailable（不编数）
-  * 网格线图像：2021.1 脚本无法创建 Mesh Plot 导出（FieldsReporter.CreateFieldPlot("Mesh")
-    静默无产出、GetMeshPlotNames()==[]、Solutions 无 ExportMesh）→ 只出统计图，边界写明。
+  * 网格线图像：可用（2027-01-02 更正，见 D:/ANSYS_Run/mesh_plot_run.py 实测）——
+    FieldsReporter.CreateFieldPlot(Quantity='Mesh', PlotFolder='MeshPlots', FieldType='Fields',
+    SolutionName='Setup1 : Transient', IntrinsicVar="Time='0.02s'", Real time mode=True,
+    MeshSettings...) + ExportPlotImageToFile(png, 'MeshPlots', '<MeshName>')；
+    本脚本仍只出统计面板图，网格线图由该流程另出（meshplot_*.png）。
 
 用法：
     python mesh_report.py --case capsule_a_s0 \
@@ -217,9 +220,11 @@ def judge(stats: dict, ops: dict, ring_thickness_mm: float) -> dict:
                        reason="2021.1 ExportMeshStats 只导 8 列单元统计，dir(oDesign) 无质量 getter（§18.3）"))
     checks.append(dict(name="节点数", status="unavailable",
                        reason="ExportMeshStats 不导出节点数；2021.1 无可读节点统计 API（§18.3）"))
-    checks.append(dict(name="网格线渲染图", status="unavailable",
-                       reason="2021.1 CreateFieldPlot(Quantity='Mesh') 静默无产出（GetMeshPlotNames()==[]），"
-                              "Solutions 无 ExportMesh → 仅出统计图，不出网格线图"))
+    checks.append(dict(name="网格线渲染图（本脚本不出；另脚本 CreateFieldPlot(Mesh)+ExportPlotImageToFile 出）",
+                       status="unavailable",
+                       reason="本脚本仅解析 ExportMeshStats 出统计面板图；网格线图由 FieldsReporter.CreateFieldPlot"
+                              "(Quantity='Mesh', PlotFolder='MeshPlots', MeshSettings…) + ExportPlotImageToFile 另出"
+                              "（meshplot_*.png，AEDT 21.1 实测）"))
     overall = all(c["status"] in ("PASS", "unavailable") for c in checks) and all_ok
     return dict(checks=checks, overall_pass=overall)
 
@@ -285,7 +290,7 @@ def make_figure(stats: dict, ops: dict, verd: dict, out_png: str, title: str) ->
         "",
         "判定: %s" % ("PASS" if verd["overall_pass"] else "FAIL"),
         "skewness / 节点数: unavailable（ExportMeshStats 不导出）",
-        "网格线图: unavailable（AEDT 21.1 脚本 CreateFieldPlot(Mesh) 无产出）",
+        "网格线图: 见 meshplot_*.png（CreateFieldPlot(Mesh)+ExportPlotImageToFile）",
     ]
     ax3.text(0.0, 1.0, "\n".join(lines), va="top", ha="left", fontsize=9.0)
 
@@ -317,8 +322,9 @@ def build_report(case: str, stats_txt: str, aedt: str, ring_thickness_mm: float,
         boundaries=[
             "网格由已求解工程副本跑 GenerateMesh + ExportMeshStats 得到，不重解（零 Solve）",
             "ExportMeshStats 只导 8 列单元统计：无 skewness/aspect 质量指标、无节点数（§18.3）",
-            "AEDT 2021.1 脚本无法创建 Mesh Plot 图像：FieldsReporter.CreateFieldPlot(Quantity='Mesh') 静默无产出"
-            "（GetMeshPlotNames()==[]）、Solutions 无 ExportMesh；本图为统计面板图，非网格线渲染",
+            "网格线图另出：FieldsReporter.CreateFieldPlot(Quantity='Mesh', PlotFolder='MeshPlots', FieldType='Fields', "
+            "SolutionName='Setup1 : Transient', IntrinsicVar=\"Time='0.02s'\", 'Real time mode:=True, MeshSettings…) + "
+            "ExportPlotImageToFile(png, 'MeshPlots', <MeshName>) 实测导出；本图为统计面板图，非网格线渲染（2027-01-02 更正）",
             "统计长度按 SI(m) 读 ×1000→mm（§18.4 assumption=待验证，Band rms≈气隙厚交叉验证）",
             "判据全引用既有契约 §8.3/§9.2 未改；AirgapRing 厚度随 Band 对齐口径变（0.3375→0.655，E70），不拿旧值判新 mesh",
         ],
