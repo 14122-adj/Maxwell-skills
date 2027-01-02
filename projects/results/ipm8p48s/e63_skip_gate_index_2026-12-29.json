@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "verdict": "PASS",
+  "verdict": "STALE",
   "git_ok": true,
   "self_excluded": [
     "e63_skip_gate_index.py",
@@ -135,7 +135,7 @@
     "requires_maxwell_usages": 0,
     "git_blob_lf_match": 296,
     "hard_checks_total": 14,
-    "hard_checks_pass": 14
+    "hard_checks_pass": 12
   },
   "hard_checks": [
     {
@@ -190,13 +190,13 @@
     },
     {
       "id": "E61_SKIP_GATE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E61 verdict=PASS，静态 skip 门 24 处"
+      "verdict": "STALE",
+      "detail": "E61 verdict=STALE，静态 skip 门 24 处"
     },
     {
       "id": "E60_PATH_HYGIENE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E60 verdict=PASS，新规后绝对路径 0 处"
+      "verdict": "STALE",
+      "detail": "E60 verdict=STALE，新规后绝对路径 0 处"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -3566,5 +3566,8 @@
     }
   ],
   "missing": [],
-  "stale": []
+  "stale": [
+    "E61 源码绝对路径巡检非 PASS: STALE",
+    "E60 证据 JSON 巡检非 PASS: STALE"
+  ]
 }

@@ -2840,7 +2840,7 @@
       "path": "mesh_report.py",
       "scope": "root",
       "frozen_scope": false,
-      "size_bytes": 16562,
+      "size_bytes": 17177,
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "abs_hits": [
@@ -2852,35 +2852,35 @@
           "advice": "无需替换（仅文档/模式常量/护栏负例）"
         },
         {
-          "line": 42,
+          "line": 45,
           "class": "RUN_DIR",
           "redacted": "RUN_DIR/<basename>",
           "role": "CODE_HOST_BOUND",
           "advice": "改用 os.environ.get('MAXWELL_RUN_DIR', tempfile.gettempdir())；测试中优先 tmp_path + monkeypatch.setattr(mod, 'RUN_DIR', str(tmp_path))"
         },
         {
-          "line": 97,
+          "line": 100,
           "class": "OTHER_ABS",
           "redacted": "OTHER_ABS/<redacted>",
           "role": "REGEX_PATTERN",
           "advice": "无需替换（仅文档/模式常量/护栏负例）"
         },
         {
-          "line": 101,
+          "line": 104,
           "class": "OTHER_ABS",
           "redacted": "OTHER_ABS/<redacted>",
           "role": "REGEX_PATTERN",
           "advice": "无需替换（仅文档/模式常量/护栏负例）"
         },
         {
-          "line": 105,
+          "line": 108,
           "class": "OTHER_ABS",
           "redacted": "OTHER_ABS/<redacted>",
           "role": "REGEX_PATTERN",
           "advice": "无需替换（仅文档/模式常量/护栏负例）"
         },
         {
-          "line": 109,
+          "line": 112,
           "class": "OTHER_ABS",
           "redacted": "OTHER_ABS/<redacted>",
           "role": "REGEX_PATTERN",
@@ -2897,12 +2897,12 @@
         "RUN_DIR": 1
       },
       "run_dir_assignment_lines": [
-        42
+        45
       ],
       "ci_portability": "NON_PORTABLE",
       "replacement_advice": [
         {
-          "line": 42,
+          "line": 45,
           "class": "RUN_DIR",
           "advice": "改用 os.environ.get('MAXWELL_RUN_DIR', tempfile.gettempdir())；测试中优先 tmp_path + monkeypatch.setattr(mod, 'RUN_DIR', str(tmp_path))"
         }
