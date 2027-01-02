@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "verdict": "PASS",
+  "verdict": "STALE",
   "git_ok": true,
   "self_excluded": [
     "e63_skip_gate_index.py",
@@ -106,8 +106,8 @@
     }
   ],
   "totals": {
-    "files": 294,
-    "parse_ok": 293,
+    "files": 296,
+    "parse_ok": 295,
     "parse_errors": 1,
     "gates_total": 24,
     "static_case_count": 36,
@@ -133,25 +133,25 @@
     "ci_delta_cases": 19,
     "requires_maxwell_definitions": 1,
     "requires_maxwell_usages": 0,
-    "git_blob_lf_match": 294,
+    "git_blob_lf_match": 296,
     "hard_checks_total": 14,
-    "hard_checks_pass": 14
+    "hard_checks_pass": 12
   },
   "hard_checks": [
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 294 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 296 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 294/294"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 296/296"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 293/294，失败 1 份逐条登记不静默跳过：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 295/296，失败 1 份逐条登记不静默跳过：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "SKIP_GATE_LEDGER_COMPLETE",
@@ -190,13 +190,13 @@
     },
     {
       "id": "E61_SKIP_GATE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E61 verdict=PASS，静态 skip 门 24 处"
+      "verdict": "STALE",
+      "detail": "E61 verdict=STALE，静态 skip 门 24 处"
     },
     {
       "id": "E60_PATH_HYGIENE_LINKAGE",
-      "verdict": "PASS",
-      "detail": "E60 verdict=PASS，新规后绝对路径 0 处"
+      "verdict": "STALE",
+      "detail": "E60 verdict=STALE，新规后绝对路径 0 处"
     },
     {
       "id": "E36_16_LEVEL_COUNTS_UNPOLLUTED",
@@ -1526,6 +1526,16 @@
     },
     {
       "path": "e70_band_pm_align_plot.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "e71_sampling_caliber_index.py",
       "ast_parse_ok": true,
       "ast_parse_error": "",
       "gate_count": 0,
@@ -3105,6 +3115,16 @@
       "git_blob_lf_match": true
     },
     {
+      "path": "tests/test_e71_sampling_caliber.py",
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "gate_count": 0,
+      "case_count": 0,
+      "alias_definitions": 0,
+      "alias_usages": 0,
+      "git_blob_lf_match": true
+    },
+    {
       "path": "tests/test_e8e6_bridge.py",
       "ast_parse_ok": true,
       "ast_parse_error": "",
@@ -3546,5 +3566,8 @@
     }
   ],
   "missing": [],
-  "stale": []
+  "stale": [
+    "E61 源码绝对路径巡检非 PASS: STALE",
+    "E60 证据 JSON 巡检非 PASS: STALE"
+  ]
 }
