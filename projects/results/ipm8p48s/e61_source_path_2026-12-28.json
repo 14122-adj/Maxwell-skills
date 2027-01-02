@@ -33,37 +33,37 @@
     }
   ],
   "totals": {
-    "files": 294,
-    "parse_ok": 293,
+    "files": 296,
+    "parse_ok": 295,
     "parse_errors": 1,
-    "files_with_abs_hits": 86,
-    "abs_hits_total": 237,
+    "files_with_abs_hits": 88,
+    "abs_hits_total": 244,
     "role_counts": {
-      "CODE_HOST_BOUND": 134,
-      "DOC_MENTION": 30,
+      "CODE_HOST_BOUND": 135,
+      "DOC_MENTION": 31,
       "GUARD_FIXTURE": 35,
-      "PATTERN_CONSTANT": 33,
-      "REGEX_PATTERN": 4,
+      "PATTERN_CONSTANT": 34,
+      "REGEX_PATTERN": 8,
       "TEXT_MENTION": 1
     },
     "class_counts": {
       "ANSYS_INSTALL": 16,
       "MCP_SERVER": 6,
       "MOTORCAD_INSTALL": 2,
-      "OTHER_ABS": 88,
+      "OTHER_ABS": 94,
       "REPO_ROOT": 5,
-      "RUN_DIR": 120
+      "RUN_DIR": 121
     },
     "portability_counts": {
       "GUARD_ONLY": 13,
-      "NON_PORTABLE": 65,
-      "PORTABLE": 216
+      "NON_PORTABLE": 66,
+      "PORTABLE": 217
     },
-    "run_dir_assignment_files": 14,
-    "code_host_bound_hits": 134,
+    "run_dir_assignment_files": 15,
+    "code_host_bound_hits": 135,
     "guard_fixture_hits": 35,
-    "skip_gate_calls": 23,
-    "git_blob_lf_match": 294,
+    "skip_gate_calls": 24,
+    "git_blob_lf_match": 296,
     "hard_checks_total": 12,
     "hard_checks_pass": 12
   },
@@ -71,37 +71,37 @@
     {
       "id": "TRACKED_PY_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 Python 294 份（排除本索引自身/测试/证据 3 份），git_ok=True"
+      "detail": "git 跟踪 Python 296 份（排除本索引自身/测试/证据 3 份），git_ok=True"
     },
     {
       "id": "AST_PARSE_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "AST 解析成功 293/294，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
+      "detail": "AST 解析成功 295/296，解析失败 1 份逐项登记：projects/e8e6/e6_demag_solver.py (SyntaxError line 34: invalid syntax)"
     },
     {
       "id": "LF_NORMALIZED_GIT_BLOB_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 294/294（CI 检出内容确定）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 296/296（CI 检出内容确定）"
     },
     {
       "id": "ABS_HITS_REDACTED_AND_TAXONOMIZED",
       "verdict": "PASS",
-      "detail": "绝对路径字面量 237 处，角色/类别全登记，命中脱敏 237/237"
+      "detail": "绝对路径字面量 244 处，角色/类别全登记，命中脱敏 244/244"
     },
     {
       "id": "CI_PORTABILITY_CLASSIFIED",
       "verdict": "PASS",
-      "detail": "逐文件 CI 可移植性：NON_PORTABLE=65 / GUARD_ONLY=13 / PORTABLE=216"
+      "detail": "逐文件 CI 可移植性：NON_PORTABLE=66 / GUARD_ONLY=13 / PORTABLE=217"
     },
     {
       "id": "RUN_DIR_HOST_BINDING_ACCOUNTED",
       "verdict": "PASS",
-      "detail": "RUN_DIR 宿主绝对路径赋值文件 14 份（12-22 Linux 相对路径污染根因）"
+      "detail": "RUN_DIR 宿主绝对路径赋值文件 15 份（12-22 Linux 相对路径污染根因）"
     },
     {
       "id": "REPLACEMENT_ADVICE_COMPLETE",
       "verdict": "PASS",
-      "detail": "CODE_HOST_BOUND 134 处均给出临时目录/环境变量替换建议"
+      "detail": "CODE_HOST_BOUND 135 处均给出临时目录/环境变量替换建议"
     },
     {
       "id": "CI_ROOT_CAUSE_TEMPLATE_VERBATIM",
@@ -2801,6 +2801,81 @@
           "line": 1929,
           "class": "OTHER_ABS",
           "advice": "改用 tmp_path / tempfile.mkdtemp() 或仓库相对路径"
+        }
+      ],
+      "skip_gates": 0,
+      "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "mesh_report.py",
+      "scope": "root",
+      "frozen_scope": false,
+      "size_bytes": 16562,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 3,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "DOC_MENTION",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 42,
+          "class": "RUN_DIR",
+          "redacted": "RUN_DIR/<basename>",
+          "role": "CODE_HOST_BOUND",
+          "advice": "改用 os.environ.get('MAXWELL_RUN_DIR', tempfile.gettempdir())；测试中优先 tmp_path + monkeypatch.setattr(mod, 'RUN_DIR', str(tmp_path))"
+        },
+        {
+          "line": 97,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "REGEX_PATTERN",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 101,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "REGEX_PATTERN",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 105,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "REGEX_PATTERN",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        },
+        {
+          "line": 109,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "REGEX_PATTERN",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "CODE_HOST_BOUND": 1,
+        "DOC_MENTION": 1,
+        "REGEX_PATTERN": 4
+      },
+      "class_counts": {
+        "OTHER_ABS": 5,
+        "RUN_DIR": 1
+      },
+      "run_dir_assignment_lines": [
+        42
+      ],
+      "ci_portability": "NON_PORTABLE",
+      "replacement_advice": [
+        {
+          "line": 42,
+          "class": "RUN_DIR",
+          "advice": "改用 os.environ.get('MAXWELL_RUN_DIR', tempfile.gettempdir())；测试中优先 tmp_path + monkeypatch.setattr(mod, 'RUN_DIR', str(tmp_path))"
         }
       ],
       "skip_gates": 0,
@@ -7440,6 +7515,37 @@
       "replacement_advice": [],
       "skip_gates": 0,
       "skip_reasons": [],
+      "git_blob_lf_match": true
+    },
+    {
+      "path": "tests/test_mesh_report.py",
+      "scope": "tests",
+      "frozen_scope": false,
+      "size_bytes": 4571,
+      "ast_parse_ok": true,
+      "ast_parse_error": "",
+      "abs_hits": [
+        {
+          "line": 95,
+          "class": "OTHER_ABS",
+          "redacted": "OTHER_ABS/<redacted>",
+          "role": "PATTERN_CONSTANT",
+          "advice": "无需替换（仅文档/模式常量/护栏负例）"
+        }
+      ],
+      "role_counts": {
+        "PATTERN_CONSTANT": 1
+      },
+      "class_counts": {
+        "OTHER_ABS": 1
+      },
+      "run_dir_assignment_lines": [],
+      "ci_portability": "PORTABLE",
+      "replacement_advice": [],
+      "skip_gates": 1,
+      "skip_reasons": [
+        "mesh 证据未生成"
+      ],
       "git_blob_lf_match": true
     },
     {

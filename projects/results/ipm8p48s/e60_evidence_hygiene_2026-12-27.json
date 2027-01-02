@@ -4,15 +4,15 @@
   "verdict": "PASS",
   "git_ok": true,
   "totals": {
-    "files": 246,
-    "evidence_files": 239,
+    "files": 248,
+    "evidence_files": 241,
     "eol_counts": {
       "CRLF": 0,
-      "LF": 246,
+      "LF": 248,
       "MIXED": 0,
       "NO_NEWLINE": 0
     },
-    "git_blob_lf_match": 246,
+    "git_blob_lf_match": 248,
     "files_with_abs_paths": 141,
     "legacy_abs_hits": 618,
     "post_cutover_abs_hits": 0,
@@ -29,27 +29,27 @@
     {
       "id": "TRACKED_JSON_ENUMERATED",
       "verdict": "PASS",
-      "detail": "git 跟踪 JSON 246 份，其中证据目录 239 份；git_ok=True"
+      "detail": "git 跟踪 JSON 248 份，其中证据目录 241 份；git_ok=True"
     },
     {
       "id": "ALL_JSON_PARSEABLE",
       "verdict": "PASS",
-      "detail": "UTF-8 JSON 解析成功 246/246"
+      "detail": "UTF-8 JSON 解析成功 248/248"
     },
     {
       "id": "LF_NORMALIZED_SHA_COMPUTED",
       "verdict": "PASS",
-      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 246/246"
+      "detail": "逐文件输出 sha256_raw / sha256_lf / sha256_crlf 248/248"
     },
     {
       "id": "GIT_BLOB_LF_CHECKOUT_MATCH",
       "verdict": "PASS",
-      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 246/246（证明 CI 检出内容一致）"
+      "detail": "LF 归一化内容 git blob SHA1 与 HEAD 一致 248/248（证明 CI 检出内容一致）"
     },
     {
       "id": "EOL_TAXONOMY_COMPLETE",
       "verdict": "PASS",
-      "detail": "归一口径 CRLF=0 / LF=246 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
+      "detail": "归一口径 CRLF=0 / LF=248 / MIXED=0 / NO_NEWLINE=0；工作区混合行尾 0 份"
     },
     {
       "id": "NO_POST_CUTOVER_ABSOLUTE_PATHS",
@@ -192,13 +192,13 @@
       "path": "docs/weekly_audit.json",
       "policy": "LEGACY",
       "evidence_scope": false,
-      "size_bytes": 14174,
+      "size_bytes": 15465,
       "eol": "LF",
-      "worktree_eol": "CRLF",
-      "sha256_raw": "64665904d3ba0116b5e762dbb54ee6ab228f3055259a43771cd2eb6c6332bc17",
-      "sha256_lf": "64665904d3ba0116b5e762dbb54ee6ab228f3055259a43771cd2eb6c6332bc17",
-      "sha256_crlf": "1fbe114f7c707f849d8ee4aeb9f4738a00b2d4edbb59ab29752e134eba4aed14",
-      "git_blob_expected": "61767d2bb12d862c4c874b423125e65df6c3986e",
+      "worktree_eol": "LF",
+      "sha256_raw": "901c32fc36498115f23d16178532794ec00de2722297b532cc2949f42c930b5f",
+      "sha256_lf": "901c32fc36498115f23d16178532794ec00de2722297b532cc2949f42c930b5f",
+      "sha256_crlf": "fa0a01b49d5e608dd9e7b82c2853b48b97c2822bfc6da24acce4f1461f682796",
+      "git_blob_expected": "aae4fbf81182db6ee94b8ac01842244b58d33327",
       "git_blob_lf_match": true,
       "json_valid": true,
       "abs_hit_count": 1,
@@ -7369,6 +7369,48 @@
           "redacted": "RUN_DIR/<basename>"
         }
       ],
+      "sha_claims": []
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_report_bpa_e70_s0_2027-01-02.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 31809,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "62627bd93d1125192d4a8bd4abc7eaa945e33b8cb91d4ae78d00e93fb3bc2979",
+      "sha256_lf": "62627bd93d1125192d4a8bd4abc7eaa945e33b8cb91d4ae78d00e93fb3bc2979",
+      "sha256_crlf": "a29c3afc125723a121f2e9c93260ef3d05a5ac651ed616c04a875a2420c924a0",
+      "git_blob_expected": "595f398825b539ea5fe5ff891a2adf2a5752b38f",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
+      "sha_claims": []
+    },
+    {
+      "path": "projects/results/ipm8p48s/mesh_report_capsule_a_s0_2027-01-02.json",
+      "policy": "POST_CUTOVER",
+      "evidence_scope": true,
+      "size_bytes": 31831,
+      "eol": "LF",
+      "worktree_eol": "LF",
+      "sha256_raw": "d70d85421522ae2a1dde341c2d3d625e476f517696d2498f68f49965b08089ed",
+      "sha256_lf": "d70d85421522ae2a1dde341c2d3d625e476f517696d2498f68f49965b08089ed",
+      "sha256_crlf": "3c6390e51b9db2136c4f8aaec48e7ec24d721c40a7ee637d60ba495110a2470f",
+      "git_blob_expected": "b7ef8571c38d4bae06ce775952aeb0128ec7179d",
+      "git_blob_lf_match": true,
+      "json_valid": true,
+      "abs_hit_count": 0,
+      "abs_hit_classes": {},
+      "abs_field_paths": [],
+      "sha_claim_count": 0,
+      "sha_claim_statuses": {},
+      "abs_hits": [],
       "sha_claims": []
     },
     {
